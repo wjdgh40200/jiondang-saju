@@ -1,0 +1,18 @@
+{
+  "name": "지온당 사주·궁합",
+  "short_name": "지온당",
+  "description": "지온당 만세력으로 보는 사주·궁합 — 격국·지장간·대운·세운·월운",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f3eb",
+  "theme_color": "#1b1d24",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
