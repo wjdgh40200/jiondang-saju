@@ -740,7 +740,7 @@
     h +=     '<p>' + UNSE_NUANCE[tg] + '</p>';
     h +=     '<p>' + ttiRel.t + '</p>';
     if (relTxt) h += '<p class="muted" style="font-size:12.5px">' + relTxt + '</p>';
-    if (sj) {
+    if (sj && ttiRel.k.indexOf("삼재") < 0) {      /* 띠 문장이 이미 삼재를 말하면 겹치지 않게 */
       h += '<p class="muted" style="font-size:12.5px">' + ANIMAL[tti] + '띠는 ' + sj.start + '년부터 '
          + sj.step + '입니다' + (sj.pos === 2 ? ' — 3년 삼재의 마지막 해라 큰 결정은 서두르지 않으면 무난히 넘어갑니다.' : ' — 크게 벌이기보다 자리를 지키는 편이 낫습니다.') + '</p>';
     }
