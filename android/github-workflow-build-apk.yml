@@ -53,6 +53,8 @@ jobs:
           if-no-files-found: error
 
       - name: 릴리스에 APK 올리기
+        # 저장소의 Actions 권한이 '읽기 전용'이면 이 단계만 건너뜁니다(빌드·Artifacts는 그대로 남음).
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -61,3 +63,15 @@ jobs:
               --title "지온당 사주·궁합 APK" \
               --notes "휴대폰에 설치하는 안드로이드 앱 파일입니다. 아래 Assets 목록에서 지온당_사주궁합.apk 를 내려받아 실행하세요."
           gh release upload apk-latest "dist/지온당_사주궁합.apk" --clobber
+
+      - name: 결과 안내
+        if: always()
+        run: |
+          {
+            echo "### 지온당 사주·궁합 APK"
+            echo ""
+            ls -lh dist 2>/dev/null || true
+            echo ""
+            echo "- 내려받기 1: 이 실행 화면 맨 아래 **Artifacts** → jiondang-saju-apk (zip)"
+            echo "- 내려받기 2: 저장소 **Releases** → apk-latest → 지온당_사주궁합.apk"
+          } >> "$GITHUB_STEP_SUMMARY"
