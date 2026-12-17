@@ -574,6 +574,25 @@
     resize:none;
   }
   .copybox-in .act{margin-top:10px}
+
+  /* ── 양력 · 음력 고르기 ── */
+  .calseg{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  .calseg .lbl{font-size:11.5px; color:var(--ink-soft); letter-spacing:.04em; margin-right:2px}
+  .calseg-btn{
+    appearance:none; cursor:pointer; font:inherit; font-size:13.5px; font-weight:600;
+    color:var(--ink-soft); background:var(--card-2); border:1px solid var(--line-2);
+    border-radius:999px; padding:7px 15px;
+  }
+  .calseg-btn[aria-pressed="true"]{background:var(--gold); border-color:var(--gold); color:#fffaf0}
+  @media (prefers-color-scheme: dark){ .calseg-btn[aria-pressed="true"]{color:#201a13} }
+  .leapbox{
+    display:inline-flex; align-items:center; gap:5px; margin-left:2px;
+    font-size:12.5px; color:var(--ink-mid); background:var(--card);
+    border:1px solid var(--line); border-radius:999px; padding:5px 11px 5px 8px;
+  }
+  .leapbox[hidden]{display:none}
+  .leapbox input{margin:0; width:15px; height:15px; accent-color:var(--seal)}
+  .calhint{flex:1 1 100%; font-size:11.5px; color:var(--ink-soft); line-height:1.5}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
@@ -699,6 +718,21 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
 (function(){
 "use strict";
 
+
+/* ===== g_lunar.js ===== */
+/* ================================================================
+   음력 → 양력 변환표 (1920 ~ 2050, 한국천문연구원(KARI) 음양력 기준)
+   tools/gen_lunar.py 가 만든 파일이다 — 손으로 고치지 말고 다시 생성한다.
+   표를 읽어 날짜를 바꾸는 함수(lunarToSolar 등)는 js/a_core.js 에 있다.
+
+   한 해 = base36 네 글자: 윤달번호(0=없음, 1~12=그 달 다음에 윤달) * 8192 + 길이비트
+   길이비트 i번째(0부터) = 그 해 달력의 i번째 달이 30일이면 1, 29일이면 0
+   ================================================================ */
+var LUNAR_BASE_YEAR = 1920;      /* 표의 첫 해 */
+var LUNAR_END_YEAR = 2050;       /* 표의 마지막 해 */
+var LUNAR_LAST = [2050, 11, 18]; /* 표에 담긴 마지막 음력 날 (양력 2050-12-31) */
+var LUNAR_NEWYEAR = [1920, 2, 20];   /* 음력 1920년 1월 1일의 양력 날짜 */
+var LUNAR_TABLE = "02oi02lh10st01ue00j90tkd01ck02p50ihe02vm14iu010n021j0zau025601ck0lux01ft1cpf0237010r13yz01v102960uok02as02890hw302391cff010t023x0zu202pe02p00oqx02mi1jth023a011y141h025101ci0s6d02w502tm0lg6023f1cgm012i028p107m01g201et0tor02171i9700j1012j146h02p502oi0un902lh1wel021i00ja167h01ck02p511g202vm02li0l06021j1i9i028q01ck0yix01ft01ar0tgn010r021n0guy00oa1dn902as028910ur0239010t0l0d023x1p62015e02p111e202mi02390tgt011y02450gx601ci14th02w502tm0y3a02hn01220l3p0295224y01g2027916bv021700x70wnv012l02950i1e02oi1e0502lh02190zot00ja014l0lnt";
 
 /* ===== a_core.js ===== */
 /* ================================================================
@@ -869,6 +903,93 @@ function todayLabel(){
   return t.year + "년 " + t.month + "월 " + t.day + "일 " + wd + "요일";
 }
 
+/* ---------------- 음력 → 양력 (표는 js/g_lunar.js, tools/gen_lunar.py 가 만든다) ---------------- */
+function lunarYearInfo(y){
+  y = parseInt(y, 10);
+  var i = y - LUNAR_BASE_YEAR;
+  if(isNaN(i) || i < 0 || i > LUNAR_END_YEAR - LUNAR_BASE_YEAR) return null;
+  var pack = parseInt(LUNAR_TABLE.substring(i * 4, i * 4 + 4), 36);
+  if(isNaN(pack)) return null;
+  var leap = Math.floor(pack / 8192), bits = pack % 8192;
+  var n = leap ? 13 : 12, lens = [], seq = [];
+  for(var k=0;k<n;k++) lens.push(((bits >> k) & 1) ? 30 : 29);
+  for(var m=1;m<=12;m++){
+    seq.push({month: m, leap: false});
+    if(leap === m) seq.push({month: m, leap: true});
+  }
+  return {leap: leap, lens: lens, seq: seq};
+}
+/* 그해 윤달이 붙은 달 번호(없으면 0) */
+function lunarLeapMonth(y){ var info = lunarYearInfo(y); return info ? info.leap : 0; }
+/* 그 해 달력에서 몇 번째 달인지(음력 1월부터 세어 윤달을 끼워 센다). 없으면 -1 */
+function lunarMonthIdx(info, m, leap){
+  if(!info) return -1;
+  for(var k=0;k<info.seq.length;k++){
+    if(info.seq[k].month === m && info.seq[k].leap === !!leap) return k;
+  }
+  return -1;
+}
+/* 음력 그 달의 날수(29·30). 그런 달이 없으면 0 */
+function lunarMonthDays(y, m, leap){
+  var info = lunarYearInfo(y), idx = lunarMonthIdx(info, m, leap);
+  return idx < 0 ? 0 : info.lens[idx];
+}
+function ymdDayNum(y, m, d){
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1970, 0, 1)) / 86400000);
+}
+function dayNumToYmd(n){
+  var dt = new Date(Date.UTC(1970, 0, 1) + n * 86400000);
+  return {year: dt.getUTCFullYear(), month: dt.getUTCMonth() + 1, day: dt.getUTCDate()};
+}
+/* 음력 1920년 1월 1일부터 그해 1월 1일까지 며칠인지 (한 번 만들어 두고 쓴다) */
+var LUNAR_PREFIX = null;
+function lunarPrefix(){
+  if(LUNAR_PREFIX) return LUNAR_PREFIX;
+  var out = [], acc = 0;
+  for(var y=LUNAR_BASE_YEAR; y<=LUNAR_END_YEAR; y++){
+    var info = lunarYearInfo(y);
+    if(!info) break;
+    out.push(acc);
+    for(var k=0;k<info.lens.length;k++) acc += info.lens[k];
+  }
+  LUNAR_PREFIX = out;
+  return out;
+}
+/* 음력 날짜 → 양력 날짜. 표에 없는 날이면 null */
+function lunarToSolar(y, m, d, leap){
+  y = parseInt(y, 10); m = parseInt(m, 10); d = parseInt(d, 10);
+  if(isNaN(y) || isNaN(m) || isNaN(d)) return null;
+  var info = lunarYearInfo(y);
+  if(!info) return null;
+  var idx = lunarMonthIdx(info, m, leap);
+  if(idx < 0 || d < 1 || d > info.lens[idx]) return null;
+  /* 표에 담긴 마지막 음력 날을 넘으면 바꿀 수 없다 */
+  var last = LUNAR_LAST;
+  if(y > last[0] || (y === last[0] &&
+     (m > last[1] || (m === last[1] && (!!leap || d > last[2]))))) return null;
+  var days = lunarPrefix()[y - LUNAR_BASE_YEAR];
+  for(var k=0;k<idx;k++) days += info.lens[k];
+  days += d - 1;
+  return dayNumToYmd(ymdDayNum(LUNAR_NEWYEAR[0], LUNAR_NEWYEAR[1], LUNAR_NEWYEAR[2]) + days);
+}
+/* 사람 입력에 담긴 달력(양력/음력)을 그대로 둔 채 양력 날짜로 바꾼 사람 */
+function resolvePerson(p){
+  p = p || {};
+  var base = {name: p.name || "", year: p.year, month: p.month, day: p.day,
+              hour: p.hour, gender: p.gender};
+  if((p.cal || "solar") !== "lunar"){ base.cal = "solar"; return base; }
+  var solar = lunarToSolar(p.year, p.month, p.day, p.leap);
+  if(!solar){
+    throw new Error("음력 " + p.year + "년 " + p.month + "월 " + p.day + "일" +
+      (p.leap ? "(윤)" : "") + "을 양력으로 바꾸지 못했습니다. 날짜를 다시 확인해 주세요.");
+  }
+  base.cal = "lunar";
+  base.leap = !!p.leap;
+  base.lunar = {year: p.year, month: p.month, day: p.day, leap: !!p.leap};
+  base.year = solar.year; base.month = solar.month; base.day = solar.day;
+  return base;
+}
+
 /* ---------------- 사람 입력 검사 ---------------- */
 function parsePerson(src, fallbackGender){
   fallbackGender = fallbackGender || "M";
@@ -894,11 +1015,26 @@ function parsePerson(src, fallbackGender){
   if(person.day > maxDay){
     throw new Error(person.year + "년 " + person.month + "월은 " + maxDay + "일까지입니다. 생일을 다시 확인해 주세요.");
   }
+  /* 음력으로 넣었으면 그 사실과 음력 날짜를 함께 들고 다니고, year·month·day 는 양력으로 둔다. */
+  if(src.cal === "lunar" && src.lunar){
+    person.cal = "lunar";
+    person.lunar = {year: src.lunar.year, month: src.lunar.month, day: src.lunar.day,
+                    leap: !!src.lunar.leap};
+  }
   return person;
 }
+/* 음력으로 넣었으면 '음력 1990.4.26 (양력 1990.5.20)' 처럼 두 날짜를 함께 적는다. */
 function birthLabel(p){
   var hour = p.hour < 0 ? "시간 모름" : (pad2(p.hour) + "시");
-  return p.year + "년 " + p.month + "월 " + p.day + "일 · " + (GENDER_KR[p.gender] || "남") + " · " + hour;
+  var when;
+  if(p.cal === "lunar" && p.lunar){
+    var L = p.lunar;
+    when = "음력 " + L.year + "." + (L.leap ? "윤" : "") + L.month + "." + L.day +
+           " (양력 " + p.year + "." + p.month + "." + p.day + ")";
+  } else {
+    when = p.year + "년 " + p.month + "월 " + p.day + "일";
+  }
+  return when + " · " + (GENDER_KR[p.gender] || "남") + " · " + hour;
 }
 
 /* ---------------- 정규화: 사주 ---------------- */
@@ -3185,10 +3321,18 @@ function hourOpts(sel){
 function personFormHtml(p, opt){
   opt = opt || {};
   var gender = p.gender || "";
+  var lunar = (p.cal === "lunar");
   return '<div class="person">' +
       '<div class="row">' +
         '<label class="fld"><span>이름 (선택)</span>' +
           '<input type="text" data-f="name" value="'+esc(p.name || "")+'" placeholder="'+esc(opt.namePh || "이름")+'" maxlength="20" autocomplete="off"></label>' +
+      '</div>' +
+      '<div class="calseg" data-cal="'+(lunar ? "lunar" : "solar")+'">' +
+        '<span class="lbl">달력</span>' +
+        '<button type="button" class="calseg-btn" data-cal-v="solar" aria-pressed="'+(!lunar)+'">양력</button>' +
+        '<button type="button" class="calseg-btn" data-cal-v="lunar" aria-pressed="'+lunar+'">음력</button>' +
+        '<label class="leapbox"'+(lunar ? "" : " hidden")+'><input type="checkbox" data-f="leap"'+(p.leap ? " checked" : "")+'><span>윤달</span></label>' +
+        '<span class="calhint" data-calhint>'+esc(calHintText(lunar))+'</span>' +
       '</div>' +
       '<div class="row c3">' +
         '<label class="fld"><span>생년</span><input type="number" inputmode="numeric" data-f="year" min="1920" max="2050" value="'+(p.year || "")+'" placeholder="예) 1990"></label>' +
@@ -3205,23 +3349,45 @@ function personFormHtml(p, opt){
       '</div>' +
     "</div>";
 }
+function calHintText(lunar){
+  return lunar ? "음력으로 넣으면 양력으로 바꿔서 봅니다."
+               : "음력 생일이면 ‘음력’을 골라 주세요.";
+}
 function readPerson(host){
   function q(f){ return host.querySelector('[data-f="'+f+'"]'); }
   var seg = host.querySelector(".seg");
+  var calseg = host.querySelector(".calseg");
+  var lunar = !!(calseg && calseg.getAttribute("data-cal") === "lunar");
+  var leap = q("leap");
   return {
     name: (q("name").value || "").replace(/^\s+|\s+$/g, ""),
     year: parseInt(q("year").value, 10),
     month: parseInt(q("month").value, 10),
     day: parseInt(q("day").value, 10),
     hour: (q("hour").value === "" || q("hour").value == null) ? -1 : parseInt(q("hour").value, 10),
-    gender: (seg && seg.getAttribute("data-gender")) || ""
+    gender: (seg && seg.getAttribute("data-gender")) || "",
+    cal: lunar ? "lunar" : "solar",
+    leap: !!(lunar && leap && leap.checked)
   };
 }
 function validPerson(p){
   if(!p.year || isNaN(p.year) || p.year < 1920 || p.year > 2050) return "생년을 1920~2050 사이로 넣어 주세요.";
   if(!p.month || !p.day) return "생월과 생일을 골라 주세요.";
-  var max = new Date(p.year, p.month, 0).getDate();
-  if(p.day > max) return "그 달은 " + max + "일까지입니다. 생일을 확인해 주세요.";
+  if(p.cal === "lunar"){
+    var last = LUNAR_LAST;
+    if(p.year > last[0] || (p.year === last[0] &&
+       (p.month > last[1] || (p.month === last[1] && (p.leap || p.day > last[2])))))
+      return "음력은 " + last[0] + "년 " + last[1] + "월 " + last[2] + "일까지 바꿀 수 있습니다.";
+    var leapMonth = lunarLeapMonth(p.year);
+    if(p.leap && !leapMonth) return "음력 " + p.year + "년에는 윤달이 없습니다. ‘윤달’ 표시를 풀어 주세요.";
+    if(p.leap && leapMonth !== p.month) return "음력 " + p.year + "년의 윤달은 윤" + leapMonth + "월입니다. 달을 다시 골라 주세요.";
+    var mdays = lunarMonthDays(p.year, p.month, p.leap);
+    if(mdays && p.day > mdays)
+      return "음력 " + p.year + "년 " + p.month + "월" + (p.leap ? "(윤)" : "") + "은 " + mdays + "일까지입니다. 생일을 확인해 주세요.";
+  } else {
+    var max = new Date(p.year, p.month, 0).getDate();
+    if(p.day > max) return "그 달은 " + max + "일까지입니다. 생일을 확인해 주세요.";
+  }
   if(!p.gender) return "성별을 골라 주세요. 대운이 흐르는 방향이 달라집니다.";
   return null;
 }
@@ -3657,7 +3823,7 @@ function sajuPanelsHtml(d, sub, daeunSel, wolunYear){
    ================================================================ */
 var API_BASE = "https://saju-api.pages.dev/api/v1";
 /* 화면은 누구의 정보도 채워 넣지 않은 빈 칸으로 시작한다. */
-var EMPTY_PERSON = {name: "", year: "", month: "", day: "", hour: -1, gender: ""};
+var EMPTY_PERSON = {name: "", year: "", month: "", day: "", hour: -1, gender: "", cal: "solar", leap: false};
 var LS_CACHE = "jd.cache.";
 var SS_UNLOCK = "jd.unlock";
 var SS_KEY = "jd.key";
@@ -3786,7 +3952,9 @@ function attachDetail(d){
   return d;
 }
 function fetchSaju(person){
-  var p = parsePerson(person, "M");
+  var q, p;
+  try{ q = resolvePerson(person); p = parsePerson(q, "M"); }
+  catch(e){ return Promise.reject(e); }
   var key = birthCacheKey(p);
   var cached = cacheLoad("interpret", key);
   if(cached){
@@ -3806,7 +3974,9 @@ function fetchSaju(person){
   });
 }
 function fetchCompat(pa, pb){
-  var a = parsePerson(pa, "M"), b = parsePerson(pb, "F");
+  var a, b;
+  try{ a = parsePerson(resolvePerson(pa), "M"); b = parsePerson(resolvePerson(pb), "F"); }
+  catch(e){ return Promise.reject(e); }
   var key = birthCacheKey(a) + "|" + birthCacheKey(b);
   var cached = cacheLoad("compat", key);
   if(cached){
@@ -3814,6 +3984,8 @@ function fetchCompat(pa, pb){
     d0.cached = true;
     d0.person_a.name = a.name || d0.person_a.name;
     d0.person_b.name = b.name || d0.person_b.name;
+    d0.person_a.birth_label = birthLabel(a);   /* 음력으로 넣었으면 그 표시를 그대로 */
+    d0.person_b.birth_label = birthLabel(b);
     return Promise.resolve(attachCompat(d0, a, b));
   }
   return apiRequest("POST", "/compatibility", {
@@ -3907,6 +4079,36 @@ function bindPersonForm(host){
         b.setAttribute("aria-pressed", "true");
         var seg = host.querySelector(".seg");
         if(seg) seg.setAttribute("data-gender", b.getAttribute("data-g") || "M");
+      });
+    })(btns[i]);
+  }
+  bindCalSeg(host);
+}
+
+/* 양력 | 음력 — 음력을 고르면 ‘윤달’ 칸이 나타난다. */
+function bindCalSeg(host){
+  var btns = host.querySelectorAll(".calseg-btn");
+  if(!btns.length) return;
+  function pick(v){
+    var seg = host.querySelector(".calseg");
+    if(seg) seg.setAttribute("data-cal", v);
+    for(var k=0;k<btns.length;k++){
+      btns[k].setAttribute("aria-pressed",
+        btns[k].getAttribute("data-cal-v") === v ? "true" : "false");
+    }
+    var box = host.querySelector(".leapbox");
+    var cb = host.querySelector('[data-f="leap"]');
+    if(box){
+      box.hidden = (v !== "lunar");
+      if(v !== "lunar" && cb) cb.checked = false;
+    }
+    var hint = host.querySelector("[data-calhint]");
+    if(hint) hint.textContent = calHintText(v === "lunar");
+  }
+  for(var i=0;i<btns.length;i++){
+    (function(b){
+      on(b, "click", function(){
+        pick(b.getAttribute("data-cal-v") === "lunar" ? "lunar" : "solar");
       });
     })(btns[i]);
   }
@@ -4300,12 +4502,16 @@ function savedRemember(d){
   var p = d.person, id = savedKey(p);
   var list = savedLoad(), out = [];
   for(var i=0;i<list.length;i++){ if(list[i].id !== id) out.push(list[i]); }
+  var lunar = (p.cal === "lunar" && p.lunar) ?
+      {year: p.lunar.year, month: p.lunar.month, day: p.lunar.day, leap: !!p.lunar.leap} : null;
   out.unshift({
     id: id,
     name: p.name || "",
     year: p.year, month: p.month, day: p.day,
     hour: (p.hour == null ? -1 : p.hour),
     gender: p.gender || "M",
+    cal: lunar ? "lunar" : "solar",
+    lunar: lunar,
     day_pillar: dayPillarLabel(d),
     birth_label: birthLabel(p),
     saved_at: Math.floor(Date.now() / 1000),
@@ -4373,16 +4579,25 @@ function openSaved(id){
   if(!found){ paintSaved(); return; }
   var p = {
     name: found.name || "", year: found.year, month: found.month, day: found.day,
-    hour: (found.hour == null ? -1 : found.hour), gender: found.gender || "M"
+    hour: (found.hour == null ? -1 : found.hour), gender: found.gender || "M",
+    cal: (found.cal === "lunar") ? "lunar" : "solar",
+    leap: !!(found.lunar && found.lunar.leap)
   };
+  /* 음력으로 넣었던 사주는 입력칸도 음력 날짜로 되돌린다 */
+  if(p.cal === "lunar" && found.lunar){
+    p.year = found.lunar.year; p.month = found.lunar.month; p.day = found.lunar.day;
+  }
   fillSajuForm(p);
   setTab("saju");
   showMsg("msg-saju", "");
+  var q = p;
+  try{ q = resolvePerson(p); }
+  catch(e){ q = (found.data && found.data.person) ? found.data.person : p; }
   var d = null;
   try{
     d = cloneJson(found.data);
-    d.person = p;
-    d.birth_label = birthLabel(p);
+    d.person = q;
+    d.birth_label = birthLabel(q);
     d.cached = true;
     d = attachDetail(d);
   }catch(e){ d = null; }
