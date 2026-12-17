@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.jiondang.saju'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.jiondang.saju"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        debug {
+            // 기본 debug keystore로 서명되어 폰에 바로 설치됨
+        }
+        release {
+            minifyEnabled false
+            shrinkResources false
+            // 출시용 키가 따로 없으므로 debug keystore로 서명한다.
+            // 이렇게 하면 assembleRelease로 만든 APK도 폰에 그대로 설치된다.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
