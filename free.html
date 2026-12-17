@@ -204,6 +204,18 @@
   }
   .again[hidden]{display:none}
 
+  /* ── 달력 선택 · 음양력 변환 표시 ── */
+  .calrow{display:flex; border:1px solid var(--line-2); border-radius:999px; overflow:hidden; margin-left:auto}
+  .calrow button{
+    appearance:none; font:inherit; font-size:12px; font-weight:700; letter-spacing:.02em; cursor:pointer;
+    color:var(--ink-soft); background:var(--card-2); border:0; padding:6px 13px;
+  }
+  .calrow button[aria-pressed="true"]{color:var(--seal-ink); background:var(--seal)}
+  .conv{
+    margin:-4px 0 12px; font-size:12.5px; line-height:1.5; color:var(--ink-mid); font-weight:600;
+    font-family:Hahmlet,"Noto Serif KR",serif; letter-spacing:-.01em;
+  }
+
   footer{margin:22px 0 0; padding:14px 0 0; border-top:1px solid var(--line); color:var(--ink-soft); font-size:11.5px; line-height:1.65}
   footer .sm{display:flex; align-items:center; gap:7px; margin:8px 0 0; font-size:11px}
   footer .dot{width:4px;height:4px;border-radius:50%;background:var(--line-2)}
@@ -231,7 +243,10 @@
 
   <main>
     <form id="f" class="card" novalidate>
-      <h2 class="sec">생년월일을 넣어 주세요<span class="hint">양력</span></h2>
+      <h2 class="sec">생년월일을 넣어 주세요<span class="calrow" role="group" aria-label="달력">
+        <button type="button" class="cbtn" data-c="S" aria-pressed="true">양력</button>
+        <button type="button" class="cbtn" data-c="L" aria-pressed="false">음력</button>
+      </span></h2>
       <div class="birthrow">
         <label><span>년</span>
           <input id="by" type="number" inputmode="numeric" min="1920" max="2050" step="1" placeholder="1968" autocomplete="bday-year">
@@ -243,7 +258,7 @@
         <button type="button" class="gbtn" data-g="M" aria-pressed="true">남자</button>
         <button type="button" class="gbtn" data-g="F" aria-pressed="false">여자</button>
       </div>
-      <p class="muted small">음력 생일은 양력으로 바꿔서 넣어 주세요. 태어난 시간은 몰라도 됩니다.</p>
+      <p class="muted small">음력 생일은 위에서 <b>음력</b>을 고르고, 윤달(예: 윤4월)까지 그대로 넣어 주세요. 태어난 시간은 몰라도 됩니다.</p>
       <button type="submit" class="go">내 기운 보기</button>
       <p class="errline" id="err" hidden></p>
     </form>
@@ -415,34 +430,228 @@
     return "";
   }
 
+  /* ────────── 음력 → 양력 (1920~2050, 한국천문연구원 음력 표) ────────── */
+  /* 각 해: [음력 1월 1일의 율리우스일수 - 기준값, 윤달 번호(0=없음), 달 길이 문자열]
+     달 길이 문자열은 그 해 달 순서(정월, 2월, … 윤X월 …, 12월)대로 1=30일, 0=29일 */
+  var LUNAR_FIRST = 1920, LUNAR_BASE = 2422375;
+  var LUNAR_TBL = [
+  [0,0,"010010011011"],
+  [354,0,"101001001011"],
+  [708,5,"1011001001011"],
+  [1092,0,"011010101001"],
+  [1446,0,"101011010100"],
+  [1800,4,"1011010110101"],
+  [2185,0,"001010110110"],
+  [2539,0,"100101011011"],
+  [2894,2,"0100100110111"],
+  [3278,0,"010010010111"],
+  [3632,6,"0110010010110"],
+  [4015,0,"111001001010"],
+  [4369,0,"111010100101"],
+  [4724,5,"0110110101001"],
+  [5108,0,"010110110101"],
+  [5463,0,"001010110110"],
+  [5817,3,"1001010101110"],
+  [6201,0,"100100101110"],
+  [6555,7,"1100100101101"],
+  [6939,0,"110010010101"],
+  [7293,0,"110101001010"],
+  [7647,6,"1101101001010"],
+  [8031,0,"101101101001"],
+  [8386,0,"010101101101"],
+  [8741,4,"0010101011011"],
+  [9125,0,"001001011101"],
+  [9479,0,"100100101101"],
+  [9833,2,"1100100101011"],
+  [10217,0,"101010010101"],
+  [10571,7,"1101010010101"],
+  [10955,0,"101101001010"],
+  [11309,0,"101101010101"],
+  [11664,5,"0101011010101"],
+  [12048,0,"010011011011"],
+  [12403,0,"001001011011"],
+  [12757,3,"1001001010111"],
+  [13141,0,"010100101011"],
+  [13495,8,"1010100101011"],
+  [13879,0,"011010010101"],
+  [14233,0,"011010101010"],
+  [14587,6,"1010110101010"],
+  [14971,0,"101010110101"],
+  [15326,0,"010010110110"],
+  [15680,4,"1010010101110"],
+  [16064,0,"101001010111"],
+  [16419,0,"010100100111"],
+  [16773,3,"0110100100110"],
+  [17156,0,"110110010101"],
+  [17511,7,"0110101010101"],
+  [17895,0,"010101101010"],
+  [18249,0,"100110101101"],
+  [18604,5,"0100101011101"],
+  [18988,0,"010010101110"],
+  [19342,0,"101001001110"],
+  [19696,4,"1101001001101"],
+  [20080,0,"110100100101"],
+  [20434,8,"1101010101001"],
+  [20818,0,"101101010100"],
+  [21172,0,"110101101010"],
+  [21527,6,"1001011011010"],
+  [21911,0,"100101011011"],
+  [22266,0,"010010011011"],
+  [22620,4,"1010010011011"],
+  [23004,0,"101001001011"],
+  [23358,10,"1011001001011"],
+  [23742,0,"011010100101"],
+  [24096,0,"011011010100"],
+  [24450,6,"1011010110101"],
+  [24835,0,"001010110110"],
+  [25189,0,"100101011011"],
+  [25544,5,"0100100110111"],
+  [25928,0,"010010010111"],
+  [26282,0,"011001001011"],
+  [26636,3,"0110101001010"],
+  [27019,0,"111010100101"],
+  [27374,8,"0110110101001"],
+  [27758,0,"010110101101"],
+  [28113,0,"001010110110"],
+  [28467,5,"1001001101110"],
+  [28851,0,"100100101110"],
+  [29205,0,"110010010110"],
+  [29559,4,"1110010010101"],
+  [29943,0,"110101001010"],
+  [30297,0,"110110100101"],
+  [30652,2,"0101101010101"],
+  [31036,0,"010101101100"],
+  [31390,7,"1010101011011"],
+  [31775,0,"001001011101"],
+  [32129,0,"100100101101"],
+  [32483,5,"1100100101011"],
+  [32867,0,"101010010101"],
+  [33221,0,"101101001010"],
+  [33575,3,"1011101001010"],
+  [33959,0,"101101010101"],
+  [34314,9,"0101010110101"],
+  [34698,0,"010010111010"],
+  [35052,0,"101001011011"],
+  [35407,5,"0101001010111"],
+  [35791,0,"010100101011"],
+  [36145,0,"101010010101"],
+  [36499,4,"1011010010101"],
+  [36883,0,"011010101010"],
+  [37237,0,"101011010101"],
+  [37592,2,"0101010110101"],
+  [37976,0,"010010110110"],
+  [38330,6,"1010010101110"],
+  [38714,0,"101001010111"],
+  [39069,0,"010100100111"],
+  [39423,5,"0110100100110"],
+  [39806,0,"110110010011"],
+  [40161,0,"010110101010"],
+  [40515,3,"1010101101010"],
+  [40899,0,"100101101101"],
+  [41254,11,"0100101011101"],
+  [41638,0,"010010101110"],
+  [41992,0,"101001001101"],
+  [42346,6,"1101001001101"],
+  [42730,0,"110100100101"],
+  [43084,0,"110101010010"],
+  [43438,5,"1101101010100"],
+  [43822,0,"101101101010"],
+  [44177,0,"100101101101"],
+  [44532,2,"0100101011011"],
+  [44916,0,"010010011011"],
+  [45270,7,"1010010010111"],
+  [45654,0,"101001001011"],
+  [46008,0,"101100100101"],
+  [46362,5,"1011010100101"],
+  [46746,0,"011011010100"],
+  [47100,0,"101011011010"],
+  [47455,3,"10010101101"]
+  ];
+
+  function lunarMonths(ly){
+    var r = LUNAR_TBL[ly - LUNAR_FIRST];
+    if (!r) return null;
+    var seq = [], out = [], m, i;
+    for (m = 1; m <= 12; m++){
+      seq.push([m, false]);
+      if (r[1] === m) seq.push([m, true]);       /* 윤달은 그 달 다음에 온다 */
+    }
+    for (i = 0; i < r[2].length && i < seq.length; i++){
+      out.push({ m: seq[i][0], leap: seq[i][1], days: r[2].charAt(i) === "1" ? 30 : 29 });
+    }
+    return out;
+  }
+  function lunarToJdn(ly, idx, day){
+    var r = LUNAR_TBL[ly - LUNAR_FIRST];
+    if (!r) return null;
+    var ms = lunarMonths(ly), j = LUNAR_BASE + r[0], i;
+    for (i = 0; i < idx; i++) j += ms[i].days;
+    return j + day - 1;
+  }
+  function jdnToYMD(J){
+    var a = J + 32044, b = Math.floor((4*a + 3) / 146097), c = a - Math.floor(146097*b/4);
+    var d2 = Math.floor((4*c + 3) / 1461), e = c - Math.floor(1461*d2/4), mm = Math.floor((5*e + 2) / 153);
+    var day = e - Math.floor((153*mm + 2)/5) + 1;
+    var month = mm + 3 - 12*Math.floor(mm/10);
+    var year = 100*b + d2 - 4800 + Math.floor(mm/10);
+    return { y: year, m: month, d: day };
+  }
+
   /* ────────── 화면 조립 ────────── */
   var $ = function(id){ return document.getElementById(id); };
   var by = $("by"), bm = $("bm"), bd = $("bd"), err = $("err"), out = $("out");
-  var gender = "M";
+  var gender = "M", calType = "S";        /* S = 양력, L = 음력 */
+  var months = [];                        /* 지금 고른 해의 달 목록 */
 
-  function pad2(n){ n = String(n); return n.length < 2 ? "0" + n : n; }
   function daysIn(y,m){ return new Date(y, m, 0).getDate(); }
-
-  function fillMonths(){
-    var s = "";
-    for (var m = 1; m <= 12; m++) s += '<option value="' + m + '">' + m + '월</option>';
-    bm.innerHTML = s;
-    bm.value = "1";
-  }
-  function fillDays(){
+  function yearVal(){
     var y = parseInt(by.value, 10);
-    if (!(y >= 1920 && y <= 2050)) y = 2000;
-    var m = parseInt(bm.value, 10) || 1;
-    var n = daysIn(y, m), keep = parseInt(bd.value, 10) || 1, s = "";
-    for (var d = 1; d <= n; d++) s += '<option value="' + d + '">' + d + '일</option>';
+    return (y >= 1920 && y <= 2050) ? y : null;
+  }
+
+  function monthList(){
+    var y = yearVal() || 2000, arr = [], m;
+    if (calType === "L"){
+      var ms = lunarMonths(y) || [];
+      for (m = 0; m < ms.length; m++) arr.push({ m: ms[m].m, leap: ms[m].leap, days: ms[m].days });
+      return arr;
+    }
+    for (m = 1; m <= 12; m++) arr.push({ m: m, leap: false, days: daysIn(y, m) });
+    return arr;
+  }
+
+  function paintMonths(keep){
+    months = monthList();
+    var s = "", i, idx = 0;
+    for (i = 0; i < months.length; i++){
+      s += '<option value="' + i + '">' + (months[i].leap ? "윤" : "") + months[i].m + '월</option>';
+    }
+    bm.innerHTML = s;
+    if (keep){
+      for (i = 0; i < months.length; i++){
+        if (months[i].m === keep.m && months[i].leap === keep.leap){ idx = i; break; }
+      }
+      if (!(months[idx] && months[idx].m === keep.m)){       /* 윤달이 없는 해로 바뀌면 같은 달로 */
+        for (i = 0; i < months.length; i++) if (months[i].m === keep.m){ idx = i; break; }
+      }
+    }
+    bm.value = String(idx);
+    paintDays(0);
+  }
+
+  function paintDays(keepDay){
+    var i = parseInt(bm.value, 10);
+    if (isNaN(i) || i < 0 || i >= months.length) i = 0;
+    var n = months[i] ? months[i].days : 31, s = "", d;
+    for (d = 1; d <= n; d++) s += '<option value="' + d + '">' + d + '일</option>';
     bd.innerHTML = s;
-    bd.value = String(Math.min(keep, n));
+    bd.value = String(Math.min(keepDay || 1, n));
   }
 
   function elTag(el){ return EL_KR[el] + "(" + EL_HAN[el] + ")"; }
 
-  function build(year, month, day, g){
-    /* 1. 년주(입춘 기준) · 일주 */
+  function build(year, month, day, g, lunar){
+    /* 1. 년주(입춘 기준) · 일주 — 언제나 양력 날짜로 계산한다 */
     var ip = ipchunDay(year);
     var solarYear = year;
     if (month < 2 || (month === 2 && day < ip)) solarYear = year - 1;
@@ -470,7 +679,6 @@
     var daeunTxt = (forward ? "순행" : "역행") + " — " + (yangYear ? "양(陽)" : "음(陰)") + "년생 " + (g === "M" ? "남자" : "여자") + " 기준";
 
     /* 4. 화면 */
-    var han = STEM_HAN[dg.stem] + STEM_KR[dg.stem];
     var pchars = function(stem, branch){
       return '<div class="pchars">'
         + '<span class="hz" style="color:' + EL_COLOR[elOfStem(stem)] + '">' + STEM_HAN[stem] + '</span>'
@@ -478,11 +686,19 @@
         + '</div>'
         + '<div class="pkr">' + STEM_KR[stem] + BR_KR[branch] + '</div>';
     };
+    var lunarLabel = lunar
+      ? "음력 " + lunar.y + "년 " + (lunar.leap ? "윤" : "") + lunar.m + "월 " + lunar.d + "일"
+      : "";
 
     var h = "";
     h += '<div class="card">';
-    h +=   '<div class="who"><span class="nm">' + year + '년 ' + month + '월 ' + day + '일생</span>'
-         + '<span class="dt">' + (g === "M" ? "남" : "여") + ' · 양력</span></div>';
+    h +=   '<div class="who"><span class="nm">'
+         + (lunar ? lunarLabel + "생" : year + "년 " + month + "월 " + day + "일생")
+         + '</span><span class="dt">' + (g === "M" ? "남" : "여") + (lunar ? " · 음력" : " · 양력") + '</span></div>';
+    if (lunar) {
+      h += '<p class="conv">음력 ' + lunar.y + '년 ' + (lunar.leap ? "윤" : "") + lunar.m + '월 ' + lunar.d
+         + '일 (양력 ' + year + '.' + month + '.' + day + ')</p>';
+    }
     h +=   '<div class="pil">';
     h +=     '<div class="pcard"><div class="plabel">년주 · 띠</div>' + pchars(yg.stem, yg.branch)
            + '<div class="pmeta">' + ANIMAL[tti] + '띠 · ' + elTag(yEl) + '</div></div>';
@@ -493,7 +709,9 @@
            + '<div class="pkr" style="color:var(--ink-soft)">모름</div>'
            + '<div class="pmeta">상담에서 채워 드립니다</div></div>';
     h +=   '</div>';
-    h +=   '<p class="calcnote">년주는 <b>입춘(절입)</b> 기준, 일주는 <b>율리우스일수</b>로 계산했습니다. '
+    h +=   '<p class="calcnote">'
+         + (lunar ? '음력 생일은 <b>음력 표</b>로 양력으로 바꿔 계산했습니다. ' : '')
+         + '년주는 <b>입춘(절입)</b> 기준, 일주는 <b>율리우스일수</b>로 계산했습니다. '
          + (month === 2 && day === ip ? '입춘 당일생이라 태어난 시간에 따라 년주가 달라질 수 있습니다.' : '')
          + '</p>';
     h += '</div>';
@@ -538,9 +756,15 @@
   }
 
   /* ────────── 입력 처리 ────────── */
-  fillMonths(); fillDays();
-  by.addEventListener("input", function(){ fillDays(); });
-  bm.addEventListener("change", fillDays);
+  paintMonths(null);
+
+  by.addEventListener("input", function(){
+    var cur = months[parseInt(bm.value, 10)];
+    paintMonths(cur ? { m: cur.m, leap: cur.leap } : null);
+  });
+  bm.addEventListener("change", function(){
+    paintDays(parseInt(bd.value, 10) || 1);
+  });
 
   Array.prototype.forEach.call(document.querySelectorAll(".gbtn"), function(b){
     b.addEventListener("click", function(){
@@ -551,21 +775,41 @@
     });
   });
 
+  Array.prototype.forEach.call(document.querySelectorAll(".cbtn"), function(b){
+    b.addEventListener("click", function(){
+      calType = b.getAttribute("data-c");
+      Array.prototype.forEach.call(document.querySelectorAll(".cbtn"), function(x){
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      var cur = months[parseInt(bm.value, 10)];
+      paintMonths(cur ? { m: cur.m, leap: cur.leap } : null);
+    });
+  });
+
   $("f").addEventListener("submit", function(e){
     e.preventDefault();
     err.hidden = true;
-    var y = parseInt(by.value, 10), m = parseInt(bm.value, 10), d = parseInt(bd.value, 10);
-    if (!y) { err.textContent = "태어난 해를 넣어 주세요."; err.hidden = false; by.focus(); return; }
-    if (y < 1920 || y > 2050) { err.textContent = "1920년부터 2050년까지만 볼 수 있어요."; err.hidden = false; by.focus(); return; }
-    if (!m || m < 1 || m > 12) { err.textContent = "태어난 달을 골라 주세요."; err.hidden = false; return; }
-    if (!d || d < 1 || d > daysIn(y, m)) { err.textContent = "태어난 날을 다시 확인해 주세요."; err.hidden = false; return; }
-    build(y, m, d, gender);
+    var raw = parseInt(by.value, 10), y = yearVal();
+    var idx = parseInt(bm.value, 10), d = parseInt(bd.value, 10);
+    if (!raw) { err.textContent = "태어난 해를 넣어 주세요."; err.hidden = false; by.focus(); return; }
+    if (y === null) { err.textContent = "1920년부터 2050년까지만 볼 수 있어요."; err.hidden = false; by.focus(); return; }
+    if (isNaN(idx) || !months[idx]) { err.textContent = "태어난 달을 골라 주세요."; err.hidden = false; return; }
+    if (!d || d < 1 || d > months[idx].days) { err.textContent = "태어난 날을 다시 확인해 주세요."; err.hidden = false; return; }
+
+    if (calType === "L") {
+      var mo = months[idx], s = jdnToYMD(lunarToJdn(y, idx, d));
+      if (!s) { err.textContent = "음력 날짜를 양력으로 바꾸지 못했어요. 생년월일을 확인해 주세요."; err.hidden = false; return; }
+      build(s.y, s.m, s.d, gender, { y: y, m: mo.m, leap: mo.leap, d: d });
+    } else {
+      build(y, months[idx].m, d, gender, null);
+    }
   });
 
   $("again").addEventListener("click", function(){
     out.hidden = true; out.innerHTML = "";
     $("again").hidden = true;
     by.value = ""; by.focus();
+    paintMonths(null);
     if (window.scrollTo) window.scrollTo({ top:0, behavior:"smooth" });
   });
 })();
