@@ -4719,6 +4719,14 @@ function shareReady(){
             typeof navigator.share === "function" && typeof File !== "undefined");
   }catch(e){ return false; }
 }
+/* 안드로이드 WebView(지온당 앱)는 blob 내려받기를 받아 주지 못한다(외부 앱으로 넘기다 실패).
+   그 안에서는 파일을 내려받은 체하지 않고 글로 보여 준다. */
+function webviewNoDownload(){
+  try{
+    var ua = ((typeof navigator !== "undefined" && navigator && navigator.userAgent) || "");
+    return /;\s*wv\)/.test(ua);
+  }catch(e){ return false; }
+}
 
 function currentSaju(){
   if(state.last && state.last.manse) return state.last;
@@ -4736,6 +4744,11 @@ function copySajuText(){
 function saveSajuFile(){
   var d = currentSaju();
   if(!d){ showToast("먼저 사주를 봐 주세요"); return; }
+  if(webviewNoDownload()){
+    openCopyBox(sajuPlainText(d));
+    showToast("앱 안에서는 파일 저장이 막혀 있어 글로 보여 드립니다");
+    return;
+  }
   var name = sajuFileName(d);
   if(downloadText(name, sajuDocHtml(d), "text/html")){
     showToast("결과지를 저장했습니다 — " + name);

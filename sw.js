@@ -1,6 +1,6 @@
 /* 지온당 사주·궁합 — 최소 PWA 서비스 워커
    네트워크 우선, 실패하면 캐시에서 꺼내 준다. (설치 요건 + 오프라인 실행) */
-var CACHE = 'jiondang-v2';
+var CACHE = 'jiondang-v3';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
