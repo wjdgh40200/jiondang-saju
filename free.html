@@ -115,10 +115,9 @@
   .go{
     width:100%; appearance:none; font:inherit; font-size:16.5px; font-weight:700; cursor:pointer;
     margin:12px 0 0; padding:14px 0; border-radius:12px; letter-spacing:.02em;
-    color:var(--seal-ink); border:1px solid var(--seal);
-    background:var(--seal);
-    background:linear-gradient(180deg, color-mix(in srgb, var(--seal) 88%, #fff 12%), var(--seal));
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.20), 0 8px 18px -12px rgba(120,40,25,.85);
+    color:var(--card); border:1px solid var(--ink);
+    background:var(--ink);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.10), 0 8px 18px -12px rgba(40,30,15,.85);
     font-family:Hahmlet,"Noto Serif KR",serif;
   }
   .go:active{transform:translateY(1px)}
@@ -162,7 +161,7 @@
   /* ── 2027 ── */
   .yrhead{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 10px}
   .yrhead .yy{font-family:Hahmlet,"Noto Serif KR",serif; font-size:21px; font-weight:600}
-  .yrhead .han{font-family:Hahmlet,"Noto Serif KR",serif; font-size:13px; color:var(--gold); letter-spacing:.1em}
+  .yrhead .han{font-family:Hahmlet,"Noto Serif KR",serif; font-size:15px; color:var(--gold); letter-spacing:.12em}
   .badge{
     display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.02em;
     padding:4px 9px; border-radius:999px; border:1px solid var(--line-2); color:var(--ink-mid); background:var(--card-2);
@@ -184,7 +183,7 @@
   }
   .cta h2.sec::before{background:var(--seal)}
   .cta .lead{margin:0 0 6px; font-size:14.5px; line-height:1.7}
-  .cta .lead b{font-family:Hahmlet,"Noto Serif KR",serif; font-weight:600}
+  .cta .lead b{font-family:Hahmlet,"Noto Serif KR",serif; font-weight:700}
   .cta .list{margin:10px 0 14px; padding:0; list-style:none; display:grid; gap:5px}
   .cta .list li{font-size:12.8px; color:var(--ink-mid); padding-left:16px; position:relative}
   .cta .list li::before{content:"·"; position:absolute; left:3px; top:-1px; color:var(--gold); font-weight:700}
@@ -210,6 +209,8 @@
   footer .dot{width:4px;height:4px;border-radius:50%;background:var(--line-2)}
   @media (max-width:360px){
     .pchars .hz{font-size:23px}
+    .pcard{padding:10px 3px 9px}
+    .pmeta{font-size:9.5px; letter-spacing:0}
     .brand h1{font-size:21px}
   }
 </style>
@@ -458,7 +459,7 @@
     var theme = UNSE_THEME[grp];
 
     var sj = samjaeInfo(tti, 2027);
-    var ttiRel = TTI_2027[tti] || { k:"무난", t:ANIMAL[tti] + "띠는 2027 미년과 큰 부딪힘 없이 제 길을 가는 해입니다." };
+    var ttiRel = TTI_2027[tti] || { k:"무난(無難)", t:ANIMAL[tti] + "띠는 2027 미년과 큰 부딪힘 없이 제 길을 가는 해입니다." };
 
     var rel = branchRel(dg.branch, y27.branch);
     var relTxt = (rel && GEUK[rel]) ? GEUK[rel] : (rel === "복음(伏吟)" ? "일지와 같은 기운이 겹쳐 결심이 굳어지는 해입니다." : "");
