@@ -1689,7 +1689,7 @@ var GYEOK_INFO = {
     summary: "월지의 기운이 정재로 격을 이루었습니다. 현실을 숫자로 다루는 감각이 골격이 되어, 들어온 것을 새지 않게 지키고 살림을 알뜰하게 꾸리는 결입니다.",
     strong: "예측되는 수입 — 월급·임대료·꾸준한 판매 — 를 다루는 데 강하고, 신용을 오래 쌓아 자산으로 바꿉니다.",
     risk: "큰 승부보다 축적에 강한 만큼, 기회가 와도 지나치게 따지다 놓치기 쉽습니다. 계산은 하되 결정에 기한을 두세요.",
-    job: "유통·판매·임대·금융·자산관리처럼数字가 곧 신뢰인 자리"},
+    job: "유통·판매·임대·금융·자산관리처럼 숫자가 곧 신뢰인 자리"},
   "편재격": {hanja: "偏財格", key: "큰 수완과 활동",
     summary: "월지의 기운이 편재로 격을 이루었습니다. 기회를 보고 크게 움직이는 수완이 골격이 되어, 사람과 돈이 도는 자리를 잘 읽는 결입니다.",
     strong: "한곳에 묶이지 않고 여러 곳에서 벌어들이는 힘이 좋습니다. 사람을 넓게 만나고, 판이 바뀌는 자리에서 빨리 적응합니다.",
@@ -4158,18 +4158,16 @@ function subnavHtml(){
   "</div>";
 }
 
-/* 결과 복사·저장 줄 — 결과 위와 아래에 같은 줄을 둔다(둘 다 같은 동작). */
-function sajuActionsHtml(){
-  var share = false;
-  try{
-    share = (typeof navigator !== "undefined" && navigator && typeof navigator.share === "function");
-  }catch(e){ share = false; }
+/* 결과 복사·저장 줄 — 결과 위와 아래에 같은 줄을 둔다(둘 다 같은 동작).
+   [전체 리포트 PDF 저장] · [카톡으로 PDF 보내기]: 전체 내용을 PDF 파일로 만들어
+   폰에 저장하거나 카톡 공유 시트로 보낸다. */
+function reportActionsHtml(kind){
   return '<div class="acts">' +
-    '<button type="button" class="act" data-act="copy">카톡용 복사</button>' +
-    '<button type="button" class="act" data-act="save">결과지 저장</button>' +
-    (share ? '<button type="button" class="act" data-act="share">공유</button>' : "") +
+    '<button type="button" class="act act-pdf" data-act="save">전체 리포트 PDF 저장</button>' +
+    (kind === "saju" ? '<button type="button" class="act" data-act="copy">카톡용 복사</button>' : "") +
   "</div>";
 }
+function sajuActionsHtml(){ return reportActionsHtml("saju"); }
 
 function compatGradeOf(s){
   if(s >= 85) return ["아주 잘 맞는 사이", "서로의 빈 곳을 정확히 채워 줍니다."];
@@ -4181,6 +4179,7 @@ function compatGradeOf(s){
 
 function renderMatch(d){
   var s = Number(d.score) || 0, g = compatGradeOf(s);
+  var rpActs = reportActionsHtml("match");
   var bars = (d.breakdown || []).map(function(b){
     var w = Math.max(0, Math.min(100, Number(b.value) || 0));
     return '<div class="bar-row"><div class="top"><span>'+esc(b.label)+"</span><b>"+esc(b.value)+"</b></div>" +
@@ -4193,7 +4192,7 @@ function renderMatch(d){
       '<div class="el">'+esc(p.element)+" · "+(p.birth_label ? esc(p.birth_label.split(" · ").slice(0,1).join("")) : "")+"</div>" +
       '<div class="zo">'+esc(p.zodiac || "")+"띠</div></div>";
   }
-  return '<div class="card">' +
+  return rpActs + '<div class="card">' +
       ring(s) +
       '<div style="text-align:center;margin-top:-4px">' +
         '<p class="grade">'+esc(g[0])+'</p><p class="muted">'+esc(g[1])+"</p></div>" +
@@ -4208,7 +4207,7 @@ function renderMatch(d){
       "</div>" : "") +
     '<div class="card"><h2 class="sec">네 가지로 본 궁합</h2><div class="bars">'+bars+"</div>" +
       '<p class="muted" style="margin-top:11px">오행 균형, 일간 관계, 지지의 조화와 충을 함께 살펴 100점 만점으로 매깁니다. ' +
-      "지지 충은 서로 부딪히는 자리라 점수를 깎습니다.</p></div>";
+      "지지 충은 서로 부딪히는 자리라 점수를 깎습니다.</p></div>" + rpActs;
 }
 
 function dailyText(score){
@@ -4223,7 +4222,8 @@ function renderDaily(d, stem){
   var s = Number(d.score) || 0;
   var dp = d.day_pillar || {};
   var adv = d.advice_label || "";
-  return '<div class="card">' +
+  var rpActs = reportActionsHtml("daily");
+  return rpActs + '<div class="card">' +
       '<div class="dailyhead">' +
         ring(s) +
         '<div class="txt">' +
@@ -4237,7 +4237,7 @@ function renderDaily(d, stem){
       (d.detail && d.detail.paras && d.detail.paras.length ?
         '<div class="rd-inline">'+ d.detail.paras.map(function(pp){ return "<p>"+esc(pp)+"</p>"; }).join("") +"</div>" : "") +
       '<p class="muted" style="margin-top:10px">점수가 높을수록 오늘 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다.</p>' +
-    "</div>";
+    "</div>" + rpActs;
 }
 
 function dmChipsHtml(cur){
@@ -4682,10 +4682,15 @@ function loadDaily(){
   showMsg("msg-daily", "");
   if(!getHTML("out-daily")) setHTML("out-daily", skeletonHtml());
   fetchDaily(state.dailyStem, kstDateStr()).then(function(d){
+    rpDailyData = d;
     setHTML("out-daily", renderDaily(d, state.dailyStem));
     var host = byId("out-daily");
-    if(host) host.setAttribute("data-date", d.date || "");
+    if(host){
+      host.setAttribute("data-date", d.date || "");
+      bindSajuActions(host);
+    }
   }).catch(function(e){
+    rpDailyData = null;
     setHTML("out-daily", "");
     showMsg("msg-daily", errText(e));
   });
@@ -4729,8 +4734,11 @@ function runMatch(btn){
   if(!getHTML("out-match")) setHTML("out-match", skeletonHtml());
   busy(btn, true, "궁합 보는 중…");
   fetchCompat(pa, pb).then(function(d){
+    rpMatchData = d;
     setHTML("out-match", renderMatch(d));
+    bindSajuActions(byId("out-match"));
   }).catch(function(e){
+    rpMatchData = null;
     setHTML("out-match", "");
     showMsg("msg-match", errText(e));
   }).then(function(){ busy(btn, false); });
@@ -5346,40 +5354,63 @@ function copySajuText(){
     else { openCopyBox(text); showToast("길게 눌러 복사해 주세요"); }
   });
 }
-function saveSajuFile(){
-  var d = currentSaju();
-  if(!d){ showToast("먼저 사주를 봐 주세요"); return; }
-  if(webviewNoDownload()){
-    openCopyBox(sajuPlainText(d));
-    showToast("앱 안에서는 파일 저장이 막혀 있어 글로 보여 드립니다");
-    return;
-  }
-  var name = sajuFileName(d);
-  if(downloadText(name, sajuDocHtml(d), "text/html")){
-    showToast("결과지를 저장했습니다 — " + name);
-  }else{
-    openCopyBox(sajuPlainText(d));
-    showToast("이 화면에서는 파일 저장이 막혀 있어 글로 보여 드립니다");
-  }
+/* ---------------- 전체 리포트 PDF 저장 · 카톡 PDF 전송 ---------------- */
+var rpMatchData = null, rpDailyData = null;
+function reportKindOf(host){
+  var id = host && host.id;
+  if(id === "out-match") return "match";
+  if(id === "out-daily") return "daily";
+  return "saju";
 }
-function shareSajuFile(){
+function reportFor(kind){
+  if(kind === "match"){
+    if(!rpMatchData){ showToast("먼저 궁합을 봐 주세요"); return null; }
+    return RP.compatReport(rpMatchData, kstNow());
+  }
+  if(kind === "daily"){
+    if(!rpDailyData){ showToast("먼저 오늘의 운세를 봐 주세요"); return null; }
+    return RP.dailyReport(rpDailyData, state.dailyStem, kstNow());
+  }
   var d = currentSaju();
-  if(!d){ showToast("먼저 사주를 봐 주세요"); return; }
-  var name = sajuFileName(d), doc = sajuDocHtml(d);
-  try{
-    var file = new File([doc], name, {type: "text/html"});
-    if(navigator.canShare && !navigator.canShare({files: [file]})){ saveSajuFile(); return; }
-    navigator.share({
-      files: [file], title: "지온당 사주풀이",
-      text: ((d.person && d.person.name) || "무명") + " · " + (d.birth_label || "")
-    }).then(function(){ showToast("보냈습니다"); }, function(err){
-      if(err && err.name === "AbortError") return;
-      saveSajuFile();
-    });
-  }catch(e){ saveSajuFile(); }
+  if(!d){ showToast("먼저 사주를 봐 주세요"); return null; }
+  return RP.sajuReport(d, kstNow());
+}
+function reportSubTitle(rep){
+  if(rep.kind !== "saju") return "";
+  var d = state.last || {};
+  return (((d.person && d.person.name) || "무명") + " · " + (d.birth_label || "")).replace(/^ · $/, "");
+}
+function saveSajuFile(kind){
+  kind = kind || "saju";
+  var rep = reportFor(kind);
+  if(!rep) return;
+  showToast("PDF 리포트를 만드는 중…");
+  RP.buildPdf(rep.blocks, {title: rep.title, sub: reportSubTitle(rep)}).then(function(res){
+    return RP.deliverPdf(res.bytes, rep.filename, "save", rep.title);
+  }).then(function(r){
+    if(r && r.message) showToast(r.message);
+  }).catch(function(e){
+    if(RP.printFallback(rep)) showToast("PDF 글꼴을 받지 못해 인쇄 화면으로 열었습니다 — ‘PDF로 저장’을 골라 주세요");
+    else showToast("PDF를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요");
+  });
+}
+function shareSajuFile(kind){
+  kind = kind || "saju";
+  var rep = reportFor(kind);
+  if(!rep) return;
+  showToast("PDF 리포트를 만드는 중…");
+  RP.buildPdf(rep.blocks, {title: rep.title, sub: reportSubTitle(rep)}).then(function(res){
+    return RP.deliverPdf(res.bytes, rep.filename, "share", rep.title);
+  }).then(function(r){
+    if(r && r.message) showToast(r.message);
+  }).catch(function(e){
+    if(RP.printFallback(rep)) showToast("PDF 글꼴을 받지 못해 인쇄 화면으로 열었습니다 — ‘PDF로 저장’을 골라 주세요");
+    else showToast("PDF를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요");
+  });
 }
 function bindSajuActions(host){
   if(!host) return;
+  var kind = reportKindOf(host);
   var btns = host.querySelectorAll("[data-act],[data-send]");
   for(var i=0;i<btns.length;i++){
     (function(b){
@@ -5387,8 +5418,9 @@ function bindSajuActions(host){
         var act = b.getAttribute("data-act");
         var send = b.getAttribute("data-send");
         if(act === "copy") copySajuText();
-        else if(act === "save") saveSajuFile();
-        else if(act === "share") shareSajuFile();
+        else if(act === "save") saveSajuFile(kind);
+        else if(act === "share") shareSajuFile(kind);
+        else if(act === "kakao") shareSajuFile(kind);
         else if(send === "kakao") sendKakao();
         /* 1회용 결제권 — 전송·내보내기(고객 문자·카톡 전송·카톡용 복사·결과지 저장·공유)를 실행하면 소진한다. */
         if(act === "copy" || act === "save" || act === "share" || send === "kakao" || send === "sms") consumeVoucher(send === "sms" ? "sms" : "export");
@@ -5396,6 +5428,1149 @@ function bindSajuActions(host){
     })(btns[i]);
   }
 }
+
+/* ===== g_report_pdf.js ===== */
+/* ================================================================
+   8. 전체 리포트 PDF — 명식 8글자·지장간·격국·조후·공망·오행·일간·
+      신살·관계·12 상세 풀이·대운·세운·월운·궁합·오늘 운세를 빠짐없이
+      담아 PDF 파일로 만든다. (한글 폰트 내장 — 글자 깨짐 없음)
+      · 안드로이드 앱(WebView): AndroidBridge.pdfBegin/pdfChunk/pdfEnd
+        로 넘겨 폰 다운로드 폴더에 저장하고, 카톡 공유 시트로 보낸다.
+      · 일반 브라우저: 파일 내려받기 / Web Share(File) 로 보낸다.
+   ================================================================ */
+var RP = (function(){
+"use strict";
+
+var FONT_URL = "./jd-report-font.ttf";
+var RP_INK = [0.16,0.14,0.11], RP_INK_MID = [0.29,0.26,0.22], RP_SOFT = [0.48,0.43,0.36];
+var RP_GOLD = [0.62,0.45,0.15], RP_GOLD_2 = [0.85,0.72,0.47];
+var RP_SEAL = [0.65,0.23,0.17], RP_LINE = [0.87,0.81,0.70];
+var RP_CARD = [0.985,0.965,0.92], RP_CHIP = [0.93,0.88,0.77];
+var RP_EL_KR = {wood:"목", fire:"화", earth:"토", metal:"금", water:"수"};
+var RP_EL_COL = {"목":[0.25,0.48,0.31],"화":[0.71,0.26,0.18],"토":[0.65,0.51,0.18],"금":[0.55,0.52,0.46],"수":[0.18,0.36,0.52]};
+var RP_CN = ["一","二","三","四","五","六","七","八","九","十","十一","十二"];
+
+/* ---------------- 작은 도우미 ---------------- */
+function rpPad2(n){ n = String(n); return n.length < 2 ? "0" + n : n; }
+function rpNow(){
+  var t = new Date(Date.now() + 9 * 3600 * 1000);
+  return {year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate(),
+          hour: t.getUTCHours(), min: t.getUTCMinutes()};
+}
+function rpEsc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function rpF3(v){ var n = Math.round(v * 1000) / 1000; return String(n); }
+function rpHex4(v){ var h = (v & 0xFFFF).toString(16); return "0000".substr(h.length) + h; }
+function rpUtf16beHex(cp){
+  if (cp > 0xFFFF){
+    var v = cp - 0x10000;
+    return rpHex4(0xD800 + (v >> 10)) + rpHex4(0xDC00 + (v & 0x3FF));
+  }
+  return rpHex4(cp);
+}
+function rpAscii(str){
+  var a = new Uint8Array(str.length);
+  for (var i = 0; i < str.length; i++) a[i] = str.charCodeAt(i) & 0xFF;
+  return a;
+}
+function rpNameSafe(s){
+  var t = String(s == null ? "" : s).replace(/[\\/:*?"<>|\r\n\t]+/g, "_").replace(/\s+/g, "_").replace(/^_+|_+$/g, "");
+  return t.substring(0, 24) || "무명";
+}
+
+/* ---------------- 글꼴 (TTF) 읽기 ---------------- */
+function parseTTF(buf){
+  var dv = new DataView(buf);
+  var n = dv.getUint16(4), t = {};
+  for (var i = 0; i < n; i++){
+    var p = 12 + i * 16;
+    var tag = String.fromCharCode(dv.getUint8(p), dv.getUint8(p+1), dv.getUint8(p+2), dv.getUint8(p+3));
+    t[tag] = {off: dv.getUint32(p + 8), len: dv.getUint32(p + 12)};
+  }
+  var head = t.head, hhea = t.hhea, maxp = t.maxp, hmtx = t.hmtx, cmapT = t.cmap;
+  var upem = dv.getUint16(head.off + 18);
+  var xMin = dv.getInt16(head.off + 36), yMin = dv.getInt16(head.off + 38);
+  var xMax = dv.getInt16(head.off + 40), yMax = dv.getInt16(head.off + 42);
+  var asc = dv.getInt16(hhea.off + 4), desc = dv.getInt16(hhea.off + 6);
+  var numHM = dv.getUint16(hhea.off + 34);
+  var numGlyphs = dv.getUint16(maxp.off + 4);
+  var capH = Math.round(asc * 0.72);
+  if (t["OS/2"] && t["OS/2"].len >= 90){
+    var ch = dv.getInt16(t["OS/2"].off + 88);
+    if (ch > 0) capH = ch;
+  }
+  /* cmap 하위 표 — format 12(유니코드 전체) 우선, 없으면 format 4 */
+  var cm = cmapT.off, nsub = dv.getUint16(cm + 2);
+  var sub12 = -1, sub4 = -1;
+  for (var s = 0; s < nsub; s++){
+    var rec = cm + 4 + s * 8;
+    var pid = dv.getUint16(rec), eid = dv.getUint16(rec + 2);
+    var off = cm + dv.getUint32(rec + 4);
+    var fmt = dv.getUint16(off);
+    if (fmt === 12 && (pid === 3 || pid === 0)) sub12 = off;
+    else if (fmt === 4 && ((pid === 3 && eid === 1) || pid === 0) && sub4 < 0) sub4 = off;
+    else if (fmt === 4 && sub4 < 0) sub4 = off;
+  }
+  var segEndO = 0, segStartO = 0, segDeltaO = 0, segRangeO = 0, segCount = 0;
+  if (sub4 >= 0){
+    var segX2 = dv.getUint16(sub4 + 6);
+    segCount = segX2 / 2;
+    segEndO = sub4 + 14;
+    segStartO = segEndO + segX2 + 2;
+    segDeltaO = segStartO + segX2;
+    segRangeO = segDeltaO + segX2;
+  }
+  var nGroups = sub12 >= 0 ? dv.getUint32(sub12 + 12) : 0;
+  var grpOff = sub12 >= 0 ? sub12 + 16 : 0;
+
+  function gidOf(cp){
+    if (cp < 0 || cp > 0x10FFFF) return 0;
+    if (sub12 >= 0){
+      var lo = 0, hi = nGroups - 1;
+      while (lo <= hi){
+        var mid = (lo + hi) >> 1;
+        var g = grpOff + mid * 12;
+        var s0 = dv.getUint32(g), e0 = dv.getUint32(g + 4);
+        if (cp < s0) hi = mid - 1;
+        else if (cp > e0) lo = mid + 1;
+        else return dv.getUint32(g + 8) + (cp - s0);
+      }
+      return 0;
+    }
+    if (sub4 >= 0 && cp <= 0xFFFF){
+      var a = 0, b = segCount - 1;
+      while (a <= b){
+        var m = (a + b) >> 1;
+        var end = dv.getUint16(segEndO + m * 2);
+        if (cp > end) a = m + 1;
+        else {
+          var st = dv.getUint16(segStartO + m * 2);
+          if (cp < st){ b = m - 1; continue; }
+          var delta = dv.getInt16(segDeltaO + m * 2);
+          var ro = dv.getUint16(segRangeO + m * 2);
+          if (ro === 0) return (cp + delta) & 0xFFFF;
+          var gi = dv.getUint16(segRangeO + m * 2 + ro + (cp - st) * 2);
+          if (gi === 0) return 0;
+          return (gi + delta) & 0xFFFF;
+        }
+      }
+    }
+    return 0;
+  }
+  function adv(gid){
+    if (numGlyphs && gid >= numGlyphs) gid = 0;
+    var idx = gid < numHM ? gid : numHM - 1;
+    return dv.getUint16(hmtx.off + idx * 4) * 1000 / upem;
+  }
+  function s1000(v){ return Math.round(v * 1000 / upem); }
+  return {
+    upem: upem, asc: asc, desc: desc, capH: capH,
+    bbox: [s1000(xMin), s1000(yMin), s1000(xMax), s1000(yMax)],
+    ascent1000: s1000(asc), descent1000: s1000(desc), cap1000: s1000(capH),
+    gidOf: gidOf, adv: adv, bytes: null
+  };
+}
+
+/* ---------------- Flate 압축(있으면) ---------------- */
+function rpDeflate(u8){
+  try {
+    if (typeof CompressionStream === "undefined") return Promise.resolve(null);
+    var cs = new CompressionStream("deflate");
+    var stream = new Blob([u8]).stream().pipeThrough(cs);
+    return new Response(stream).arrayBuffer().then(function(ab){ return new Uint8Array(ab); }, function(){ return null; });
+  } catch(e){ return Promise.resolve(null); }
+}
+
+var rpFontPromise = null, rpFontOverride = null;
+function rpLoadFontData(){
+  if (rpFontOverride) return Promise.resolve(rpFontOverride);
+  if (rpFontPromise) return rpFontPromise;
+  rpFontPromise = fetch(FONT_URL, {cache: "force-cache"}).then(function(r){
+    if (!r.ok) throw new Error("font_" + r.status);
+    return r.arrayBuffer();
+  }).then(function(buf){
+    var ttf = parseTTF(buf);
+    ttf.bytes = new Uint8Array(buf);
+    return ttf;
+  }).catch(function(e){ rpFontPromise = null; throw e; });
+  return rpFontPromise;
+}
+
+/* ---------------- PDF 쪽 만들기 ---------------- */
+function RPW(ttf){
+  this.ttf = ttf;
+  this.W = 595.28; this.H = 841.89;
+  this.ML = 46; this.MR = 46; this.MT = 46; this.MB = 54;
+  this.CW = this.W - this.ML - this.MR;
+  this.pages = []; this.ops = null; this.y = this.MT;
+  this.used = {}; this.missing = {};
+  this.newPage();
+}
+RPW.prototype.newPage = function(){ this.ops = []; this.pages.push(this.ops); this.y = this.MT; };
+RPW.prototype.need = function(h){ if (this.y + h > this.H - this.MB) this.newPage(); };
+
+RPW.prototype.glyphsOf = function(s){
+  var f = this.ttf, out = [];
+  s = String(s == null ? "" : s);
+  for (var i = 0; i < s.length; i++){
+    var c = s.charCodeAt(i), cp;
+    if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length){
+      var lo = s.charCodeAt(i + 1);
+      if (lo >= 0xDC00 && lo <= 0xDFFF){ cp = 0x10000 + ((c - 0xD800) << 10) + (lo - 0xDC00); i++; }
+      else cp = c;
+    } else cp = c;
+    var gid = f.gidOf(cp);
+    if (!gid){
+      this.missing[String.fromCharCode(c)] = 1;
+      gid = f.gidOf(0x25A1);           /* □ */
+      if (!gid) gid = f.gidOf(0x003F); /* ? */
+      if (!gid) gid = f.gidOf(0x0020);
+    }
+    if (!(gid in this.used)) this.used[gid] = cp;
+    out.push(gid);
+  }
+  return out;
+};
+RPW.prototype.measure = function(s, size){
+  var g = this.glyphsOf(s), w = 0;
+  for (var i = 0; i < g.length; i++) w += this.ttf.adv(g[i]);
+  return w * size / 1000;
+};
+RPW.prototype.putText = function(s, x, top, size, opt){
+  opt = opt || {};
+  var g = this.glyphsOf(s);
+  if (!g.length) return 0;
+  var col = opt.color || RP_INK;
+  var hex = "<";
+  for (var i = 0; i < g.length; i++) hex += rpHex4(g[i]);
+  hex += ">";
+  var baseline = this.H - (top + size * 0.86);
+  var cmd = "q " + rpF3(col[0]) + " " + rpF3(col[1]) + " " + rpF3(col[2]) + " rg ";
+  if (opt.bold){
+    cmd += rpF3(col[0]) + " " + rpF3(col[1]) + " " + rpF3(col[2]) + " RG " + (size * 0.026).toFixed(2) + " w ";
+    cmd += "BT /F1 " + size.toFixed(2) + " Tf 2 Tr 1 0 0 1 " + x.toFixed(2) + " " + baseline.toFixed(2) + " Tm " + hex + " Tj ET Q";
+  } else {
+    cmd += "BT /F1 " + size.toFixed(2) + " Tf 0 Tr 1 0 0 1 " + x.toFixed(2) + " " + baseline.toFixed(2) + " Tm " + hex + " Tj ET Q";
+  }
+  this.ops.push(cmd);
+  return this.measure(s, size);
+};
+RPW.prototype.rect = function(x, top, w, h, fill, stroke, lw){
+  if (w <= 0 || h <= 0) return;
+  var y = this.H - top - h;
+  var op = "q ";
+  if (fill) op += rpF3(fill[0]) + " " + rpF3(fill[1]) + " " + rpF3(fill[2]) + " rg ";
+  if (stroke) op += rpF3(stroke[0]) + " " + rpF3(stroke[1]) + " " + rpF3(stroke[2]) + " RG " + (lw || 0.6) + " w ";
+  op += x.toFixed(2) + " " + y.toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2) + " re ";
+  op += (fill && stroke) ? "B" : (fill ? "f" : "S");
+  op += " Q";
+  this.ops.push(op);
+};
+RPW.prototype.line = function(x1, t1, x2, t2, color, lw){
+  this.ops.push("q " + rpF3(color[0]) + " " + rpF3(color[1]) + " " + rpF3(color[2]) + " RG " + (lw || 0.6) + " w " +
+    x1.toFixed(2) + " " + (this.H - t1).toFixed(2) + " m " + x2.toFixed(2) + " " + (this.H - t2).toFixed(2) + " l S Q");
+};
+
+/* 줄바꿈 — 띄어쓰기 자리에서 접고, 한 낱말이 줄보다 길면 글자 단위로 접는다 */
+function rpWrap(doc, text, size, maxW){
+  var out = [];
+  var paras = String(text == null ? "" : text).split(/\n/);
+  for (var pi = 0; pi < paras.length; pi++){
+    var par = paras[pi].replace(/[ \t\r]+/g, " ").replace(/^ | $/g, "");
+    if (!par){ out.push(""); continue; }
+    var words = par.split(" ");
+    var line = "";
+    for (var wi = 0; wi < words.length; wi++){
+      var w = words[wi];
+      if (!w) continue;
+      var test = line ? line + " " + w : w;
+      if (doc.measure(test, size) <= maxW){ line = test; continue; }
+      if (line){ out.push(line); line = ""; }
+      if (doc.measure(w, size) <= maxW){ line = w; continue; }
+      var cur = "";
+      for (var ci = 0; ci < w.length; ci++){
+        var ch = w.charAt(ci);
+        if (cur && doc.measure(cur + ch, size) > maxW){ out.push(cur); cur = ch; }
+        else cur += ch;
+      }
+      line = cur;
+    }
+    if (line) out.push(line);
+  }
+  return out;
+}
+RPW.prototype.paraAt = function(text, opt){
+  opt = opt || {};
+  var size = opt.size || 10.2, lh = opt.lh || (size * 1.62);
+  var x = this.ML + (opt.indent || 0);
+  var maxW = opt.width || (this.CW - (opt.indent || 0));
+  var lines = rpWrap(this, text, size, maxW);
+  for (var i = 0; i < lines.length; i++){
+    this.need(lh);
+    if (lines[i]) this.putText(lines[i], x, this.y, size, {color: opt.color || RP_INK, bold: opt.bold});
+    this.y += lh;
+  }
+  this.y += (opt.gap != null ? opt.gap : 3);
+};
+
+/* ---------------- 블록 그리기 ---------------- */
+function rpRenderBlocks(doc, blocks){
+  for (var i = 0; i < blocks.length; i++){
+    var b = blocks[i];
+    if (!b) continue;
+    var t = b.t;
+    if (t === "band"){
+      doc.need(90);
+      doc.rect(doc.ML, doc.y, 26, 52, RP_SEAL);
+      var sch = String(b.seal || "地溫堂").split("");
+      for (var k = 0; k < Math.min(sch.length, 3); k++){
+        var wch = doc.measure(sch[k], 12.5);
+        doc.putText(sch[k], doc.ML + (26 - wch) / 2, doc.y + 5 + k * 15.5, 12.5, {color: [1, 0.97, 0.92], bold: true});
+      }
+      var tx = doc.ML + 36;
+      doc.putText(b.brand || "", tx, doc.y + 1, 8.5, {color: RP_GOLD, bold: true});
+      doc.putText(b.title || "", tx, doc.y + 13, 21, {color: RP_INK, bold: true});
+      if (b.sub) doc.putText(b.sub, tx, doc.y + 40, 11, {color: RP_INK_MID});
+      if (b.meta) doc.putText(b.meta, tx, doc.y + 56, 8.5, {color: RP_SOFT});
+      doc.y += 69;
+      doc.line(doc.ML, doc.y, doc.W - doc.MR, doc.y, RP_GOLD_2, 1.1);
+      doc.line(doc.ML, doc.y + 2.6, doc.W - doc.MR, doc.y + 2.6, RP_LINE, 0.5);
+      doc.y += 14;
+    } else if (t === "lead"){
+      var pad = 8, size = b.size || 10.6, lh = size * 1.55;
+      var tlines = b.text ? rpWrap(doc, b.text, size, doc.CW - pad * 2) : [];
+      var tagStr = (b.tags && b.tags.length) ? b.tags.join(" · ") : "";
+      var tagLines = tagStr ? rpWrap(doc, tagStr, 8.8, doc.CW - pad * 2) : [];
+      var boxH = pad + tlines.length * lh + (tagLines.length ? (tagLines.length * 13.4 + 3) : 0) + pad - 4;
+      doc.need(boxH + 10);
+      doc.rect(doc.ML, doc.y, doc.CW, boxH, [0.975, 0.945, 0.875], RP_LINE, 0.6);
+      var ty = doc.y + pad - 2;
+      for (var a = 0; a < tlines.length; a++){ doc.putText(tlines[a], doc.ML + pad, ty, size, {color: RP_INK, bold: true}); ty += lh; }
+      for (var b2 = 0; b2 < tagLines.length; b2++){ doc.putText(tagLines[b2], doc.ML + pad, ty + 1, 8.8, {color: RP_GOLD}); ty += 13.4; }
+      doc.y += boxH + 10;
+    } else if (t === "h2"){
+      doc.need(44);
+      doc.y += 8;
+      doc.rect(doc.ML, doc.y + 1.5, 4, 15, RP_GOLD_2);
+      doc.putText(b.text, doc.ML + 10, doc.y, 14, {color: RP_INK, bold: true});
+      doc.y += 20;
+      doc.line(doc.ML, doc.y - 1, doc.W - doc.MR, doc.y - 1, RP_LINE, 0.6);
+      doc.y += 6;
+    } else if (t === "h3"){
+      doc.need(34);
+      doc.y += 6;
+      var hl = rpWrap(doc, b.text, 11.2, doc.CW);
+      for (var h = 0; h < hl.length; h++){
+        doc.need(17);
+        doc.putText(hl[h], doc.ML, doc.y, 11.2, {color: b.color || [0.30, 0.22, 0.12], bold: true});
+        doc.y += 16.6;
+      }
+      doc.y += 1;
+    } else if (t === "p"){
+      doc.paraAt(b.text, {size: b.size || 10.2, color: b.color || RP_INK, gap: b.gap != null ? b.gap : 3.5});
+    } else if (t === "note"){
+      doc.paraAt(b.text, {size: 8.8, lh: 13.6, color: RP_SOFT, gap: 3.5});
+    } else if (t === "chips"){
+      var items = (b.items || []).filter(function(x){ return !!x; });
+      if (!items.length) continue;
+      doc.paraAt(items.join("  ·  "), {size: 9.2, lh: 14.2, color: b.color || RP_GOLD, gap: 3.5});
+    } else if (t === "kv"){
+      var LABW = 66;
+      for (var r = 0; r < b.rows.length; r++){
+        var key = b.rows[r][0], val = String(b.rows[r][1] == null ? "" : b.rows[r][1]);
+        if (!val) continue;
+        var vl = rpWrap(doc, val, 9.7, doc.CW - LABW - 2);
+        var vh = Math.max(vl.length, 1) * 15.0 + 3;
+        doc.need(vh + 2);
+        doc.putText(key, doc.ML, doc.y, 9.0, {color: RP_SOFT, bold: true});
+        for (var v = 0; v < vl.length; v++){
+          doc.putText(vl[v], doc.ML + LABW, doc.y, 9.7, {color: RP_INK_MID});
+          doc.y += 15.0;
+        }
+        doc.y += 3;
+      }
+      doc.y += 4;
+    } else if (t === "grid"){
+      var cols = b.cols || [];
+      if (!cols.length) continue;
+      var n = cols.length, gap = 6;
+      var weights = b.widths || cols.map(function(){ return 1; });
+      var sumW = 0;
+      for (var wi2 = 0; wi2 < n; wi2++) sumW += weights[wi2];
+      var cws = weights.map(function(w){ return (doc.CW - gap * (n - 1)) * w / sumW; });
+      var padT = 7, padB = 7, titleH = 17, lineH = 12.6, lsize = 8.9, tsz = 9.9;
+      var maxH = 0, lays = [];
+      for (var ci = 0; ci < n; ci++){
+        var srcLines = cols[ci].lines || [], flat = [];
+        for (var li = 0; li < srcLines.length; li++){
+          var wrapped = rpWrap(doc, srcLines[li], lsize, cws[ci] - 12);
+          for (var wj = 0; wj < wrapped.length; wj++) flat.push(wrapped[wj]);
+        }
+        var ch = padT + titleH + flat.length * lineH + padB;
+        if (ch > maxH) maxH = ch;
+        lays.push({title: cols[ci].title || "", lines: flat});
+      }
+      doc.need(maxH + 12);
+      var gx = doc.ML, gtop = doc.y;
+      for (var gi = 0; gi < n; gi++){
+        doc.rect(gx, gtop, cws[gi], maxH, RP_CARD, RP_LINE, 0.7);
+        doc.rect(gx + 0.5, gtop + 0.5, cws[gi] - 1, titleH, RP_CHIP);
+        var tw = doc.measure(lays[gi].title, tsz);
+        doc.putText(lays[gi].title, gx + Math.max(4, (cws[gi] - tw) / 2), gtop + 3, tsz, {color: RP_INK, bold: true});
+        var ly2 = gtop + titleH + 5.5;
+        for (var lj = 0; lj < lays[gi].lines.length; lj++){
+          doc.putText(lays[gi].lines[lj], gx + 6, ly2, lsize, {color: RP_INK_MID});
+          ly2 += lineH;
+        }
+        gx += cws[gi] + gap;
+      }
+      doc.y = gtop + maxH + 12;
+    } else if (t === "bars"){
+      var rows = b.rows || [], labW = 74, valW = 42;
+      for (var ri = 0; ri < rows.length; ri++){
+        doc.need(17.5);
+        var rr = rows[ri];
+        doc.putText(rr.label, doc.ML, doc.y + 1, 9.5, {color: RP_INK_MID});
+        var bx = doc.ML + labW, bw = doc.CW - labW - valW;
+        var mx = rr.max || 1, pct = Math.max(0, Math.min(1, (Number(rr.value) || 0) / mx));
+        doc.rect(bx, doc.y + 3.2, bw, 8.5, [0.94, 0.905, 0.83], null, 0);
+        if (pct > 0) doc.rect(bx, doc.y + 3.2, Math.max(2, bw * pct), 8.5, rr.color || RP_GOLD, null, 0);
+        doc.putText(String(rr.text != null ? rr.text : rr.value) + (rr.suffix || ""), bx + bw + 6, doc.y + 1, 9.6, {color: RP_INK_MID, bold: true});
+        doc.y += 17.5;
+      }
+      doc.y += 4;
+    } else if (t === "entry"){
+      doc.need(30);
+      var eh = rpWrap(doc, b.head || "", 10.1, doc.CW);
+      for (var ei = 0; ei < eh.length; ei++){
+        doc.need(15.5);
+        doc.putText(eh[ei], doc.ML, doc.y, 10.1, {color: [0.30, 0.22, 0.12], bold: true});
+        doc.y += 15.2;
+      }
+      if (b.meta){
+        var em = rpWrap(doc, b.meta, 8.7, doc.CW);
+        for (var ej = 0; ej < em.length; ej++){
+          doc.need(13);
+          doc.putText(em[ej], doc.ML, doc.y, 8.7, {color: RP_SOFT});
+          doc.y += 12.8;
+        }
+      }
+      if (b.text){
+        doc.paraAt(b.text, {size: 9.5, lh: 14.6, color: RP_INK_MID, gap: 2});
+      }
+      doc.y += 5;
+    } else if (t === "score"){
+      doc.need(100);
+      var cx = doc.W / 2;
+      var num = String(b.value == null ? "" : b.value);
+      var nw = doc.measure(num, 31), uw = doc.measure(b.unit || "점", 11);
+      var total = nw + 3 + uw;
+      doc.putText(num, cx - total / 2, doc.y, 31, {color: RP_GOLD, bold: true});
+      doc.putText(b.unit || "점", cx - total / 2 + nw + 3, doc.y + 16, 11, {color: RP_SOFT});
+      doc.y += 39;
+      if (b.grade){
+        var gw = doc.measure(b.grade, 14);
+        doc.putText(b.grade, cx - gw / 2, doc.y, 14, {color: RP_INK, bold: true});
+        doc.y += 23;
+      }
+      if (b.desc){
+        var dl = rpWrap(doc, b.desc, 9.8, doc.CW - 50);
+        for (var di = 0; di < dl.length; di++){
+          var dw = doc.measure(dl[di], 9.8);
+          doc.putText(dl[di], cx - dw / 2, doc.y, 9.8, {color: RP_INK_MID});
+          doc.y += 15;
+        }
+      }
+      doc.y += 10;
+    } else if (t === "divider"){
+      doc.need(12);
+      doc.line(doc.ML, doc.y + 2, doc.W - doc.MR, doc.y + 2, RP_LINE, 0.6);
+      doc.y += 10;
+    }
+  }
+}
+
+/* ---------------- PDF 파일 바이트로 묶기 ---------------- */
+function rpFinalize(doc, meta){
+  meta = meta || {};
+  var ttf = doc.ttf;
+  var pageCount = doc.pages.length;
+  var title = meta.title || "지온당 리포트";
+  var subTitle = meta.sub || "";
+
+  /* 꼬리말 · 쪽수 · 뒤쪽 머리말 */
+  for (var pi = 0; pi < pageCount; pi++){
+    doc.ops = doc.pages[pi];
+    var fy = doc.H - 32;
+    doc.putText("地 溫 堂 · " + title + " — 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", doc.ML, fy - 6, 7.6, {color: RP_SOFT});
+    var pn = (pi + 1) + " / " + pageCount;
+    var pw = doc.measure(pn, 7.6);
+    doc.putText(pn, doc.W - doc.MR - pw, fy - 6, 7.6, {color: RP_SOFT});
+    doc.line(doc.ML, fy - 11, doc.W - doc.MR, fy - 11, RP_LINE, 0.5);
+    if (pi > 0){
+      doc.putText("地 溫 堂 · " + title + (subTitle ? " · " + subTitle : ""), doc.ML, 22, 8.0, {color: RP_SOFT});
+      doc.line(doc.ML, 34, doc.W - doc.MR, 34, RP_LINE, 0.5);
+    }
+  }
+
+  var contentBytes = doc.pages.map(function(ops){ return rpAscii(ops.join("\n")); });
+
+  /* 사용한 글리프 → W 배열 · ToUnicode */
+  var gids = Object.keys(doc.used).map(Number).sort(function(a, b){ return a - b; });
+  var W = [];
+  for (var g = 0; g < gids.length; g++) W.push(gids[g] + " [" + Math.round(ttf.adv(gids[g])) + "]");
+  var toUni = "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n" +
+    "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n" +
+    "/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n" +
+    "1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n";
+  for (var s0 = 0; s0 < gids.length; s0 += 100){
+    var chunk = gids.slice(s0, s0 + 100), lines = [];
+    for (var c0 = 0; c0 < chunk.length; c0++){
+      lines.push("<" + rpHex4(chunk[c0]) + "> <" + rpUtf16beHex(doc.used[chunk[c0]]) + ">");
+    }
+    toUni += chunk.length + " beginbfchar\n" + lines.join("\n") + "\nendbfchar\n";
+  }
+  toUni += "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n";
+  var toUniBytes = rpAscii(toUni);
+
+  var ttfCopy = ttf.bytes;   /* 원본 TTF 바이트 */
+  var jobs = [rpDeflate(ttfCopy)];
+  for (var ci2 = 0; ci2 < contentBytes.length; ci2++) jobs.push(rpDeflate(contentBytes[ci2]));
+  jobs.push(rpDeflate(toUniBytes));
+
+  return Promise.all(jobs).then(function(comp){
+    var fZ = comp[0], cZ = comp.slice(1, 1 + contentBytes.length), tZ = comp[comp.length - 1];
+
+    var objs = [null];
+    function reserve(){ objs.push(null); return objs.length - 1; }
+    function set(id, val){ objs[id] = val; }
+    function streamObj(dict, data, compBytes){
+      if (compBytes && compBytes.length){
+        return {stream: true, dict: dict + " /Filter /FlateDecode /Length " + compBytes.length, data: compBytes};
+      }
+      return {stream: true, dict: dict + " /Length " + data.length, data: data};
+    }
+
+    var idCatalog = reserve();
+    var idPages = reserve();
+    var idFont = reserve();
+    var idCid = reserve();
+    var idFD = reserve();
+    var idFile = reserve();
+    var idToUni = reserve();
+    var idInfo = reserve();
+
+    var t = rpNow();
+    var stamp = "D:" + t.year + rpPad2(t.month) + rpPad2(t.day) + rpPad2(t.hour) + rpPad2(t.min) + "00+09'00'";
+    set(idCatalog, "<< /Type /Catalog /Pages " + idPages + " 0 R >>");
+    set(idFont, "<< /Type /Font /Subtype /Type0 /BaseFont /JDReport /Encoding /Identity-H /DescendantFonts [" + idCid + " 0 R] /ToUnicode " + idToUni + " 0 R >>");
+    set(idCid, "<< /Type /Font /Subtype /CIDFontType2 /BaseFont /JDReport /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor " + idFD + " 0 R /CIDToGIDMap /Identity /DW 1000 /W [" + W.join(" ") + "] >>");
+    set(idFD, "<< /Type /FontDescriptor /FontName /JDReport /Flags 4 /FontBBox [" + ttf.bbox.join(" ") + "] /ItalicAngle 0 /Ascent " + ttf.ascent1000 + " /Descent " + ttf.descent1000 + " /CapHeight " + ttf.cap1000 + " /StemV 80 /FontFile2 " + idFile + " 0 R >>");
+    set(idFile, streamObj("/Length1 " + ttfCopy.length, ttfCopy, fZ));
+    set(idToUni, streamObj("", toUniBytes, tZ));
+    set(idInfo, "<< /Title <FEFF" + (function(){ var h = ""; for (var i = 0; i < title.length; i++) h += rpHex4(title.charCodeAt(i)); return h; })() +
+      "> /Creator <FEFF" + (function(){ var h = ""; var s = "지온당 사주·궁합"; for (var i = 0; i < s.length; i++) h += rpHex4(s.charCodeAt(i)); return h; })() +
+      "> /Producer (Jiondang Saju Report PDF) /CreationDate (" + stamp + ") >>");
+
+    var pageIds = [];
+    for (var p = 0; p < pageCount; p++){
+      var idContent = reserve();
+      var idPage = reserve();
+      set(idContent, streamObj("", contentBytes[p], cZ[p]));
+      set(idPage, "<< /Type /Page /Parent " + idPages + " 0 R /MediaBox [0 0 " + doc.W.toFixed(2) + " " + doc.H.toFixed(2) +
+        "] /Resources << /Font << /F1 " + idFont + " 0 R >> >> /Contents " + idContent + " 0 R >>");
+      pageIds.push(idPage + " 0 R");
+    }
+    set(idPages, "<< /Type /Pages /Kids [" + pageIds.join(" ") + "] /Count " + pageCount + " >>");
+
+    /* 직렬화 */
+    var parts = [], total = 0;
+    function push(x){
+      var u = (typeof x === "string") ? rpAscii(x) : x;
+      parts.push(u); total += u.length;
+    }
+    push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    var offs = [0];
+    for (var id = 1; id < objs.length; id++){
+      offs[id] = total;
+      push(id + " 0 obj\n");
+      var o = objs[id];
+      if (typeof o === "string") push(o);
+      else { push("<< " + o.dict + " >>\nstream\n"); push(o.data); push("\nendstream"); }
+      push("\nendobj\n");
+    }
+    var xref = total;
+    push("xref\n0 " + objs.length + "\n0000000000 65535 f \n");
+    for (var id2 = 1; id2 < objs.length; id2++){
+      var s = String(offs[id2]);
+      while (s.length < 10) s = "0" + s;
+      push(s + " 00000 n \n");
+    }
+    push("trailer\n<< /Size " + objs.length + " /Root " + idCatalog + " 0 R /Info " + idInfo + " 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
+    var out = new Uint8Array(total), pos = 0;
+    for (var pi2 = 0; pi2 < parts.length; pi2++){ out.set(parts[pi2], pos); pos += parts[pi2].length; }
+    return {bytes: out, pages: pageCount, missing: Object.keys(doc.missing)};
+  });
+}
+
+function rpBuildPdf(blocks, meta){
+  return rpLoadFontData().then(function(ttf){
+    var doc = new RPW(ttf);
+    rpRenderBlocks(doc, blocks);
+    return rpFinalize(doc, meta);
+  });
+}
+
+/* ================================================================
+   리포트 내용(블록) 만들기 — 화면에 나오는 모든 항목을 빠짐없이 담는다
+   ================================================================ */
+function rpElemLine(d){
+  var c = (d && d.elements) || {}, order = ["wood","fire","earth","metal","water"];
+  return order.map(function(k){ return RP_EL_KR[k] + " " + (c[k] || 0); }).join(" · ");
+}
+function rpFindPillar(d, key){
+  var ps = (d && d.pillars) || [];
+  for (var i = 0; i < ps.length; i++) if (ps[i] && ps[i].key === key) return ps[i];
+  return null;
+}
+function rpDateLabel(now){
+  var t = now || rpNow();
+  return t.year + "년 " + t.month + "월 " + t.day + "일";
+}
+
+function rpSajuReport(d, now){
+  var m = d.manse || {}, dm = d.day_master || {}, ys = d.yongshin || {}, dt = d.detail || {};
+  var nm = (d.person && d.person.name) || "";
+  var blocks = [];
+  var title = "지온당 사주 리포트";
+  blocks.push({t: "band", seal: "地溫堂", brand: "地 溫 堂 · ZIONDANG",
+    title: "지온당 사주 리포트", sub: (nm || "무명") + " · " + (d.birth_label || ""),
+    meta: "작성일 " + rpDateLabel(now)});
+
+  if (d.summary_text) blocks.push({t: "lead", text: d.summary_text});
+  if (dt.headline || (dt.tags && dt.tags.length)){
+    blocks.push({t: "lead", text: dt.headline || "", tags: dt.tags || []});
+  }
+
+  /* ── 사주 명식 ── */
+  var gmPillars = (((m.gongmang || {}).pillars) || []);
+  var jmap = {};
+  (m.jijanggan || []).forEach(function(x){ if (x) jmap[x.key] = x; });
+  var ORDER4 = ["년주", "월주", "일주", "시주"];
+  var cols = ORDER4.map(function(k){
+    var p = rpFindPillar(d, k);
+    var lines = [], colTitle = k;
+    if (!p || p.empty){
+      lines.push("時 未知");
+      lines.push("태어난 시각 모름");
+      return {title: colTitle, lines: lines};
+    }
+    if (k === "일주") colTitle += " · 나";
+    if (gmPillars.indexOf(k) >= 0) colTitle += " · 空亡";
+    lines.push((p.stem_hanja || "") + " " + (p.stem || "") + " · " + (p.stem_el || ""));
+    lines.push((p.branch_hanja || "") + " " + (p.branch || "") + " · " + (p.branch_el || ""));
+    lines.push("십신 " + (p.god_stem || "–") + " / " + (p.god_branch || "–"));
+    lines.push("12운성 " + (p.stage || "–"));
+    var jg = jmap[k];
+    if (jg && jg.hidden && jg.hidden.length){
+      lines.push("지장간");
+      jg.hidden.forEach(function(h){
+        lines.push("· " + h.role + " " + (h.hanja || "") + " " + h.stem + " " + (h.god || ""));
+      });
+    } else {
+      lines.push("지장간 없음");
+    }
+    return {title: colTitle, lines: lines};
+  });
+  blocks.push({t: "h2", text: "사주 명식 — 여덟 글자"});
+  blocks.push({t: "grid", cols: cols, widths: [1, 1, 1, 1]});
+  blocks.push({t: "note", text: "기둥마다 위가 천간, 아래가 지지입니다. 지장간은 그 지지 속에 숨어 있는 천간으로, 여기·중기·정기 순이며 뒤가 십신입니다."});
+
+  var keyRows = [];
+  if (dm.stem) keyRows.push(["일간", dm.stem + "(" + (dm.hanja || "") + ") " + (dm.polarity || "") + (dm.element || "") + (dm.note ? " — " + dm.note : "")]);
+  keyRows.push(["오행", rpElemLine(d)]);
+  var yl = [];
+  if (ys.strength) yl.push("일간 " + ys.strength);
+  if (ys.score && ys.score["강"] != null) yl.push("강 " + ys.score["강"] + " : 약 " + ys.score["약"]);
+  if (ys.useful) yl.push("용신 " + ys.useful);
+  if (ys.favored) yl.push("희신 " + ys.favored);
+  if (ys.avoid) yl.push("기신 " + ys.avoid);
+  if (yl.length) keyRows.push(["용신", yl.join(" · ")]);
+  var g = m.gyeok;
+  if (g && g.name) keyRows.push(["격국", g.name + (g.hanja ? "(" + g.hanja + ")" : "") + (g.basis ? " — " + g.basis : "")]);
+  var j = m.johu;
+  if (j){
+    var jl = [];
+    if (j.season) jl.push(j.season + (j.month_branch ? "(" + j.month_branch + "월)" : ""));
+    if (j.temp_label) jl.push(j.temp_label);
+    if (j.hum_label) jl.push(j.hum_label);
+    if (j.need) jl.push("필요한 기운 " + j.need + (j.helper ? " (보조 " + j.helper + ")" : ""));
+    if (jl.length) keyRows.push(["조후", jl.join(" · ")]);
+  }
+  var gm = m.gongmang;
+  if (gm && gm.branches) keyRows.push(["공망", gm.branches.join("·") + (gm.hanja ? "(" + gm.hanja + ")" : "") +
+    ((gm.pillars || []).length ? " — " + gm.pillars.join("·") + " 해당" : " — 원국에 해당 없음")]);
+  var sal = (d.shinsal || []).filter(function(s){ return s && s.name; });
+  if (sal.length) keyRows.push(["신살", sal.map(function(s){ return s.name + (s.position ? "(" + s.position + ")" : ""); }).join(" · ")]);
+  var rels = (m.interactions || []).filter(function(x){ return x && x.desc; });
+  if (rels.length) keyRows.push(["기둥 관계", rels.map(function(x){ return x.pos + " " + x.desc; }).join(" · ")]);
+  blocks.push({t: "kv", rows: keyRows});
+
+  /* ── 상세 풀이 먼저? 화면 순서: 명식 → 격국·조후·공망 → 오행 → 일간 → 신살·관계 → 상세 풀이 → 대운·세운·월운 ── */
+
+  /* 격국 */
+  if (g && g.name){
+    blocks.push({t: "h2", text: "격국 — 사주의 골격"});
+    blocks.push({t: "h3", text: g.name + (g.hanja ? " (" + g.hanja + ")" : "") + (g.key ? " · " + g.key : "")});
+    if (g.basis) blocks.push({t: "p", text: g.basis});
+    (g.paras || []).forEach(function(pp){ if (pp) blocks.push({t: "p", text: pp}); });
+    if (g.job) blocks.push({t: "note", text: "격에 맞는 일 — " + g.job});
+  }
+  /* 조후 */
+  if (j){
+    blocks.push({t: "h2", text: "조후 — 한난조습"});
+    blocks.push({t: "p", text: (j.season || "") + "생(" + (j.month_branch || "") + "월). 사주의 온도와 습도입니다."});
+    var jrows = [];
+    if (j.temp_label) jrows.push(["한난(온도)", j.temp_label + (j.temp != null ? " (" + j.temp + ")" : "")]);
+    if (j.hum_label) jrows.push(["조습(습도)", j.hum_label + (j.humidity != null ? " (" + j.humidity + ")" : "")]);
+    if (j.need) jrows.push(["필요한 기운", j.need + (j.helper ? " · 보조 " + j.helper : "") + (j.why ? " — " + j.why : "")]);
+    blocks.push({t: "kv", rows: jrows});
+    (j.paras || []).forEach(function(pp){ if (pp) blocks.push({t: "p", text: pp}); });
+  }
+  /* 공망 */
+  if (gm && gm.branches){
+    blocks.push({t: "h2", text: "공망 — 비어 있는 두 글자 (일주 기준)"});
+    blocks.push({t: "p", text: gm.branches.join("·") + (gm.hanja ? " (" + gm.hanja + ")" : "") + " · " +
+      ((gm.pillars || []).length ? gm.pillars.map(function(k){ return k + " 해당"; }).join(", ") : "원국에 해당 없음")});
+    (gm.paras || []).forEach(function(pp){ if (pp) blocks.push({t: "p", text: pp}); });
+  }
+  /* 오행의 분포 */
+  blocks.push({t: "h2", text: "오행의 분포"});
+  var cnt = d.elements || {}, order = ["wood","fire","earth","metal","water"];
+  var totalEl = 0, maxC = 1;
+  order.forEach(function(k){ totalEl += (cnt[k] || 0); if ((cnt[k] || 0) > maxC) maxC = cnt[k]; });
+  blocks.push({t: "bars", rows: order.map(function(k){
+    return {label: RP_EL_KR[k], value: cnt[k] || 0, max: maxC, color: RP_EL_COL[RP_EL_KR[k]]};
+  })});
+  blocks.push({t: "note", text: "가장 많은 오행이 넘치고, 0인 오행이 비어 있는 자리입니다. " + (totalEl ? ("합계 " + totalEl + "자. ") : "") + "용신은 그 빈 곳을 채우는 기운입니다."});
+  /* 일간 */
+  blocks.push({t: "h2", text: "일간 — 나를 세우는 기운"});
+  blocks.push({t: "h3", text: (dm.stem || "") + "(" + (dm.hanja || "") + ") · " + (dm.polarity || "") + (dm.element || "")});
+  if (dm.note) blocks.push({t: "p", text: dm.note});
+  var chips = [];
+  if (ys.strength) chips.push("일간 " + ys.strength);
+  if (ys.useful) chips.push("용신 " + ys.useful);
+  if (ys.favored) chips.push("희신 " + ys.favored);
+  if (ys.avoid) chips.push("기신 " + ys.avoid);
+  if (ys.score && ys.score["강"] != null) chips.push("강 " + ys.score["강"] + " : 약 " + ys.score["약"]);
+  if (chips.length) blocks.push({t: "chips", items: chips});
+  if (ys.description) blocks.push({t: "p", text: ys.description});
+  /* 신살 */
+  if (sal.length){
+    blocks.push({t: "h2", text: "신살 — 붙어 있는 별"});
+    sal.forEach(function(s){
+      blocks.push({t: "h3", text: s.name + (s.hanja ? " " + s.hanja : "") + (s.position ? " · " + s.position : "")});
+      if (s.description_ko) blocks.push({t: "p", text: s.description_ko});
+    });
+  }
+  /* 기둥끼리의 관계 */
+  var apiInter = (d.interactions || []).filter(function(x){ return x && (x.description || x.kind); });
+  if (rels.length || apiInter.length){
+    blocks.push({t: "h2", text: "기둥끼리의 관계"});
+    if (rels.length) blocks.push({t: "chips", items: rels.map(function(x){ return x.pos + " " + x.desc; })});
+    if (apiInter.length) blocks.push({t: "note", text: "원국 작용 — " + apiInter.map(function(x){
+      return x.description || ((x.kind || "") + " " + (x.branches || ""));
+    }).join(" · ")});
+  }
+  /* 상세 풀이 12 */
+  var secs = dt.sections || [];
+  blocks.push({t: "h2", text: "상세 풀이 — 열두 갈래"});
+  if (!secs.length){
+    blocks.push({t: "note", text: "상세 풀이를 만들지 못했습니다."});
+  }
+  secs.forEach(function(sec, i){
+    blocks.push({t: "h3", text: (RP_CN[i] || String(i + 1)) + " · " + (sec.title || "")});
+    (sec.paras || []).forEach(function(pp){ if (pp) blocks.push({t: "p", text: pp}); });
+  });
+  /* 대운 */
+  var daes = m.daeun || [];
+  blocks.push({t: "h2", text: "대운 — 10년 주기 큰 흐름"});
+  if (!daes.length) blocks.push({t: "note", text: "대운 정보를 받지 못했습니다."});
+  daes.forEach(function(x){
+    blocks.push({t: "h3", text: x.ganji + (x.hanja ? " " + x.hanja : "") + " · " + x.start_age + "~" + x.end_age + "세 · " +
+      x.start_year + "~" + (typeof x.start_year === "number" ? x.start_year + 9 : "-") + "년 · 12운성 " + (x.stage || "–") + (x.now ? " · 지금" : "")});
+    var dc = [];
+    if (x.god_stem || x.god_branch) dc.push("천간 " + (x.god_stem || "–") + " · 지지 " + (x.god_branch || "–"));
+    if (x.stem_el || x.branch_el) dc.push((x.stem_el || "") + "·" + (x.branch_el || ""));
+    if (x.grade_label) dc.push("용신 부합 " + x.grade_label + "(" + (x.grade || "") + ")");
+    if (x.stars) dc.push(x.stars);
+    if (dc.length) blocks.push({t: "chips", items: dc});
+    if ((x.relations || []).length) blocks.push({t: "note", text: "원국과의 작용 — " + x.relations.map(function(r){ return r.pos + " " + r.desc; }).join(", ")});
+    (x.paras || []).forEach(function(pp){ if (pp) blocks.push({t: "p", text: pp}); });
+  });
+  /* 세운 */
+  var seuns = m.seun || [];
+  blocks.push({t: "h2", text: "세운 — 해마다의 흐름" + (seuns.length ? " (" + seuns[0].year + "~" + seuns[seuns.length - 1].year + ")" : "")});
+  if (!seuns.length) blocks.push({t: "note", text: "세운 정보를 받지 못했습니다."});
+  seuns.forEach(function(y){
+    blocks.push({t: "h3", text: y.year + "년 " + y.ganji + (y.hanja ? " " + y.hanja : "")});
+    var sc = [];
+    if (y.god_stem || y.god_branch) sc.push("천간 " + (y.god_stem || "–") + " · 지지 " + (y.god_branch || "–"));
+    if (y.stem_el || y.branch_el) sc.push((y.stem_el || "") + "·" + (y.branch_el || ""));
+    if (y.grade_label) sc.push(y.grade_label + "(" + (y.grade || "") + ")");
+    if (y.stars) sc.push(y.stars);
+    if (sc.length) blocks.push({t: "chips", items: sc});
+    if ((y.keywords || []).length) blocks.push({t: "note", text: "키워드 — " + y.keywords.join(" · ")});
+    if ((y.relations || []).length) blocks.push({t: "note", text: "원국과의 작용 — " + y.relations.map(function(r){ return r.pos + " " + r.desc; }).join(", ")});
+    (y.paras || []).forEach(function(pp){ if (pp) blocks.push({t: "p", text: pp}); });
+  });
+  /* 월운 */
+  var wol = m.wolun || {};
+  var wYears = Object.keys(wol).sort();
+  blocks.push({t: "h2", text: "월운 — 절기 기준 12개월"});
+  blocks.push({t: "note", text: "인월(2월)부터 축월(다음 해 1월)까지 절기로 나눈 달입니다. 점은 그 달의 용신 부합도입니다."});
+  if (!wYears.length) blocks.push({t: "note", text: "월운 정보를 받지 못했습니다."});
+  wYears.forEach(function(yk){
+    var pack = wol[yk];
+    if (!pack) return;
+    blocks.push({t: "h3", text: yk + "년 월운 (" + (pack.year_ganji || "") + "년)"});
+    (pack.months || []).forEach(function(mo){
+      var isNow = !!(m.wolun_now && String(m.wolun_now.year) === String(yk) && m.wolun_now.idx === mo.idx);
+      blocks.push({t: "entry",
+        head: mo.name + " " + mo.ganji + (mo.hanja ? " " + mo.hanja : "") + " · " + (mo.span_long || mo.span || "") + (isNow ? " · 지금" : ""),
+        meta: "천간 " + (mo.god_stem || "–") + " · 지지 " + (mo.god_branch || "–") +
+          ((mo.stem_el || mo.branch_el) ? " · " + (mo.stem_el || "") + "·" + (mo.branch_el || "") : "") +
+          (mo.grade ? " · 등급 " + mo.grade : "") + (mo.stars ? " " + mo.stars : "") +
+          " · 점수 " + (mo.score != null ? mo.score : "–") +
+          ((mo.keywords || []).length ? " · 키워드 " + mo.keywords.join(" · ") : "") +
+          ((mo.relations || []).length ? " · 원국 작용 " + mo.relations.map(function(r){ return r.pos + " " + r.desc; }).join(", ") : ""),
+        text: mo.note || ""});
+    });
+  });
+
+  blocks.push({t: "divider"});
+  blocks.push({t: "note", text: "지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
+
+  var t = now || rpNow();
+  var ymd = t.year + rpPad2(t.month) + rpPad2(t.day);
+  return {
+    kind: "saju", title: title,
+    filename: "지온당_사주리포트_" + rpNameSafe(nm) + "_" + ymd + ".pdf",
+    blocks: blocks
+  };
+}
+
+function rpCompatReport(d, now){
+  var pa = d.person_a || {}, pb = d.person_b || {};
+  var score = Number(d.score) || 0, g = ((typeof compatGradeOf === "function") ? compatGradeOf(score) : ["궁합", ""]);
+  var blocks = [];
+  var na = pa.name || "첫 사람", nb = pb.name || "둘째 사람";
+  var title = "지온당 궁합 리포트";
+  blocks.push({t: "band", seal: "地溫堂", brand: "地 溫 堂 · ZIONDANG",
+    title: "지온당 궁합 리포트", sub: na + " · " + nb, meta: "작성일 " + rpDateLabel(now)});
+  blocks.push({t: "score", value: score, unit: "점", grade: g[0], desc: g[1]});
+  blocks.push({t: "grid", widths: [1, 1], cols: [
+    {title: na, lines: [
+      "일간 " + (pa.day_master || "–") + (pa.element ? " · " + pa.element : ""),
+      (pa.zodiac ? pa.zodiac + "띠" : ""),
+      pa.birth_label || ""
+    ].filter(function(x){ return !!x; })},
+    {title: nb, lines: [
+      "일간 " + (pb.day_master || "–") + (pb.element ? " · " + pb.element : ""),
+      (pb.zodiac ? pb.zodiac + "띠" : ""),
+      pb.birth_label || ""
+    ].filter(function(x){ return !!x; })}
+  ]});
+  blocks.push({t: "p", text: "일간 " + (pa.day_master || "") + "와 " + (pb.day_master || "") + "가 만나는 결"});
+  if (d.detail && (d.detail.paras || []).length){
+    blocks.push({t: "h2", text: "두 사람의 결"});
+    blocks.push({t: "note", text: "일간 관계 — " + (d.detail.relation_label || "")});
+    d.detail.paras.forEach(function(pp){ if (pp) blocks.push({t: "p", text: pp}); });
+  }
+  var bd = d.breakdown || [];
+  blocks.push({t: "h2", text: "네 가지로 본 궁합"});
+  blocks.push({t: "bars", rows: bd.map(function(b){ return {label: b.label || b.key || "", value: Number(b.value) || 0, max: 100, text: b.value, suffix: "점"}; })});
+  blocks.push({t: "note", text: "오행 균형, 일간 관계, 지지의 조화와 충을 함께 살펴 100점 만점으로 매깁니다. 지지 충은 서로 부딪히는 자리라 점수를 깎습니다."});
+  blocks.push({t: "divider"});
+  blocks.push({t: "note", text: "지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
+  var t = now || rpNow();
+  var ymd = t.year + rpPad2(t.month) + rpPad2(t.day);
+  return {
+    kind: "match", title: title,
+    filename: "지온당_궁합리포트_" + rpNameSafe(na) + "_" + rpNameSafe(nb) + "_" + ymd + ".pdf",
+    blocks: blocks
+  };
+}
+
+function rpDailyReport(d, stem, now){
+  var dp = d.day_pillar || {};
+  var score = Number(d.score) || 0;
+  var adv = d.advice_label || "";
+  var gradeText = "";
+  if (typeof dailyText === "function") gradeText = dailyText(score);
+  var title = "지온당 오늘의 운세";
+  var blocks = [];
+  blocks.push({t: "band", seal: "地溫堂", brand: "地 溫 堂 · ZIONDANG",
+    title: "지온당 오늘의 운세", sub: (d.date || rpDateLabel(now)) + " · " + (d.day_master || "") + " 일간",
+    meta: "작성일 " + rpDateLabel(now)});
+  blocks.push({t: "score", value: score, unit: "점", grade: adv, desc: gradeText});
+  blocks.push({t: "kv", rows: [
+    ["날짜", d.date || ""],
+    ["일간", d.day_master || ""],
+    ["오늘의 간지", (dp.stem || "") + (dp.branch || "") + " (" + (dp.hanja || "") + ")"],
+    ["오늘의 조언", adv]
+  ]});
+  if (d.detail && (d.detail.paras || []).length){
+    blocks.push({t: "h2", text: "오늘의 운세 풀이"});
+    d.detail.paras.forEach(function(pp){ if (pp) blocks.push({t: "p", text: pp}); });
+  }
+  blocks.push({t: "note", text: "점수가 높을수록 오늘 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다."});
+  blocks.push({t: "divider"});
+  blocks.push({t: "note", text: "지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
+  var t = now || rpNow();
+  var ymd = t.year + rpPad2(t.month) + rpPad2(t.day);
+  return {
+    kind: "daily", title: title,
+    filename: "지온당_오늘운세_" + rpNameSafe(d.day_master || stem || "일간") + "_" + ymd + ".pdf",
+    blocks: blocks
+  };
+}
+
+/* ================================================================
+   인쇄용 HTML (PDF 글꼴을 못 받았을 때 브라우저 인쇄 → PDF로 저장)
+   ================================================================ */
+var RP_PRINT_CSS = [
+  "#rpPrintWrap{display:none}",
+  "#rpPrintCss{display:none}",
+  "@media print{",
+  "  html.rp-printing, html.rp-printing body{background:#fff !important;}",
+  "  html.rp-printing body > *:not(#rpPrintWrap){display:none !important;}",
+  "  html.rp-printing #rpPrintWrap{display:block !important; color:#241f19; font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; font-size:10.5pt; line-height:1.62;}",
+  "}",
+  "#rpPrintWrap{color:#241f19; font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif; font-size:10.5pt; line-height:1.62;}",
+  "#rpPrintWrap .rband{display:flex; gap:12px; align-items:center; border-bottom:1.5px solid #d8b878; padding-bottom:10px; margin-bottom:12px}",
+  "#rpPrintWrap .rseal{background:#a63a2c; color:#fdf6ea; width:26px; padding:6px 0; text-align:center; font-size:12pt; line-height:1.25; border-radius:4px}",
+  "#rpPrintWrap .rbrand{font-size:8.5pt; color:#a97c31; letter-spacing:.1em}",
+  "#rpPrintWrap h1{font-size:21pt; margin:2px 0; font-weight:700}",
+  "#rpPrintWrap .rsub{font-size:11pt; color:#4a4238}",
+  "#rpPrintWrap .rmeta{font-size:8.5pt; color:#796e5d}",
+  "#rpPrintWrap h2{font-size:14pt; margin:16px 0 6px; padding-left:9px; border-left:4px solid #d8b878; font-weight:700}",
+  "#rpPrintWrap h3{font-size:11.2pt; margin:10px 0 3px; font-weight:700; color:#4a3a20}",
+  "#rpPrintWrap p{margin:0 0 5px; word-break:keep-all}",
+  "#rpPrintWrap .rnote{font-size:8.8pt; color:#796e5d}",
+  "#rpPrintWrap .rchips{font-size:9.2pt; color:#9a7222}",
+  "#rpPrintWrap .rlead{background:#f8f1df; border:1px solid #ddcfb3; border-radius:8px; padding:8px 10px; margin:0 0 10px}",
+  "#rpPrintWrap .rlead .rtags{font-size:8.8pt; color:#a97c31; margin-top:3px}",
+  "#rpPrintWrap table.rkv{width:100%; border-collapse:collapse; margin:0 0 8px}",
+  "#rpPrintWrap table.rkv th{width:66px; text-align:left; vertical-align:top; font-size:9pt; color:#796e5d; padding:2px 4px 2px 0; font-weight:600}",
+  "#rpPrintWrap table.rkv td{font-size:9.7pt; color:#4a4238; padding:2px 0}",
+  "#rpPrintWrap .rgrid{display:grid; gap:6px; margin:0 0 8px}",
+  "#rpPrintWrap .rgcol{border:1px solid #ddcfb3; border-radius:6px; background:#fbf6ea; overflow:hidden}",
+  "#rpPrintWrap .rgt{background:#efe3c4; text-align:center; font-size:9.9pt; font-weight:700; padding:4px 2px}",
+  "#rpPrintWrap .rgl{font-size:8.9pt; color:#4a4238; padding:1px 6px}",
+  "#rpPrintWrap .rgl:first-of-type{padding-top:5px}",
+  "#rpPrintWrap .rgl:last-of-type{padding-bottom:5px}",
+  "#rpPrintWrap .rbar{display:grid; grid-template-columns:74px 1fr 46px; gap:6px; align-items:center; margin:3px 0}",
+  "#rpPrintWrap .rbtrack{height:8px; background:#efe6d3; border-radius:4px; overflow:hidden}",
+  "#rpPrintWrap .rbfill{height:100%}",
+  "#rpPrintWrap .rscore{text-align:center; margin:8px 0 12px}",
+  "#rpPrintWrap .rnum{font-size:31pt; font-weight:700; color:#9c7326}",
+  "#rpPrintWrap .rgrade{font-size:14pt; font-weight:700}",
+  "#rpPrintWrap .rdesc{font-size:9.8pt; color:#4a4238}",
+  "#rpPrintWrap .rentry{margin:0 0 8px; break-inside:avoid}",
+  "#rpPrintWrap .rentry .rh{font-size:10.1pt; font-weight:700; color:#4a3a20}",
+  "#rpPrintWrap .rentry .rm{font-size:8.7pt; color:#796e5d}",
+  "#rpPrintWrap hr{border:0; border-top:1px solid #ddcfb3; margin:12px 0}",
+  "#rpPrintWrap h2,#rpPrintWrap h3{break-after:avoid}",
+  "#rpPrintWrap .rgcol{break-inside:avoid}"
+].join("\n");
+
+function rpBlocksHtml(blocks){
+  var out = [];
+  (blocks || []).forEach(function(b){
+    if (!b) return;
+    var t = b.t;
+    if (t === "band"){
+      out.push('<div class="rband"><div class="rseal">' + rpEsc(b.seal || "地溫堂").split("").join("<br>") + '</div><div>' +
+        '<div class="rbrand">' + rpEsc(b.brand || "") + '</div><h1>' + rpEsc(b.title || "") + '</h1>' +
+        '<div class="rsub">' + rpEsc(b.sub || "") + '</div><div class="rmeta">' + rpEsc(b.meta || "") + '</div></div></div>');
+    } else if (t === "lead"){
+      out.push('<div class="rlead"><p><b>' + rpEsc(b.text || "") + '</b></p>' +
+        ((b.tags && b.tags.length) ? '<div class="rtags">' + rpEsc(b.tags.join(" · ")) + '</div>' : "") + '</div>');
+    } else if (t === "h2"){
+      out.push("<h2>" + rpEsc(b.text) + "</h2>");
+    } else if (t === "h3"){
+      out.push("<h3>" + rpEsc(b.text) + "</h3>");
+    } else if (t === "p"){
+      out.push("<p>" + rpEsc(b.text) + "</p>");
+    } else if (t === "note"){
+      out.push('<p class="rnote">' + rpEsc(b.text) + "</p>");
+    } else if (t === "chips"){
+      out.push('<p class="rchips">' + rpEsc((b.items || []).join("  ·  ")) + "</p>");
+    } else if (t === "kv"){
+      out.push('<table class="rkv">' + (b.rows || []).map(function(r){
+        return "<tr><th>" + rpEsc(r[0]) + "</th><td>" + rpEsc(r[1]) + "</td></tr>";
+      }).join("") + "</table>");
+    } else if (t === "grid"){
+      var ws = b.widths || (b.cols || []).map(function(){ return 1; });
+      out.push('<div class="rgrid" style="grid-template-columns:' + ws.map(function(w){ return w + "fr"; }).join(" ") + '">' +
+        (b.cols || []).map(function(c){
+          return '<div class="rgcol"><div class="rgt">' + rpEsc(c.title) + "</div>" +
+            (c.lines || []).map(function(l){ return '<div class="rgl">' + rpEsc(l) + "</div>"; }).join("") + "</div>";
+        }).join("") + "</div>");
+    } else if (t === "bars"){
+      out.push((b.rows || []).map(function(r){
+        var pct = Math.max(0, Math.min(100, (Number(r.value) || 0) / (r.max || 1) * 100));
+        return '<div class="rbar"><span>' + rpEsc(r.label) + '</span><div class="rbtrack"><div class="rbfill" style="width:' + pct.toFixed(1) + '%;background:#b08a3c"></div></div><span><b>' + rpEsc(String(r.text != null ? r.text : r.value)) + rpEsc(r.suffix || "") + "</b></span></div>";
+      }).join(""));
+    } else if (t === "entry"){
+      out.push('<div class="rentry"><div class="rh">' + rpEsc(b.head || "") + '</div><div class="rm">' + rpEsc(b.meta || "") + "</div>" +
+        (b.text ? "<p>" + rpEsc(b.text) + "</p>" : "") + "</div>");
+    } else if (t === "score"){
+      out.push('<div class="rscore"><div class="rnum">' + rpEsc(String(b.value)) + rpEsc(b.unit || "점") + '</div><div class="rgrade">' + rpEsc(b.grade || "") + '</div><div class="rdesc">' + rpEsc(b.desc || "") + "</div></div>");
+    } else if (t === "divider"){
+      out.push("<hr>");
+    }
+  });
+  return out.join("\n");
+}
+
+/* ================================================================
+   PDF 만들기 → 저장 · 공유
+   ================================================================ */
+function rpBytesToBase64(u8){
+  var CH = 0x8000, parts = [];
+  for (var i = 0; i < u8.length; i += CH){
+    parts.push(String.fromCharCode.apply(null, u8.subarray(i, Math.min(u8.length, i + CH))));
+  }
+  return btoa(parts.join(""));
+}
+
+var rpPendingNative = null, rpDeliverSeq = 0;
+function rpDownload(bytes, filename){
+  try {
+    if (typeof Blob === "undefined" || typeof URL === "undefined" || !URL.createObjectURL)
+      return {via: "none", ok: false, message: "이 화면에서는 파일 저장이 막혀 있습니다."};
+    var blob = new Blob([bytes], {type: "application/pdf"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.setAttribute("href", url);
+    a.setAttribute("download", filename);
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 15000);
+    return {via: "browser", ok: true, message: "PDF를 저장했습니다 — " + filename};
+  } catch(e){
+    return {via: "none", ok: false, message: "파일로 저장하지 못했습니다."};
+  }
+}
+function rpBrowserShare(bytes, filename, title){
+  var file = null;
+  try { if (typeof File !== "undefined") file = new File([bytes], filename, {type: "application/pdf"}); } catch(e){ file = null; }
+  if (file && typeof navigator !== "undefined" && navigator && typeof navigator.share === "function"){
+    var can = true;
+    try { if (typeof navigator.canShare === "function") can = navigator.canShare({files: [file]}); } catch(e){ can = false; }
+    if (can){
+      return navigator.share({files: [file], title: title || filename, text: title || filename}).then(function(){
+        return {via: "share", ok: true, message: "PDF를 보냈습니다 — " + filename};
+      }, function(err){
+        if (err && err.name === "AbortError") return {via: "share", ok: false, cancel: true, message: ""};
+        var r = rpDownload(bytes, filename);
+        if (r.ok) r.message = "공유 창을 열지 못해 PDF로 저장했습니다 — 카톡 채팅방에 파일로 보내 주세요";
+        return r;
+      });
+    }
+  }
+  var r = rpDownload(bytes, filename);
+  if (r.ok) r.message = "PDF를 저장했습니다 — 카톡 채팅방에 파일로 보내 주세요";
+  return Promise.resolve(r);
+}
+function rpDeliver(bytes, filename, action, title){
+  var ab = (typeof window !== "undefined" && window) ? (window.AndroidBridge || null) : null;
+  if (ab && typeof ab.pdfBegin === "function" && typeof ab.pdfChunk === "function" && typeof ab.pdfEnd === "function"){
+    return new Promise(function(resolve){
+      try {
+        var b64 = rpBytesToBase64(bytes);
+        var token = "rp" + (++rpDeliverSeq);
+        rpPendingNative = {resolve: resolve, token: token, action: action};
+        ab.pdfBegin(filename, action, token);
+        var CH = 96 * 1024;           /* 4의 배수 */
+        for (var i = 0; i < b64.length; i += CH) ab.pdfChunk(b64.substring(i, i + CH));
+        ab.pdfEnd(token);
+        setTimeout(function(){
+          if (rpPendingNative && rpPendingNative.token === token){
+            rpPendingNative = null;
+            resolve({via: "android", ok: false, message: "저장이 오래 걸려 멈췄습니다. 다시 눌러 주세요."});
+          }
+        }, 90000);
+      } catch(e){
+        rpPendingNative = null;
+        resolve({via: "android", ok: false, message: "앱 저장 기능을 부르지 못했습니다."});
+      }
+    });
+  }
+  if (action === "share") return rpBrowserShare(bytes, filename, title);
+  return Promise.resolve(rpDownload(bytes, filename));
+}
+
+function rpPrintFallback(rep){
+  try {
+    if (typeof window === "undefined" || typeof window.print !== "function") return false;
+    if (!document || !document.body || typeof document.createElement !== "function") return false;
+    var old = document.getElementById("rpPrintWrap");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var st = document.getElementById("rpPrintCss");
+    if (!st){
+      st = document.createElement("style");
+      st.id = "rpPrintCss";
+      st.textContent = RP_PRINT_CSS;
+      if (document.head && document.head.appendChild) document.head.appendChild(st);
+    }
+    var wrap = document.createElement("div");
+    wrap.id = "rpPrintWrap";
+    wrap.innerHTML = rpBlocksHtml(rep.blocks || []);
+    document.body.appendChild(wrap);
+    document.documentElement.classList.add("rp-printing");
+    setTimeout(function(){
+      try { window.print(); } catch(e){}
+      setTimeout(function(){ try { document.documentElement.classList.remove("rp-printing"); } catch(e){} }, 1500);
+    }, 80);
+    return true;
+  } catch(e){ return false; }
+}
+
+function rpOnNativeResult(token, ok, message, fileName){
+  var p = rpPendingNative;
+  if (!p || (token && p.token !== token)) return;
+  rpPendingNative = null;
+  try { p.resolve({via: "android", ok: !!ok, message: message || (ok ? "PDF를 저장했습니다 — " + fileName : "저장하지 못했습니다."), fileName: fileName || ""}); }
+  catch(e){}
+}
+
+var rpApi = {
+  version: 1,
+  fontUrl: FONT_URL,
+  sajuReport: rpSajuReport,
+  compatReport: rpCompatReport,
+  dailyReport: rpDailyReport,
+  buildPdf: rpBuildPdf,
+  deliverPdf: rpDeliver,
+  blocksToHtml: rpBlocksHtml,
+  printFallback: rpPrintFallback,
+  onNativeResult: rpOnNativeResult,
+  bytesToBase64: rpBytesToBase64,
+  _debug: { rpWrap: rpWrap, parseTTF: parseTTF }
+};
+try { if (typeof window !== "undefined") window.JDReport = rpApi; } catch(e){}
+try { if (typeof reportFor === "function") rpApi._currentReport = reportFor; } catch(e){}
+return rpApi;
+})();
+/* ===== end g_report_pdf.js ===== */
 
 /* ===== g_pay.js ===== */
 /* ================================================================
@@ -5611,32 +6786,15 @@ function sendBarHtml(){
   return '<div class="sendbar" role="group" aria-label="리포트 연락·전송">' +
       '<a class="sbtn call" href="' + esc(tel) + '"><b>지온당 전화</b><small>' + esc(PAY_CONFIG.contactPhoneLabel || "010-3635-2488") + '</small></a>' +
       '<a class="sbtn sms" href="' + esc(smsHref()) + '" data-send="sms"><b>고객 문자</b><small>' + esc(phone) + '</small></a>' +
-      '<button type="button" class="sbtn kakao" data-send="kakao"><b>카톡 전송</b><small>공유 · 복사</small></button>' +
+      '<button type="button" class="sbtn kakao" data-send="kakao"><b>카톡 전송</b><small>PDF 파일</small></button>' +
     '</div>';
 }
 function sendKakao(){
   var d = currentSaju();
   if(!d){ showToast("먼저 사주를 봐 주세요"); return; }
-  var text = sajuPlainText(d);
-  var title = "지온당 사주 리포트 — " + ((d.person && d.person.name) || "무명");
-  function copied(){
-    copyText(text).then(function(ok){
-      if(ok){ showToast("복사되었습니다 — 카톡 채팅방에 붙여넣어 주세요"); }
-      else { openCopyBox(text); showToast("길게 눌러 복사해 주세요"); }
-    });
-  }
-  try{
-    if(typeof navigator !== "undefined" && navigator && typeof navigator.share === "function"){
-      navigator.share({title: title, text: text}).then(function(){
-        showToast("보냈습니다");
-      }, function(err){
-        if(err && err.name === "AbortError") return;
-        copied();
-      });
-      return;
-    }
-  }catch(e){}
-  copied();
+  /* 카톡 전송 — 텍스트가 아니라 전체 리포트 PDF 파일을 보낸다.
+     앱(AndroidBridge)은 카톡 공유 시트로, 브라우저는 Web Share(파일)·PDF 저장으로. */
+  shareSajuFile("saju");
 }
 
 })();

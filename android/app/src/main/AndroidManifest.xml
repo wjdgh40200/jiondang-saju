@@ -26,5 +26,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- 앱이 만든 PDF 를 카톡 등으로 보낼 때만 잠깐 읽어 주는 내부 ContentProvider -->
+        <provider
+            android:name=".ReportFileProvider"
+            android:authorities="com.jiondang.saju.reportfile"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>
