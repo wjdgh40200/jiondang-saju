@@ -1240,6 +1240,13 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
   }
   .payitems[hidden]{display:none}
   .muted.onetime.is-paid{color:var(--gold); font-weight:600}
+  /* 오늘의 운세 결과 — 고른 태어난 시각 줄 (예: 1990년 5월 20일 · 10시 · 일간: 을(乙)) */
+  .daily-birth{
+    margin:10px 0 0; padding:7px 10px; border-radius:8px;
+    background:rgba(223,185,107,.08); border:1px solid rgba(223,185,107,.32);
+    font-size:12px; line-height:1.5; color:var(--ink-mid);
+    letter-spacing:.01em; font-variant-numeric:tabular-nums; word-break:keep-all;
+  }
   .acts-daily{justify-content:center}
   .acts-daily .act-copy{padding:9px 24px}
   .acts-match{justify-content:center}
@@ -4227,6 +4234,9 @@ function dailyFormHtml(p){
       '<label class="fld"><span>생년</span><input type="number" inputmode="numeric" data-f="year" min="1920" max="2050" value="'+(p.year || "")+'" placeholder="예) 1990"></label>' +
       '<label class="fld"><span>월</span><select data-f="month">'+optsRange(1,12,p.month)+'</select></label>' +
       '<label class="fld"><span>일</span><select data-f="day">'+optsRange(1,31,p.day)+'</select></label>' +
+    '</div>' +
+    '<div class="row">' +
+      '<label class="fld"><span>태어난 시각</span><select data-f="hour">'+hourOpts(p.hour)+'</select></label>' +
     '</div>';
 }
 function readDailyPerson(host){
@@ -4237,11 +4247,13 @@ function readDailyPerson(host){
   var calseg = host.querySelector(".calseg");
   var lunar = !!(calseg && calseg.getAttribute("data-cal") === "lunar");
   var leap = q("leap");
+  var hq = q("hour");
   return {
     name: (q("name").value || "").replace(/^\s+|\s+$/g, ""),
     year: parseInt(q("year").value, 10),
     month: parseInt(q("month").value, 10),
     day: parseInt(q("day").value, 10),
+    hour: (!hq || hq.value === "" || hq.value == null) ? -1 : parseInt(hq.value, 10),
     cal: lunar ? "lunar" : "solar",
     leap: !!(lunar && leap && leap.checked)
   };
@@ -4251,6 +4263,19 @@ function fillDailyForm(src){
   if(!host || !src) return;
   host.innerHTML = dailyFormHtml(src);
   bindCalSeg(host);
+}
+/* ‘오늘의 운세’에서 고른 태어난 시각 표시 (예: "10시" · 고르지 않으면 빈 문자열) */
+function dailyHourText(h){
+  h = (h == null || h === "") ? -1 : parseInt(h, 10);
+  return (isNaN(h) || h < 0) ? "" : (pad2(h) + "시");
+}
+/* 결과 헤더·복사문에 함께 적는 태어난 날·시각 줄 (예: 1990년 5월 20일 · 10시 · 일간: 을(乙)) */
+function dailyBirthLine(d, stem){
+  var hourTxt = dailyHourText(state.dailyHour);
+  if(!hourTxt) return "";
+  var dm = String((d && d.day_master) || stem || "");
+  if(!dm) return "";
+  return (state.dailyWhen ? state.dailyWhen + " · " : "") + hourTxt + " · 일간: " + dm + "(" + (STEM_HZ[dm] || "") + ")";
 }
 /* ‘오늘의 운세’ 탭 — 생년월일이 바뀔 때마다 일간을 다시 찾아 안내 문구를 띄운다 */
 function updateDailyStemNote(){
@@ -4266,7 +4291,8 @@ function updateDailyStemNote(){
   var when = (p.cal === "lunar")
     ? "음력 " + p.year + "년 " + (p.leap ? "윤" : "") + p.month + "월 " + p.day + "일 (양력 " + s.year + "년 " + s.month + "월 " + s.day + "일)"
     : p.year + "년 " + p.month + "월 " + p.day + "일";
-  note.innerHTML = esc(when) + " · 일간: <b>" + esc(g.stem) + "(" + esc(STEM_HZ[g.stem] || "") + ")</b>이 자동 선택되었습니다";
+  var hourTxt = dailyHourText(p.hour);
+  note.innerHTML = esc(when) + (hourTxt ? " · " + esc(hourTxt) : "") + " · 일간: <b>" + esc(g.stem) + "(" + esc(STEM_HZ[g.stem] || "") + ")</b>이 자동 선택되었습니다";
   note.hidden = false;
   showMsg("msg-daily", "");
 }
@@ -4294,11 +4320,11 @@ function syncDailyFromSaju(){
   var sp = readDailyPerson(src);
   if(!sp || !sp.year || !sp.month || !sp.day) return;
   if(validBirthDate(sp)) return;
-  var key = personDateKey(sp);
+  var key = personDateKey(sp) + "|" + sp.hour;   /* 사주 탭에서 고른 태어난 시각까지 이어받는다 */
   var dp = readDailyPerson(dst);
   var empty = !dp || !dp.year;
   if(key === dailySyncKey && !empty) return;
-  fillDailyForm({name: sp.name, cal: sp.cal, leap: sp.leap, year: sp.year, month: sp.month, day: sp.day});
+  fillDailyForm({name: sp.name, cal: sp.cal, leap: sp.leap, year: sp.year, month: sp.month, day: sp.day, hour: sp.hour});
   dailySyncKey = key;
   updateDailyStemNote();
 }
@@ -4762,6 +4788,7 @@ function renderDaily(d, stem, info){
   var adv = d.advice_label || "";
   var dayWord = info.dayWord || (info.mode === "tomorrow" ? "내일" : "오늘");
   var rpActs = reportActionsHtml("daily");
+  var birthLine = dailyBirthLine(d, stem);
   return rpActs + '<div class="card">' +
       '<h2 class="daily-title">' + esc(info.label) + '</h2>' +
       '<div class="dailyhead">' +
@@ -4773,6 +4800,7 @@ function renderDaily(d, stem, info){
             ((d.day_master || stem) ? " · " + esc(d.day_master || stem) + " 일간" : "") + "</div>" +
         "</div>" +
       "</div>" +
+      (birthLine ? '<div class="daily-birth">'+esc(birthLine)+"</div>" : "") +
       (adv ? '<div class="chips"><span class="chip gold">'+esc(adv)+"</span></div>" : "") +
       '<p class="quote">'+esc(dailyText(s, dayWord))+"</p>" +
       (d.detail && d.detail.paras && d.detail.paras.length ?
@@ -5543,7 +5571,7 @@ function busy(btn, isBusy, label){
 
 /* ---------------- 상태 ---------------- */
 var state = {
-  tab: "saju", sub: "chart", dailyStem: null,
+  tab: "saju", sub: "chart", dailyStem: null, dailyHour: -1, dailyWhen: "",
   manse: null, daeunSel: 0, wolunYear: null, last: null,
   topics: [],                   /* 상단 주제 칩에서 고른 주제 키(결제할 주제) */
   phone: "", pendingPay: null, payMethod: "", paidKind: "",
@@ -5808,6 +5836,10 @@ function loadDaily(mode, btn){
   if(!s){ showMsg("msg-daily", "생년월일을 다시 확인해 주세요."); return; }
   var g = dayGanjiOfSolar(s.year, s.month, s.day);
   state.dailyStem = g.stem;
+  state.dailyHour = (p.hour == null ? -1 : p.hour);     /* 결과·복사문에 함께 보여 줄 태어난 시각 */
+  state.dailyWhen = (p.cal === "lunar")
+    ? "음력 " + p.year + "년 " + (p.leap ? "윤" : "") + p.month + "월 " + p.day + "일 (양력 " + s.year + "년 " + s.month + "월 " + s.day + "일)"
+    : p.year + "년 " + p.month + "월 " + p.day + "일";
   updateDailyStemNote();
   var info = dailyDateInfo(mode);
   showMsg("msg-daily", "");
@@ -5923,6 +5955,8 @@ function startApp(){
   var dn = byId("dailyStemNote");
   if(dn){ dn.hidden = true; dn.innerHTML = ""; }
   state.dailyStem = null;
+  state.dailyHour = -1;
+  state.dailyWhen = "";
   dailySyncKey = "";
 
   var lastTab = ssGet(SS_TAB);
@@ -6510,6 +6544,8 @@ function dailyPlainText(d, stem, info){
   var dayWord = info.dayWord || (info.mode === "tomorrow" ? "내일" : "오늘");
   var L = [];
   L.push("[지온당] " + info.label);
+  var birthLine = dailyBirthLine(d, stem);
+  if(birthLine) L.push(birthLine);
   L.push(dayWord + "의 간지 " + (dp.stem || "") + (dp.branch || "") + " (" + (dp.hanja || "") + ")");
   L.push((d.day_master || stem || "") + " 일간 · " + s + "점" + (d.advice_label ? " · " + d.advice_label : ""));
   L.push("────────────────────");
