@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f1e3">
+<meta name="theme-color" content="#0F1117">
 <meta name="color-scheme" content="light dark">
 <title>지온당 사주·궁합</title>
 <meta name="description" content="지온당 만세력으로 보는 사주·궁합 — 격국·지장간·대운·세운·월운">
@@ -633,6 +633,377 @@
   .pillars.p4 .pil.empty{opacity:1;align-items:stretch;justify-content:flex-start;min-height:0}
   .p4 .unkwrap{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 2px;color:var(--ink-soft);font-size:9.5px;text-align:center;word-break:keep-all;line-height:1.4}
 </style>
+<style id="jd-dark-theme">
+/* pay.html 의 pay-dark-theme 과 같은 먹색·금색 다크 톤 (맨 뒤라 우선) */
+/* =====================================================================
+   지온당 다크 톤 시안 — 먹색·밤남색 바탕 + 금색 포인트 + 인장 붉은색
+   (pay.html 의 :root 변수와 하드코딩 색을 덮어쓴다. 맨 뒤에 오므로 우선)
+   ===================================================================== */
+:root{
+  color-scheme: dark;
+  --paper:#0F1117; --paper-2:#131822; --card:#1B202C; --card-2:#232A38;
+  --ink:#F3EFE6; --ink-mid:#D6D0C3; --ink-soft:#A8A093;
+  --line:rgba(212,175,110,.24); --line-2:rgba(212,175,110,.42);
+  --gold:#DFB96B; --gold-2:#B8934F;
+  --seal:#B83B35; --seal-ink:#FFF6EA;
+  --wood:#6FB58A; --fire:#E58A72; --earth:#D4B36A; --metal:#C4C0B4; --water:#7FB0DE;
+  --g-big:#86B7E6; --g-sik:#E9917A; --g-jae:#E5C272; --g-gwan:#7FC79A; --g-in:#BFA6EE;
+  --tint:rgba(223,185,107,.12);
+  --shadow:inset 0 1px 0 rgba(255,255,255,.035), 0 14px 30px -22px rgba(0,0,0,.9);
+}
+html{background:#0F1117}
+body{
+  background-color:#0F1117;
+  background-image:
+    radial-gradient(120% 70% at 8% -8%, rgba(223,185,107,.15), transparent 58%),
+    radial-gradient(85% 60% at 102% 0%, rgba(74,104,168,.20), transparent 55%),
+    radial-gradient(70% 55% at 50% 108%, rgba(184,59,53,.11), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(223,185,107,.026) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgba(223,185,107,.018) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, #0E1016 0%, #161A23 48%, #0F1117 100%);
+  background-attachment:fixed;
+}
+
+/* ── 머리 ── */
+.seal,.pseal,.lock-seal{
+  box-shadow:inset 0 0 0 1.5px rgba(255,220,170,.38), 0 4px 12px -4px rgba(0,0,0,.75);
+}
+.todayline{border-top-color:var(--line)}
+
+/* ── 탭 ── */
+.tabs{background:linear-gradient(var(--paper) 62%, rgba(15,17,23,0))}
+.subnav{background:linear-gradient(var(--paper) 72%, rgba(15,17,23,0))}
+.tab{background:var(--card); border-color:var(--line); color:var(--ink-soft)}
+.tab[aria-selected="true"]{
+  color:var(--gold); background:var(--tint); border-color:var(--gold);
+  box-shadow:inset 0 0 0 1px var(--gold-2);
+}
+.subnav button{background:var(--card-2); border-color:var(--line); color:var(--ink-soft)}
+.subnav button[aria-selected="true"]{
+  background:linear-gradient(180deg,#C44841,#A2302B); border-color:var(--gold);
+  color:#FFF6EA; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), 0 4px 12px -8px rgba(184,59,53,.9);
+}
+
+/* ── 공통 ── */
+.card{background:var(--card); border-color:var(--line)}
+h2.sec::before{background:linear-gradient(180deg,#F0D493,#B8934F)}
+button.primary{
+  background:linear-gradient(180deg,#F4D793 0%,#DEB762 52%,#C99C4A 100%);
+  color:#1A1306; border:1px solid rgba(255,236,190,.55);
+  text-shadow:0 1px 0 rgba(255,255,255,.28);
+  box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 -1px 0 rgba(120,80,20,.35) inset,
+             0 10px 22px -12px rgba(223,185,107,.55);
+}
+button.primary[disabled]{
+  opacity:1; background:linear-gradient(180deg,#3A4050,#292E3C); color:#9096A6;
+  border:1px solid rgba(212,175,110,.18); text-shadow:none; box-shadow:none;
+}
+.msg{color:#FF9A8C; border-left-color:#E0665A}
+.msg.ok{color:var(--ink-soft); border-left-color:var(--gold-2)}
+.fatal{color:#FF9A8C; border-color:#D9574C; background:rgba(184,59,53,.12)}
+.muted.onetime.is-used{color:#FF9A8C}
+
+/* ── 입력 ── */
+.fld > span, .seg .lbl, .calseg .lbl{color:var(--ink-soft)}
+.fld input, .fld select{
+  background-color:#121620; border-color:rgba(212,175,110,.30); color:var(--ink);
+}
+.fld input::placeholder{color:#7C7A78; opacity:1}
+.fld input:focus, .fld select:focus{
+  outline:none; border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(223,185,107,.22);
+}
+.seg-btn, .calseg-btn{
+  background:#121620; border-color:rgba(212,175,110,.32); color:#C7C0B2;
+}
+.seg-btn[aria-pressed="true"], .calseg-btn[aria-pressed="true"]{
+  background:linear-gradient(180deg,#F2D492,#CFA657); border-color:#E6C782; color:#1A1306;
+  font-weight:700; box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 4px 12px -8px rgba(223,185,107,.7);
+}
+.hr{background:var(--line)}
+.leapbox{background:var(--card-2); border-color:var(--line)}
+
+/* ── 앞표지: 가격 · 칩 ── */
+.card .price-line{
+  color:#F0CE84; font-weight:700; letter-spacing:.06em;
+  text-shadow:0 0 14px rgba(223,185,107,.28);
+}
+.card .price-line::before, .card .price-line::after{background:var(--gold); opacity:.65}
+.report-chip{
+  color:#F5D78F; font-weight:600;
+  background:linear-gradient(180deg, rgba(223,185,107,.20), rgba(223,185,107,.07));
+  border:1px solid var(--gold);
+  box-shadow:0 0 0 1px rgba(223,185,107,.12), 0 6px 16px -10px rgba(223,185,107,.55);
+}
+.report-chip:active{background:rgba(223,185,107,.24)}
+
+/* ── 안내 카드 · 결제 창 ── */
+.infomodal{background:rgba(5,7,12,.70)}
+.infobox{background:var(--card); border:1px solid rgba(223,185,107,.42); box-shadow:0 18px 44px -18px #000}
+.info-x{background:var(--card-2); border-color:rgba(212,175,110,.35); color:var(--ink-soft)}
+.info-list li::before{background:var(--gold)}
+
+.paymodal{background:rgba(5,7,12,.74); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+.paybox{
+  background:var(--card); border:1px solid rgba(223,185,107,.42); border-bottom:0;
+  box-shadow:0 -18px 50px -18px #000, inset 0 1px 0 rgba(255,255,255,.05);
+}
+@media (min-width:560px){ .paybox{border-bottom:1px solid rgba(223,185,107,.42)} }
+.payx{background:var(--card-2); border-color:rgba(212,175,110,.38); color:var(--ink-soft)}
+.paysum{background:var(--card-2); border-color:rgba(212,175,110,.30)}
+.payamt{border-top-color:var(--line-2)}
+.payamt b{color:var(--gold)}
+.paylabel{color:var(--ink-soft)}
+.pm-btn{background:#1F2532; border-color:rgba(212,175,110,.34); color:var(--ink)}
+.pm-btn .pm-chk{border-color:rgba(212,175,110,.55)}
+.pm-btn[aria-pressed="true"]{
+  background:rgba(223,185,107,.14); border-color:var(--gold);
+  box-shadow:inset 0 0 0 1px rgba(223,185,107,.55);
+}
+.pm-btn[aria-pressed="true"] .pm-chk{background:var(--gold); border-color:var(--gold); color:#1A1306}
+.payguide{background:rgba(223,185,107,.10); border-color:rgba(223,185,107,.50); color:var(--ink-mid)}
+.payguide .pg-title{color:var(--gold)}
+.payguide .pg-amt b{color:var(--gold)}
+.pg-acct{background:#121620; border-color:rgba(212,175,110,.45)}
+.paynote b{color:var(--ink)}
+
+/* ── 결과: 전송 줄 · 버튼 ── */
+.sbtn{background:var(--card-2); border-color:rgba(212,175,110,.38); color:var(--ink)}
+.sbtn small{color:var(--ink-soft)}
+.sbtn.call{
+  background:linear-gradient(180deg,#C44841,#A02E29); border-color:rgba(223,185,107,.70);
+  color:#FFF6EA; box-shadow:0 4px 14px -10px rgba(184,59,53,.9);
+}
+.sbtn.call small{color:#FFE9DC; opacity:.92}
+.sbtn.sms{background:#1F2532; border-color:rgba(212,175,110,.38); color:var(--ink)}
+.sbtn.kakao{background:#FEE500; border-color:#F2D64C; color:#3C1E1E}
+.sbtn.kakao small{color:#5B3A1E}
+.act{background:#1F2532; border-color:rgba(212,175,110,.42); color:var(--ink-mid)}
+.act:active{background:var(--tint); border-color:var(--gold)}
+
+/* ── 결과: 명식 카드 · 글자 대비 ── */
+.who .nm{color:var(--ink)}
+.sumline{color:#E4DCCB; border-top-color:var(--line-2)}
+.chip{background:var(--card-2); border-color:var(--line); color:var(--ink-mid)}
+.chip.gold{border-color:var(--gold); background:rgba(223,185,107,.16); color:#F5D78F}
+.pil{background:#1E2532; border-color:var(--line)}
+.pil.me{
+  border-color:var(--gold);
+  box-shadow:inset 0 0 0 1px var(--gold-2), 0 10px 22px -16px rgba(223,185,107,.55);
+  background:linear-gradient(180deg, rgba(223,185,107,.10), rgba(223,185,107,.02) 46%), #1E2532;
+}
+.pil .pos{color:#B3AB9C}
+.pil .pos i{color:var(--gold)}
+.pil .pos .gm{color:#FF9E90; border-color:rgba(255,158,144,.75); background:rgba(184,59,53,.28)}
+.char-row .hz{color:var(--ink)}
+.char-row .kr{color:var(--ink-mid)}
+.char-row .kr em{color:var(--ink-soft)}
+.pil .stg{color:var(--ink-soft); border-top-color:rgba(212,175,110,.24)}
+.jgg{border-top-color:rgba(212,175,110,.24)}
+.jgg-h{color:var(--gold)}
+.jgg-row{color:#B8B0A2}
+.jgg-row .role, .jgg-row .kn{color:#A39C8F; opacity:1}
+.jgg-row .hj{color:var(--ink)}
+.gb{background:rgba(223,185,107,.12); color:var(--ink-mid)}
+.gb-big{color:#9CCBF5; background:rgba(127,176,222,.16); box-shadow:inset 0 0 0 1px rgba(127,176,222,.45)}
+.gb-sik{color:#F5A994; background:rgba(229,138,114,.16); box-shadow:inset 0 0 0 1px rgba(229,138,114,.45)}
+.gb-jae{color:#EFD28C; background:rgba(229,194,114,.16); box-shadow:inset 0 0 0 1px rgba(229,194,114,.45)}
+.gb-gwan{color:#9ADFB5; background:rgba(127,199,154,.16); box-shadow:inset 0 0 0 1px rgba(127,199,154,.45)}
+.gb-in{color:#D4C0F7; background:rgba(191,166,238,.16); box-shadow:inset 0 0 0 1px rgba(191,166,238,.45)}
+.legend{color:var(--ink-soft)}
+
+/* 격국 · 조후 · 오행 · 일간 */
+.gyeok-badge{background:rgba(223,185,107,.12); border-color:var(--gold)}
+.gyeok-head .bs{color:var(--ink-soft)}
+.meter .tr{
+  background:linear-gradient(90deg, rgba(127,176,222,.48), rgba(212,175,110,.20), rgba(229,138,114,.48));
+  border-color:var(--line);
+}
+.meter .nd{background:var(--ink); box-shadow:0 0 0 2px var(--card)}
+.needline{border-top-color:var(--line-2); color:var(--ink-mid)}
+.el-row .nm{color:var(--ink)}
+.el-track{background:#121620; border-color:var(--line)}
+.el-row .n{color:var(--ink-soft)}
+.dm .big{background:rgba(223,185,107,.12); border-color:var(--gold)}
+.dm .txt p{color:var(--ink-soft)}
+.quote{border-left-color:var(--gold); color:var(--ink-mid)}
+
+/* 대운 · 세운 · 월운 · 신살 · 상세 풀이 */
+.dae{background:#1E2532; border-color:var(--line)}
+.dae .ag,.dae .gd{color:#B3AB9C}
+.dae.now, .dae[aria-pressed="true"]{border-color:var(--gold); background:rgba(223,185,107,.12); box-shadow:inset 0 0 0 1px var(--gold)}
+details.sy, details.sal-item{background:#1E2532; border-color:var(--line)}
+details.sy .st, details.sy .kw, details.sal-item summary .dot{color:var(--gold)}
+details.sal-item summary .dot{background:var(--gold)}
+details.sy .sy-body p{color:var(--ink-mid)}
+.dot-최상{background:#5BC98A} .dot-상{background:#9ED36A} .dot-중{background:#E0B85E}
+.dot-중하{background:#E8965F} .dot-하{background:#E57C6B}
+.yr-chips button{background:#1E2532; border-color:var(--line); color:var(--ink-soft)}
+.yr-chips button[aria-pressed="true"]{background:linear-gradient(180deg,#F2D492,#CFA657); border-color:#E6C782; color:#1A1306}
+.dmchip{background:#121620; border-color:rgba(212,175,110,.32); color:var(--ink-mid)}
+.dmchip[aria-pressed="true"]{background:linear-gradient(180deg,#F2D492,#CFA657); border-color:#E6C782; color:#1A1306}
+.dd p{color:var(--ink-mid)}
+.dd-meta{color:var(--ink-soft)}
+
+/* 궁합 · 오늘 운세 */
+.ring .bg{stroke:#2C3446}
+.ring .fg{stroke:var(--gold)}
+.mini{background:#1E2532; border-color:var(--line)}
+.bar-row .top{color:var(--ink-mid)}
+
+/* 상세 풀이 */
+.rd-lead{background:radial-gradient(120% 110% at 100% 0%, rgba(223,185,107,.16), transparent 62%), #1E2532; border-color:var(--line)}
+.rd-lead .k{color:var(--gold)}
+.rd-jump button{background:var(--card-2); border-color:var(--line); color:var(--ink-soft)}
+details.rd-acc{background:var(--card); border-color:var(--line)}
+details.rd-acc[open]{border-color:var(--gold)}
+details.rd-acc .no{background:linear-gradient(180deg,#C44841,#A2302B); color:#FFF6EA; box-shadow:inset 0 0 0 1.2px rgba(255,220,170,.45)}
+details.rd-acc .rd-body p{color:var(--ink-mid)}
+details.rd-acc .rd-body p:first-of-type{color:var(--ink)}
+.rd-inline p{color:var(--ink-mid)}
+
+/* ── 잠금 · 저장 목록 · 복사 칸 · 알림 띠 ── */
+#lock{
+  background-color:#0F1117;
+  background-image:
+    radial-gradient(120% 70% at 10% -10%, rgba(223,185,107,.15), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, rgba(74,104,168,.20), transparent 58%),
+    linear-gradient(180deg, #0E1016, #161A23);
+}
+.lock-card{background:var(--card); border-color:var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 26px 50px -30px #000}
+.pin{background:#121620; border-color:rgba(212,175,110,.35); color:var(--ink)}
+.pin::placeholder{color:#5E5B55}
+.saved-list .srow{border-top-color:rgba(212,175,110,.20)}
+.sopen:active{background:var(--tint)}
+.sdel{background:var(--card-2); border-color:rgba(212,175,110,.35); color:var(--ink-soft)}
+#copyBox{background:rgba(5,7,12,.72)}
+.copybox-in{background:var(--card); border-color:rgba(223,185,107,.42)}
+#copyText{background:#121620; border-color:rgba(212,175,110,.35); color:var(--ink)}
+.toast{
+  background:rgba(34,41,56,.97); color:var(--ink); border:1px solid rgba(223,185,107,.55);
+  box-shadow:0 12px 26px -12px #000, 0 0 0 4px rgba(15,17,23,.55);
+}
+.skeleton{background:linear-gradient(100deg,#1E2532,#232A38,#1E2532); background-size:200% 100%}
+
+/* =====================================================================
+   주제별 조회 범위 (상단 10대 주제 · 하단 전체 사주 종합) — 다크 톤
+   index_top.html 시안의 배치를 먹색·금색 팔레트에 맞춰 다듬은 것
+   ===================================================================== */
+.topscope{margin:10px 0 0}
+.topscope[hidden]{display:none}
+.topscope-head{display:flex; align-items:baseline; gap:8px; margin:0 0 7px}
+.topscope-title{font-size:11.5px; font-weight:600; color:var(--ink-soft); letter-spacing:.04em}
+.topscope-hint{margin-left:auto; font-size:11px; color:var(--ink-soft)}
+.topscope-hint.on{color:#FFB3A4; font-weight:700}
+.topscope-rows{display:flex; flex-direction:column; gap:6px}
+.topscope-row{display:flex; flex-wrap:wrap; gap:4px}
+.scope-chip{
+  appearance:none; cursor:pointer; font:inherit; font-size:11px; font-weight:600; line-height:1.15;
+  letter-spacing:-.2px; display:inline-flex; align-items:center; justify-content:center; gap:2px;
+  flex:1 1 auto; min-width:0; padding:7px 4px; white-space:nowrap; border-radius:999px;
+  color:var(--ink-mid); background-color:var(--card-2); border:1px solid var(--line-2);
+  transition:color .15s, border-color .15s, background .15s, box-shadow .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.scope-chip[aria-pressed="true"]{
+  color:#FFF6EA; background-color:#A8322D;
+  background-image:linear-gradient(180deg,#C44841,#A2302B);
+  border-color:var(--gold);
+  box-shadow:inset 0 0 0 1px rgba(255,220,170,.35), 0 5px 12px -9px rgba(184,59,53,.9);
+}
+.scope-chip:active, .scope-all:active{transform:translateY(1px)}
+.scope-chip:focus-visible, .scope-all:focus-visible, .topic-all:focus-visible{
+  outline:2px solid var(--gold-2); outline-offset:2px;
+}
+@media (max-width: 384px){ .scope-chip{font-size:10.2px} }
+
+/* 아랫칸: 전체 사주 종합 버튼 하나 */
+.scope{margin-top:14px; padding-top:12px; border-top:1px dashed var(--line-2)}
+.scope-all{
+  width:100%; display:flex; align-items:center; gap:9px; appearance:none; cursor:pointer;
+  font:inherit; font-size:14.5px; font-weight:700; color:var(--ink-soft); text-align:left;
+  background-color:var(--card-2); border:1px solid var(--line-2); border-radius:12px; padding:11px 12px;
+  transition:color .15s, border-color .15s, background .15s, box-shadow .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.scope-all .ic{font-size:16px; line-height:1; flex:0 0 auto}
+.scope-all .tx{min-width:0}
+.scope-all .tx em{font-style:normal; font-weight:500; font-size:12.5px; opacity:.82; margin-left:2px}
+.scope-all .mark{
+  margin-left:auto; flex:0 0 auto; width:20px; height:20px; border-radius:50%;
+  border:1.5px solid var(--line-2); background:var(--card); position:relative;
+}
+.scope-all[aria-pressed="true"]{
+  color:#F5D78F; background-color:#323334; border-color:var(--gold);
+  box-shadow:inset 0 0 0 1px var(--gold-2);
+}
+.scope-all[aria-pressed="true"] .tx em{opacity:1}
+.scope-all[aria-pressed="true"] .mark{border-color:var(--gold); background:var(--gold)}
+.scope-all[aria-pressed="true"] .mark::after{
+  content:""; position:absolute; left:50%; top:50%; width:7px; height:7px; margin:-3.5px 0 0 -3.5px;
+  border-radius:50%; background:#323334;
+}
+
+/* ── 선택 주제 결과: 배지 · 전체 전환 버튼 ── */
+.topicbar{
+  display:flex; flex-direction:column; gap:10px; margin:0 0 12px; padding:13px 14px;
+  background-color:var(--card);
+  background-image:linear-gradient(180deg, rgba(223,185,107,.14), rgba(223,185,107,.03));
+  border:1px solid rgba(223,185,107,.50); border-radius:var(--r); box-shadow:var(--shadow);
+}
+.topicbar-main{display:flex; flex-direction:column; gap:6px; min-width:0}
+.topic-badge{
+  align-self:flex-start; display:inline-block; max-width:100%;
+  font-family:Hahmlet, serif; font-size:13.5px; font-weight:600; line-height:1.45; letter-spacing:-.01em;
+  color:#FFF6EA; background-color:#A8322D; background-image:linear-gradient(180deg,#C44841,#A2302B);
+  border:1px solid rgba(255,220,170,.45); border-radius:10px; padding:7px 11px;
+  box-shadow:inset 0 0 0 1px rgba(255,220,170,.22), 0 5px 14px -10px rgba(184,59,53,.9);
+  word-break:keep-all;
+}
+.topicbar-sub{font-size:11.5px; color:var(--ink-soft)}
+.topic-all{
+  appearance:none; cursor:pointer; font:inherit; font-size:13px; font-weight:700; line-height:1.3;
+  color:#F5D78F; background-color:#323334; border:1px solid var(--gold); border-radius:999px;
+  padding:9px 14px; letter-spacing:.01em; box-shadow:inset 0 0 0 1px rgba(223,185,107,.22);
+  -webkit-tap-highlight-color:transparent;
+}
+.topic-all:active{background-color:#3E3A2C}
+
+/* ── 선택 주제 결과: 주제 머리 · 본문 ── */
+.topic-head{display:flex; align-items:center; gap:11px; margin:18px 2px 10px}
+.topic-emoji{
+  flex:0 0 auto; width:40px; height:40px; border-radius:12px; display:grid; place-items:center;
+  font-size:21px; line-height:1; background-color:rgba(223,185,107,.12); border:1px solid var(--gold-2);
+}
+.topic-htxt{min-width:0}
+.topic-k{font-size:10.5px; letter-spacing:.16em; color:var(--gold); font-weight:700}
+.topic-name{font-family:Hahmlet, serif; font-size:19px; font-weight:600; line-height:1.3; color:var(--ink)}
+.topic-sec{margin-bottom:10px}
+.topic-base .sumline{margin-top:8px}
+.topic-block > .card:last-child{margin-bottom:8px}
+@media (prefers-reduced-motion: reduce){ .scope-chip, .scope-all, .topic-all{transition:none !important} }
+
+/* 대운 띠 — 선택 주제 화면에서는 눌러 펼치지 않고 현재 구간만 표시 */
+.daeun .dae{cursor:default}
+.daeun .dae.cur{border-color:var(--gold); background-color:rgba(223,185,107,.12); box-shadow:inset 0 0 0 1.5px var(--gold)}
+
+/* 삼재 카드 */
+.topic-samjae .sj-lead{font-family:Hahmlet, serif; font-size:14.5px; color:var(--ink); line-height:1.55; word-break:keep-all}
+.sj-rows{margin-top:10px; display:grid; gap:6px}
+.sj-row{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 10px;
+  border:1px solid var(--line); border-radius:10px; background-color:var(--card-2);
+}
+.sj-row b{font-family:Hahmlet, serif; font-size:14px; color:var(--gold); min-width:44px}
+.sj-row span{font-weight:700; font-size:12.5px; color:var(--ink)}
+.sj-row i{font-style:normal; font-size:11.5px; color:var(--ink-soft)}
+.sj-row em{margin-left:auto; font-style:normal; font-size:11.5px; color:var(--ink-mid)}
+.sj-row.now{border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold-2)}
+
+/* 밝은 화면용 파랑(#2f6fd0)은 먹색 바탕에서 어둡다 — 다크 팔레트 파랑으로 */
+.p4 .prow .v.megod{color:#8FB7F5}
+
+</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <script>
@@ -680,6 +1051,31 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
     <button class="tab" role="tab" id="tab-daily" aria-selected="false" data-panel="daily">오늘의 운세</button>
   </nav>
 
+  <div class="topscope" id="scope-top" role="group" aria-label="주제별 조회 범위 (복수 선택 가능)">
+    <div class="topscope-head">
+      <span class="topscope-title">주제별로 보기</span>
+      <span class="topscope-hint" id="scopeHint">하나 또는 여러 개 선택</span>
+    </div>
+    <div class="topscope-rows">
+      <div class="topscope-row">
+        <button type="button" class="scope-chip" data-scope="money" aria-pressed="false">💰 재물·사업운</button>
+        <button type="button" class="scope-chip" data-scope="love" aria-pressed="false">💕 연애·결혼·궁합</button>
+        <button type="button" class="scope-chip" data-scope="work" aria-pressed="false">💼 직업·이직·시험</button>
+      </div>
+      <div class="topscope-row">
+        <button type="button" class="scope-chip" data-scope="year" aria-pressed="false">📅 올해·내년 운세</button>
+        <button type="button" class="scope-chip" data-scope="home" aria-pressed="false">🏠 이사·문서·계약</button>
+        <button type="button" class="scope-chip" data-scope="health" aria-pressed="false">🩺 건강·사고수</button>
+      </div>
+      <div class="topscope-row">
+        <button type="button" class="scope-chip" data-scope="family" aria-pressed="false">👨‍👩‍👧‍👦 자녀·가족운</button>
+        <button type="button" class="scope-chip" data-scope="nature" aria-pressed="false">✨ 성격·개운법</button>
+        <button type="button" class="scope-chip" data-scope="people" aria-pressed="false">🤝 대인·귀인운</button>
+        <button type="button" class="scope-chip" data-scope="samjae" aria-pressed="false">⚡ 삼재·주의할 시기</button>
+      </div>
+    </div>
+  </div>
+
   <main>
     <div class="fatal" id="fatal" role="alert"></div>
 
@@ -688,6 +1084,13 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
         <h2 class="sec">누구의 사주를 볼까요</h2>
         <div class="person" id="form-saju"></div>
         <p class="msg" id="msg-saju"></p>
+        <div class="scope" id="scope-saju" role="group" aria-label="조회 범위 선택">
+          <button type="button" class="scope-all" data-scope="all" aria-pressed="true">
+            <span class="ic" aria-hidden="true">📋</span>
+            <span class="tx">전체 사주 종합 <em>(기본)</em></span>
+            <span class="mark" aria-hidden="true"></span>
+          </button>
+        </div>
         <div style="margin-top:14px">
           <button class="primary" id="btn-saju" type="button">사주 보기</button>
         </div>
@@ -3796,11 +4199,14 @@ function subnavHtml(){
 /* 결과 복사·저장 줄 — 결과 위와 아래에 같은 줄을 둔다(둘 다 같은 동작).
    [전체 리포트 PDF 저장] · [카톡으로 PDF 보내기]: 전체 내용을 PDF 파일로 만들어
    폰에 저장하거나 카톡 공유 시트로 보낸다. */
-function reportActionsHtml(kind){
+function reportActionsHtml(kind, topicMode){
+  var saveLbl = topicMode ? "선택 주제 PDF 저장" : "전체 리포트 PDF 저장";
+  var kakaoLbl = topicMode ? "선택 주제 카톡 PDF 보내기" : "카톡으로 PDF 보내기";
+  var copyLbl = topicMode ? "선택 주제 복사" : "카톡용 복사";
   return '<div class="acts">' +
-    '<button type="button" class="act act-pdf" data-act="save">전체 리포트 PDF 저장</button>' +
-    '<button type="button" class="act act-kakao" data-act="kakao">카톡으로 PDF 보내기</button>' +
-    (kind === "saju" ? '<button type="button" class="act" data-act="copy">카톡용 복사</button>' : "") +
+    '<button type="button" class="act act-pdf" data-act="save">' + saveLbl + '</button>' +
+    '<button type="button" class="act act-kakao" data-act="kakao">' + kakaoLbl + '</button>' +
+    (kind === "saju" ? '<button type="button" class="act" data-act="copy">' + copyLbl + '</button>' : "") +
   "</div>";
 }
 function sajuActionsHtml(){ return reportActionsHtml("saju"); }
@@ -3880,6 +4286,503 @@ function dmChipsHtml(cur){
   return STEMS.map(function(s){
     return '<button type="button" class="dmchip" data-s="'+s+'" aria-pressed="'+(cur === s)+'">'+s+"</button>";
   }).join("");
+}
+
+
+/* =====================================================================
+   선택 주제별 내용 — 화면과 PDF 가 같은 '부품 목록(topicPartsFor)'을 쓴다.
+   부품: {t:"sec", title, paras}  ← 상세 풀이 12갈래 중 그 주제에 맞는 것
+         {t:"w", w:"daeun|seun|wolun|elements|daymaster|johu|gongmang|gyeok|shinsal|interactions|samjae", ...}
+   ===================================================================== */
+var TTI_NAME = ["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+
+function topicSecPart(d, key){
+  var ss = ((d.detail || {}).sections) || [];
+  for(var i=0;i<ss.length;i++){
+    if(ss[i] && ss[i].key === key) return {t:"sec", key:key, title:ss[i].title || "", paras:(ss[i].paras || []).slice()};
+  }
+  return null;
+}
+function seunGroupIs(y, groups){
+  if(!y) return false;
+  var g1 = GOD_GROUP[y.god_stem] || "", g2 = GOD_GROUP[y.god_branch] || "";
+  return groups.indexOf(g1) >= 0 || groups.indexOf(g2) >= 0;
+}
+function seunRelIs(y, kinds, posOnly){
+  var rs = (y && y.relations) || [];
+  for(var i=0;i<rs.length;i++){
+    if(kinds.indexOf(rs[i].kind) >= 0 && (!posOnly || rs[i].pos === posOnly)) return true;
+  }
+  return false;
+}
+function seunPick(d, pred, fallback){
+  var all = ((d.manse || {}).seun) || [];
+  var out = all.filter(pred);
+  if(!out.length && fallback === "two") out = all.slice(0, 2);
+  if(!out.length && fallback === "all") out = all.slice();
+  if(!out.length && fallback === "low"){
+    var worst = null;
+    all.forEach(function(y){ if(!worst || (Number(y.score) || 0) < (Number(worst.score) || 0)) worst = y; });
+    if(worst) out = [worst];
+  }
+  return out;
+}
+/* 삼재 — 띠(년주 지지) 기준 3년(들·눌·날). free.html 과 같은 계산. */
+function samjaeWindow(d, year){
+  var yp = findPillar(d, "년주");
+  if(!yp || !yp.branch) return null;
+  var b = BRANCHES.indexOf(yp.branch);
+  if(b < 0) return null;
+  var g = b % 4;
+  var sb = ((2 - 3 * g) % 12 + 12) % 12;
+  var y0 = null;
+  for(var y = year; y >= year - 11; y--){
+    if(BRANCHES.indexOf(ganjiOfYear(y)[1]) === sb){ y0 = y; break; }
+  }
+  if(y0 === null) return null;
+  if(year - y0 > 2) y0 = y0 + 12;        /* 지나갔으면 다음 삼재 창 */
+  var pos = year - y0;                    /* 0 들 · 1 눌 · 2 날 · <0 아직 전 */
+  return {tti:yp.branch, ttiName:TTI_NAME[b] || "", start:y0, end:y0 + 2, pos:pos,
+          steps:["들삼재","눌삼재","날삼재"], branch:BRANCHES[sb]};
+}
+function samjaeYearsInfo(d){
+  var y = kstNow().year;
+  var sj = samjaeWindow(d, y);
+  if(!sj) return null;
+  var seun = ((d.manse || {}).seun) || [];
+  sj.years = [0,1,2].map(function(i){
+    var yr = sj.start + i, hit = null;
+    for(var k=0;k<seun.length;k++) if(Number(seun[k].year) === yr) hit = seun[k];
+    return {year:yr, step:sj.steps[i], grade:hit ? hit.grade : "", stars:hit ? hit.stars : "", ganji:hit ? hit.ganji : ""};
+  });
+  sj.now = (sj.pos >= 0 && sj.pos <= 2);
+  return sj;
+}
+function samjaeAdviceLines(){
+  return [
+    "삼재(三災)는 띠 기준으로 3년 동안 들고 눌리고 날아가는 시기입니다. 사주 전체를 대신하지 않으니 세운의 부합도와 함께 보세요.",
+    "들삼재 — 새 일을 크게 벌이기보다 몸과 생활의 규칙을 먼저 세우세요.",
+    "눌삼재 — 사람·돈·계약에서 무리한 확장은 미루고, 도장을 찍기 전에 한 번 더 읽으세요.",
+    "날삼재 — 마지막 해라 큰 결정은 서두르지 않으면 무난히 넘어갑니다."
+  ];
+}
+function topicDaeunPart(d){
+  var m = d.manse || {};
+  var list = m.daeun || [];
+  if(!list.length) return null;
+  var cur = (typeof m.daeun_now === "number" && m.daeun_now >= 0 && m.daeun_now < list.length) ? m.daeun_now : 0;
+  return {t:"w", w:"daeun", item:list[cur], all:list, idx:cur};
+}
+function topicWolunPart(d, year){
+  var m = d.manse || {};
+  if(!(m.wolun || {})[String(year)]) return null;
+  return {t:"w", w:"wolun", year:year, ganji:((m.wolun[String(year)] || {}).year_ganji || "")};
+}
+function topicPartsFor(d, key){
+  var m = d.manse || {};
+  var p = [];
+  function addSec(k){ var x = topicSecPart(d, k); if(x) p.push(x); }
+  function addW(w){ if(w) p.push(w); }
+  if(key === "money"){
+    addSec("wealth");
+    addW(m.gyeok ? {t:"w", w:"gyeok"} : null);
+    addW({t:"w", w:"daymaster"});
+    addW(topicDaeunPart(d));
+    addW({t:"w", w:"seun", title:"재물이 열리는 해", hint:"재성·식상이 들어오는 해",
+          items: seunPick(d, function(y){ return seunGroupIs(y, ["재성","식상"]); }, "all")});
+  } else if(key === "love"){
+    addSec("marriage");
+    addSec("relation");
+    addW({t:"w", w:"shinsal", filter:["도화","홍염","목욕"], title:"인연을 부르는 별"});
+    addW({t:"w", w:"seun", title:"인연이 움직이는 해", hint:"일주(배우자 자리)가 합·충으로 움직이는 해",
+          items: seunPick(d, function(y){ return seunRelIs(y, ["합","육합","반합","삼합","충","형","파"], "일주"); }, "two")});
+    addW(topicDaeunPart(d));
+  } else if(key === "work"){
+    addW(m.gyeok ? {t:"w", w:"gyeok"} : null);
+    addSec("wealth");
+    addW({t:"w", w:"daymaster"});
+    addW(topicDaeunPart(d));
+    addW({t:"w", w:"seun", title:"자리와 이름이 걸리는 해", hint:"관성·인성이 들어오는 해",
+          items: seunPick(d, function(y){ return seunGroupIs(y, ["관성","인성"]); }, "all")});
+  } else if(key === "year"){
+    addSec("yearly");
+    var all = m.seun || [];
+    addW({t:"w", w:"seun", title:"세운 — 올해·내년", hint:"해마다의 흐름", items: all.slice(0, 2)});
+    var ty = all.length ? all[0].year : kstNow().year;
+    addW(topicWolunPart(d, ty));
+    addW(topicWolunPart(d, ty + 1));
+    addW(topicDaeunPart(d));
+  } else if(key === "home"){
+    addSec("structure");
+    addSec("wealth");
+    addW({t:"w", w:"gongmang"});
+    addW({t:"w", w:"interactions"});
+    addW(topicDaeunPart(d));
+    addW({t:"w", w:"seun", title:"집과 서류가 움직이는 해", hint:"충·파·해 또는 인성이 들어오는 해",
+          items: seunPick(d, function(y){ return seunRelIs(y, ["충","파","해"]) || seunGroupIs(y, ["인성"]); }, "all")});
+  } else if(key === "health"){
+    addSec("health");
+    addW({t:"w", w:"elements"});
+    addW({t:"w", w:"johu"});
+    addW({t:"w", w:"shinsal", title:"몸에 붙은 별"});
+    addW(topicDaeunPart(d));
+    addW({t:"w", w:"seun", title:"몸을 조심할 해", hint:"부합도가 낮거나 충·형이 드는 해",
+          items: seunPick(d, function(y){ return y.grade === "하" || y.grade === "중하" || seunRelIs(y, ["충","형","파"]); }, "low")});
+  } else if(key === "family"){
+    addSec("children");
+    addSec("marriage");
+    addSec("life");
+    addW({t:"w", w:"interactions"});
+  } else if(key === "nature"){
+    addSec("nature");
+    addSec("luck");
+    addW({t:"w", w:"daymaster"});
+    addW({t:"w", w:"johu"});
+    addW({t:"w", w:"elements"});
+  } else if(key === "people"){
+    addSec("relation");
+    addSec("structure");
+    addW({t:"w", w:"shinsal", title:"붙어 있는 별"});
+    addW(topicDaeunPart(d));
+    addW({t:"w", w:"seun", title:"사람이 들어오는 해", hint:"합이 들거나 비겁·인성이 들어오는 해",
+          items: seunPick(d, function(y){ return seunRelIs(y, ["합","육합","반합","삼합","방합"]) || seunGroupIs(y, ["비겁","인성"]); }, "all")});
+  } else if(key === "samjae"){
+    addW({t:"w", w:"samjae"});
+    addW({t:"w", w:"seun", title:"조심할 해", hint:"부합도가 낮거나 충·형·파·해가 드는 해",
+          items: seunPick(d, function(y){ return y.grade === "하" || y.grade === "중하" || seunRelIs(y, ["충","형","파","해"]); }, "low")});
+    addW(topicDaeunPart(d));
+    addW({t:"w", w:"interactions"});
+  }
+  return p;
+}
+
+/* ---------------- 화면용 부품 그리기 ---------------- */
+function topicFilterShinsal(d, filter){
+  var list = (d.shinsal || []).filter(function(s){
+    if(!s || !s.name) return false;
+    if(!filter || !filter.length) return true;
+    for(var i=0;i<filter.length;i++) if(String(s.name).indexOf(filter[i]) >= 0) return true;
+    return false;
+  });
+  return list;
+}
+function shinsalCardHtml(d, filter, title){
+  var list = topicFilterShinsal(d, filter);
+  if(!list.length) return "";
+  var salHtml = list.map(function(s){
+    return '<details class="sal-item"><summary><span class="dot"></span>' + esc(s.name) +
+      ' <span style="color:var(--ink-soft);font-size:11.5px;font-family:Hahmlet,serif">' + esc(s.hanja || "") + "</span>" +
+      '<span class="pos">' + esc(s.position || "") + "</span></summary>" +
+      "<p>" + esc(s.description_ko || "") + "</p></details>";
+  }).join("");
+  return '<div class="card"><h2 class="sec">' + esc(title || "신살 — 붙어 있는 별") + '</h2><div class="sal">' + salHtml + "</div></div>";
+}
+function elementsCardHtml(d){
+  var counts = d.elements || {};
+  var total = 0, maxC = 1;
+  Object.keys(counts).forEach(function(k){
+    total += counts[k];
+    if(counts[k] > maxC) maxC = counts[k];
+  });
+  var ELEM_KR = {wood:"목", fire:"화", earth:"토", metal:"금", water:"수"};
+  var ELEM_COLOR = {"목":"var(--wood)","화":"var(--fire)","토":"var(--earth)","금":"var(--metal)","수":"var(--water)"};
+  var elRows = ["wood","fire","earth","metal","water"].map(function(k){
+    var kr = ELEM_KR[k], n = counts[k] || 0;
+    var w = maxC ? Math.max(3, Math.round(n / maxC * 100)) : 0;
+    return '<div class="el-row"><span class="nm">' + kr + "</span>" +
+      '<div class="el-track"><div class="el-fill" style="width:' + (n ? w : 0) + "%;background:" + ELEM_COLOR[kr] + '"></div></div>' +
+      '<span class="n">' + n + "</span></div>";
+  }).join("");
+  return '<div class="card"><h2 class="sec">오행의 분포</h2><div class="els">' + elRows + "</div>" +
+    '<p class="muted" style="margin-top:10px">가장 많은 오행이 넘치고, 0인 오행이 비어 있는 자리입니다. ' +
+    (total ? ("합계 " + total + "자. ") : "") + "용신은 그 빈 곳을 채우는 기운입니다.</p></div>";
+}
+function daymasterCardHtml(d){
+  var y = d.yongshin || {}, dm = d.day_master || {};
+  var ysChips = "";
+  if(y.strength) ysChips += '<span class="chip gold">일간 <b>' + esc(y.strength) + "</b></span>";
+  if(y.useful) ysChips += '<span class="chip gold">용신 <b>' + esc(y.useful) + "</b></span>";
+  if(y.favored) ysChips += '<span class="chip">희신 <b>' + esc(y.favored) + "</b></span>";
+  if(y.avoid) ysChips += '<span class="chip">기신 <b>' + esc(y.avoid) + "</b></span>";
+  if(y.score && y.score["강"] != null) ysChips += '<span class="chip">강 ' + esc(y.score["강"]) + " : 약 " + esc(y.score["약"]) + "</span>";
+  return '<div class="card"><h2 class="sec">일간 — 나를 세우는 기운</h2>' +
+    '<div class="dm"><div class="big"><b>' + esc(dm.hanja || "") + "</b><i>" + esc(dm.polarity || "") + esc(dm.element || "") + "</i></div>" +
+      '<div class="txt"><h3>' + esc(dm.stem || "") + "(" + esc(dm.hanja || "") + ") · " + esc(dm.polarity || "") + esc(dm.element || "") + "</h3>" +
+      "<p>" + esc(dm.note || "") + "</p>" +
+      '<div class="chips">' + ysChips + "</div></div></div>" +
+    (y.description ? '<p class="quote">' + esc(y.description) + "</p>" : "") +
+  "</div>";
+}
+function interCardHtml(d){
+  var m = d.manse || {};
+  var interList = (m.interactions || []).map(function(x){
+    return '<span class="chip small">' + esc(x.pos) + " " + esc(x.desc) + "</span>";
+  }).join("");
+  if(!interList && (d.interactions || []).length){
+    interList = (d.interactions || []).map(function(x){
+      return '<span class="chip small">' + esc(x.description || (x.kind + " " + x.branches)) + "</span>";
+    }).join("");
+  }
+  return '<div class="card tight"><h2 class="sec">기둥끼리의 관계</h2>' +
+    (interList ? '<div class="chips" style="margin-top:0">' + interList + "</div>"
+               : '<p class="muted">기둥끼리 크게 부딪히거나 묶이는 자리는 없습니다.</p>') +
+  "</div>";
+}
+function samjaeCardHtml(d){
+  var sj = samjaeYearsInfo(d);
+  if(!sj) return "";
+  var nowY = kstNow().year;
+  var rows = sj.years.map(function(x){
+    var on = x.year === nowY;
+    return '<div class="sj-row' + (on ? " now" : "") + '"><b>' + esc(x.year) + "</b><span>" + esc(x.step) + "</span>" +
+      (x.ganji ? "<i>" + esc(x.ganji) + "년</i>" : "") +
+      (x.grade ? "<em>" + esc(x.grade) + (x.stars ? " " + esc(x.stars) : "") + "</em>" : "") + "</div>";
+  }).join("");
+  var head;
+  if(sj.now) head = "지금은 " + sj.ttiName + "띠의 삼재 중입니다 — " + sj.years[sj.pos].year + "년 " + sj.years[sj.pos].step + ".";
+  else if(sj.pos < 0) head = "지금은 삼재가 아닙니다. 다음 삼재는 " + sj.start + "년(" + sj.steps[0] + ")부터 " + sj.end + "년(" + sj.steps[2] + ")까지입니다.";
+  else head = sj.start + "년(" + sj.steps[0] + ")~" + sj.end + "년(" + sj.steps[2] + ") 삼재가 지나간 뒤입니다.";
+  return '<div class="card topic-samjae"><h2 class="sec">삼재 — 3년의 고비 <span class="hint">' + esc(sj.ttiName) + "띠 · " + esc(sj.tti) + "년 기준</span></h2>" +
+    '<p class="sj-lead">' + esc(head) + "</p>" +
+    '<div class="sj-rows">' + rows + "</div>" +
+    samjaeAdviceLines().map(function(t, i){
+      return '<p class="muted" style="margin-top:' + (i === 0 ? 10 : 7) + 'px">' + esc(t) + "</p>";
+    }).join("") +
+  "</div>";
+}
+function daeunWidgetHtml(m, part){
+  var list = part.all, cur = part.idx;
+  var strip = list.map(function(x, i){
+    return '<div class="dae' + (x.now ? " now" : "") + (i === cur ? " cur" : "") + '">' +
+      '<span class="now-tag">' + (x.now ? "지금" : "&nbsp;") + "</span>" +
+      '<div class="gz">' + esc(x.ganji) + "</div>" +
+      '<div class="gd">' + esc(x.god_stem || "") + "·" + esc(x.god_branch || "") + "</div>" +
+      '<div class="ag">' + esc(x.start_age) + "~" + esc(x.end_age) + "세</div></div>";
+  }).join("");
+  return '<div class="card"><h2 class="sec">지금 대운 — 10년 주기 큰 흐름 <span class="hint">' +
+    esc(part.item.start_age) + "~" + esc(part.item.end_age) + "세</span></h2>" +
+    '<div class="daeun">' + strip + "</div>" + daeunDetailHtml(m, cur) + "</div>";
+}
+function seunWidgetHtml(part){
+  var items = part.items || [];
+  if(!items.length) return "";
+  return '<div class="card"><h2 class="sec">' + esc(part.title || "세운") +
+    (part.hint ? ' <span class="hint">' + esc(part.hint) + "</span>" : "") + "</h2>" +
+    items.map(function(y, i){
+      return '<details class="sy"' + (i === 0 ? " open" : "") + "><summary>" +
+        '<span class="yy">' + esc(y.year) + '</span><span class="gz">' + esc(y.ganji) + "</span>" +
+        '<span style="display:flex;gap:3px">' + gb(y.god_stem) + gb(y.god_branch) + "</span>" +
+        '<span class="st">' + esc(y.stars || "") + "</span></summary>" +
+        '<div class="sy-body"><div class="kw">' + esc((y.keywords || []).join(" · ")) + "</div>" +
+        '<div class="chips" style="margin-top:6px">' +
+          (y.grade_label ? '<span class="chip gold">' + esc(y.grade_label) + "</span>" : "") +
+          (y.relations || []).map(function(r){
+            return '<span class="chip small">' + esc(r.pos) + " " + esc(r.desc) + "</span>";
+          }).join("") +
+        "</div>" +
+        (y.paras || []).slice(1).map(function(pp){ return '<p style="margin-top:9px">' + esc(pp) + "</p>"; }).join("") +
+        "</div></details>";
+    }).join("") +
+    '<p class="muted" style="margin-top:8px">해를 눌러 그해의 십성·원국 작용·주의점을 펼쳐 보세요.</p></div>';
+}
+function wolunWidgetHtml(m, part){
+  var y = part.year;
+  return '<div class="card"><h2 class="sec">월운 — ' + esc(y) + "년" +
+    ' <span class="hint">' + (part.ganji ? esc(part.ganji) + "년 · " : "") + "절기 기준 12개월</span></h2>" +
+    wolunBodyHtml(m, y) +
+    '<p class="muted" style="margin-top:10px">인월(2월)부터 축월(다음 해 1월)까지 절기로 나눈 달입니다. 점은 그 달의 용신 부합도입니다.</p></div>';
+}
+function topicWidgetHtml(d, p){
+  var m = d.manse || {};
+  if(p.w === "daeun") return p.item ? daeunWidgetHtml(m, p) : '<div class="card"><p class="muted">대운 정보를 받지 못했습니다.</p></div>';
+  if(p.w === "seun") return seunWidgetHtml(p);
+  if(p.w === "wolun") return wolunWidgetHtml(m, p);
+  if(p.w === "elements") return elementsCardHtml(d);
+  if(p.w === "daymaster") return daymasterCardHtml(d);
+  if(p.w === "johu") return johuHtml(m);
+  if(p.w === "gongmang") return gongmangHtml(m);
+  if(p.w === "gyeok") return m.gyeok ? gyeokHtml(m) : "";
+  if(p.w === "shinsal") return shinsalCardHtml(d, p.filter, p.title ? ("신살 — " + p.title) : "신살 — 붙어 있는 별");
+  if(p.w === "interactions") return interCardHtml(d);
+  if(p.w === "samjae") return samjaeCardHtml(d);
+  return "";
+}
+function topicPartsHtml(d, key){
+  var parts = topicPartsFor(d, key);
+  var h = "", n = 0;
+  parts.forEach(function(p){
+    if(p.t === "sec"){
+      n++;
+      h += '<details class="rd-acc topic-sec" open>' +
+        '<summary><span class="no">' + (CN_NUM[n - 1] || n) + '</span><span class="ti">' + esc(p.title) + '</span><span class="arw">▾</span></summary>' +
+        '<div class="rd-body">' + (p.paras || []).map(function(pp){ return "<p>" + esc(pp) + "</p>"; }).join("") + "</div></details>";
+    } else if(p.t === "w"){
+      h += topicWidgetHtml(d, p);
+    }
+  });
+  return h || '<div class="card"><p class="muted">고른 주제의 풀이를 찾지 못했습니다.</p></div>';
+}
+/* 선택 주제 결과의 기본 사주 명식 카드 — 시주 · 일주 · 월주 · 년주 4기둥 요약 */
+function topicBaseCardHtml(d, m){
+  m = m || {};
+  var keyChips = "";
+  if(m.gyeok) keyChips += '<span class="chip gold">' + esc(m.gyeok.name) + "</span>";
+  if(m.johu && m.johu.need) keyChips += '<span class="chip">조후 ' + esc(m.johu.need) + "</span>";
+  if(m.gongmang) keyChips += '<span class="chip">공망 ' + esc(m.gongmang.branches.join("")) + "</span>";
+  return '<div class="card topic-base"><h2 class="sec">기본 사주 명식 <span class="hint">시주 · 일주 · 월주 · 년주</span></h2>' +
+    '<div class="who"><span class="nm">' + esc((d.person && d.person.name) || "사주") + "</span>" +
+      '<span class="bt">' + esc(d.birth_label || "") + "</span></div>" +
+    '<div class="sumline">' + esc(pillarsSummaryOrdered(d)) + "</div>" +
+    (keyChips ? '<div class="keyrow">' + keyChips + "</div>" : "") +
+    pillarsHtml(d, m) +
+    '<div class="legend">' +
+      '<span><i style="background:var(--g-big)"></i>비겁</span>' +
+      '<span><i style="background:var(--g-sik)"></i>식상</span>' +
+      '<span><i style="background:var(--g-jae)"></i>재성</span>' +
+      '<span><i style="background:var(--g-gwan)"></i>관성</span>' +
+      '<span><i style="background:var(--g-in)"></i>인성</span>' +
+    "</div>" +
+    '<p class="muted" style="margin-top:9px">기둥마다 위가 천간, 아래가 지지입니다. 지장간은 그 지지 속에 숨어 있는 천간으로, 여기·중기·정기 순이며 괄호 안이 십신입니다.</p>' +
+  "</div>";
+}
+function bindTopicBar(host){
+  if(!host) return;
+  var b = host.querySelector("#btn-topic-all");
+  if(b) on(b, "click", function(){ clearTopics(); });
+}
+function sajuTopicsHtml(d, topics){
+  var m = d.manse || {};
+  var labels = topics.map(function(k){
+    var t = topicMeta(k); return t ? (t.emoji + " " + t.label) : "";
+  }).join(" · ");
+  var h = reportActionsHtml("saju", true);
+  h += '<div class="topicbar" id="topicbar">' +
+    '<div class="topicbar-main">' +
+      '<span class="topic-badge" id="topicBadge">선택 주제: ' + esc(labels) + "</span>" +
+      '<span class="topicbar-sub">고른 주제만 추려 보여 드립니다. ' + topics.length + "개 주제</span>" +
+    "</div>" +
+    '<button type="button" class="topic-all" id="btn-topic-all">전체 사주 보기로 전환</button>' +
+  "</div>";
+  h += topicBaseCardHtml(d, m);
+  topics.forEach(function(k, i){
+    var t = topicMeta(k);
+    if(!t) return;
+    h += '<section class="topic-block" data-topic="' + esc(k) + '">' +
+      '<div class="topic-head"><div class="topic-emoji" aria-hidden="true">' + t.emoji + "</div>" +
+        '<div class="topic-htxt"><div class="topic-k">선택 주제 ' + (i + 1) + " / " + topics.length + "</div>" +
+        '<div class="topic-name">' + esc(t.label) + "</div></div></div>" +
+      topicPartsHtml(d, t.key) +
+    "</section>";
+  });
+  h += reportActionsHtml("saju", true);
+  return h;
+}
+
+/* ---------------- 선택 주제 글자 복사 ---------------- */
+function topicPartText(p){
+  var L = [];
+  if(p.t === "sec"){
+    L.push("");
+    L.push("[" + p.title + "]");
+    (p.paras || []).forEach(function(pp){ L.push(String(pp)); });
+    return L;
+  }
+  if(p.w === "daeun" && p.item){
+    var x = p.item;
+    L.push("");
+    L.push("· 지금 대운 " + x.ganji + (x.hanja ? "(" + x.hanja + ")" : "") + " · " + x.start_age + "~" + x.end_age + "세 · " +
+      x.start_year + "년~ · " + (x.god_stem || "") + "/" + (x.god_branch || "") + (x.grade_label ? " · " + x.grade_label : ""));
+    (x.paras || []).forEach(function(pp){ L.push("  " + pp); });
+    return L;
+  }
+  if(p.w === "seun"){
+    L.push("");
+    L.push("· " + (p.title || "세운"));
+    (p.items || []).forEach(function(y){
+      L.push("  - " + y.year + "년 " + y.ganji + " · " + (y.god_stem || "") + "/" + (y.god_branch || "") +
+        (y.grade_label ? " · " + y.grade_label : ""));
+      (y.paras || []).slice(1).forEach(function(pp){ L.push("    " + pp); });
+    });
+    return L;
+  }
+  if(p.w === "wolun"){
+    var pack = ((state.manse || {}).wolun || {})[String(p.year)] || {};
+    L.push("");
+    L.push("· " + p.year + "년 월운" + (p.ganji ? " (" + p.ganji + "년)" : ""));
+    (pack.months || []).forEach(function(mo){
+      L.push("  " + mo.name + " " + mo.ganji + " · " + (mo.grade || "") + (mo.note ? " — " + mo.note : ""));
+    });
+    return L;
+  }
+  if(p.w === "daymaster"){
+    var dm2 = state.last ? (state.last.day_master || {}) : {};
+    L.push("");
+    L.push("· 일간 " + (dm2.stem || "") + "(" + (dm2.hanja || "") + ") " + (dm2.polarity || "") + (dm2.element || "") +
+      (dm2.note ? " — " + dm2.note : ""));
+    return L;
+  }
+  if(p.w === "samjae" && state.last){
+    var sj = samjaeYearsInfo(state.last);
+    if(sj){
+      L.push("");
+      L.push("· 삼재 (" + sj.ttiName + "띠 · " + sj.tti + "년 기준)");
+      sj.years.forEach(function(x){
+        L.push("  " + x.year + "년 " + x.step + (x.ganji ? " (" + x.ganji + "년)" : "") + (x.grade ? " · " + x.grade : ""));
+      });
+      samjaeAdviceLines().forEach(function(t){ L.push("  " + t); });
+    }
+    return L;
+  }
+  if(p.w === "shinsal" && state.last){
+    var list = topicFilterShinsal(state.last, p.filter);
+    if(list.length){
+      L.push("");
+      L.push("· 신살 — " + (p.title || "붙어 있는 별"));
+      list.forEach(function(s){ L.push("  " + s.name + (s.position ? "(" + s.position + ")" : "") + " — " + (s.description_ko || "")); });
+    }
+    return L;
+  }
+  if(p.w === "elements" && state.last){
+    L.push("");
+    L.push("· 오행 " + elemLineOf(state.last));
+    return L;
+  }
+  return L;
+}
+function sajuTopicPlainText(d, topics){
+  if(!d || !d.manse) return "";
+  var L = [];
+  L.push("[지온당 사주풀이 — 선택 주제]");
+  L.push(sajuWhoLine(d));
+  L.push("선택 주제: " + topics.map(function(k){ var t = topicMeta(k); return t ? (t.emoji + " " + t.label) : ""; }).join(" · "));
+  L.push("");
+  L.push("■ 기본 사주 명식 (시주 · 일주 · 월주 · 년주)");
+  (d.pillars || []).forEach(function(p){
+    if(!p || p.empty){ L.push("· 시주 — 태어난 시각 모름(세 기둥으로 봄)"); return; }
+    var gods = [];
+    if(p.god_stem) gods.push(p.god_stem);
+    if(p.god_branch) gods.push(p.god_branch);
+    L.push("· " + p.key + " " + (p.stem || "") + (p.branch || "") +
+      "(" + (p.stem_hanja || "") + (p.branch_hanja || "") + ")" +
+      " · " + (p.stem_el || "") + "·" + (p.branch_el || "") +
+      (gods.length ? " · " + gods.join("/") : "") + (p.key === "일주" ? " · 나" : ""));
+  });
+  L.push("· 오행 " + elemLineOf(d));
+  var prevManse = state.manse;
+  state.manse = d.manse;
+  topics.forEach(function(tk){
+    var t = topicMeta(tk);
+    if(!t) return;
+    L.push("");
+    L.push("◆ " + t.emoji + " " + t.label);
+    topicPartsFor(d, tk).forEach(function(p){
+      topicPartText(p).forEach(function(line){ L.push(line); });
+    });
+  });
+  state.manse = prevManse;
+  L.push("");
+  L.push("— 지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요.");
+  return L.join("\n");
 }
 
 function sajuPanelsHtml(d, sub, daeunSel, wolunYear){
@@ -4140,8 +5043,86 @@ function busy(btn, isBusy, label){
 /* ---------------- 상태 ---------------- */
 var state = {
   tab: "saju", sub: "chart", dailyStem: null,
-  manse: null, daeunSel: 0, wolunYear: null, last: null
+  manse: null, daeunSel: 0, wolunYear: null, last: null,
+  topics: []                    /* 상단 주제 칩에서 고른 주제 키 (비면 전체 사주 종합) */
 };
+
+/* ===== 주제별 조회 범위 (상단 10대 주제 · 하단 전체 사주 종합) =====
+   · TOPIC_LIST: 상단 작은 주제 버튼 10개 (화면의 data-scope 와 짝)
+   · state.topics: 고른 주제 키 목록(비어 있으면 전체 사주 종합)
+   · 하나 이상 고르면 하단 '전체' 자동 해제 / 모두 끄면 '전체' 자동 복귀
+   · '전체' 를 누르면 상단 주제 전부 해제 */
+var TOPIC_LIST = [
+  {key:"money",  emoji:"💰", label:"재물·사업운"},
+  {key:"love",   emoji:"💕", label:"연애·결혼·궁합"},
+  {key:"work",   emoji:"💼", label:"직업·이직·시험"},
+  {key:"year",   emoji:"📅", label:"올해·내년 운세"},
+  {key:"home",   emoji:"🏠", label:"이사·문서·계약"},
+  {key:"health", emoji:"🩺", label:"건강·사고수"},
+  {key:"family", emoji:"👨‍👩‍👧‍👦", label:"자녀·가족운"},
+  {key:"nature", emoji:"✨", label:"성격·개운법"},
+  {key:"people", emoji:"🤝", label:"대인·귀인운"},
+  {key:"samjae", emoji:"⚡", label:"삼재·주의할 시기"}
+];
+function topicMeta(key){
+  for(var i=0;i<TOPIC_LIST.length;i++) if(TOPIC_LIST[i].key === key) return TOPIC_LIST[i];
+  return null;
+}
+function selectedTopics(){
+  var cur = state.topics || [];
+  var out = [];
+  TOPIC_LIST.forEach(function(t){ if(cur.indexOf(t.key) >= 0) out.push(t.key); });
+  return out;
+}
+function syncScopeUI(){
+  var keys = selectedTopics();
+  var chips = document.querySelectorAll("#scope-top .scope-chip");
+  for(var i=0;i<chips.length;i++){
+    var on = keys.indexOf(chips[i].getAttribute("data-scope")) >= 0;
+    chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  var all = document.querySelector("#scope-saju .scope-all");
+  if(all) all.setAttribute("aria-pressed", keys.length ? "false" : "true");
+  var hint = byId("scopeHint");
+  if(hint){
+    hint.textContent = keys.length ? (keys.length + "개 주제 선택됨") : "하나 또는 여러 개 선택";
+    hint.className = "topscope-hint" + (keys.length ? " on" : "");
+  }
+  var top = byId("scope-top");
+  if(top) top.hidden = (state.tab !== "saju");
+}
+/* 주제를 바꾸면 이미 보고 있는 사주 결과도 바로 다시 그린다(API 호출 없음) */
+function refreshTopicResult(){
+  syncScopeUI();
+  if(state.last && state.tab === "saju" && byId("out-saju") && getHTML("out-saju")) renderSaju(state.last);
+}
+function toggleTopic(key){
+  if(!topicMeta(key)) return;
+  var keys = selectedTopics();
+  var i = keys.indexOf(key);
+  if(i >= 0) keys.splice(i, 1); else keys.push(key);
+  state.topics = keys;
+  refreshTopicResult();
+}
+function clearTopics(){
+  state.topics = [];
+  refreshTopicResult();
+}
+function bindScope(){
+  var top = byId("scope-top");
+  if(top){
+    var chips = top.querySelectorAll(".scope-chip");
+    for(var i=0;i<chips.length;i++){
+      (function(c){
+        on(c, "click", function(){ toggleTopic(c.getAttribute("data-scope")); });
+      })(chips[i]);
+    }
+  }
+  var all = document.querySelector("#scope-saju .scope-all");
+  if(all) on(all, "click", function(){ clearTopics(); });
+  syncScopeUI();
+}
+
 
 function bindPersonForm(host){
   if(!host) return;
@@ -4279,6 +5260,14 @@ function renderSaju(d){
   }
   var host = byId("out-saju");
   if(!host) return;
+  var topics = selectedTopics();
+  if(topics.length){
+    /* 개별 주제 모드 — 기본 사주 명식 4기둥 + 고른 주제 섹션만 */
+    host.innerHTML = sajuTopicsHtml(d, topics);
+    bindSajuActions(host);
+    bindTopicBar(host);
+    return;
+  }
   host.innerHTML = sajuPanelsHtml(d, state.sub, state.daeunSel, state.wolunYear);
   bindSubnav(host);
   bindJump(host);
@@ -4334,6 +5323,8 @@ function setTab(name){
     if(t) t.setAttribute("aria-selected", k === name ? "true" : "false");
   });
   if(name === "daily" && !getHTML("out-daily")) showMsg("msg-daily", "일간을 고르거나 ‘오늘 운세 보기’를 누르면 오늘의 운세를 봅니다.");
+  var sTop = byId("scope-top");
+  if(sTop) sTop.hidden = (name !== "saju");
   try{ window.scrollTo({top: 0, behavior: "smooth"}); }catch(e){}
 }
 
@@ -4423,6 +5414,8 @@ function lockNow(){
   setHTML("out-match", "");
   setHTML("out-daily", "");
   state.last = null;
+  state.topics = [];
+  try{ syncScopeUI(); }catch(e){}
   closeCopyBox();
   show("app", false);
   show("lock", true);
@@ -4460,7 +5453,9 @@ function startApp(){
   var lastSub = ssGet(SS_SUB);
   if(lastSub === "read" || lastSub === "time" || lastSub === "chart") state.sub = lastSub;
 
+  state.topics = [];
   setTab(state.tab);
+  syncScopeUI();
 
   bindShell();
 }
@@ -4495,6 +5490,8 @@ function bindShell(){
       if(shown && shown !== kstDateStr()) loadDaily();
     }
   });
+
+  bindScope();
 }
 
 function boot(){
@@ -5033,7 +6030,8 @@ function currentSaju(){
 function copySajuText(){
   var d = currentSaju();
   if(!d){ showToast("먼저 사주를 봐 주세요"); return; }
-  var text = sajuPlainText(d);
+  var topics = selectedTopics();
+  var text = topics.length ? sajuTopicPlainText(d, topics) : sajuPlainText(d);
   copyText(text).then(function(ok){
     if(ok){ showToast("복사되었습니다"); }
     else { openCopyBox(text); showToast("길게 눌러 복사해 주세요"); }
@@ -5058,7 +6056,7 @@ function reportFor(kind){
   }
   var d = currentSaju();
   if(!d){ showToast("먼저 사주를 봐 주세요"); return null; }
-  return RP.sajuReport(d, kstNow());
+  return RP.sajuReport(d, kstNow(), selectedTopics());
 }
 function reportSubTitle(rep){
   if(rep.kind !== "saju") return "";
@@ -7471,9 +8469,10 @@ function parseMonthEntry(b){
 /* ---------- 일반 블록(궁합·오늘 운세, 그리고 사주에서 빠진 블록의 안전망) ---------- */
 function genericItemFor(b, ctx, flow){
   var t = b.t;
+  if (t === "pillars") return itB(b, function(g, q){ return paintPillars(g, q); });
   if (t === "p") return itPara(b.text);
   if (t === "note") return itNote(b.text);
-  if (t === "kv") return itFn(function(g){ return paintKv(g, b, "내용", ""); });
+  if (t === "kv") return itFn(function(g){ return paintKv(g, b, b.kvTitle || "내용", b.kvEn || ""); });
   if (t === "bars") return itFn(function(g){ return paintBarsBig(g, b); }, true);
   if (t === "score") return itFn(function(g){ return paintScore(g, b); });
   if (t === "grid") return itFn(function(g){ return paintGridCompat(g, b, ctx.meta); });
@@ -7492,7 +8491,7 @@ function genericItemFor(b, ctx, flow){
     var lines = wrapPlain(doc, b.text, 11.2, g.w, "B");
     for (var i = 0; i < lines.length; i++) doc.text(lines[i], g.x, g.y + i * 16, 16, 11.2, {font:"B", color: C("4A3A20")});
     return lines.length * 16 + 4;
-  });
+  }, true);
   if (t === "entry"){
     var e = parseMonthEntry(b);
     return itFn(function(g){ return paintMcard(g, e, rpNow().year); });
@@ -7983,7 +8982,261 @@ function rpBuildPillarsBlock(d){
   return {t: "pillars", cols: cols};
 }
 
-function rpSajuReport(d, now){
+
+/* =====================================================================
+   선택 주제 전용 PDF 리포트
+   — 표지(band) + 시주·일주·월주·년주 명식표(pillars) + 고른 주제 섹션만.
+   — 전체(주제 없음)일 때는 rpSajuReport 의 기존 전체 리포트(23쪽)를 그대로 쓴다.
+   ===================================================================== */
+function rpTopicKeyRows(d){
+  var m = d.manse || {}, dm = d.day_master || {}, ys = d.yongshin || {};
+  var keyRows = [];
+  if (dm.stem) keyRows.push(["일간", dm.stem + "(" + (dm.hanja || "") + ") " + (dm.polarity || "") + (dm.element || "") + (dm.note ? " — " + dm.note : "")]);
+  keyRows.push(["오행", rpElemLine(d)]);
+  var yl = [];
+  if (ys.strength) yl.push("일간 " + ys.strength);
+  if (ys.score && ys.score["강"] != null) yl.push("강 " + ys.score["강"] + " : 약 " + ys.score["약"]);
+  if (ys.useful) yl.push("용신 " + ys.useful);
+  if (ys.favored) yl.push("희신 " + ys.favored);
+  if (ys.avoid) yl.push("기신 " + ys.avoid);
+  if (yl.length) keyRows.push(["용신", yl.join(" · ")]);
+  var g = m.gyeok;
+  if (g && g.name) keyRows.push(["격국", g.name + (g.hanja ? "(" + g.hanja + ")" : "") + (g.basis ? " — " + g.basis : "")]);
+  var j = m.johu;
+  if (j){
+    var jl = [];
+    if (j.season) jl.push(j.season + (j.month_branch ? "(" + j.month_branch + "월)" : ""));
+    if (j.temp_label) jl.push(j.temp_label);
+    if (j.hum_label) jl.push(j.hum_label);
+    if (j.need) jl.push("필요한 기운 " + j.need + (j.helper ? " (보조 " + j.helper + ")" : ""));
+    if (jl.length) keyRows.push(["조후", jl.join(" · ")]);
+  }
+  var gm = m.gongmang;
+  if (gm && gm.branches) keyRows.push(["공망", gm.branches.join("·") + (gm.hanja ? "(" + gm.hanja + ")" : "") +
+    ((gm.pillars || []).length ? " — " + gm.pillars.join("·") + " 해당" : " — 원국에 해당 없음")]);
+  var sal = (d.shinsal || []).filter(function(s){ return s && s.name; });
+  if (sal.length) keyRows.push(["신살", sal.map(function(s){ return s.name + (s.position ? "(" + s.position + ")" : ""); }).join(" · ")]);
+  var rels = (m.interactions || []).filter(function(x){ return x && x.desc; });
+  if (rels.length) keyRows.push(["기둥 관계", rels.map(function(x){ return x.pos + " " + x.desc; }).join(" · ")]);
+  return keyRows;
+}
+function rpTopicBarsBlock(d){
+  var cnt = d.elements || {}, order = ["wood","fire","earth","metal","water"];
+  var totalEl = 0, maxC = 1;
+  order.forEach(function(k){ totalEl += (cnt[k] || 0); if ((cnt[k] || 0) > maxC) maxC = cnt[k]; });
+  return {
+    block: {t:"bars", rows: order.map(function(k){
+      return {label: RP_EL_KR[k], value: cnt[k] || 0, max: maxC, color: RP_EL_COL[RP_EL_KR[k]]};
+    })},
+    note: "가장 많은 오행이 넘치고, 0인 오행이 비어 있는 자리입니다. " + (totalEl ? ("합계 " + totalEl + "자. ") : "") + "용신은 그 빈 곳을 채우는 기운입니다."
+  };
+}
+
+function rpTopicPartBlocks(d, p, blocks){
+  var m = d.manse || {}, dm = d.day_master || {}, ys = d.yongshin || {};
+  if (p.t === "sec"){
+    blocks.push({t:"h3", text: p.title || ""});
+    (p.paras || []).forEach(function(pp){ if (pp) blocks.push({t:"p", text: pp}); });
+    return;
+  }
+  var w = p.w;
+  if (w === "daeun"){
+    var x = p.item;
+    if (!x){ blocks.push({t:"h3", text:"지금 대운 — 10년 주기 큰 흐름"}); blocks.push({t:"note", text:"대운 정보를 받지 못했습니다."}); return; }
+    blocks.push({t:"h3", text:"지금 대운 — " + x.ganji + (x.hanja ? " " + x.hanja : "") + " · " + x.start_age + "~" + x.end_age + "세 · " +
+      x.start_year + "~" + (typeof x.start_year === "number" ? x.start_year + 9 : "-") + "년 · 12운성 " + (x.stage || "–") + (x.now ? " · 지금" : "")});
+    var dc = [];
+    if (x.god_stem || x.god_branch) dc.push("천간 " + (x.god_stem || "–") + " · 지지 " + (x.god_branch || "–"));
+    if (x.stem_el || x.branch_el) dc.push((x.stem_el || "") + "·" + (x.branch_el || ""));
+    if (x.grade_label) dc.push("용신 부합 " + x.grade_label + "(" + (x.grade || "") + ")");
+    if (x.stars) dc.push(x.stars);
+    if (dc.length) blocks.push({t:"chips", items: dc});
+    if ((x.relations || []).length) blocks.push({t:"note", text:"원국과의 작용 — " + x.relations.map(function(r){ return r.pos + " " + r.desc; }).join(", ")});
+    (x.paras || []).forEach(function(pp){ if (pp) blocks.push({t:"p", text: pp}); });
+    return;
+  }
+  if (w === "seun"){
+    var items = p.items || [];
+    if (!items.length) return;
+    blocks.push({t:"h3", text: p.title || "세운"});
+    items.forEach(function(y){
+      blocks.push({t:"h3", text: y.year + "년 " + y.ganji + (y.hanja ? " " + y.hanja : "")});
+      var sc = [];
+      if (y.god_stem || y.god_branch) sc.push("천간 " + (y.god_stem || "–") + " · 지지 " + (y.god_branch || "–"));
+      if (y.stem_el || y.branch_el) sc.push((y.stem_el || "") + "·" + (y.branch_el || ""));
+      if (y.grade_label) sc.push(y.grade_label + "(" + (y.grade || "") + ")");
+      if (y.stars) sc.push(y.stars);
+      if (sc.length) blocks.push({t:"chips", items: sc});
+      if ((y.keywords || []).length) blocks.push({t:"note", text:"키워드 — " + y.keywords.join(" · ")});
+      if ((y.relations || []).length) blocks.push({t:"note", text:"원국과의 작용 — " + y.relations.map(function(r){ return r.pos + " " + r.desc; }).join(", ")});
+      (y.paras || []).forEach(function(pp){ if (pp) blocks.push({t:"p", text: pp}); });
+    });
+    return;
+  }
+  if (w === "wolun"){
+    var pack = (m.wolun || {})[String(p.year)];
+    if (!pack) return;
+    blocks.push({t:"h3", text: p.year + "년 월운 (" + (pack.year_ganji || "") + "년)"});
+    (pack.months || []).forEach(function(mo){
+      var isNow = !!(m.wolun_now && String(m.wolun_now.year) === String(p.year) && m.wolun_now.idx === mo.idx);
+      blocks.push({t:"entry",
+        head: mo.name + " " + mo.ganji + (mo.hanja ? " " + mo.hanja : "") + " · " + (mo.span_long || mo.span || "") + (isNow ? " · 지금" : ""),
+        meta: "천간 " + (mo.god_stem || "–") + " · 지지 " + (mo.god_branch || "–") +
+          ((mo.stem_el || mo.branch_el) ? " · " + (mo.stem_el || "") + "·" + (mo.branch_el || "") : "") +
+          (mo.grade ? " · 등급 " + mo.grade : "") + (mo.stars ? " " + mo.stars : "") +
+          " · 점수 " + (mo.score != null ? mo.score : "–") +
+          ((mo.keywords || []).length ? " · 키워드 " + mo.keywords.join(" · ") : "") +
+          ((mo.relations || []).length ? " · 원국 작용 " + mo.relations.map(function(r){ return r.pos + " " + r.desc; }).join(", ") : ""),
+        text: mo.note || ""});
+    });
+    blocks.push({t:"note", text:"인월(2월)부터 축월(다음 해 1월)까지 절기로 나눈 달입니다. 점은 그 달의 용신 부합도입니다."});
+    return;
+  }
+  if (w === "elements"){
+    var bb = rpTopicBarsBlock(d);
+    blocks.push({t:"h3", text:"오행의 분포"});
+    blocks.push(bb.block);
+    blocks.push({t:"note", text: bb.note});
+    return;
+  }
+  if (w === "daymaster"){
+    blocks.push({t:"h3", text:"일간 — " + (dm.stem || "") + "(" + (dm.hanja || "") + ") · " + (dm.polarity || "") + (dm.element || "")});
+    if (dm.note) blocks.push({t:"p", text: dm.note});
+    var ych = [];
+    if (ys.strength) ych.push("일간 " + ys.strength);
+    if (ys.useful) ych.push("용신 " + ys.useful);
+    if (ys.favored) ych.push("희신 " + ys.favored);
+    if (ys.avoid) ych.push("기신 " + ys.avoid);
+    if (ys.score && ys.score["강"] != null) ych.push("강 " + ys.score["강"] + " : 약 " + ys.score["약"]);
+    if (ych.length) blocks.push({t:"chips", items: ych});
+    if (ys.description) blocks.push({t:"p", text: ys.description});
+    return;
+  }
+  if (w === "johu"){
+    var j = m.johu;
+    if (!j) return;
+    blocks.push({t:"h3", text:"조후 — 한난조습"});
+    blocks.push({t:"p", text:(j.season || "") + "생(" + (j.month_branch || "") + "월). 사주의 온도와 습도입니다."});
+    var jrows = [];
+    if (j.temp_label) jrows.push(["한난(온도)", j.temp_label + (j.temp != null ? " (" + j.temp + ")" : "")]);
+    if (j.hum_label) jrows.push(["조습(습도)", j.hum_label + (j.humidity != null ? " (" + j.humidity + ")" : "")]);
+    if (j.need) jrows.push(["필요한 기운", j.need + (j.helper ? " · 보조 " + j.helper : "") + (j.why ? " — " + j.why : "")]);
+    if (jrows.length) blocks.push({t:"kv", kvTitle:"조후", kvEn:"TEMPERATURE & MOISTURE", rows: jrows});
+    (j.paras || []).forEach(function(pp){ if (pp) blocks.push({t:"p", text: pp}); });
+    return;
+  }
+  if (w === "gongmang"){
+    var gm = m.gongmang;
+    if (!gm || !gm.branches) return;
+    blocks.push({t:"h3", text:"공망 — 비어 있는 두 글자 (일주 기준)"});
+    blocks.push({t:"p", text: gm.branches.join("·") + (gm.hanja ? " (" + gm.hanja + ")" : "") + " · " +
+      ((gm.pillars || []).length ? gm.pillars.map(function(k){ return k + " 해당"; }).join(", ") : "원국에 해당 없음")});
+    (gm.paras || []).forEach(function(pp){ if (pp) blocks.push({t:"p", text: pp}); });
+    return;
+  }
+  if (w === "gyeok"){
+    var g = m.gyeok;
+    if (!g || !g.name) return;
+    blocks.push({t:"h3", text:"격국 — " + g.name + (g.hanja ? " (" + g.hanja + ")" : "") + (g.key ? " · " + g.key : "")});
+    if (g.basis) blocks.push({t:"p", text: g.basis});
+    (g.paras || []).forEach(function(pp){ if (pp) blocks.push({t:"p", text: pp}); });
+    if (g.job) blocks.push({t:"p", text:"격에 맞는 일 — " + g.job});
+    return;
+  }
+  if (w === "shinsal"){
+    var list = topicFilterShinsal(d, p.filter);
+    if (!list.length) return;
+    blocks.push({t:"h3", text:"신살 — " + (p.title || "붙어 있는 별")});
+    list.forEach(function(s){
+      blocks.push({t:"h3", text: s.name + (s.hanja ? " " + s.hanja : "") + (s.position ? " · " + s.position : "")});
+      if (s.description_ko) blocks.push({t:"p", text: s.description_ko});
+    });
+    return;
+  }
+  if (w === "interactions"){
+    var rels = (m.interactions || []).filter(function(x){ return x && x.desc; });
+    var apiInter = (d.interactions || []).filter(function(x){ return x && (x.description || x.kind); });
+    if (!rels.length && !apiInter.length) return;
+    blocks.push({t:"h3", text:"기둥끼리의 관계"});
+    if (rels.length) blocks.push({t:"chips", items: rels.map(function(x){ return x.pos + " " + x.desc; })});
+    if (apiInter.length) blocks.push({t:"note", text:"원국 작용 — " + apiInter.map(function(x){
+      return x.description || ((x.kind || "") + " " + (x.branches || ""));
+    }).join(" · ")});
+    return;
+  }
+  if (w === "samjae"){
+    var sj = samjaeYearsInfo(d);
+    if (!sj) return;
+    blocks.push({t:"h3", text:"삼재 — 3년의 고비 (" + sj.ttiName + "띠 · " + sj.tti + "년 기준)"});
+    var rows = [];
+    rows.push(["띠", sj.ttiName + "띠 (" + sj.tti + "년)"]);
+    rows.push(["삼재 시기", sj.start + "년 " + sj.steps[0] + " ~ " + sj.end + "년 " + sj.steps[2]]);
+    if (sj.now) rows.push(["지금", sj.years[sj.pos].year + "년 " + sj.steps[sj.pos]]);
+    else if (sj.pos < 0) rows.push(["지금", "삼재 아님 — " + sj.start + "년부터"]);
+    else rows.push(["지금", "삼재가 지나간 뒤"]);
+    blocks.push({t:"kv", kvTitle:"삼재", kvEn:"SAMJAE", rows: rows});
+    sj.years.forEach(function(x){
+      blocks.push({t:"note", text: x.year + "년 " + x.step + (x.ganji ? " · " + x.ganji + "년" : "") +
+        (x.grade ? " · 부합도 " + x.grade + (x.stars ? " " + x.stars : "") : " · 부합도는 세운 범위 밖")});
+    });
+    samjaeAdviceLines().forEach(function(t){ blocks.push({t:"p", text: t}); });
+    return;
+  }
+}
+
+function rpTopicReport(d, topics, now){
+  var m = d.manse || {}, dt = d.detail || {};
+  var nm = (d.person && d.person.name) || "";
+  var blocks = [];
+  var labels = topics.map(function(k){ return topicMeta(k).label; }).join(" · ");
+  blocks.push({t:"band", seal:"地溫堂", brand:"地 溫 堂 · ZIONDANG",
+    title:"지온당 사주 리포트", sub:(nm || "무명") + " · " + (d.birth_label || ""),
+    meta:"작성일 " + rpDateLabel(now)});
+  blocks.push({t:"lead", text: rpSummaryText(d)});
+  blocks.push({t:"lead", text: dt.headline || (labels + " 풀이"),
+    tags: ["선택 주제: " + labels].concat(dt.tags || [])});
+
+  /* 사주 명식 — 시주 · 일주 · 월주 · 년주 */
+  blocks.push({t:"h2", text:"사주 명식 — 여덟 글자"});
+  blocks.push(rpBuildPillarsBlock(d));
+  blocks.push({t:"note", text:"기둥마다 위가 천간, 아래가 지지입니다. 지장간은 그 지지 속에 숨어 있는 천간으로, 여기·중기·정기 순이며 뒤가 십신입니다."});
+  blocks.push({t:"kv", kvTitle:"명식 요약", kvEn:"KEY FACTS", rows: rpTopicKeyRows(d)});
+
+  var hasElements = false;
+  topics.forEach(function(tk){
+    topicPartsFor(d, tk).forEach(function(p){ if (p.t === "w" && p.w === "elements") hasElements = true; });
+  });
+  if (!hasElements){
+    var bb = rpTopicBarsBlock(d);
+    blocks.push({t:"h3", text:"오행의 분포"});
+    blocks.push(bb.block);
+    blocks.push({t:"note", text: bb.note});
+  }
+
+  /* 고른 주제 섹션만 */
+  topics.forEach(function(tk){
+    var tm = topicMeta(tk);
+    blocks.push({t:"h2", text: tm.label + " — 선택 주제 풀이"});
+    topicPartsFor(d, tk).forEach(function(p){ rpTopicPartBlocks(d, p, blocks); });
+  });
+
+  blocks.push({t:"divider"});
+  blocks.push({t:"note", text:"지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
+
+  var t = now || rpNow();
+  var ymd = t.year + pad2(t.month) + pad2(t.day);
+  var shortLbl = (topics.length === 1) ? topicMeta(topics[0]).label : (topicMeta(topics[0]).label + "_외" + (topics.length - 1));
+  return {
+    kind: "saju", title: "지온당 사주 리포트",
+    filename: "지온당_주제리포트_" + nameSafe(nm) + "_" + nameSafe(shortLbl) + "_" + ymd + ".pdf",
+    blocks: blocks
+  };
+}
+
+
+function rpSajuReport(d, now, topics){
+  var selTopics = (topics || []).filter(function(k){ return !!topicMeta(k); });
+  if (selTopics.length) return rpTopicReport(d, selTopics, now);
   var m = d.manse || {}, dm = d.day_master || {}, ys = d.yongshin || {}, dt = d.detail || {};
   var nm = (d.person && d.person.name) || "";
   var blocks = [];
