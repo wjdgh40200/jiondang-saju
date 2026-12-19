@@ -601,29 +601,43 @@
   }
   .muted.onetime.is-paid{color:var(--gold); font-weight:600}
   .muted.onetime.is-used{color:var(--seal); font-weight:600}
-  details.report-inc{margin:8px 0 0}
-  details.report-inc > summary{
-    list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:4px;
-    padding:3px 0; font-size:11.5px; letter-spacing:.01em; color:var(--ink-soft);
-    -webkit-tap-highlight-color:transparent; user-select:none;
+  /* 한 줄 칩 버튼 — 누르면 리포트 포함 내용 안내 카드가 5초 동안 뜬다 */
+  .report-chip{
+    display:block; margin:9px auto 0; appearance:none; cursor:pointer; font:inherit;
+    font-size:11.5px; letter-spacing:.01em; line-height:1.4; color:var(--gold);
+    background:var(--tint); border:1px solid var(--gold-2); border-radius:999px;
+    padding:5px 14px; -webkit-tap-highlight-color:transparent;
   }
-  details.report-inc > summary::-webkit-details-marker{display:none}
-  details.report-inc > summary .ri-arrow{display:inline-block; font-size:10px; line-height:1; transition:transform .18s}
-  details.report-inc[open] > summary{color:var(--gold); font-weight:600}
-  details.report-inc[open] > summary .ri-arrow{transform:rotate(180deg)}
-  details.report-inc ul{
-    margin:7px 0 0; padding:9px 12px; list-style:none; display:grid; gap:3px;
-    background:var(--card-2); border:1px dashed var(--line-2); border-radius:12px;
+  .report-chip:active{background:var(--card-2)}
+  .infomodal{
+    position:fixed; inset:0; z-index:140; display:flex; align-items:center; justify-content:center;
+    padding:18px; background:rgba(20,16,11,.38);
   }
-  details.report-inc li{
-    position:relative; padding-left:10px; font-size:11.5px; line-height:1.6;
+  .infomodal[hidden]{display:none}
+  .infobox{
+    position:relative; width:100%; max-width:380px;
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:16px 16px 15px; box-shadow:0 18px 44px -22px #000;
+  }
+  .info-x{
+    position:absolute; top:9px; right:9px; width:30px; height:30px; border-radius:999px;
+    appearance:none; cursor:pointer; border:1px solid var(--line); background:var(--card-2);
+    color:var(--ink-soft); font-size:18px; line-height:1; padding:0;
+  }
+  .infobox .info-t{
+    margin:0 0 8px; font-family:Hahmlet, serif; font-size:14.5px; font-weight:600;
+    color:var(--ink); letter-spacing:.01em; padding-right:26px;
+  }
+  .info-list{margin:0; padding:0; list-style:none; display:grid; gap:5px}
+  .info-list li{
+    position:relative; padding-left:11px; font-size:12px; line-height:1.6;
     color:var(--ink-mid); word-break:keep-all;
   }
-  details.report-inc li::before{
-    content:""; position:absolute; left:0; top:7px; width:4px; height:4px; border-radius:50%;
+  .info-list li::before{
+    content:""; position:absolute; left:0; top:8px; width:4px; height:4px; border-radius:50%;
     background:var(--gold-2);
   }
-  details.report-inc li b{color:var(--ink); font-weight:700; margin-right:5px}
+  .info-list li b{color:var(--ink); font-weight:700; margin-right:5px}
   .card .price-line{
     margin:14px 0 0; text-align:center;
     font-size:12.5px; line-height:1.5; letter-spacing:.04em;
@@ -765,15 +779,7 @@
         <div style="margin-top:10px">
           <button class="primary" id="btn-saju" type="button">사주보기</button>
         </div>
-        <details class="report-inc" id="reportInc">
-          <summary>리포트에 무엇이 포함되나요? <span class="ri-arrow" aria-hidden="true">▾</span></summary>
-          <ul>
-            <li><b>만세력·명식</b> 사주 8글자, 오행·용신, 격국·조후, 12운성·공망</li>
-            <li><b>12가지 상세 풀이</b> 성격·재물·직업·초/중/말년운·배우자·자식·건강·개운법</li>
-            <li><b>대운·연운·월운</b> 대운 10개 · 5년 연운(2026~2030) · 12개월 월운</li>
-            <li><b>결과지 저장·전송</b> 결과지 저장 + 문자·카톡 바로 전송</li>
-          </ul>
-        </details>
+        <button class="report-chip" id="reportInfoBtn" type="button" aria-haspopup="dialog" aria-controls="reportInfo">내 평생 사주 알고 싶다면?</button>
         <p class="muted" style="margin-top:9px">태어난 시각을 모르면 ‘시간 모름’으로 두세요. 세 기둥으로 봅니다.</p>
         <p class="muted onetime" id="oneTimeNote" aria-live="polite" style="margin-top:5px; font-size:11.5px; line-height:1.55; word-break:keep-all">1회 결제에 사주보기 1회 — 고객 문자·카톡 전송·결과지 저장을 하면 결제권이 사용 완료됩니다.</p>
       </div>
@@ -808,6 +814,20 @@
     <div class="payguide" id="payGuide" hidden></div>
     <button class="primary" id="payDone" type="button" disabled>결제 완료 확인(사주 열기)</button>
     <p class="paynote">결제를 마치면 <b>결제 완료 확인(사주 열기)</b>를 눌러 주세요. 사주 풀이 전체가 바로 열리며, <b>1회 결제권은 고객 문자·카톡 전송·결과지 저장을 할 때 사용 완료</b>됩니다. 전송 전까지는 실수로 다시 눌러도 결제 없이 열립니다.</p>
+  </div>
+</div>
+
+<!-- 리포트 포함 내용 안내 카드(5초 뒤 자동으로 닫힘) -->
+<div id="reportInfo" class="infomodal" hidden role="dialog" aria-modal="true" aria-labelledby="reportInfoTitle">
+  <div class="infobox" role="document">
+    <button class="info-x" id="reportInfoClose" type="button" aria-label="리포트 포함 내용 안내 닫기">×</button>
+    <p class="info-t" id="reportInfoTitle">📜 리포트에 포함되는 내용</p>
+    <ul class="info-list">
+      <li><b>만세력·명식</b> 사주 8글자, 오행·용신, 격국·조후, 12운성·공망</li>
+      <li><b>12가지 상세 풀이</b> 성격·재물·직업·초/중/말년운·배우자·자식·건강·개운법</li>
+      <li><b>대운·연운·월운</b> 대운 10개 · 5년 연운(2026~2030) · 12개월 월운</li>
+      <li><b>결과지 저장·전송</b> 결과지 저장 + 문자·카톡 바로 전송</li>
+    </ul>
   </div>
 </div>
 
@@ -4550,6 +4570,7 @@ function boot(){
   show("app", true);
   startApp();
   bindPay();
+  bindReportInfo();
 }
 
 if(typeof document !== "undefined"){
@@ -5287,6 +5308,35 @@ function bindPay(){
   on(document, "keydown", function(ev){
     var b = byId("payModal");
     if(ev && ev.key === "Escape" && b && !b.hidden) closePayModal();
+  });
+}
+
+/* ---------------- 리포트 포함 내용 안내 카드 ----------------
+   '내 평생 사주 알고 싶다면?' 칩을 누르면 4가지 구성을 보여 주고 5초 뒤 자동으로 닫힌다.
+   X 버튼·바깥(배경) 터치·Escape 로도 바로 닫힌다. */
+var reportInfoTimer = null;
+function closeReportInfo(){
+  var box = byId("reportInfo");
+  if(box) box.hidden = true;
+  if(reportInfoTimer){ clearTimeout(reportInfoTimer); reportInfoTimer = null; }
+}
+function openReportInfo(){
+  var box = byId("reportInfo");
+  if(!box) return;
+  box.hidden = false;
+  if(reportInfoTimer) clearTimeout(reportInfoTimer);
+  reportInfoTimer = setTimeout(closeReportInfo, 5000);
+}
+function bindReportInfo(){
+  var btn = byId("reportInfoBtn");
+  if(btn) on(btn, "click", openReportInfo);
+  var x = byId("reportInfoClose");
+  if(x) on(x, "click", closeReportInfo);
+  var box = byId("reportInfo");
+  if(box) on(box, "click", function(ev){ if(ev && ev.target === box) closeReportInfo(); });
+  on(document, "keydown", function(ev){
+    var b = byId("reportInfo");
+    if(ev && ev.key === "Escape" && b && !b.hidden) closeReportInfo();
   });
 }
 
