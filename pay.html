@@ -593,6 +593,45 @@
   .leapbox[hidden]{display:none}
   .leapbox input{margin:0; width:15px; height:15px; accent-color:var(--seal)}
   .calhint{flex:1 1 100%; font-size:11.5px; color:var(--ink-soft); line-height:1.5}
+  /* ── 만세력 4기둥 배열 (시주 · 일주 · 월주 · 년주) ── */
+  .pillars.p4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:14px 0 0}
+  @media (min-width:560px){ .pillars.p4{gap:8px} }
+  .pillars.p4 .pil{padding:0;overflow:hidden;border-radius:11px;background:var(--card-2);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+  .pillars.p4 .pil.me{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold-2)}
+  .p4 .phead{display:flex;align-items:center;justify-content:center;gap:3px;background:#2f5d50;color:#fff;font-family:Hahmlet,serif;font-size:11.5px;font-weight:600;padding:5px 2px 4px;line-height:1.1;letter-spacing:.02em}
+  .pillars.p4 .pil.me .phead{background:#8a6a2a}
+  .p4 .pbadge{font-family:Pretendard,sans-serif;font-size:8px;font-weight:700;padding:1px 4px 1.5px;border-radius:999px;line-height:1.15;letter-spacing:0}
+  .p4 .pbadge.void{background:var(--seal);color:var(--seal-ink)}
+  .p4 .pbadge.me{background:#f6e7c4;color:#6b4e14}
+  .p4 .prow{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:3px 5px;border-top:1px solid var(--line);font-size:10px;line-height:1.25}
+  .p4 .prow .lb{font-size:8.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;white-space:nowrap}
+  .p4 .prow .v{font-weight:700;color:var(--ink);white-space:nowrap}
+  .p4 .prow .v.megod{color:#2f6fd0;font-weight:800}
+  @media (prefers-color-scheme: dark){ .p4 .prow .v.megod{color:#8fb7f5} }
+  .p4 .tilebox{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px 3px}
+  .p4 .tile{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:Hahmlet,serif;font-size:23px;line-height:1;color:var(--paper);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.30), 0 1px 2px rgba(40,25,5,.16)}
+  .p4 .tile.wood{background:var(--wood)}
+  .p4 .tile.fire{background:var(--fire)}
+  .p4 .tile.water{background:var(--water)}
+  .p4 .tile.metal{background:var(--metal)}
+  .p4 .tile.earth{background:#d7a53a;color:#2a1d05}
+  .p4 .tile.unk{background:transparent;border:1.5px dashed var(--line-2);color:var(--ink-soft);box-shadow:none;font-size:18px}
+  .p4 .tsub{font-size:9.5px;font-weight:700;line-height:1.15;white-space:nowrap}
+  .p4 .tsub.wood{color:var(--wood)} .p4 .tsub.fire{color:var(--fire)} .p4 .tsub.earth{color:var(--earth)} .p4 .tsub.metal{color:var(--metal)} .p4 .tsub.water{color:var(--water)}
+  .p4 .jgg2{border-top:1px solid var(--line);padding:3px 5px 4px;background:var(--card);min-height:63px}
+  .p4 .jgg2 .jh{font-size:8.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;margin-bottom:1px}
+  .p4 .jr{display:flex;align-items:center;gap:2px;font-size:9.5px;line-height:1.6;color:var(--ink-mid);white-space:nowrap}
+  .p4 .jr i{font-style:normal;font-size:8px;font-weight:700;color:var(--ink-soft);background:var(--card-2);border-radius:3px;padding:0 2px}
+  .p4 .jr .hj{font-family:Hahmlet,serif;font-size:12px;font-weight:600;line-height:1}
+  .p4 .jr .hj.wood{color:var(--wood)} .p4 .jr .hj.fire{color:var(--fire)} .p4 .jr .hj.earth{color:var(--earth)} .p4 .jr .hj.metal{color:var(--metal)} .p4 .jr .hj.water{color:var(--water)}
+  .p4 .jr .gb{font-size:8px;padding:0 2px;margin-left:auto;line-height:1.4}
+  .p4 .pmisc{border-top:1px solid var(--line);padding:3px 5px 5px}
+  .p4 .pchips{display:flex;flex-wrap:wrap;gap:2px}
+  .p4 .pchip{font-size:8px;font-weight:700;border-radius:4px;padding:1px 3px;line-height:1.25;white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--ink-mid)}
+  .p4 .pchip.gm{background:var(--seal);border-color:var(--seal);color:var(--seal-ink)}
+  .p4 .prel{font-size:8.5px;color:var(--ink-soft);line-height:1.4;margin-top:2px;word-break:keep-all}
+  .pillars.p4 .pil.empty{opacity:1;align-items:stretch;justify-content:flex-start;min-height:0}
+  .p4 .unkwrap{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 2px;color:var(--ink-soft);font-size:9.5px;text-align:center;word-break:keep-all;line-height:1.4}
 
   /* ── 유료 페이지: 가격 문구 · 결제 창 · 전송 줄 ── */
   .fld .fld-hint{
@@ -3861,35 +3900,70 @@ function jggHtml(jg){
   }).join("") + "</div>";
 }
 
+var P4_ORDER = ["시주","일주","월주","년주"];
+var P4_ELCLS = {"목":"wood","화":"fire","토":"earth","금":"metal","수":"water"};
+function pillarsSummaryOrdered(d){
+  var by = {};
+  ((d && d.pillars) || []).forEach(function(p){ if(p) by[p.key] = p; });
+  return P4_ORDER.map(function(k){
+    var p = by[k];
+    if(!p || p.empty) return "시간모름";
+    return p.ganji || ((p.stem || "") + (p.branch || ""));
+  }).join(" ");
+}
 function pillarsHtml(d, m){
   m = m || {};
+  var byKey = {};
+  (d.pillars || []).forEach(function(p){ if(p) byKey[p.key] = p; });
   var jmap = {};
-  (m.jijanggan || []).forEach(function(x){ jmap[x.key] = x; });
+  (m.jijanggan || []).forEach(function(x){ if(x) jmap[x.key] = x; });
   var gmSet = {};
   (((m.gongmang || {}).pillars) || []).forEach(function(k){ gmSet[k] = 1; });
-  return '<div class="pillars">' + (d.pillars || []).map(function(p){
-    if(p.empty){
-      return '<div class="pil empty"><div style="text-align:center">' +
-        '<div class="pos" style="justify-content:center">시주</div>' +
-        '<div style="font-family:Hahmlet,serif;font-size:20px;color:var(--ink-soft);letter-spacing:.1em;margin-top:6px">時 未知</div>' +
-        '<div style="font-size:11px;color:var(--ink-soft);margin-top:4px">태어난 시각 모름</div></div></div>';
+  var starsBy = {};
+  (d.shinsal || []).forEach(function(s){
+    if(!s || !s.name) return;
+    var pos = String(s.position || "");
+    var k = pos.indexOf("년") === 0 ? "년주" : pos.indexOf("월") === 0 ? "월주" : pos.indexOf("일") === 0 ? "일주" : pos.indexOf("시") === 0 ? "시주" : "";
+    if(k) (starsBy[k] = starsBy[k] || []).push(s.name);
+  });
+  var relsBy = {};
+  (m.interactions || []).forEach(function(x){
+    if(!x || !x.pos || !x.desc) return;
+    String(x.pos).split("·").forEach(function(kk){
+      kk = kk.trim();
+      if(P4_ORDER.indexOf(kk) >= 0) (relsBy[kk] = relsBy[kk] || []).push(x.desc);
+    });
+  });
+  var cols = P4_ORDER.map(function(k){
+    var p = byKey[k];
+    if(!p || p.empty){
+      return '<div class="pil empty"><div class="phead">' + esc(k) + '</div>' +
+        '<div class="unkwrap"><div class="tile unk">時</div><div style="font-family:Hahmlet,serif;letter-spacing:.1em">未知</div><div>태어난 시각 모름</div></div></div>';
     }
-    var isMe = p.key === "일주";
-    return '<div class="pil'+(isMe ? " me" : "")+'">' +
-      '<div class="pos"><span>'+esc(p.key)+"</span>" +
-        (gmSet[p.key] ? '<span class="gm">空亡</span>' : (isMe ? "<i>나</i>" : "")) + "</div>" +
-      '<div class="char-row">' +
-        '<div class="hz">'+esc(p.stem_hanja)+"<br>"+esc(p.branch_hanja)+"</div>" +
-        '<div class="kr">' +
-          "<span><b>"+esc(p.stem)+"</b><em>"+esc(p.stem_el)+"</em></span>" +
-          "<span><b>"+esc(p.branch)+"</b><em>"+esc(p.branch_el)+"</em></span>" +
-        "</div>" +
-      "</div>" +
-      '<div class="god">'+gb(p.god_stem)+gb(p.god_branch)+"</div>" +
-      jggHtml(jmap[p.key]) +
-      '<div class="stg">12운성 · <b style="font-family:Hahmlet,serif">'+esc(p.stage || "–")+"</b></div>" +
-    "</div>";
-  }).join("") + "</div>";
+    var isMe = k === "일주";
+    var jg = jmap[k] || {};
+    var hid = (jg.hidden || []).map(function(h){
+      var elc = P4_ELCLS[h.el] || "earth";
+      return '<div class="jr"><i>' + esc(h.role || "") + '</i><b class="hj ' + elc + '">' + esc(h.hanja || "") + '</b><span>' + esc(h.stem || "") + '</span>' + gb(h.god) + '</div>';
+    }).join("");
+    var chips = "";
+    if(gmSet[k]) chips += '<span class="pchip gm">空亡</span>';
+    (starsBy[k] || []).forEach(function(nm){ chips += '<span class="pchip">' + esc(nm) + '</span>'; });
+    var rels = (relsBy[k] || []).map(function(r){ return '<div class="prel">' + esc(r) + '</div>'; }).join("");
+    var stemGod = isMe ? "일간(나)" : (p.god_stem || "–");
+    var stemCls = P4_ELCLS[p.stem_el] || "earth", brCls = P4_ELCLS[p.branch_el] || "earth";
+    return '<div class="pil' + (isMe ? " me" : "") + '">' +
+      '<div class="phead">' + esc(k) + (isMe ? '<span class="pbadge me">나</span>' : (gmSet[k] ? '<span class="pbadge void">空亡</span>' : "")) + '</div>' +
+      '<div class="prow"><span class="lb">십신</span><b class="v' + (isMe ? " megod" : "") + '">' + esc(stemGod) + '</b></div>' +
+      '<div class="tilebox"><div class="tile ' + stemCls + '">' + esc(p.stem_hanja || "") + '</div><div class="tsub ' + stemCls + '">' + esc(p.stem || "") + ' · ' + esc(p.stem_el || "") + '</div></div>' +
+      '<div class="tilebox"><div class="tile ' + brCls + '">' + esc(p.branch_hanja || "") + '</div><div class="tsub ' + brCls + '">' + esc(p.branch || "") + ' · ' + esc(p.branch_el || "") + '</div></div>' +
+      '<div class="prow"><span class="lb">십신</span><b class="v">' + esc(p.god_branch || "–") + '</b></div>' +
+      '<div class="jgg2"><div class="jh">지장간</div>' + (hid || '<div class="jr"><span>없음</span></div>') + '</div>' +
+      '<div class="prow"><span class="lb">12운성</span><b class="v">' + esc(p.stage || "–") + '</b></div>' +
+      ((chips || rels) ? '<div class="pmisc">' + (chips ? '<div class="pchips">' + chips + '</div>' : "") + rels + '</div>' : "") +
+    '</div>';
+  }).join("");
+  return '<div class="pillars p4">' + cols + '</div>';
 }
 
 function gyeokHtml(m){
@@ -3998,7 +4072,7 @@ function chartHtml(d, m){
   return '<div class="card">' +
       '<div class="who"><span class="nm">'+esc((d.person && d.person.name) || "사주")+"</span>" +
         '<span class="bt">'+esc(d.birth_label || "")+"</span></div>" +
-      '<div class="sumline">'+esc(d.summary_text || "")+"</div>" +
+      '<div class="sumline">'+esc(pillarsSummaryOrdered(d))+"</div>" +
       (keyChips ? '<div class="keyrow">'+keyChips+"</div>" : "") +
       pillarsHtml(d, m) +
       '<div class="legend">' +
@@ -5388,7 +5462,7 @@ function reportNeedsAppUpdate(){
   return !reportNativeBridge() && webviewNoDownload();
 }
 function reportAppUpdateToast(){
-  showToast("새 앱(v1.1)으로 업데이트하면 PDF 저장·카톡 PDF 전송이 됩니다 — 지금은 카톡용 복사로 보내 주세요");
+  showToast("새 앱(v1.2)으로 업데이트하면 PDF 저장·카톡 PDF 전송이 됩니다 — 지금은 카톡용 복사로 보내 주세요");
 }
 function saveSajuFile(kind){
   kind = kind || "saju";
@@ -5443,63 +5517,101 @@ function bindSajuActions(host){
 
 /* ===== g_report_pdf.js ===== */
 /* ================================================================
-   8. 전체 리포트 PDF — 명식 8글자·지장간·격국·조후·공망·오행·일간·
-      신살·관계·12 상세 풀이·대운·세운·월운·궁합·오늘 운세를 빠짐없이
-      담아 PDF 파일로 만든다. (한글 폰트 내장 — 글자 깨짐 없음)
-      · 안드로이드 앱(WebView): AndroidBridge.pdfBegin/pdfChunk/pdfEnd
-        로 넘겨 폰 다운로드 폴더에 저장하고, 카톡 공유 시트로 보낸다.
-      · 일반 브라우저: 파일 내려받기 / Web Share(File) 로 보낸다.
+   지온당 사주 리포트 — 디자인 시안(카드·컬러 명식표·오행 막대) PDF 엔진
+   · 사주(12섹션)·궁합·오늘의 운세를 A4 PDF로 만든다. (한글 폰트 내장)
+   · 안드로이드 앱(WebView): AndroidBridge.pdfBegin/pdfChunk/pdfEnd
+   · 일반 브라우저: 파일 내려받기 / Web Share(File)
    ================================================================ */
 var RP = (function(){
 "use strict";
 
-var FONT_URL = "./jd-report-font.ttf";
-var RP_INK = [0.16,0.14,0.11], RP_INK_MID = [0.29,0.26,0.22], RP_SOFT = [0.48,0.43,0.36];
-var RP_GOLD = [0.62,0.45,0.15], RP_GOLD_2 = [0.85,0.72,0.47];
-var RP_SEAL = [0.65,0.23,0.17], RP_LINE = [0.87,0.81,0.70];
-var RP_CARD = [0.985,0.965,0.92], RP_CHIP = [0.93,0.88,0.77];
-var RP_EL_KR = {wood:"목", fire:"화", earth:"토", metal:"금", water:"수"};
-var RP_EL_COL = {"목":[0.25,0.48,0.31],"화":[0.71,0.26,0.18],"토":[0.65,0.51,0.18],"금":[0.55,0.52,0.46],"수":[0.18,0.36,0.52]};
-var RP_CN = ["一","二","三","四","五","六","七","八","九","十","十一","十二"];
+/* ---------------- 색 · 작은 도우미 ---------------- */
+var T = {
+  paper: [0.984, 0.969, 0.933],          /* #FBF7EE */
+  card: [1.0, 0.992, 0.973],             /* #FFFDF8 */
+  cardWarm: [1.0, 0.988, 0.961],         /* #FFFCF5 */
+  white: [1, 1, 1],
+  ink: [0.149, 0.125, 0.102],            /* #26201A */
+  ink2: [0.278, 0.235, 0.188],
+  body: [0.169, 0.141, 0.114],           /* #2B241D */
+  soft: [0.494, 0.447, 0.38],            /* #7E7261 */
+  muted: [0.541, 0.486, 0.392],          /* #8A7C64 */
+  gold: [0.663, 0.506, 0.227],           /* #A9813A */
+  gold2: [0.788, 0.643, 0.361],          /* #C9A45C */
+  goldSoft: [0.639, 0.553, 0.404],       /* #A38D67 */
+  seal: [0.659, 0.204, 0.165],           /* #A8342A */
+  line: [0.894, 0.839, 0.737],           /* #E4D6BC */
+  lineSoft: [0.937, 0.902, 0.824],       /* #EFE6D2 */
+  cream: [0.969, 0.941, 0.878]           /* #F7F0E0 */
+};
+function C(hex){
+  hex = String(hex).replace("#", "");
+  return [parseInt(hex.substr(0, 2), 16) / 255, parseInt(hex.substr(2, 2), 16) / 255, parseInt(hex.substr(4, 2), 16) / 255];
+}
+function mix(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+function over(fg, bg, a){ return mix(bg, fg, a); }
 
-/* ---------------- 작은 도우미 ---------------- */
-function rpPad2(n){ n = String(n); return n.length < 2 ? "0" + n : n; }
-function rpNow(){
+function f3(v){ return String(Math.round(v * 1000) / 1000); }
+function pad2(n){ n = String(n); return n.length < 2 ? "0" + n : n; }
+function nowKST(){
   var t = new Date(Date.now() + 9 * 3600 * 1000);
-  return {year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate(),
-          hour: t.getUTCHours(), min: t.getUTCMinutes()};
+  return {year: t.getUTCFullYear(), month: t.getUTCMonth() + 1, day: t.getUTCDate(), hour: t.getUTCHours(), min: t.getUTCMinutes()};
+}
+function dateLabel(now){
+  var t = now || nowKST();
+  return t.year + "년 " + t.month + "월 " + t.day + "일";
 }
 function rpEsc(s){
   return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
   });
 }
-function rpF3(v){ var n = Math.round(v * 1000) / 1000; return String(n); }
-function rpHex4(v){ var h = (v & 0xFFFF).toString(16); return "0000".substr(h.length) + h; }
-function rpUtf16beHex(cp){
+function hex4(v){ var h = (v & 0xFFFF).toString(16); return "0000".substr(h.length) + h; }
+function utf16beHex(cp){
   if (cp > 0xFFFF){
     var v = cp - 0x10000;
-    return rpHex4(0xD800 + (v >> 10)) + rpHex4(0xDC00 + (v & 0x3FF));
+    return hex4(0xD800 + (v >> 10)) + hex4(0xDC00 + (v & 0x3FF));
   }
-  return rpHex4(cp);
+  return hex4(cp);
 }
-function rpAscii(str){
+function asciiBytes(str){
   var a = new Uint8Array(str.length);
   for (var i = 0; i < str.length; i++) a[i] = str.charCodeAt(i) & 0xFF;
   return a;
 }
-function rpNameSafe(s){
+function nameSafe(s){
   var t = String(s == null ? "" : s).replace(/[\\/:*?"<>|\r\n\t]+/g, "_").replace(/\s+/g, "_").replace(/^_+|_+$/g, "");
   return t.substring(0, 24) || "무명";
 }
 
-/* ---------------- 글꼴 (TTF) 읽기 ---------------- */
+/* ---------------- 오행 팔레트 ---------------- */
+var ELP = {
+  "목": {c: C("#2E8B57"), d: C("#1D6841"), t: C("#E7F3E9"), b: C("#BFDFC8"), hanja: "木"},
+  "화": {c: C("#D64533"), d: C("#A63223"), t: C("#FBE6E1"), b: C("#F0BFB4"), hanja: "火"},
+  "토": {c: C("#DFAB30"), d: C("#8E640C"), t: C("#FBF0D2"), b: C("#EBD394"), hanja: "土"},
+  "금": {c: C("#8A8578"), d: C("#5E5A50"), t: C("#EFEDE6"), b: C("#D9D5C9"), hanja: "金"},
+  "수": {c: C("#2F6DB5"), d: C("#1E4C84"), t: C("#E1ECF8"), b: C("#B9D2EA"), hanja: "水"}
+};
+var CHAR_EL = {};
+(function(){
+  var map = {"甲乙": "목", "丙丁": "화", "戊己": "토", "庚辛": "금", "壬癸": "수",
+             "寅卯": "목", "巳午": "화", "辰戌丑未": "토", "申酉": "금", "亥子": "수"};
+  for (var chars in map) for (var i = 0; i < chars.length; i++) CHAR_EL[chars.charAt(i)] = map[chars];
+})();
+function elOfChar(ch){ return CHAR_EL[ch] || "토"; }
+function elKey(label){
+  var s = String(label || "");
+  for (var i = 0; i < s.length; i++) if (ELP[s.charAt(i)]) return s.charAt(i);
+  return "토";
+}
+
+/* ---------------- 글꼴(TTF) 읽기 ---------------- */
 function parseTTF(buf){
   var dv = new DataView(buf);
   var n = dv.getUint16(4), t = {};
   for (var i = 0; i < n; i++){
     var p = 12 + i * 16;
-    var tag = String.fromCharCode(dv.getUint8(p), dv.getUint8(p+1), dv.getUint8(p+2), dv.getUint8(p+3));
+    var tag = String.fromCharCode(dv.getUint8(p), dv.getUint8(p + 1), dv.getUint8(p + 2), dv.getUint8(p + 3));
     t[tag] = {off: dv.getUint32(p + 8), len: dv.getUint32(p + 12)};
   }
   var head = t.head, hhea = t.hhea, maxp = t.maxp, hmtx = t.hmtx, cmapT = t.cmap;
@@ -5514,7 +5626,6 @@ function parseTTF(buf){
     var ch = dv.getInt16(t["OS/2"].off + 88);
     if (ch > 0) capH = ch;
   }
-  /* cmap 하위 표 — format 12(유니코드 전체) 우선, 없으면 format 4 */
   var cm = cmapT.off, nsub = dv.getUint16(cm + 2);
   var sub12 = -1, sub4 = -1;
   for (var s = 0; s < nsub; s++){
@@ -5582,463 +5693,2623 @@ function parseTTF(buf){
     upem: upem, asc: asc, desc: desc, capH: capH,
     bbox: [s1000(xMin), s1000(yMin), s1000(xMax), s1000(yMax)],
     ascent1000: s1000(asc), descent1000: s1000(desc), cap1000: s1000(capH),
-    gidOf: gidOf, adv: adv, bytes: null
+    gidOf: gidOf, adv: adv, bytes: null, used: {}
   };
 }
 
-/* ---------------- Flate 압축(있으면) ---------------- */
-function rpDeflate(u8){
+/* ---------------- Flate 압축 ---------------- */
+function deflate(u8){
   try {
     if (typeof CompressionStream === "undefined") return Promise.resolve(null);
     var cs = new CompressionStream("deflate");
     var stream = new Blob([u8]).stream().pipeThrough(cs);
     return new Response(stream).arrayBuffer().then(function(ab){ return new Uint8Array(ab); }, function(){ return null; });
-  } catch(e){ return Promise.resolve(null); }
+  } catch (e){ return Promise.resolve(null); }
 }
 
-var rpFontPromise = null, rpFontOverride = null;
-function rpLoadFontData(){
+var FONT_URLS = {R: "./jd-report-font.ttf", B: "./jd-report-font-b.ttf", S: "./jd-report-font-serif.ttf"};
+var FONT_KEYS = ["R", "B", "S"];
+var rpFontCache = null, rpFontOverride = null;
+function loadFonts(){
   if (rpFontOverride) return Promise.resolve(rpFontOverride);
-  if (rpFontPromise) return rpFontPromise;
-  rpFontPromise = fetch(FONT_URL, {cache: "force-cache"}).then(function(r){
-    if (!r.ok) throw new Error("font_" + r.status);
-    return r.arrayBuffer();
-  }).then(function(buf){
-    var ttf = parseTTF(buf);
-    ttf.bytes = new Uint8Array(buf);
-    return ttf;
-  }).catch(function(e){ rpFontPromise = null; throw e; });
-  return rpFontPromise;
+  if (rpFontCache) return rpFontCache;
+  rpFontCache = Promise.all(FONT_KEYS.map(function(k){
+    return fetch(FONT_URLS[k], {cache: "force-cache"}).then(function(r){
+      if (!r.ok) throw new Error("font_" + r.status + "_" + k);
+      return r.arrayBuffer();
+    }).then(function(buf){
+      var ttf = parseTTF(buf);
+      ttf.bytes = new Uint8Array(buf);
+      ttf.used = {};
+      return ttf;
+    });
+  })).then(function(arr){
+    var o = {};
+    for (var i = 0; i < FONT_KEYS.length; i++) o[FONT_KEYS[i]] = arr[i];
+    return o;
+  }).catch(function(e){ rpFontCache = null; throw e; });
+  return rpFontCache;
 }
 
-/* ---------------- PDF 쪽 만들기 ---------------- */
-function RPW(ttf){
-  this.ttf = ttf;
+/* ---------------- PDF 문서 (그리기 원시 연산) ---------------- */
+var KAPPA = 0.5522847498;
+function stopColor(stops, t){
+  if (t <= stops[0][0]) return stops[0][1];
+  for (var i = 1; i < stops.length; i++){
+    if (t <= stops[i][0]){
+      var a = stops[i - 1], b = stops[i];
+      var u = (t - a[0]) / Math.max(1e-6, b[0] - a[0]);
+      return mix(a[1], b[1], u);
+    }
+  }
+  return stops[stops.length - 1][1];
+}
+
+function Doc(fonts){
   this.W = 595.28; this.H = 841.89;
-  this.ML = 46; this.MR = 46; this.MT = 46; this.MB = 54;
-  this.CW = this.W - this.ML - this.MR;
-  this.pages = []; this.ops = null; this.y = this.MT;
-  this.used = {}; this.missing = {};
+  this.fonts = fonts;
+  this.fkeys = {R: "F1", B: "F2", S: "F3"};
+  this.pages = [];
+  this.ops = null;
+  this.missing = {};
   this.newPage();
 }
-RPW.prototype.newPage = function(){ this.ops = []; this.pages.push(this.ops); this.y = this.MT; };
-RPW.prototype.need = function(h){ if (this.y + h > this.H - this.MB) this.newPage(); };
+Doc.prototype.newPage = function(){
+  var ops = [];
+  this.pages.push(ops);
+  this.ops = ops;
+  return ops;
+};
+Doc.prototype.page = function(i){ this.ops = this.pages[i]; return this.ops; };
 
-RPW.prototype.glyphsOf = function(s){
-  var f = this.ttf, out = [];
-  s = String(s == null ? "" : s);
-  for (var i = 0; i < s.length; i++){
-    var c = s.charCodeAt(i), cp;
-    if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length){
-      var lo = s.charCodeAt(i + 1);
+Doc.prototype.gids = function(fk, str){
+  var f = this.fonts[fk], out = [];
+  str = String(str == null ? "" : str);
+  for (var i = 0; i < str.length; i++){
+    var c = str.charCodeAt(i), cp;
+    if (c >= 0xD800 && c <= 0xDBFF && i + 1 < str.length){
+      var lo = str.charCodeAt(i + 1);
       if (lo >= 0xDC00 && lo <= 0xDFFF){ cp = 0x10000 + ((c - 0xD800) << 10) + (lo - 0xDC00); i++; }
       else cp = c;
     } else cp = c;
     var gid = f.gidOf(cp);
     if (!gid){
       this.missing[String.fromCharCode(c)] = 1;
-      gid = f.gidOf(0x25A1);           /* □ */
-      if (!gid) gid = f.gidOf(0x003F); /* ? */
+      gid = f.gidOf(0x25A1);
+      if (!gid) gid = f.gidOf(0x003F);
       if (!gid) gid = f.gidOf(0x0020);
     }
-    if (!(gid in this.used)) this.used[gid] = cp;
+    if (!(gid in f.used)) f.used[gid] = cp;
     out.push(gid);
   }
   return out;
 };
-RPW.prototype.measure = function(s, size){
-  var g = this.glyphsOf(s), w = 0;
-  for (var i = 0; i < g.length; i++) w += this.ttf.adv(g[i]);
-  return w * size / 1000;
+Doc.prototype.measure = function(str, size, fk, sp){
+  fk = fk || "R";
+  var f = this.fonts[fk], g = this.gids(fk, str), w = 0;
+  for (var i = 0; i < g.length; i++) w += f.adv(g[i]);
+  return w * size / 1000 + (sp ? sp * g.length : 0);
 };
-RPW.prototype.putText = function(s, x, top, size, opt){
-  opt = opt || {};
-  var g = this.glyphsOf(s);
+/* 텍스트: top = 줄상자 윗변, lh = 줄 높이 (가운데 정렬 기준) */
+Doc.prototype.text = function(str, x, top, lh, size, o){
+  o = o || {};
+  var fk = o.font || "R", f = this.fonts[fk];
+  str = String(str == null ? "" : str);
+  if (!str.length) return 0;
+  var g = this.gids(fk, str);
   if (!g.length) return 0;
-  var col = opt.color || RP_INK;
+  var sp = o.sp || 0, w = 0;
+  for (var i = 0; i < g.length; i++) w += f.adv(g[i]);
+  w = w * size / 1000 + (sp ? sp * g.length : 0);
+  if (o.align === "center") x -= w / 2;
+  else if (o.align === "right") x -= w;
+  var base = this.H - (top + lh / 2 + 0.38 * size);
   var hex = "<";
-  for (var i = 0; i < g.length; i++) hex += rpHex4(g[i]);
+  for (var j = 0; j < g.length; j++) hex += hex4(g[j]);
   hex += ">";
-  var baseline = this.H - (top + size * 0.86);
-  var cmd = "q " + rpF3(col[0]) + " " + rpF3(col[1]) + " " + rpF3(col[2]) + " rg ";
-  if (opt.bold){
-    cmd += rpF3(col[0]) + " " + rpF3(col[1]) + " " + rpF3(col[2]) + " RG " + (size * 0.026).toFixed(2) + " w ";
-    cmd += "BT /F1 " + size.toFixed(2) + " Tf 2 Tr 1 0 0 1 " + x.toFixed(2) + " " + baseline.toFixed(2) + " Tm " + hex + " Tj ET Q";
-  } else {
-    cmd += "BT /F1 " + size.toFixed(2) + " Tf 0 Tr 1 0 0 1 " + x.toFixed(2) + " " + baseline.toFixed(2) + " Tm " + hex + " Tj ET Q";
-  }
+  var col = o.color || T.ink;
+  var cmd = "q " + f3(col[0]) + " " + f3(col[1]) + " " + f3(col[2]) + " rg BT /" + this.fkeys[fk] + " " + size.toFixed(2) + " Tf ";
+  if (sp) cmd += sp.toFixed(2) + " Tc ";
+  cmd += "1 0 0 1 " + x.toFixed(2) + " " + base.toFixed(2) + " Tm " + hex + " Tj ET Q";
   this.ops.push(cmd);
-  return this.measure(s, size);
+  return w;
 };
-RPW.prototype.rect = function(x, top, w, h, fill, stroke, lw){
+Doc.prototype.rect = function(x, top, w, h, fill, stroke, lw){
   if (w <= 0 || h <= 0) return;
-  var y = this.H - top - h;
-  var op = "q ";
-  if (fill) op += rpF3(fill[0]) + " " + rpF3(fill[1]) + " " + rpF3(fill[2]) + " rg ";
-  if (stroke) op += rpF3(stroke[0]) + " " + rpF3(stroke[1]) + " " + rpF3(stroke[2]) + " RG " + (lw || 0.6) + " w ";
+  var y = this.H - top - h, op = "q ";
+  if (fill) op += f3(fill[0]) + " " + f3(fill[1]) + " " + f3(fill[2]) + " rg ";
+  if (stroke) op += f3(stroke[0]) + " " + f3(stroke[1]) + " " + f3(stroke[2]) + " RG " + (lw || 0.6) + " w ";
   op += x.toFixed(2) + " " + y.toFixed(2) + " " + w.toFixed(2) + " " + h.toFixed(2) + " re ";
   op += (fill && stroke) ? "B" : (fill ? "f" : "S");
   op += " Q";
   this.ops.push(op);
 };
-RPW.prototype.line = function(x1, t1, x2, t2, color, lw){
-  this.ops.push("q " + rpF3(color[0]) + " " + rpF3(color[1]) + " " + rpF3(color[2]) + " RG " + (lw || 0.6) + " w " +
-    x1.toFixed(2) + " " + (this.H - t1).toFixed(2) + " m " + x2.toFixed(2) + " " + (this.H - t2).toFixed(2) + " l S Q");
+Doc.prototype.line = function(x1, t1, x2, t2, color, lw, dash){
+  if (Math.abs(x1 - x2) < 0.01 && Math.abs(t1 - t2) < 0.01) return;
+  var op = "q " + f3(color[0]) + " " + f3(color[1]) + " " + f3(color[2]) + " RG " + (lw == null ? 0.6 : lw) + " w ";
+  if (dash && dash.length) op += "[" + dash.join(" ") + "] 0 d ";
+  op += x1.toFixed(2) + " " + (this.H - t1).toFixed(2) + " m " + x2.toFixed(2) + " " + (this.H - t2).toFixed(2) + " l S Q";
+  this.ops.push(op);
+};
+Doc.prototype._rrPath = function(x, top, w, h, r, corners){
+  var yb = this.H - top - h, yt = this.H - top;
+  var tl = corners ? corners[0] : true, tr = corners ? corners[1] : true;
+  var br = corners ? corners[2] : true, bl = corners ? corners[3] : true;
+  var lim = Math.min(r, w / 2, h / 2);
+  var rtl = tl ? lim : 0, rtr = tr ? lim : 0, rbr = br ? lim : 0, rbl = bl ? lim : 0;
+  var p = [];
+  p.push((x + rtl).toFixed(2) + " " + yt.toFixed(2) + " m");
+  p.push((x + w - rtr).toFixed(2) + " " + yt.toFixed(2) + " l");
+  if (rtr) p.push((x + w - rtr + KAPPA * rtr).toFixed(2) + " " + yt.toFixed(2) + " " + (x + w).toFixed(2) + " " + (yt - KAPPA * rtr).toFixed(2) + " " + (x + w).toFixed(2) + " " + (yt - rtr).toFixed(2) + " c");
+  p.push((x + w).toFixed(2) + " " + (yb + rbr).toFixed(2) + " l");
+  if (rbr) p.push((x + w).toFixed(2) + " " + (yb + rbr - KAPPA * rbr).toFixed(2) + " " + (x + w - rbr + KAPPA * rbr).toFixed(2) + " " + yb.toFixed(2) + " " + (x + w - rbr).toFixed(2) + " " + yb.toFixed(2) + " c");
+  p.push((x + rbl).toFixed(2) + " " + yb.toFixed(2) + " l");
+  if (rbl) p.push((x + rbl - KAPPA * rbl).toFixed(2) + " " + yb.toFixed(2) + " " + x.toFixed(2) + " " + (yb + rbl - KAPPA * rbl).toFixed(2) + " " + x.toFixed(2) + " " + (yb + rbl).toFixed(2) + " c");
+  p.push(x.toFixed(2) + " " + (yt - rtl).toFixed(2) + " l");
+  if (rtl) p.push(x.toFixed(2) + " " + (yt - rtl + KAPPA * rtl).toFixed(2) + " " + (x + rtl - KAPPA * rtl).toFixed(2) + " " + yt.toFixed(2) + " " + (x + rtl).toFixed(2) + " " + yt.toFixed(2) + " c");
+  p.push("h");
+  return p.join(" ");
+};
+Doc.prototype.rrect = function(x, top, w, h, r, fill, stroke, lw, corners, dash){
+  if (w <= 0 || h <= 0) return;
+  var op = "q ";
+  if (fill) op += f3(fill[0]) + " " + f3(fill[1]) + " " + f3(fill[2]) + " rg ";
+  if (stroke) op += f3(stroke[0]) + " " + f3(stroke[1]) + " " + f3(stroke[2]) + " RG " + (lw == null ? 0.6 : lw) + " w ";
+  if (dash && dash.length) op += "[" + dash.join(" ") + "] 0 d ";
+  op += this._rrPath(x, top, w, h, r, corners) + (fill && stroke ? " B" : (fill ? " f" : " S")) + " Q";
+  this.ops.push(op);
+};
+Doc.prototype.circle = function(cx, cy, d, fill, stroke, lw, dash){
+  if (d <= 0) return;
+  var r = d / 2, y = this.H - cy, k = KAPPA * r;
+  var p = [
+    (cx + r).toFixed(2) + " " + y.toFixed(2) + " m",
+    (cx + r).toFixed(2) + " " + (y + k).toFixed(2) + " " + (cx + k).toFixed(2) + " " + (y + r).toFixed(2) + " " + cx.toFixed(2) + " " + (y + r).toFixed(2) + " c",
+    (cx - k).toFixed(2) + " " + (y + r).toFixed(2) + " " + (cx - r).toFixed(2) + " " + (y + k).toFixed(2) + " " + (cx - r).toFixed(2) + " " + y.toFixed(2) + " c",
+    (cx - r).toFixed(2) + " " + (y - k).toFixed(2) + " " + (cx - k).toFixed(2) + " " + (y - r).toFixed(2) + " " + cx.toFixed(2) + " " + (y - r).toFixed(2) + " c",
+    (cx + k).toFixed(2) + " " + (y - r).toFixed(2) + " " + (cx + r).toFixed(2) + " " + (y - k).toFixed(2) + " " + (cx + r).toFixed(2) + " " + y.toFixed(2) + " c h"
+  ].join(" ");
+  var op = "q ";
+  if (fill) op += f3(fill[0]) + " " + f3(fill[1]) + " " + f3(fill[2]) + " rg ";
+  if (stroke) op += f3(stroke[0]) + " " + f3(stroke[1]) + " " + f3(stroke[2]) + " RG " + (lw == null ? 0.6 : lw) + " w ";
+  if (dash && dash.length) op += "[" + dash.join(" ") + "] 0 d ";
+  op += p + (fill && stroke ? " B" : (fill ? " f" : " S")) + " Q";
+  this.ops.push(op);
+};
+Doc.prototype.gradH = function(x, top, w, h, stops){
+  var steps = Math.max(6, Math.min(64, Math.round(w / 5)));
+  for (var i = 0; i < steps; i++){
+    var c = stopColor(stops, (i + 0.5) / steps);
+    this.rect(x + w * i / steps, top, w / steps + 0.2, h, c);
+  }
+};
+Doc.prototype.gradV = function(x, top, w, h, stops){
+  var steps = Math.max(6, Math.min(64, Math.round(h / 5)));
+  for (var i = 0; i < steps; i++){
+    var c = stopColor(stops, (i + 0.5) / steps);
+    this.rect(x, top + h * i / steps, w, h / steps + 0.2, c);
+  }
 };
 
-/* 줄바꿈 — 띄어쓰기 자리에서 접고, 한 낱말이 줄보다 길면 글자 단위로 접는다 */
-function rpWrap(doc, text, size, maxW){
-  var out = [];
+/* ---------------- 글줄 나눔 (굵게 강조 포함) ---------------- */
+var EMPH_SRC = "(?:[목화토금수] ?결핍|[갑을병정무기경신임계][자축인묘진사오미신유술해] ?일주|화\\(용신\\)|수\\(기신\\)|토\\(희신\\)|화\\(희신\\)|용신·희신|용신|희신|기신|신강|신약|편인격|건록|공망|천을귀인|도화살|무례지형|원진|반합|육합|조후|식상|비겁|재성|관성|인성|12운성|지장간)";
+function richRuns(text){
+  var t = String(text == null ? "" : text), out = [], re = new RegExp(EMPH_SRC, "g"), last = 0, m;
+  while ((m = re.exec(t))){
+    if (m.index > last) out.push({s: t.slice(last, m.index), b: false});
+    out.push({s: m[0], b: true});
+    last = re.lastIndex;
+  }
+  if (last < t.length) out.push({s: t.slice(last), b: false});
+  return out;
+}
+/* text -> 줄 배열. 각 줄은 [{s, fk, w}] 조각의 배열 */
+function layoutText(doc, text, size, maxW, opt){
+  opt = opt || {};
+  var fkR = opt.font || "R", fkB = opt.boldFont || (fkR === "S" ? "S" : "B");
+  var emph = opt.emph !== false;
   var paras = String(text == null ? "" : text).split(/\n/);
+  var lines = [];
+  function flush(line){ lines.push(line); }
   for (var pi = 0; pi < paras.length; pi++){
     var par = paras[pi].replace(/[ \t\r]+/g, " ").replace(/^ | $/g, "");
-    if (!par){ out.push(""); continue; }
-    var words = par.split(" ");
-    var line = "";
-    for (var wi = 0; wi < words.length; wi++){
-      var w = words[wi];
-      if (!w) continue;
-      var test = line ? line + " " + w : w;
-      if (doc.measure(test, size) <= maxW){ line = test; continue; }
-      if (line){ out.push(line); line = ""; }
-      if (doc.measure(w, size) <= maxW){ line = w; continue; }
-      var cur = "";
-      for (var ci = 0; ci < w.length; ci++){
-        var ch = w.charAt(ci);
-        if (cur && doc.measure(cur + ch, size) > maxW){ out.push(cur); cur = ch; }
-        else cur += ch;
+    if (!par){ lines.push([]); continue; }
+    var toks = [];
+    var runs = emph ? richRuns(par) : [{s: par, b: false}];
+    for (var ri = 0; ri < runs.length; ri++){
+      var fk = runs[ri].b ? fkB : fkR;
+      var parts = runs[ri].s.split(/( +)/);
+      for (var k = 0; k < parts.length; k++){
+        if (!parts[k].length) continue;
+        if (/^ +$/.test(parts[k])) toks.push({sp: true, fk: fk});
+        else toks.push({s: parts[k], fk: fk});
       }
-      line = cur;
     }
-    if (line) out.push(line);
+    var line = [], curW = 0;
+    for (var ti = 0; ti < toks.length; ti++){
+      var tk = toks[ti];
+      if (tk.sp){
+        if (!line.length) continue;
+        var sw = doc.measure(" ", size, tk.fk);
+        line.push({s: " ", fk: tk.fk, w: sw});
+        curW += sw;
+        continue;
+      }
+      var tw = doc.measure(tk.s, size, tk.fk);
+      if (curW + tw <= maxW + 0.02){
+        line.push({s: tk.s, fk: tk.fk, w: tw});
+        curW += tw;
+        continue;
+      }
+      while (line.length && line[line.length - 1].s === " "){ curW -= line[line.length - 1].w; line.pop(); }
+      if (line.length){ flush(line); line = []; curW = 0; }
+      if (tw <= maxW + 0.02){
+        line.push({s: tk.s, fk: tk.fk, w: tw}); curW = tw; continue;
+      }
+      var cur = null;
+      for (var ci = 0; ci < tk.s.length; ci++){
+        var ch = tk.s.charAt(ci);
+        var cw = doc.measure(ch, size, tk.fk);
+        if (cur && curW + cur.w + cw > maxW + 0.02){
+          line.push(cur); flush(line); line = []; curW = 0; cur = null;
+        } else if (!cur && line.length && curW + cw > maxW + 0.02){
+          flush(line); line = []; curW = 0;
+        }
+        if (!cur) cur = {s: "", fk: tk.fk, w: 0};
+        cur.s += ch; cur.w += cw;
+      }
+      if (cur){ line.push(cur); curW = cur.w; }
+    }
+    while (line.length && line[line.length - 1].s === " "){ curW -= line[line.length - 1].w; line.pop(); }
+    if (line.length || !lines.length) flush(line);
+  }
+  return lines;
+}
+function lineWidth(ln){ var w = 0; for (var i = 0; i < ln.length; i++) w += ln[i].w; return w; }
+function lineStr(ln){ var s = ""; for (var i = 0; i < ln.length; i++) s += ln[i].s; return s; }
+/* 줄 배열 그리기 — x는 줄상자 왼쪽, top은 첫 줄 윗변 */
+function drawLines(doc, lines, x, top, lh, size, color, align, boxW){
+  for (var i = 0; i < lines.length; i++){
+    var ln = lines[i];
+    if (!ln.length) continue;
+    var w = lineWidth(ln);
+    var lx = x;
+    if (align === "center") lx = x + ((boxW || 0) - w) / 2;
+    else if (align === "right") lx = x + (boxW || 0) - w;
+    for (var k = 0; k < ln.length; k++){
+      doc.text(ln[k].s, lx, top + i * lh, lh, size, {font: ln[k].fk, color: color});
+      lx += ln[k].w;
+    }
+  }
+}
+/* 한 줄에 맞춰 글자 크기 줄이기 (넘침 방지) */
+function fitSize(doc, str, size, maxW, fk, sp, minSize){
+  var s = size;
+  while (s > (minSize || 6) && doc.measure(str, s, fk, sp) > maxW) s -= 0.25;
+  return s;
+}
+/* ===== 02_kit.js — 조판 도우미 (색·글줄·칩·클립) ===== */
+
+var RP_EL_KR = {wood:"목", fire:"화", earth:"토", metal:"금", water:"수"};
+var RP_EL_COL = {"목":[0.25,0.48,0.31],"화":[0.71,0.26,0.18],"토":[0.65,0.51,0.18],"금":[0.55,0.52,0.46],"수":[0.18,0.36,0.52]};
+var RP_CN = ["一","二","三","四","五","六","七","八","九","十","十一","十二"];
+function rpNow(){ return nowKST(); }
+function rpF3(v){ return String(Math.round(v * 1000) / 1000); }
+
+/* 01_core.js 의 T 에 색 몇 가지를 더한다 */
+T.kw = C("191410");
+T.kvTitle = C("F6EEDC"); T.kvLine = C("E7DABF");
+T.dash = C("EADFC8");
+T.track = C("F1E8D4");
+T.chipBg = C("F3EBDA"); T.chipBd = C("E4D5B8");
+T.nowBg = C("FBF0CF"); T.nowBd = C("D9B86A"); T.nowInk = C("8E5A0D");
+T.starOn = C("C8921E");
+T.violet = C("5A5675"); T.violetBg = C("F3F0F9"); T.violetBd = C("D8D2E8"); T.violetInk = C("2E2A47");
+T.blueTxt = C("1B5FC1");
+T.ok = C("2F7D52"); T.warn = C("A86A3D"); T.cool = C("5C7CA6");
+T.goldD = C("B8860B");
+T.trackEdge = C("E4D6BC");
+T.hatch = C("F8F1E2");
+T.cardEdge = C("E2D3B2");
+T.inkSoft = C("5D5140");
+
+var LEVEL_COL = {"최상": C("B8860B"), "상": C("2F7D52"), "중": C("6B7280"), "중하": C("A86A3D"), "하": C("5C7CA6")};
+
+/* 섹션 12개 — 색·영문 이름 (디자인 시안 SEC_META 와 같다) */
+var SEC_META = [
+  {no:"一",  en:"FOUR PILLARS · CHART",      color:C("2F5D50"), cd:C("1E4238"), ct:C("E8F0ED")},
+  {no:"二",  en:"STRUCTURE · GYEONGUK",      color:C("8A3B2E"), cd:C("6B2A20"), ct:C("F8E9E4")},
+  {no:"三",  en:"TEMPERATURE & MOISTURE",    color:C("B5651D"), cd:C("8A4A12"), ct:C("FAEEDF")},
+  {no:"四",  en:"VOID · GONGMANG",           color:C("5A5675"), cd:C("423E5E"), ct:C("EFEDF7")},
+  {no:"五",  en:"FIVE ELEMENTS",             color:C("3F6B3A"), cd:C("2C4F28"), ct:C("EAF1E6")},
+  {no:"六",  en:"DAY MASTER",                color:C("2E5D7A"), cd:C("1F4259"), ct:C("E5EEF4")},
+  {no:"七",  en:"SPIRITUAL STARS",           color:C("7A4E6E"), cd:C("5C3553"), ct:C("F3E9F0")},
+  {no:"八",  en:"PILLAR RELATIONS",          color:C("6B4A2E"), cd:C("4F3520"), ct:C("F5EDE3")},
+  {no:"九",  en:"TWELVE READINGS",           color:C("1F4E5F"), cd:C("173C4A"), ct:C("E4EFF2")},
+  {no:"十",  en:"10-YEAR LUCK CYCLES",       color:C("9C3D54"), cd:C("7E2C42"), ct:C("F8E9EC")},
+  {no:"十一", en:"ANNUAL LUCK · 2026–2030",  color:C("3F5E8C"), cd:C("2E4A72"), ct:C("E8EDF6")},
+  {no:"十二", en:"MONTHLY LUCK · 12 MONTHS", color:C("6E7B2E"), cd:C("4C5520"), ct:C("F1F2DE")}
+];
+
+function elKeyOf(el){
+  var s = String(el || "");
+  for (var k in ELP) if (s.indexOf(k) >= 0) return k;
+  return "토";
+}
+function shortOfTitle(t){ return String(t == null ? "" : t).split(" — ")[0].trim(); }
+function isBoldFont(fk){ return fk === "B"; }
+
+/* ---------- 클립(둥근 사각형 안으로 자르기) ---------- */
+Doc.prototype.clipRR = function(x, top, w, h, r){
+  this.ops.push("q " + this._rrPath(x, top, w, h, r, null) + " W n");
+};
+Doc.prototype.popClip = function(){ this.ops.push("Q"); };
+
+/* ---------- 글자 재기 ---------- */
+function tw(doc, s, size, fk, sp){ return doc.measure(s == null ? "" : String(s), size, fk || "R", sp || 0); }
+function fitSize2(doc, str, size, maxW, fk, sp, minSize){
+  var s = size;
+  while (s > (minSize || 5.5) && tw(doc, str, s, fk, sp) > maxW) s -= 0.2;
+  return s;
+}
+function ellipsis(doc, str, size, maxW, fk, sp){
+  str = String(str == null ? "" : str);
+  if (tw(doc, str, size, fk, sp) <= maxW) return str;
+  var lo = 0, hi = str.length;
+  while (lo < hi){ var mid = (lo + hi + 1) >> 1; if (tw(doc, str.slice(0, mid) + "…", size, fk, sp) <= maxW) lo = mid; else hi = mid - 1; }
+  return str.slice(0, lo) + "…";
+}
+/* 가운데 맞춤 한 줄 텍스트 (cy = 세로 가운데) */
+function tc(doc, s, x, cy, size, o){
+  o = o || {};
+  var lh = size * 1.3;
+  return doc.text(s, x, cy - lh / 2, lh, size, o);
+}
+/* 줄 수 구하기 (넓이만 필요할 때 실제 그리기 없이) */
+function wrapPlain(doc, text, size, maxW, fk){
+  var ls = layoutText(doc, text, size, maxW, {emph:false, font: fk || "R"});
+  var out = [];
+  for (var i = 0; i < ls.length; i++) out.push(lineStr(ls[i]));
+  return out;
+}
+function richLines(doc, text, size, maxW, o){ return layoutText(doc, text, size, maxW, o || {}); }
+
+/* 강조(굵은 글씨)를 섞어 줄을 그린다 */
+function drawLines2(doc, lines, x, top, lh, size, color, opt){
+  opt = opt || {};
+  var kwCol = opt.kwColor || T.kw;
+  var boldFk = opt.boldFont || "B";
+  for (var i = 0; i < lines.length; i++){
+    var ln = lines[i];
+    if (!ln.length) continue;
+    var w = lineWidth(ln), lx = x;
+    if (opt.align === "center") lx = x + ((opt.boxW || 0) - w) / 2;
+    else if (opt.align === "right") lx = x + (opt.boxW || 0) - w;
+    for (var k = 0; k < ln.length; k++){
+      var run = ln[k];
+      if (!run.s) continue;
+      var col = color;
+      if (opt.kw !== false && run.fk === boldFk) col = kwCol;
+      doc.text(run.s, lx, top + i * lh, lh, size, {font: run.fk, color: col});
+      lx += run.w;
+    }
+  }
+}
+function linesHeight(n, lh){ return n * lh; }
+
+/* ---------- 칩(작은 둥근 꼬리표) ---------- */
+/* chip: {s, fg, bg, bd, fk, sp} */
+function chipWidth(doc, s, size, padX, fk, sp){
+  return Math.min(1e9, tw(doc, s, size, fk || "B", sp || 0) + padX * 2);
+}
+function drawChip(doc, chip, x, y, h, size, o){
+  o = o || {};
+  var padX = o.padX != null ? o.padX : 4.2;
+  var r = o.r != null ? o.r : 3.6;
+  var sp = chip.sp || 0;
+  var w = chipWidth(doc, chip.s, size, padX, chip.fk || "B", sp);
+  doc.rrect(x, y, w, h, r, chip.bg || T.chipBg, chip.bd || T.chipBd, 0.55);
+  var t = tw(doc, chip.s, size, chip.fk || "B", sp);
+  doc.text(chip.s, x + (w - t) / 2, y, h, size, {font: chip.fk || "B", color: chip.fg || T.body, sp: sp});
+  return w;
+}
+/* 칩 여러 개를 줄바꿈해 놓는다. 반환 = 높이 */
+function chipFlow(doc, items, x, y, w, o){
+  o = o || {};
+  var size = o.size || 7.6, h = o.h || 12.4, gap = o.gap != null ? o.gap : 3.0, lh = o.lh || (h + 2.6);
+  if (!items || !items.length) return 0;
+  var padX = o.padX != null ? o.padX : 4.2, r = o.r != null ? o.r : 3.6;
+  var cx = x, cy = y, n = 0;
+  for (var i = 0; i < items.length; i++){
+    var it = (typeof items[i] === "string") ? {s: items[i]} : items[i];
+    if (!it || !it.s) continue;
+    var fk = it.fk || "B", sp = it.sp || 0;
+    var cw = tw(doc, it.s, size, fk, sp) + padX * 2;
+    if (cw > w) cw = w;
+    if (cx > x && cx + cw > x + w){ cx = x; cy += lh; }
+    doc.rrect(cx, cy, cw, h, r, (it.bg !== undefined ? it.bg : T.chipBg), (it.bd !== undefined ? it.bd : T.chipBd), 0.55);
+    var t = tw(doc, it.s, size, fk, sp);
+    if (t > cw - 2){
+      var s2 = ellipsis(doc, it.s, size, cw - 4, fk, sp);
+      doc.text(s2, cx + (cw - tw(doc, s2, size, fk, sp)) / 2, cy, h, size, {font: fk, color: it.fg || T.body, sp: sp});
+    } else {
+      doc.text(it.s, cx + (cw - t) / 2, cy, h, size, {font: fk, color: it.fg || T.body, sp: sp});
+    }
+    cx += cw + gap; n++;
+  }
+  return n ? (cy - y + h) : 0;
+}
+function chipFlowH(doc, items, w, o){
+  o = o || {};
+  var size = o.size || 7.6, h = o.h || 12.4, gap = o.gap != null ? o.gap : 3.0, lh = o.lh || (h + 2.6);
+  if (!items || !items.length) return 0;
+  var padX = o.padX != null ? o.padX : 4.2;
+  var cx = 0, rows = 1, n = 0;
+  for (var i = 0; i < items.length; i++){
+    var it = (typeof items[i] === "string") ? {s: items[i]} : items[i];
+    if (!it || !it.s) continue;
+    var cw = Math.min(w, tw(doc, it.s, size, it.fk || "B", it.sp || 0) + padX * 2);
+    if (cx > 0 && cx + cw > w){ rows++; cx = 0; }
+    cx += cw + gap; n++;
+  }
+  return n ? (rows * h + (rows - 1) * 2.6) : 0;
+}
+
+/* 오행 색 칩 (echip) — 예: "목", "화" */
+function elChip(el, extra){
+  var k = elKeyOf(el), p = ELP[k];
+  var c = {s: el, fg: p.d, bg: p.t, bd: p.b, fk: "B"};
+  if (extra) c.s = el + (extra || "");
+  return c;
+}
+/* "목 · 토" 같은 오행 짝 → [echip, "·", echip] */
+function elPairChips(s){
+  var parts = String(s || "").split("·"), out = [];
+  for (var i = 0; i < parts.length; i++){
+    var e = parts[i].trim(); if (!e) continue;
+    if (out.length) out.push({s:"·", fg:T.goldSoft, bg:T.card, bd:T.card, fk:"R", nodraw:true});
+    out.push(elChip(e));
   }
   return out;
 }
-RPW.prototype.paraAt = function(text, opt){
-  opt = opt || {};
-  var size = opt.size || 10.2, lh = opt.lh || (size * 1.62);
-  var x = this.ML + (opt.indent || 0);
-  var maxW = opt.width || (this.CW - (opt.indent || 0));
-  var lines = rpWrap(this, text, size, maxW);
-  for (var i = 0; i < lines.length; i++){
-    this.need(lh);
-    if (lines[i]) this.putText(lines[i], x, this.y, size, {color: opt.color || RP_INK, bold: opt.bold});
-    this.y += lh;
+
+/* ---------- 별점 ---------- */
+function drawStars(doc, x, cy, stars, level, size, align, boxW){
+  var s = String(stars || ""), n = 0, i;
+  for (i = 0; i < s.length; i++) if (s.charAt(i) === "★") n++;
+  if (n > 4) n = 4;
+  var total = 4;
+  var oneW = tw(doc, "★", size, "R");
+  var w = oneW * total;
+  var sx = x;
+  if (align === "right") sx = x - w;
+  else if (align === "center") sx = x - w / 2;
+  var on = LEVEL_COL[level] || T.starOn;
+  var off = C("D8CDB6");
+  for (i = 0; i < total; i++){
+    tc(doc, "★", sx + i * oneW, cy, size, {font:"R", color: i < n ? on : off});
   }
-  this.y += (opt.gap != null ? opt.gap : 3);
+  return w;
+}
+function starsWidth(doc, size){ return tw(doc, "★", size, "R") * 4; }
+
+/* ---------- 굵기·크기 맞춘 한 줄 ---------- */
+function fitLine(doc, s, size, maxW, fk, color, x, top, lh, opt){
+  opt = opt || {};
+  var sz = fitSize2(doc, s, size, maxW, fk || "R", 0, opt.min || 5.5);
+  doc.text(s, x, top, lh || sz * 1.3, sz, {font: fk || "R", color: color, align: opt.align, sp: opt.sp || 0});
+  return sz;
+}
+
+/* ---------- 둥근 카드 ---------- */
+function card(doc, x, y, w, h, r, fill, stroke, lw){
+  doc.rrect(x, y, w, h, r, fill || T.card, stroke || T.cardEdge, lw == null ? 0.7 : lw);
+}
+
+/* "ㄱ" 모양 왼쪽 색 띠가 있는 카드 (카드 테두리 안쪽에 그린다) */
+function cardWithBar(doc, x, y, w, h, r, fill, stroke, lw, barCol, barW){
+  card(doc, x, y, w, h, r, fill, stroke, lw);
+  doc.clipRR(x, y, w, h, r);
+  doc.rect(x, y, barW || 3.75, h, barCol);
+  doc.popClip();
+}
+
+/* ---------- 섹션 머리 ---------- */
+/* 반환: 전체 높이(머리 + 아래 여백 9.75) */
+function drawSecHeadHead(doc, x, y, w, title, meta, idxLabel, withTotal){
+  var h = 43.5;
+  var col = meta.color;
+  doc.rrect(x, y, w, h, 8.25, col);
+  /* 장식 원 — 머리 안으로 자른다 */
+  doc.clipRR(x, y, w, h, 8.25);
+  var c1 = mix(col, T.white, 0.07);
+  doc.circle(x + w - 30, y + 18, 99, c1);
+  var c2 = mix(col, T.white, 0.16);
+  doc.circle(x + w - 41.25, y + h - 0.75, 46.5, null, c2, 0.7);
+  doc.popClip();
+
+  /* 번호 배지 */
+  var no = String(meta.no || "");
+  var two = no.length > 1;
+  var noSize = two ? 14.5 : 21;
+  var noSp = two ? -1.1 : 0;
+  var noW = two ? Math.max(29.25, tw(doc, no, noSize, "S", noSp) + 9) : 29.25;
+  var nx = x + 8.25, ny = y + (h - 29.25) / 2;
+  doc.rrect(nx, ny, noW, 29.25, 6.75, C("FFFDF6"));
+  var nw = tw(doc, no, noSize, "S", noSp);
+  tc(doc, no, nx + noW / 2 - nw / 2, ny + 14.6, noSize, {font:"S", color: col, sp: noSp});
+
+  /* 제목 · 영문 */
+  var tx = nx + noW + 8.25;
+  var tSize = 16;
+  doc.text(title, tx, y + 6.2, 19, tSize, {font:"S", color: T.white});
+  doc.text(meta.en || "", tx + 0.4, y + 25.4, 9, 6.9, {font:"B", color: mix(col, T.white, 0.82), sp: 1.55});
+
+  /* 오른쪽 번호 */
+  var rt = String(idxLabel || "");
+  var rtW = tw(doc, rt, 14, "S");
+  var rx = x + w - 9.75;
+  if (withTotal){
+    var totS = " / " + withTotal;
+    var totW = tw(doc, totS, 7.6, "R");
+    doc.text(totS, rx, y + h / 2 - 4.6, 9.2, 7.6, {font:"R", color: mix(col, T.white, 0.72), align:"right"});
+    doc.text(rt, rx - totW, y + h / 2 - 7.5, 15, 14, {font:"S", color: mix(col, T.white, 0.95), align:"right"});
+  } else {
+    doc.text(rt, rx, y + h / 2 - 7.5, 15, 14, {font:"S", color: mix(col, T.white, 0.95), align:"right"});
+  }
+  return h;
+}
+
+/* ---------- 각주(※) ---------- */
+function drawFootnote(doc, text, x, y, w, color){
+  var size = 8.2, lh = size * 1.62;
+  var lines = wrapPlain(doc, text, size, w - 11.25, "R");
+  var indent = 11.25;
+  for (var i = 0; i < lines.length; i++){
+    var s = lines[i];
+    if (!s) continue;
+    if (i === 0){
+      /* ※ 는 첫 줄 왼쪽에 붙인다 */
+      doc.text("※", x, y, lh, 8, {font:"R", color: T.goldSoft});
+    }
+    doc.text(s, x + indent, y + i * lh, lh, size, {font:"R", color: color || T.muted});
+  }
+  return Math.max(1, lines.length) * lh + 5.5;
+}
+/* ===== 03_blocks.js — 디자인 부품 그리기 ===== */
+
+/* 모든 painter 는 g = {doc, x, y, w, sec, flow} 를 받아 높이를 반환한다.
+   그리기는 g.doc(실제 문서 또는 측정용 빈 문서)에 바로 한다. */
+
+function _elTile(doc, cx, cy, d, el, hanja, r, fontSize, style){
+  var p = ELP[elKeyOf(el)];
+  var x = cx - d / 2, y = cy - d / 2;
+  var fg = (el === "토" || el === "earth") ? C("3E2B05") : T.white;
+  if (style === "unk"){
+    doc.rrect(x, y, d, d, r || d * 0.24, C("F4EDDF"), C("CDBD9C"), 0.9, null, [2.4, 1.8]);
+    tc(doc, hanja, cx, cy + 0.5, fontSize, {font:"S", color: C("B3A48B"), align:"center"});
+    return;
+  }
+  doc.rrect(x, y, d, d, r || d * 0.24, p.c);
+  /* 안쪽 흰 테두리 효과 — 조금 작은 둥근 사각형 선 */
+  doc.rrect(x + 1.1, y + 1.1, d - 2.2, d - 2.2, Math.max(1, (r || d * 0.24) - 1), null, over(T.white, p.c, 0.34), 0.55);
+  tc(doc, hanja, cx, cy + 0.4, fontSize, {font:"S", color: fg, align:"center"});
+}
+
+/* ---------- 1. 기둥 카드 4장 (시주 · 일주 · 월주 · 년주) ---------- */
+function _pillarCardPlan(doc, col, cw, secColor){
+  /* 카드 내용 높이 계산 + 그리기 계획 */
+  var padX = 6;
+  var innerW = cw - padX * 2;
+  var isMe = col.me === true;
+  var headH = 22;
+  var godH = 15.5;
+  var tileH = 4 + 36 + 3 + 10.5;      /* 위 여백 + 타일 + 아래 여백 + 십신글자 */
+  var hidH = 0, hidLines = [];
+  if (!col.unknown && col.hidden && col.hidden.length){
+    hidH = 5 + 9.5;
+    for (var i = 0; i < col.hidden.length; i++) hidH += 12.2;
+    hidH += 3;
+  }
+  var stageH = 15.5;
+  var miscH = 0, starChips = [], relLines = [];
+  if (!col.unknown){
+    var items = [];
+    if (col.void) items.push({s:"공망", fg:T.white, bg:T.seal, bd:T.seal});
+    (col.stars || []).forEach(function(s){ items.push({s:s, fg:C("6B4E14"), bg:T.nowBg, bd:C("EAD193")}); });
+    starChips = items;
+    if (starChips.length){
+      miscH += 3 + 8.5 + chipFlowH(doc, starChips, innerW, {size:6.9, h:10.6, padX:3.2, r:3.0, gap:2.4});
+    }
+    if ((col.rels || []).length){
+      miscH += 4 + 8.5;
+      relLines = [];
+      for (var r = 0; r < col.rels.length; r++){
+        var ls = wrapPlain(doc, col.rels[r], 7.2, innerW, "R");
+        for (var k = 0; k < ls.length; k++){ relLines.push(ls[k]); miscH += 10.2; }
+      }
+    }
+    if (miscH) miscH += 4;
+  }
+  var bodyH = col.unknown ? 150 : (godH + tileH + tileH + godH + hidH + stageH + miscH);
+  return {headH: headH, bodyH: bodyH, godH: godH, tileH: tileH, hidH: hidH, hidLines: hidLines,
+          stageH: stageH, miscH: miscH, starChips: starChips, relLines: relLines, padX: padX, innerW: innerW, isMe: isMe};
+}
+
+function paintPillars(g, b){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var cols = (b && b.cols) || [];
+  var n = cols.length || 4;
+  var gap = 5.25;
+  var cw = (w - gap * (n - 1)) / n;
+  var secColor = g.sec && g.sec.meta ? g.sec.meta.color : SEC_META[0].color;
+  var plans = [], maxH = 0;
+  for (var i = 0; i < n; i++){
+    var pl = _pillarCardPlan(doc, cols[i], cw, secColor);
+    plans.push(pl);
+    var ch = pl.headH + pl.bodyH;
+    if (ch > maxH) maxH = ch;
+  }
+  var cardH = maxH;
+  for (var c = 0; c < n; c++){
+    var col = cols[c], pl2 = plans[c];
+    var cx = x + c * (cw + gap);
+    var isMe = pl2.isMe;
+    doc.rrect(cx, y, cw, cardH, 8.25, T.card, isMe ? C("C9A45C") : T.cardEdge, isMe ? 1.15 : 0.7);
+    /* 머리 띠 */
+    doc.clipRR(cx, y, cw, cardH, 8.25);
+    doc.rect(cx, y, cw, 22, isMe ? C("8A6A2A") : secColor);
+    doc.popClip();
+    /* 이름 + 배지 */
+    var name = col.title || col.key || "";
+    var badge = isMe ? {s:"나", bg:C("F6E7C4"), fg:C("6B4E14")} : (col.void ? {s:"空亡", bg:T.seal, fg:T.white} : null);
+    var nw = tw(doc, name, 10.5, "S");
+    var bw = badge ? (tw(doc, badge.s, 6.6, "B") + 9) : 0;
+    var tot = nw + (badge ? 4 + bw : 0);
+    var sx = cx + (cw - tot) / 2;
+    tc(doc, name, sx, y + 11.2, 10.5, {font:"S", color: T.white});
+    if (badge){
+      doc.rrect(sx + nw + 4, y + 6.2, bw, 10, 5, badge.bg);
+      tc(doc, badge.s, sx + nw + 4 + bw / 2 - tw(doc, badge.s, 6.6, "B") / 2, y + 11.2, 6.6, {font:"B", color: badge.fg});
+    }
+    var cy = y + 22;
+    if (col.unknown){
+      /* 시간 모름 */
+      var midY = cy + (cardH - 22) / 2;
+      _elTile(doc, cx + cw / 2, midY - 22, 36, "", "時", 9.75, 19, "unk");
+      tc(doc, "未知", cx + cw / 2, midY + 8, 8.2, {font:"B", color: C("A99B84"), align:"center", boxW:0});
+      var un = wrapPlain(doc, col.note || "태어난 시각 모름", 7.6, cw - 14, "R");
+      for (var u = 0; u < un.length; u++) tc(doc, un[u], cx + cw / 2, midY + 21 + u * 10.5, 7.6, {font:"R", color: C("A99B84"), align:"center"});
+      continue;
+    }
+    var px = cx + pl2.padX;
+    /* 천간 십신 (일주는 일간(나)) */
+    var stemGod = isMe ? "일간(나)" : (col.stem.god || "–");
+    doc.text("십신", px, cy + 2.6, 11, 6.9, {font:"B", color: C("9A8A6E"), sp: 0.25});
+    doc.text(stemGod, px + pl2.innerW, cy + 1.8, 12, 8.6, {font:"B", color: isMe ? T.blueTxt : C("33291F"), align:"right"});
+    cy += pl2.godH;
+    /* 천간 타일 */
+    _elTile(doc, cx + cw / 2, cy + 4 + 18, 36, col.stem.el, col.stem.hanja, 9.75, 20);
+    tc(doc, col.stem.ko + " · " + col.stem.el, cx + cw / 2, cy + 4 + 36 + 3 + 5.4, 8.6, {font:"B", color: ELP[elKeyOf(col.stem.el)].d, align:"center"});
+    cy += pl2.tileH;
+    /* 지지 타일 */
+    _elTile(doc, cx + cw / 2, cy + 4 + 18, 36, col.branch.el, col.branch.hanja, 9.75, 20);
+    tc(doc, col.branch.ko + " · " + col.branch.el, cx + cw / 2, cy + 4 + 36 + 3 + 5.4, 8.6, {font:"B", color: ELP[elKeyOf(col.branch.el)].d, align:"center"});
+    cy += pl2.tileH;
+    /* 지지 십신 */
+    doc.text("십신", px, cy + 2.6, 11, 6.9, {font:"B", color: C("9A8A6E"), sp: 0.25});
+    doc.text(col.branch.god || "–", px + pl2.innerW, cy + 1.8, 12, 8.6, {font:"B", color: C("33291F"), align:"right"});
+    cy += pl2.godH;
+    /* 지장간 */
+    doc.line(cx, cy, cx + cw, cy, T.lineSoft, 0.55);
+    if (pl2.hidH > 0){
+      doc.text("지장간", px, cy + 3.8, 10, 6.8, {font:"B", color: C("9A8A6E"), sp: 0.3});
+      cy += 5 + 9.5;
+      for (var h = 0; h < col.hidden.length; h++){
+        var hd = col.hidden[h];
+        var roleW = tw(doc, hd.role, 6.4, "B") + 5;
+        doc.rrect(px, cy + 0.6, roleW, 9.4, 2.4, C("F4EDDD"));
+        tc(doc, hd.role, px + roleW / 2 - tw(doc, hd.role, 6.4, "B") / 2, cy + 5.3, 6.4, {font:"B", color: C("9A8A6E")});
+        var hx = px + roleW + 2.4;
+        doc.text(hd.hanja, hx, cy - 0.4, 11.4, 8.6, {font:"S", color: ELP[elKeyOf(hd.el)].d});
+        hx += tw(doc, hd.hanja, 8.6, "S") + 2;
+        doc.text((hd.ko || "") + " " + (hd.god || ""), hx, cy + 0.6, 10.4, 7.5, {font:"R", color: C("4A4034")});
+        cy += 12.2;
+      }
+      cy += 3;
+    }
+    /* 12운성 */
+    doc.line(cx, cy, cx + cw, cy, T.lineSoft, 0.55);
+    doc.text("12운성", px, cy + 2.8, 11, 6.9, {font:"B", color: C("9A8A6E"), sp: 0.25});
+    doc.text(col.stage || "–", px + pl2.innerW, cy + 1.9, 11.6, 8.4, {font:"B", color: C("33291F"), align:"right"});
+    cy += pl2.stageH;
+    /* 공망 · 신살 · 형충회합 */
+    {
+      if (pl2.starChips.length){
+        doc.line(cx, cy, cx + cw, cy, T.lineSoft, 0.55);
+        doc.text("신살", px, cy + 3.6, 9.5, 6.6, {font:"B", color: C("9A8A6E"), sp: 0.25});
+        cy += 3 + 8.5;
+        cy += chipFlow(doc, pl2.starChips, px, cy, pl2.innerW, {size:6.9, h:10.6, padX:3.2, r:3.0, gap:2.4});
+      }
+      if (pl2.relLines.length){
+        cy += 2.4;
+        doc.text("형충회합", px, cy, 9.5, 6.6, {font:"B", color: C("9A8A6E"), sp: 0.25});
+        cy += 8.5;
+        for (var q = 0; q < pl2.relLines.length; q++){
+          doc.text(pl2.relLines[q], px, cy, 10.2, 7.2, {font:"R", color: C("5D5140")});
+          cy += 10.2;
+        }
+      }
+    }
+  }
+  return cardH + 8;   /* 아래 여백 */
+}
+
+/* ---------- 2. 명식 요약 (KV 카드) ---------- */
+function _kvRowPlan(doc, k, v, vw){
+  if (k === "오행"){
+    var parts = String(v).split(" · "), chips = [];
+    for (var i = 0; i < parts.length; i++){
+      var m = /^([목화토금수])\s*(\d+)/.exec(parts[i].trim());
+      if (m){ var p = ELP[m[1]]; chips.push({s: m[1] + " " + m[2], fg: p.d, bg: p.t, bd: p.b}); }
+      else chips.push({s: parts[i].trim()});
+    }
+    return {kind:"chips", chips: chips, h: chipFlowH(doc, chips, vw, {size:8.4, h:13.4, padX:4.8, r:4, gap:3.4})};
+  }
+  if (k === "용신"){
+    var ps = String(v).split(" · "), cs = [];
+    for (var j = 0; j < ps.length; j++){
+      var s = ps[j].trim(); if (!s) continue;
+      var el = null;
+      for (var e in ELP) if (s.indexOf(e) >= 0) el = e;
+      if (s.indexOf("신강") >= 0 || s.indexOf("신약") >= 0 || /^강\s/.test(s)){
+        cs.push({s: s, fg: C("F8EFDC"), bg: C("2E251D"), bd: C("2E251D")});
+      } else if (el){
+        var pp = ELP[el]; cs.push({s: s, fg: pp.d, bg: pp.t, bd: pp.b});
+      } else cs.push({s: s});
+    }
+    return {kind:"chips", chips: cs, h: chipFlowH(doc, cs, vw, {size:8.4, h:13.4, padX:4.8, r:4, gap:3.4})};
+  }
+  var lines = layoutText(doc, v, 9.5, vw, {emph:true});
+  return {kind:"text", lines: lines, h: lines.length * 15.6};
+}
+function paintKv(g, b, titleTxt, titleEn){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var padX = 9.5, kw = 48, gapV = 6;
+  var vx = x + padX + kw + gapV, vw = w - padX * 2 - kw - gapV;
+  var rows = (b && b.rows) || [];
+  var plans = [], innerH = 0;
+  for (var i = 0; i < rows.length; i++){
+    var k = rows[i][0], v = String(rows[i][1] == null ? "" : rows[i][1]);
+    var pl = _kvRowPlan(doc, k, v, vw);
+    pl.k = k; pl.v = v;
+    pl.rowH = 5 + Math.max(pl.h, 11.5) + 5;
+    plans.push(pl); innerH += pl.rowH;
+  }
+  var titleH = 21;
+  var totalH = titleH + innerH + 2;
+  doc.rrect(x, y, w, totalH, 8.25, T.card, T.cardEdge, 0.7);
+  doc.clipRR(x, y, w, totalH, 8.25);
+  doc.rect(x, y, w, titleH, T.kvTitle);
+  doc.popClip();
+  doc.line(x, y + titleH, x + w, y + titleH, T.kvLine, 0.6);
+  doc.text(titleTxt || "명식 요약", x + padX, y + 4.2, 13.5, 10.5, {font:"S", color: C("3B2F22")});
+  if (titleEn){
+    var tw0 = tw(doc, titleTxt || "명식 요약", 10.5, "S");
+    doc.text(titleEn, x + padX + tw0 + 6, y + 7.2, 9, 6.8, {font:"B", color: T.goldSoft, sp: 1.4});
+  }
+  var cy = y + titleH;
+  for (var r = 0; r < plans.length; r++){
+    var p = plans[r];
+    doc.text(p.k, x + padX, cy + 4.6, 12, 8.4, {font:"B", color: T.gold, sp: 0.15});
+    var vtop = cy + 5 + (Math.max(p.h, 11.5) - p.h) / 2;
+    if (p.kind === "chips") chipFlow(doc, p.chips, vx, cy + 5 + (Math.max(p.h, 13.4) - p.h) / 2, vw, {size:8.4, h:13.4, padX:4.8, r:4, gap:3.4});
+    else drawLines2(doc, p.lines, vx, cy + 5, 15.6, 9.5, C("3A3025"), {kwColor: T.kw});
+    cy += p.rowH;
+    if (r < plans.length - 1) doc.line(x + padX, cy, x + w - padX, cy, T.dash, 0.55, [2.4, 2.2]);
+  }
+  return totalH + 7;
+}
+
+/* ---------- 3. 강조 박스 (격국 머리, callout, relnote) ---------- */
+function paintHeroSub(g, h3text, meta){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var parts = String(h3text || "").split(" · ");
+  var main_ = parts[0] || "", tail = parts.slice(1).join(" · ");
+  var padX = 11.25, padT = 9, padB = 8.25;
+  var mainSize = fitSize2(doc, main_, 17.5, w - padX * 2 - 9, "S", 0, 9);
+  var mainLines = wrapPlain(doc, main_, mainSize, w - padX * 2 - 9, "S");
+  var tailLines = tail ? wrapPlain(doc, tail, 10.5, w - padX * 2 - 9, "B") : [];
+  var h = padT + 9 + mainLines.length * mainSize * 1.28 + (tailLines.length ? 3 + tailLines.length * 13.5 : 0) + padB;
+  cardWithBar(doc, x, y, w, h, 9, meta.ct, C("EAD9C4"), 0.7, meta.color, 3.75);
+  var tx = x + padX + 3.75;
+  doc.text("격국 · STRUCTURE", tx, y + padT, 10, 7, {font:"B", color: meta.color, sp: 1.5});
+  var ty = y + padT + 9.5;
+  for (var i = 0; i < mainLines.length; i++){
+    doc.text(mainLines[i], tx, ty, mainSize * 1.28, mainSize, {font:"S", color: C("2A1D17")});
+    ty += mainSize * 1.28;
+  }
+  ty += 2;
+  for (var j = 0; j < tailLines.length; j++){
+    doc.text(tailLines[j], tx, ty, 13.5, 10.5, {font:"B", color: meta.cd});
+    ty += 13.5;
+  }
+  return h + 7.5;
+}
+
+function paintCallout(g, label, text, cc, cct, icon){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var padX = 9, padT = 6.75, padB = 6.75;
+  var ix = x + padX, iy = y + padT;
+  var tx = ix + 18 + 7.5, tw_ = w - (tx - x) - padX;
+  var lines = layoutText(doc, text || "", 10, tw_, {emph:true});
+  var lh = 15.4;
+  var headH = label ? 10 : 0;
+  var h = padT + Math.max(18, headH + lines.length * lh) + padB;
+  doc.rrect(x, y, w, h, 6.75, cct || C("FBF3E2"), C("EAD9B8"), 0.7);
+  doc.clipRR(x, y, w, h, 6.75);
+  doc.rect(x, y, 3, h, cc || T.gold);
+  doc.popClip();
+  doc.rrect(ix, iy, 18, 18, 5.25, cc || T.gold);
+  tc(doc, icon || "☞", ix + 9, iy + 9.2, 10.5, {font:"B", color: T.white, align:"center"});
+  var ty = iy;
+  if (label){
+    doc.text(label, tx, ty, 10.5, 8, {font:"B", color: cc || T.gold, sp: 0.3});
+    ty += headH + 1;
+  }
+  drawLines2(doc, lines, tx, ty, lh, 10, C("2B241D"), {kwColor: T.kw});
+  return h + 5.25;
+}
+
+function paintRelNote(g, label, body){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var size = 8.9, lh = 13.2;
+  var labW = tw(doc, label, 7.4, "B") + 10;
+  var lines = wrapPlain(doc, body, size, w - 18 - labW - 6, "R");
+  var h = 7.5 + Math.max(11.5, lines.length * lh) + 7.5;
+  doc.rrect(x, y, w, h, 5.25, C("F7F0E2"));
+  doc.rrect(x + 6.75, y + (h - 11.5) / 2, labW, 11.5, 3, C("9A814F"));
+  tc(doc, label, x + 6.75 + labW / 2 - tw(doc, label, 7.4, "B") / 2, y + h / 2, 7.4, {font:"B", color: T.white});
+  for (var i = 0; i < lines.length; i++){
+    doc.text(lines[i], x + 6.75 + labW + 6, y + 7.5 + (Math.max(11.5, lines.length * lh) - lines.length * lh) / 2 + i * lh, lh, size, {font:"R", color: T.inkSoft});
+  }
+  return h + 6;
+}
+
+/* ---------- 4. 조후 기후 게이지 ---------- */
+function paintClimate(g, b, meta){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var rows = (b && b.rows) || [];
+  var gaugeW = (w - 5.25) / 2;
+  var gaugeH = 50;
+  var energy = null, gs = [];
+  for (var i = 0; i < rows.length; i++){
+    var k = rows[i][0], v = String(rows[i][1] || "");
+    if (k.indexOf("한난") === 0 || k.indexOf("조습") === 0){
+      var m = /\(([+-]?\d+(?:\.\d+)?)\)\s*$/.exec(v);
+      var val = m ? parseFloat(m[1]) : 0;
+      var label = m ? v.slice(0, m.index).trim() : v;
+      gs.push({k: k, label: label, val: val, pos: Math.max(2, Math.min(98, (val + 100) / 2)),
+               ends: (k.indexOf("한난") === 0) ? ["寒", "熱"] : ["燥", "濕"]});
+    } else {
+      var head = v, desc = "";
+      var di = v.indexOf(" — ");
+      if (di >= 0){ head = v.slice(0, di); desc = v.slice(di + 3); }
+      var els = head.split(" · "), chips = [];
+      for (var e = 0; e < els.length; e++){
+        var s = els[e].trim(); if (!s) continue;
+        var ek = null, first = s.split(/\s+/)[0];
+        if (first.length === 1 && ELP[first]) ek = first;
+        else { for (var q in ELP) if (s.indexOf(q) >= 0) ek = q; }
+        var p = ELP[ek || "토"];
+        chips.push({s: s, fg: p.d, bg: p.t, bd: p.b, fk:"B"});
+      }
+      energy = {k: k, chips: chips, desc: desc};
+    }
+  }
+  /* 게이지 카드 */
+  var gx = x;
+  var topY = y;
+  for (var gi = 0; gi < gs.length; gi++){
+    var gg = gs[gi], gxx = x + gi * (gaugeW + 5.25);
+    doc.rrect(gxx, y, gaugeW, gaugeH, 8.25, T.card, T.cardEdge, 0.7);
+    var px = gxx + 8.25, iw = gaugeW - 16.5;
+    doc.text(gg.k, px, y + 6.5, 10, 8.4, {font:"B", color: C("9A8A6E"), sp: 0.25});
+    /* 값 오른쪽 정렬: 라벨(세리프) + (수) */
+    var numS = "(" + Math.round(gg.val) + ")";
+    var nW = tw(doc, numS, 8, "B"), lW = tw(doc, gg.label, 12.5, "S");
+    tc(doc, gg.label, gxx + gaugeW - 8.25 - nW - 4 - lW, y + 14.5, 12.5, {font:"S", color: C("2B231B")});
+    doc.text(numS, gxx + gaugeW - 8.25, y + 11.4, 11, 8, {font:"B", color: T.soft, align:"right"});
+    /* 눈금 */
+    var scY = y + 30.5;
+    doc.text(gg.ends[0], px, scY - 1.5, 12, 9.5, {font:"S", color: T.soft});
+    doc.text(gg.ends[1], gxx + gaugeW - 8.25 - tw(doc, gg.ends[1], 9.5, "S"), scY - 1.5, 12, 9.5, {font:"S", color: T.soft});
+    var trX = px + 12.5, trW = iw - 25, trH = 7.5, trY = scY + 2;
+    doc.gradH(trX, trY, trW, trH, [[0, C("5D86BE")], [0.5, C("D9CDB8")], [1, C("D9714F")]]);
+    doc.rrect(trX, trY, trW, trH, 3.75, null, C("D8CCB8"), 0.4);
+    var mx = trX + trW * gg.pos / 100;
+    doc.circle(mx, trY + trH / 2, 12, C("FFFDF8"), C("2B231B"), 1.9);
+  }
+  var curY = topY + gaugeH + 5.25;
+  /* 필요한 기운 박스 */
+  if (energy){
+    var padX = 8.25, padT = 6.75, padB = 7;
+    var labW2 = tw(doc, energy.k, 8.4, "B") + 8;
+    var chipsX = x + padX + labW2, chipsW = w - (chipsX - x) - padX;
+    var chipsH = chipFlowH(doc, energy.chips, chipsW, {size:9.6, h:16, padX:6, r:5.5, gap:3.5});
+    var descLines = energy.desc ? layoutText(doc, energy.desc, 9.6, w - padX * 2, {emph:false}) : [];
+    var eh = padT + Math.max(11.5, chipsH) + (descLines.length ? 3.5 + descLines.length * 15 : 0) + padB;
+    doc.rrect(x, curY, w, eh, 8.25, C("FBF4E3"), C("EAD9B8"), 0.7);
+    doc.text(energy.k, x + padX, curY + padT + 2, 11.5, 8.4, {font:"B", color: C("9A8A6E"), sp: 0.25});
+    chipFlow(doc, energy.chips, chipsX, curY + padT, chipsW, {size:9.6, h:16, padX:6, r:5.5, gap:3.5});
+    var dy = curY + padT + Math.max(11.5, chipsH) + 3.5;
+    for (var dl = 0; dl < descLines.length; dl++){
+      drawLines2(doc, [descLines[dl]], x + padX, dy, 15, 9.6, C("3A3025"), {kw:false});
+      dy += 15;
+    }
+    curY += eh;
+  }
+  return (curY - y) + 8.25;
+}
+
+/* ---------- 5. 공망 카드 ---------- */
+function paintVoid(g, text, meta){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var main_ = text, badge = "";
+  var parts = String(text).split(" · ");
+  if (parts.length > 1){ badge = parts.pop(); main_ = parts.join(" · "); }
+  var h = 46;
+  cardWithBar(doc, x, y, w, h, 9, T.violetBg, T.violetBd, 0.7, T.violet, 3.75);
+  doc.circle(x + 12 + 12.75, y + h / 2, 25.5, T.violet);
+  tc(doc, "空", x + 24.75, y + h / 2, 15, {font:"S", color: T.white, align:"center"});
+  var tx = x + 12 + 25.5 + 9.75;
+  var mainSize = fitSize2(doc, main_, 21, w - (tx - x) - (badge ? 100 : 20), "S", 0, 11);
+  tc(doc, main_, tx, y + h / 2 - 0.5, mainSize, {font:"S", color: T.violetInk});
+  if (badge){
+    var bs = 8.5, bw = tw(doc, badge, bs, "B") + 20;
+    doc.rrect(x + w - 11.25 - bw, y + h / 2 - 8, bw, 16, 8, T.violet);
+    tc(doc, badge, x + w - 11.25 - bw / 2 - tw(doc, badge, bs, "B") / 2, y + h / 2 + 0.3, bs, {font:"B", color: T.white});
+  }
+  return h + 7.5;
+}
+
+/* ---------- 6. 오행 분포 (큰 막대) ---------- */
+function paintBarsBig(g, b){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var rows = (b && b.rows) || [];
+  var padT = 8.25, padB = 7.5, padX = 12;
+  var rowH = 22.5;
+  var h = padT + rows.length * rowH + padB;
+  var innerX = x + padX, innerW = w - padX * 2;
+  var labW = 50, gap = 6.75, valW = 86;
+  for (var lw0 = 0; lw0 < rows.length; lw0++){
+    var rr0 = rows[lw0], isEl0 = !!(ELP[rr0.label] && String(rr0.label).length === 1);
+    var lwd0 = 15 + tw(doc, rr0.label, 11.5, "B") + (isEl0 ? (2 + tw(doc, ELP[rr0.label].hanja, 9, "S")) : 0) + 9;
+    if (lwd0 > labW) labW = lwd0;
+  }
+  var trX = innerX + labW + gap;
+  var trW = innerW - labW - gap - valW - 4;
+  doc.rrect(x, y, w, h, 9, T.card, T.cardEdge, 0.7);
+  var total = 0, mx = 1;
+  for (var t = 0; t < rows.length; t++){ total += Number(rows[t].value) || 0; if ((Number(rows[t].max) || 0) > mx) mx = Number(rows[t].max); }
+  if (!total) total = 1;
+  for (var i = 0; i < rows.length; i++){
+    var rr = rows[i];
+    var val = Number(rr.value) || 0;
+    var maxv = Number(rr.max) || mx || 1;
+    var isEl = !!(ELP[rr.label] && String(rr.label).length === 1);
+    var el = isEl ? rr.label : null;
+    var p = el ? ELP[el] : {c: (rr.color || T.gold2), hanja: ""};
+    var cy = y + padT + i * rowH + rowH / 2;
+    /* 왼쪽 이름 */
+    doc.circle(innerX + 4.5, cy, 9, p.c);
+    doc.text(rr.label, innerX + 15, cy - 8, 16, 11.5, {font:"B", color: C("3A3025")});
+    if (isEl) doc.text(p.hanja, innerX + 15 + tw(doc, rr.label, 11.5, "B") + 2, cy - 6.6, 13, 9, {font:"S", color: C("9A8A6E")});
+    /* 트랙 */
+    var trY = cy - 5.6, trH = 11.25;
+    doc.rrect(trX, trY, trW, trH, 5.6, T.track);
+    if (val > 0){
+      var fw = Math.max(4, trW * Math.min(1, val / maxv));
+      doc.rrect(trX, trY, fw, trH, 5.6, p.c);
+    } else {
+      /* 빈 칸 — 옅은 빗금 */
+      doc.clipRR(trX, trY, trW, trH, 5.6);
+      for (var sx = trX + 3; sx < trX + trW; sx += 8.5){
+        doc.line(sx, trY + trH, sx + 5, trY, T.hatch, 2.2);
+      }
+      doc.popClip();
+    }
+    /* 오른쪽 값 — 겹침 없이 오른쪽 정렬 */
+    var right = innerX + innerW;
+    var hasText = (rr.text != null || rr.suffix);
+    if (hasText){
+      var numS = String(rr.text != null ? rr.text : rr.value) + (rr.suffix || "");
+      var nsz = fitSize2(doc, numS, 12.5, valW, "S", 0, 8);
+      doc.text(numS, right, cy - nsz * 0.62, nsz * 1.24, nsz, {font:"S", color: C("2B231B"), align:"right"});
+    } else if (val > 0){
+      var pctS = Math.round(val / total * 100) + "%";
+      var pctW = tw(doc, pctS, 8, "R");
+      doc.text(pctS, right, cy - 5.2, 10.5, 8, {font:"R", color: C("9A8B73"), align:"right"});
+      var jaW = tw(doc, "자", 9.4, "R");
+      doc.text("자", right - pctW - 2.5, cy - 6.1, 12.5, 9.4, {font:"R", color: C("5D5140"), align:"right"});
+      var numX = right - pctW - 2.5 - jaW - 2.5;
+      doc.text(String(val), numX, cy - 8, 16, 13, {font:"S", color: C("2B231B"), align:"right"});
+    } else {
+      var zs = "0자 · 결핍";
+      var zsz = fitSize2(doc, zs, 9.6, valW, "B", 0, 7);
+      doc.text(zs, right, cy - zsz * 0.62, zsz * 1.24, zsz, {font:"B", color: C("A63223"), align:"right"});
+    }
+  }
+  return h + 7.5;
+}
+
+/* ---------- 7. 일간 카드 ---------- */
+function paintDmCard(g, h3text, desc, meta){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var m = /\(([^)]+)\)/.exec(String(h3text || ""));
+  var hanja = m ? m[1] : "";
+  var el = CHAR_EL[hanja.charAt(0)] || "목";
+  var padT = 8.25, padB = 8.25, padX = 11.25, tile = 49.5;
+  var tx = x + padX + 3.75 + tile + 10.5;
+  var tw_ = w - (tx - x) - padX;
+  var nameSize = fitSize2(doc, h3text, 19, tw_, "S", 0, 10);
+  var descLines = desc ? layoutText(doc, desc, 10, tw_, {emph:false}) : [];
+  var textH = nameSize * 1.24 + (descLines.length ? 2 + descLines.length * 15.2 : 0);
+  var h = padT + Math.max(tile, textH) + padB;
+  cardWithBar(doc, x, y, w, h, 9, T.card, T.cardEdge, 0.7, meta.color, 3.75);
+  _elTile(doc, x + padX + 3.75 + tile / 2, y + h / 2, tile, el, hanja.charAt(0), 10.5, 34);
+  var ty = y + (h - textH) / 2;
+  doc.text(h3text, tx, ty, nameSize * 1.24, nameSize, {font:"S", color: C("2B231B")});
+  ty += nameSize * 1.24 + 2;
+  for (var i = 0; i < descLines.length; i++){
+    drawLines2(doc, [descLines[i]], tx, ty, 15.2, 10, T.inkSoft, {kw:false});
+    ty += 15.2;
+  }
+  return h + 6;
+}
+
+/* ---------- 8. 신살 카드 ---------- */
+function paintSinCard(g, h3text, desc){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var parts = String(h3text || "").split(" · ");
+  var pos = parts.length > 1 ? parts.pop() : "";
+  var name = parts.join(" · ");
+  var padT = 6.75, padB = 7.5, padX = 9;
+  var tx = x + padX + 19.5 + 7.5;
+  var tw_ = w - (tx - x) - padX;
+  var lines = layoutText(doc, desc || "", 9.8, tw_, {emph:true});
+  var lh = 16.4;
+  var headH = 16;
+  var h = padT + headH + (lines.length ? 1.5 + lines.length * lh : 0) + padB;
+  doc.rrect(x, y, w, h, 8.25, C("FBF5E6"), C("EADBB8"), 0.7);
+  doc.circle(x + padX + 9.75, y + padT + 9.5, 19.5, C("C8921E"));
+  tc(doc, "★", x + padX + 9.75, y + padT + 9.8, 11, {font:"B", color: T.white, align:"center"});
+  var nsz = fitSize2(doc, name, 12, tw_ - (pos ? 60 : 0), "S", 0, 8);
+  tc(doc, name, tx, y + padT + 8.5, nsz, {font:"S", color: C("3A2C12")});
+  if (pos){
+    var pw = tw(doc, pos, 7.6, "B") + 14;
+    doc.rrect(tx + tw(doc, name, nsz, "S") + 5, y + padT + 2.5, pw, 12.5, 6.25, C("F4E2B2"));
+    tc(doc, pos, tx + tw(doc, name, nsz, "S") + 5 + pw / 2 - tw(doc, pos, 7.6, "B") / 2, y + padT + 9, 7.6, {font:"B", color: C("8E640C")});
+  }
+  var ly = y + padT + headH + 1.5;
+  for (var i = 0; i < lines.length; i++){
+    drawLines2(doc, [lines[i]], tx, ly, lh, 9.8, C("3A3025"), {kwColor: T.kw});
+    ly += lh;
+  }
+  return h + 5.25;
+}
+
+/* ---------- 9. 기둥 관계 카드 3열 ---------- */
+function paintRelGrid(g, items, meta){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var gap = 5.25, per = 3;
+  var cw = (w - gap * (per - 1)) / per, ch = 40;
+  var n = items.length, rows = Math.ceil(n / per);
+  for (var i = 0; i < n; i++){
+    var it = String(items[i] || "");
+    var sp = it.indexOf(" ");
+    var pos = sp >= 0 ? it.slice(0, sp) : it, name = sp >= 0 ? it.slice(sp + 1) : "";
+    pos = pos.replace(/·/g, " ↔ ");
+    var cx = x + (i % per) * (cw + gap), cy = y + Math.floor(i / per) * (ch + gap);
+    doc.rrect(cx, cy, cw, ch, 8.25, T.card, T.cardEdge, 0.7);
+    var pw = Math.min(cw - 10, tw(doc, pos, 8, "B") + 16);
+    doc.rrect(cx + (cw - pw) / 2, cy + 7, pw, 13.5, 6.75, meta.color);
+    var ptxt = ellipsis(doc, pos, 8, pw - 8, "B");
+    tc(doc, ptxt, cx + cw / 2, cy + 13.9, 8, {font:"B", color: T.white, align:"center"});
+    var nsz = fitSize2(doc, name, 12.5, cw - 10, "S", 0, 8);
+    tc(doc, name, cx + cw / 2, cy + 29, nsz, {font:"S", color: C("2B231B"), align:"center"});
+  }
+  return rows * ch + (rows - 1) * gap + 6.5;
+}
+
+/* ---------- 10. 상세 풀이 소제목 ---------- */
+function paintDSub(g, text, meta){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var pi = String(text || "").indexOf(" · ");
+  var no = pi >= 0 ? text.slice(0, pi) : "";
+  var name = pi >= 0 ? text.slice(pi + 3) : text;
+  var two = no.length > 1;
+  var noSize = two ? 9 : 11.5, noSp = two ? -0.7 : 0;
+  var bw = two ? Math.max(18.75, tw(doc, no, noSize, "S", noSp) + 8) : 18.75;
+  var h = 18.75;
+  doc.rrect(x, y + 8.25, bw, h, 5.25, meta.color);
+  var nw = tw(doc, no, noSize, "S", noSp);
+  tc(doc, no, x + bw / 2 - nw / 2, y + 8.25 + 9.5, noSize, {font:"S", color: T.white, sp: noSp});
+  var tx = x + bw + 6;
+  var tsz = fitSize2(doc, name, 13.5, w - bw - 30, "S", 0, 8);
+  tc(doc, name, tx, y + 8.25 + 9.3, tsz, {font:"S", color: meta.cd});
+  var rlX = tx + tw(doc, name, tsz, "S") + 5;
+  if (rlX < x + w - 8) doc.gradH(rlX, y + 8.25 + 9.2, x + w - rlX, 0.75, [[0, meta.color], [1, T.card]]);
+  return h + 8.25 + 4.5;
+}
+
+/* ---------- 11. 대운 한눈에 보기 표 ---------- */
+var DV_COLS = [31, 95, 47, 69, 122, 41, 50, 54];
+function paintDvTable(g, groups, meta){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var inner = w - 1.4;
+  var sum = 0, i; for (i = 0; i < DV_COLS.length; i++) sum += DV_COLS[i];
+  var cws = [], acc = 0;
+  for (i = 0; i < DV_COLS.length; i++){ cws.push(inner * DV_COLS[i] / sum); }
+  var titleH = 21, headH = 17, rowH = 17;
+  var n = groups.length;
+  var totalH = titleH + headH + n * rowH + 1.4;
+  doc.rrect(x, y, w, totalH, 8.25, T.card, T.cardEdge, 0.7);
+  doc.clipRR(x, y, w, totalH, 8.25);
+  doc.rect(x, y + 0.7, w - 1.4, titleH, T.kvTitle);
+  doc.popClip();
+  doc.line(x, y + 0.7 + titleH, x + w, y + 0.7 + titleH, T.kvLine, 0.6);
+  doc.text("대운 한눈에 보기", x + 9, y + 5, 13, 10.5, {font:"S", color: C("3B2F22")});
+  doc.text("TEN CYCLES", x + 9 + tw(doc, "대운 한눈에 보기", 10.5, "S") + 6, y + 8, 9, 6.8, {font:"B", color: T.goldSoft, sp: 1.4});
+  var hy = y + 0.7 + titleH;
+  doc.rect(x + 0.7, hy, w - 1.4, headH, meta.color);
+  var heads = ["#", "대운", "나이", "연도", "천간 · 지지", "오행", "12운성", "부합도"];
+  var cx = x + 0.7;
+  for (i = 0; i < heads.length; i++){
+    tc(doc, heads[i], cx + cws[i] / 2 - tw(doc, heads[i], 7.4, "B") / 2, hy + headH / 2 + 0.3, 7.4, {font:"B", color: T.white});
+    cx += cws[i];
+  }
+  var ry = hy + headH;
+  for (var r = 0; r < n; r++){
+    var gr = groups[r];
+    if (gr.now){
+      doc.rect(x + 0.7, ry, w - 1.4, rowH, T.nowBg);
+      doc.rect(x + 0.7, ry, 2.25, rowH, T.starOn);
+    }
+    if (r < n - 1) doc.line(x + 0.7, ry + rowH, x + w - 0.7, ry + rowH, C("F0E7D3"), 0.5);
+    cx = x + 0.7;
+    var cy = ry + rowH / 2;
+    /* # */
+    tc(doc, (r + 1 < 10 ? "0" : "") + (r + 1), cx + cws[0] / 2 - tw(doc, "01", 8, "R") / 2, cy, 8, {font:"R", color: C("3A3025")});
+    cx += cws[0];
+    /* 대운 */
+    var gj = gr.gj || "";
+    var gsz = fitSize2(doc, gj, 9, cws[1] - (gr.now ? 30 : 6), "S", 0, 6.5);
+    var gtw = tw(doc, gj, gsz, "S");
+    if (gr.now){
+      var tagW = tw(doc, "지금", 6.6, "B") + 10;
+      var startX = cx + (cws[1] - (gtw + 3 + tagW)) / 2;
+      tc(doc, gj, startX, cy, gsz, {font:"S", color: C("2B231B")});
+      doc.rrect(startX + gtw + 3, cy - 5.5, tagW, 11, 5.5, T.seal);
+      tc(doc, "지금", startX + gtw + 3 + tagW / 2 - tw(doc, "지금", 6.6, "B") / 2, cy + 0.2, 6.6, {font:"B", color: T.white});
+    } else {
+      tc(doc, gj, cx + cws[1] / 2 - gtw / 2, cy, gsz, {font:"S", color: C("2B231B")});
+    }
+    cx += cws[1];
+    /* 나이 / 연도 */
+    tc(doc, ellipsis(doc, gr.age, 8, cws[2] - 4, "R"), cx + cws[2] / 2, cy, 8, {font:"R", color: C("3A3025"), align:"center", boxW:0});
+    /* tc 로는 정렬이 안 되므로 중앙 정렬용 헬퍼 사용 */
+    cx += cws[2];
+    var yrs = ellipsis(doc, gr.yrs, 8, cws[3] - 4, "R");
+    tc(doc, yrs, cx + (cws[3] - tw(doc, yrs, 8, "R")) / 2, cy, 8, {font:"R", color: C("3A3025")});
+    cx += cws[3];
+    /* 천간·지지 */
+    var sj = (gr.sipsin || []).join(" · ");
+    var ssz = fitSize2(doc, sj, 7.8, cws[4] - 4, "R", 0, 6.2);
+    doc.text(sj, cx + cws[4] / 2, cy - 5, 10, ssz, {font:"R", color: C("3A3025"), align:"center"});
+    cx += cws[4];
+    /* 오행 */
+    var eks = gr.eks || [];
+    var chips = [];
+    for (var e = 0; e < eks.length; e++) if (eks[e]) chips.push(elChip(eks[e]));
+    var chw = chipFlowH(doc, chips, cws[5] - 2, {size:7.4, h:11.8, padX:3.6, r:3.2, gap:1.6});
+    chipFlow(doc, chips, cx + 1.5, cy - chw / 2, cws[5] - 2, {size:7.4, h:11.8, padX:3.6, r:3.2, gap:1.6});
+    cx += cws[5];
+    /* 12운성 */
+    tc(doc, gr.us || "-", cx + cws[6] / 2 - tw(doc, gr.us || "-", 8, "R") / 2, cy, 8, {font:"R", color: C("3A3025")});
+    cx += cws[6];
+    /* 부합도 */
+    drawStars(doc, cx + cws[7] / 2, cy, gr.stars, gr.level, 8.2, "center");
+    ry += rowH;
+  }
+  return totalH + 8.25;
+}
+
+/* ---------- 대운 카드 ---------- */
+function paintDcard(g, gr, meta){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var pageW = w, padX = 9;
+  var iw = w - padX * 2;
+  /* 머리 */
+  var gjParts = String(gr.gj || "").split(" ");
+  var hangeul = gjParts[0] || "", hanja = gjParts[1] || "";
+  var metaTxt = (gr.age || "") + " · " + (gr.yrs || "") + " · 12운성 " + (gr.us || "-");
+  /* 머리 높이 */
+  var headH = 30;
+  var hgW = tw(doc, hanja, 17, "S"), hnW = tw(doc, hangeul, 8.4, "B");
+  var headLeftW = hgW + 2.5 + hnW;
+  var rateW = Math.max(tw(doc, gr.rate || "", 7.6, "B"), starsWidth(doc, 10));
+  var metaMaxW = w - padX * 2 - headLeftW - 8 - rateW - 6;
+  var msz = fitSize2(doc, metaTxt, 8.5, metaMaxW, "B", 0, 6.2);
+  /* 태그 */
+  var chips = [];
+  (gr.sipsin || []).forEach(function(s){ chips.push({s:s, bg:T.chipBg, bd:T.chipBd, fg:C("4A3E30")}); });
+  (gr.eks || []).forEach(function(e){ if (e) chips.push(elChip(e)); });
+  if (gr.now) chips.push({s:"지금 이 대운", fg:T.white, bg:T.seal, bd:T.seal});
+  var chipH = chipFlowH(doc, chips, iw, {size:7.8, h:12.6, padX:4.4, r:3.6, gap:3.2});
+  /* 관계 줄 */
+  var relLines = [];
+  if (gr.note){
+    var lab = "", body = gr.note;
+    var di = gr.note.indexOf(" — ");
+    if (di >= 0){ lab = gr.note.slice(0, di); body = gr.note.slice(di + 3); }
+    relLines = wrapPlain(doc, (lab ? lab + " — " : "") + body, 8.3, iw, "R");
+  }
+  /* 본문 */
+  var bodyLines = [], bodyH = 0;
+  for (var i = 0; i < gr.ps.length; i++){
+    var ls = layoutText(doc, gr.ps[i], 9.3, iw, {emph:true});
+    bodyLines.push(ls);
+    bodyH += ls.length * 15.2 + (i < gr.ps.length - 1 ? 2.2 : 0);
+  }
+  var tagsPad = chips.length ? 4 + chipH : 0;
+  var relH = relLines.length ? 3 + relLines.length * 12 : 0;
+  var bodyPad = bodyH ? 4 + bodyH + 5 : 4;
+  var totalH = headH + tagsPad + relH + bodyPad;
+  var hdH = totalH;
+  /* 카드 */
+  doc.rrect(x, y, w, hdH, 9, T.card, gr.now ? T.starOn : T.cardEdge, gr.now ? 1.2 : 0.7);
+  doc.clipRR(x, y, w, hdH, 9);
+  doc.rect(x, y, w, headH, meta.ct);
+  doc.popClip();
+  doc.line(x, y + headH, x + w, y + headH, T.dash, 0.55);
+  /* 머리 내용 */
+  var cy = y + headH / 2;
+  doc.text(hanja, x + padX, cy - 10.5, 21, 17, {font:"S", color: meta.cd});
+  doc.text(hangeul, x + padX + hgW + 2.5, cy - 5.5, 12, 8.4, {font:"B", color: C("6A5B48")});
+  doc.text(metaTxt, x + padX + headLeftW + 8, cy - 5.2, 11, msz, {font:"B", color: C("4A3E30")});
+  drawStars(doc, x + w - padX, y + 8.5, gr.stars, gr.level, 10, "right");
+  doc.text(gr.rate || "", x + w - padX, y + 17.5, 11, 7.6, {font:"B", color: C("5D5140"), align:"right"});
+  var ty = y + headH;
+  if (chips.length){ ty += 4; chipFlow(doc, chips, x + padX, ty, iw, {size:7.8, h:12.6, padX:4.4, r:3.6, gap:3.2}); ty += chipH; }
+  if (relLines.length){
+    ty += 3;
+    for (var r = 0; r < relLines.length; r++){
+      var s = relLines[r];
+      if (r === 0 && lab){
+        var lw = tw(doc, lab, 8.3, "B");
+        doc.text(lab, x + padX, ty, 12, 8.3, {font:"B", color: C("8A6A2A")});
+        doc.text(s.slice(lab.length), x + padX + lw, ty, 12, 8.3, {font:"R", color: C("6A5B48")});
+      } else {
+        doc.text(s, x + padX, ty, 12, 8.3, {font:"R", color: C("6A5B48")});
+      }
+      ty += 12;
+    }
+  }
+  if (bodyH){
+    ty += 4;
+    for (var b = 0; b < bodyLines.length; b++){
+      drawLines2(doc, bodyLines[b], x + padX, ty, 15.2, 9.3, C("2F2820"), {kwColor: T.kw});
+      ty += bodyLines[b].length * 15.2 + (b < bodyLines.length - 1 ? 2.2 : 0);
+    }
+  }
+  return totalH + 7.5;
+}
+/* ===== 04_cover.js — 표지(1쪽) + 세운·월운·닫힘 + 일반 블록 ===== */
+
+var GOD_HANJA = {"비견":"比","겁재":"劫","식신":"食","상관":"傷","편재":"偏","정재":"財",
+                 "편관":"官","정관":"正","편인":"印","정인":"印","일간":"干"};
+var STAGE_PHRASE = {"장생":"비로소 태어나는 자리", "목욕":"드러나 다듬어지는 자리", "관대":"옷을 갖춰 서는 자리",
+  "임관":"자리를 받는 자리", "제왕":"힘이 가장 왕성한 자리", "쇠":"한풀 꺾여 가다듬는 자리",
+  "병":"쉬어 가며 돌보는 자리", "사":"마무리하는 자리", "묘":"품 안에 갈무리하는 자리",
+  "절":"끊어 내고 다시 서는 자리", "태":"아직 배 속에 든 자리", "양":"길러지는 자리"};
+
+/* 블록 목록에서 표지에 필요한 것들을 뽑는다 */
+function coverInfoOf(blocks){
+  var info = {band:null, lead1:null, lead2:null, pillars:null, bars:null, kv:null,
+              h2first:"사주 명식 — 여덟 글자", gyeok:{name:"", hanja:"", key:"", job:""},
+              johu:{why:"", useful:"", helper:""}, yong:{strength:"", scoreK:"", scoreY:"", useful:"", favored:"", avoid:""},
+              dm:{name:"", note:""}, h2seen:false};
+  var i, b;
+  for (i = 0; i < blocks.length; i++){
+    b = blocks[i]; if (!b) continue;
+    if (b.t === "band" && !info.band) info.band = b;
+    else if (b.t === "lead"){ if (!info.lead1) info.lead1 = b; else if (!info.lead2) info.lead2 = b; }
+    else if (b.t === "pillars" && !info.pillars) info.pillars = b;
+    else if (b.t === "bars" && !info.bars) info.bars = b;
+    else if (b.t === "kv" && !info.kv) info.kv = b;
+    else if (b.t === "h2" && !info.h2seen){ info.h2first = b.text; info.h2seen = true; }
+  }
+  /* kv 행 파싱 */
+  if (info.kv){
+    (info.kv.rows || []).forEach(function(r){
+      var k = r[0], v = String(r[1] == null ? "" : r[1]);
+      if (k === "일간"){ var di = v.indexOf(" — "); info.dm.name = di >= 0 ? v.slice(0, di) : v; info.dm.note = di >= 0 ? v.slice(di + 3) : ""; }
+      if (k === "용신"){
+        v.split(" · ").forEach(function(p){
+          p = p.trim();
+          if (p.indexOf("신강") >= 0 || p.indexOf("신약") >= 0) info.yong.strength = p.replace("일간 ", "");
+          var m = /^강\s*(\d+)\s*:\s*약\s*(\d+)/.exec(p);
+          if (m){ info.yong.scoreK = m[1]; info.yong.scoreY = m[2]; }
+          var m2 = /^용신\s*(\S+)/.exec(p); if (m2) info.yong.useful = m2[1];
+          var m3 = /^희신\s*(\S+)/.exec(p); if (m3) info.yong.favored = m3[1];
+          var m4 = /^기신\s*(\S+)/.exec(p); if (m4) info.yong.avoid = m4[1];
+        });
+      }
+      if (k === "격국"){ var m = /^([^\s(]+)/.exec(v); info.gyeok.name = m ? m[1] : v; }
+    });
+  }
+  /* 섹션을 훑어 격국 요점 · 직업 · 조후 이유 */
+  var inGyeok = false, inJohu = false;
+  for (i = 0; i < blocks.length; i++){
+    b = blocks[i]; if (!b) continue;
+    if (b.t === "h2"){ inGyeok = (b.text.indexOf("격국") === 0); inJohu = (b.text.indexOf("조후") === 0); continue; }
+    if (inGyeok){
+      if (b.t === "h3" && !info.gyeok.key){
+        var t = String(b.text), pi = t.lastIndexOf(" · ");
+        if (pi >= 0) info.gyeok.key = t.slice(pi + 3);
+        var hm = /\(([^)]+)\)/.exec(t); if (hm) info.gyeok.hanja = hm[1];
+      }
+      if (b.t === "note" && b.text.indexOf("격에 맞는 일 — ") === 0) info.gyeok.job = b.text.slice("격에 맞는 일 — ".length);
+    }
+    if (inJohu && b.t === "kv"){
+      (b.rows || []).forEach(function(r){
+        if (r[0] === "필요한 기운"){
+          var v = String(r[1] || ""), di = v.indexOf(" — ");
+          if (di >= 0) info.johu.why = v.slice(di + 3);
+        }
+      });
+    }
+  }
+  return info;
+}
+
+function coverKCards(info){
+  var cards = [];
+  var y = info.yong;
+  if (y.strength){
+    var strong = y.strength.indexOf("강") >= 0 && y.strength.indexOf("약") < 0;
+    cards.push({title: y.strength, ico: strong ? "强" : "弱", c: C("3A3128"), t: C("F1EBE0"),
+      desc: (y.scoreK ? ("강 " + y.scoreK + " : 약 " + y.scoreY + " · ") : "") + (strong ? "기운이 넘쳐 밖으로 써야 균형" : "기운이 모자라 안으로 채워야 균형")});
+  }
+  if (info.gyeok.name){
+    var desc = info.gyeok.key || "";
+    if (info.gyeok.job){
+      var segs = info.gyeok.job.split("·");
+      var tail = segs[segs.length - 1].trim();
+      if (tail) desc += (desc ? " · " : "") + tail;
+    }
+    var godKey = String(info.gyeok.name || "").replace(/격$/, "");
+    cards.push({title: info.gyeok.name, ico: GOD_HANJA[godKey] || GOD_HANJA[info.gyeok.god] || "格", c: T.gold, t: C("FBF3E2"), desc: desc});
+  }
+  if (y.useful){
+    var cnt = 0;
+    if (info.bars){
+      (info.bars.rows || []).forEach(function(r){ if (r.label === y.useful) cnt = r.value; });
+    }
+    var ek = elKeyOf(y.useful), p = ELP[ek];
+    cards.push({title: "용신 " + y.useful, ico: p.hanja, c: p.d, t: p.t,
+      desc: y.useful + " " + cnt + "자 · " + (info.johu.why || "그 빈 곳을 채우는 기운")});
+  }
+  /* 일주 카드 */
+  if (info.pillars){
+    var day = null;
+    (info.pillars.cols || []).forEach(function(c){ if (c && c.me) day = c; });
+    if (day && day.stem && day.branch){
+      var el = elKeyOf(day.stem.el), pp = ELP[el];
+      var note = (info.dm.note || "").split(". ")[0].replace(/\.$/, "");
+      var st = STAGE_PHRASE[day.stage] || day.stage || "";
+      cards.push({title: day.stem.ko + day.branch.ko + " 일주", ico: day.stem.hanja, c: pp.d, t: pp.t,
+        desc: note + (st ? " · " + st : "")});
+    }
+  }
+  return cards;
+}
+
+/* ---------- 표지(사주 리포트 1쪽) ---------- */
+var COVER = {x: 38.27, w: 518.74, top: 29.76, bot: 841.89 - 26.93};
+
+function drawCoverSaju(doc, blocks, meta){
+  var info = coverInfoOf(blocks);
+  var band = info.band || {title:"지온당 사주 리포트", sub:"", meta:"", brand:"地 溫 堂 · ZIONDANG"};
+  var X = COVER.x, W = COVER.w, TOP = COVER.top;
+  var Wp = doc.W, Hp = doc.H;
+  /* 종이 바탕 — 위에서 아래로 옅은 변화 */
+  doc.gradV(0, 0, Wp, Hp, [[0, C("FDF9F1")], [0.55, C("FAF3E5")], [1, C("F5EBDA")]]);
+  /* 겹 테두리 */
+  doc.rrect(18.43, 18.43, Wp - 36.86, Hp - 36.86, 4.5, null, C("D6C193"), 0.95);
+  doc.rrect(21.0, 21.0, Wp - 42.0, Hp - 42.0, 2.4, null, C("E6D7B5"), 0.45);
+
+  /* ---- 머리 ---- */
+  var y = TOP;
+  /* 인장 */
+  doc.clipRR(X, y, 54, 54, 6.75);
+  doc.gradH(X, y, 54, 54, [[0, C("B23A2E")], [1, C("992B21")]]);
+  doc.popClip();
+  doc.rrect(X + 1.3, y + 1.3, 51.4, 51.4, 5.4, null, over(T.white, C("A8342A"), 0.5), 0.7);
+  var sealCh = "地溫堂";
+  for (var s = 0; s < 3; s++) tc(doc, sealCh.charAt(s), X + 27, y + 12.4 + s * 15.4, 15, {font:"S", color: C("FDF4E3"), align:"center"});
+  /* 제목 묶음 */
+  var tx = X + 63.75;
+  doc.text(band.brand || "地 溫 堂 · ZIONDANG", tx, y + 1, 11, 8.6, {font:"B", color: T.gold, sp: 2.2});
+  doc.text(band.title || "지온당 사주 리포트", tx - 0.4, y + 12, 36, 32, {font:"S", color: C("241C14"), sp: -0.3});
+  doc.text(band.sub || "", tx, y + 50, 15, 11, {font:"R", color: C("6A5E4D")});
+  /* 작성일 (오른쪽) */
+  var mdate = String(band.meta || "").replace("작성일 ", "");
+  doc.text("작성일", X + W, y + 2, 11, 8, {font:"R", color: C("8A7C64"), align:"right"});
+  doc.text(mdate, X + W, y + 15, 15, 10.5, {font:"S", color: C("3A2F22"), align:"right"});
+  /* 가는 금선 두 줄 */
+  y += 54;
+  var ry = y + 9.75;
+  doc.gradH(X, ry, W, 1.2, [[0, C("B08A3E")], [0.55, C("E2C98F")], [1, C("B08A3E")]]);
+  doc.rect(X, ry + 3.6, W, 0.6, C("E3D2AC"));
+  y = ry + 9 + 11.25;
+
+  /* ---- 한눈에 보는 요약 (히어로) ---- */
+  var heroX = X, heroW = W;
+  var hT = 11.25, hB = 10.5;
+  var hPadL = 13.5, hPadR = 61;
+  var l1 = "", l2 = "";
+  if (info.lead2 && info.lead2.text){
+    var lt = String(info.lead2.text), di = lt.indexOf(" — ");
+    if (di >= 0){ l1 = lt.slice(0, di); l2 = lt.slice(di + 3); } else l2 = lt;
+  }
+  var l1Size = 13.5, l2Size = 21.5;
+  var l2Lines = l2 ? wrapPlain(doc, l2, l2Size, heroW - hPadL - hPadR, "S") : [];
+  var l1Lines = l1 ? wrapPlain(doc, l1, l1Size, heroW - hPadL - hPadR, "S") : [];
+  var tagItems = ((info.lead2 && info.lead2.tags) || []).map(function(tg){
+    return {s: tg, fg: C("EAD7AE"), bg: null, bd: over(C("D9B775"), C("332920"), 0.5), fk:"B"};
+  });
+  var tagH = tagItems.length ? chipFlowH(doc, tagItems, heroW - hPadL - hPadR, {size:8.4, h:15, padX:7.5, r:7.5, gap:4.2}) : 0;
+  var heroH = hT + 10 + (l1Lines.length ? l1Lines.length * 18.9 : 0) + l2Lines.length * 28.4 + (tagH ? 5 + tagH : 0) + hB;
+  doc.clipRR(heroX, y, heroW, heroH, 9.75);
+  doc.gradH(heroX, y, heroW, heroH, [[0, C("2E251D")], [1, C("3B2F23")]]);
+  doc.popClip();
+  /* 오른쪽 원 + 四柱 */
+  doc.circle(heroX + heroW - 18.75 - 22, y + 11.25 + 22, 44, null, over(C("D9B775"), C("332920"), 0.45), 0.7);
+  tc(doc, "四柱", heroX + heroW - 18.75 - 22, y + 11.25 + 22.4, 11, {font:"S", color: over(C("D9B775"), C("332920"), 0.82), align:"center"});
+  doc.text("한눈에 보는 요약 · AT A GLANCE", heroX + hPadL, y + hT, 11, 7.9, {font:"B", color: C("D9B775"), sp: 2.2});
+  var ty = y + hT + 10;
+  for (var a = 0; a < l1Lines.length; a++){ doc.text(l1Lines[a], heroX + hPadL, ty, 18.9, l1Size, {font:"S", color: C("E6CF9C")}); ty += 18.9; }
+  for (var b2 = 0; b2 < l2Lines.length; b2++){ doc.text(l2Lines[b2], heroX + hPadL, ty, 28.4, l2Size, {font:"S", color: C("FBF3E1"), sp: -0.15}); ty += 28.4; }
+  if (tagH){ ty += 5; chipFlow(doc, tagItems, heroX + hPadL, ty, heroW - hPadL - hPadR, {size:8.4, h:15, padX:7.5, r:7.5, gap:4.2}); }
+  y += heroH + 9.75;
+
+  /* ---- 기본 정보 4칸 ---- */
+  var subParts = String(band.sub || "").split(" · ");
+  var vName = subParts[0] || "무명";
+  var vBirth = subParts[1] || "";
+  var vGender = subParts.slice(2).join(" · ");
+  var vChart = (info.lead1 && info.lead1.text) || "";
+  var infoH = 44;
+  doc.rrect(X, y, W, infoH, 7.5, T.card, T.cardEdge, 0.7);
+  var weights = [1, 1, 1, 1.38], wsum = 0; weights.forEach(function(q){ wsum += q; });
+  var iw = W - 1.4, cx = X + 0.7;
+  var cells = [["이름", vName, ""], ["생년월일", vBirth, "(양력)"], ["성별 · 시간", vGender, ""], ["사주 명식", vChart, ""]];
+  for (var c = 0; c < 4; c++){
+    var cw = iw * weights[c] / wsum;
+    if (c > 0) doc.line(cx, y + 0.7, cx, y + infoH - 0.7, C("EEE2CB"), 0.55);
+    doc.text(cells[c][0], cx + 9, y + 7.5, 10.5, 7.5, {font:"B", color: T.gold, sp: 1.1});
+    var vtxt = cells[c][1], vs = 10.4;
+    var extraW = cells[c][2] ? tw(doc, " " + cells[c][2], 8.8, "R") + 2 : 0;
+    vs = fitSize2(doc, vtxt, vs, cw - 15 - extraW, "B", 0, 7.2);
+    doc.text(vtxt, cx + 9, y + 19, 14, vs, {font:"B", color: C("2B231B")});
+    if (cells[c][2]){
+      doc.text(cells[c][2], cx + 9 + tw(doc, vtxt, vs, "B") + 2, y + 21.5, 12, 8.8, {font:"R", color: T.soft});
+    }
+    cx += cw;
+  }
+  y += infoH + 12;
+
+  /* ---- 명식 제목 줄 ---- */
+  doc.rrect(X, y + 2.2, 3, 12.75, 1.5, T.gold2);
+  doc.text(info.h2first || "사주 명식 — 여덟 글자", X + 12, y, 17, 14.5, {font:"S", color: C("2B231B")});
+  doc.text("FOUR PILLARS · 四柱", X + W, y + 4, 10, 7, {font:"B", color: T.goldSoft, sp: 1.6, align:"right"});
+  y += 12.75 + 6.75;
+
+  /* ---- 명식 표 (시주 · 일주 · 월주 · 년주) ---- */
+  var cols = (info.pillars && info.pillars.cols) || [];
+  if (!cols.length && info.kv) cols = [];
+  var n = cols.length || 4;
+  var labW = 34.5, dataW = (W - 1.4 - labW) / n;
+  var theadH = 22, godH = 17, tileRowH = 56, hidRowH = 12 + 3 * 11.4, stageH = 17;
+  var miscChips = [], miscRels = [], miscH = 0, hidMax = 0;
+  for (var c2 = 0; c2 < n; c2++){
+    var col = cols[c2] || {};
+    var chs = [], rls = [];
+    if (!col.unknown){
+      if (col.void) chs.push({s:"공망", fg:T.white, bg:T.seal, bd:T.seal});
+      (col.stars || []).forEach(function(s){ chs.push({s:s, fg:C("6B4E14"), bg:T.nowBg, bd:C("EAD193")}); });
+      (col.rels || []).forEach(function(r){ rls.push(r); });
+      if ((col.hidden || []).length > hidMax) hidMax = col.hidden.length;
+    }
+    miscChips.push(chs); miscRels.push(rls);
+    var hh = chs.length ? chipFlowH(doc, chs, dataW - 8, {size:6.8, h:10.2, padX:3.0, r:2.8, gap:2.0}) : 0;
+    var rh = 0;
+    for (var r2 = 0; r2 < rls.length; r2++) rh += wrapPlain(doc, rls[r2], 6.9, dataW - 8, "R").length * 9.4;
+    if (hh + rh > miscH) miscH = hh + rh;
+  }
+  if (!hidMax) hidMax = 2;
+  hidRowH = 10 + hidMax * 11.4;
+  if (miscH) miscH += 8;
+  var chartH = 1.4 + theadH + godH + tileRowH + tileRowH + godH + hidRowH + stageH + miscH + 17 /*legend*/;
+  doc.rrect(X, y, W, chartH, 9, C("FFFCF5"), T.cardEdge, 0.7);
+  doc.clipRR(X, y, W, chartH, 9);
+  /* 머리 행 */
+  doc.rect(X + 0.7, y + 0.7, W - 1.4, theadH, C("2E251D"));
+  doc.popClip();
+  var hx = X + 0.7;
+  var curY = y + 0.7;
+  for (var c3 = 0; c3 < n; c3++){
+    var col3 = cols[c3] || {};
+    var isMe = col3.me === true;
+    if (isMe) doc.rect(hx + labW + c3 * dataW, curY, dataW, theadH, C("8A6A2A"));
+    var name3 = col3.title || col3.key || "";
+    var badge3 = isMe ? {s:"나", bg:C("F6E7C4"), fg:C("6B4E14")} : (col3.void ? {s:"空亡", bg:T.seal, fg:T.white} : null);
+    var nw3 = tw(doc, name3, 11.2, "S"), bw3 = badge3 ? tw(doc, badge3.s, 6.8, "B") + 9 : 0;
+    var tot3 = nw3 + (badge3 ? 4 + bw3 : 0);
+    var sx3 = hx + labW + c3 * dataW + (dataW - tot3) / 2;
+    tc(doc, name3, sx3, curY + theadH / 2 + 0.4, 11.2, {font:"S", color: C("F8EFDC")});
+    if (badge3){
+      doc.rrect(sx3 + nw3 + 4, curY + 6, bw3, 10, 5, badge3.bg);
+      tc(doc, badge3.s, sx3 + nw3 + 4 + bw3 / 2 - tw(doc, badge3.s, 6.8, "B") / 2, curY + 11.2, 6.8, {font:"B", color: badge3.fg});
+    }
+  }
+  curY += theadH;
+  /* 행 그리기 헬퍼 */
+  function rowLabel(txt, ry2, rh2){
+    doc.rect(X + 0.7, ry2, labW, rh2, C("FAF4E7"));
+    doc.line(X + 0.7, ry2 + rh2, X + W - 0.7, ry2 + rh2, C("EFE5D0"), 0.5);
+    tc(doc, txt, X + 0.7 + labW / 2 - tw(doc, txt, 7.4, "B") / 2, ry2 + rh2 / 2, 7.4, {font:"B", color: C("8A7A62")});
+  }
+  function cellBg(c4, ry3, rh3){
+    var cl = cols[c4] || {};
+    var cxx = X + 0.7 + labW + c4 * dataW;
+    if (cl.me === true){
+      doc.rect(cxx, ry3, dataW, rh3, C("FFF6E0"));
+      doc.line(cxx, ry3, cxx, ry3 + rh3, C("C9A45C"), 1.3);
+      doc.line(cxx + dataW, ry3, cxx + dataW, ry3 + rh3, C("C9A45C"), 1.3);
+    }
+  }
+  /* 행 1: 천간 십신 */
+  rowLabel("천간 십신", curY, godH);
+  for (var c4 = 0; c4 < n; c4++){
+    var cc = cols[c4] || {}; cellBg(c4, curY, godH);
+    var cxx = X + 0.7 + labW + c4 * dataW;
+    var t4 = "";
+    if (cc.unknown) t4 = "—";
+    else if (cc.me) t4 = "일간(나)";
+    else t4 = (cc.stem && cc.stem.god) || "—";
+    tc(doc, t4, cxx + dataW / 2, curY + godH / 2 + 0.3, 9.8, {font:"B", color: cc.me ? T.blueTxt : (cc.unknown ? C("A99B84") : C("3A3025")), align:"center"});
+  }
+  curY += godH;
+  /* 행 2·3: 천간 타일 · 지지 타일 */
+  for (var rr2 = 0; rr2 < 2; rr2++){
+    rowLabel(rr2 === 0 ? "천간" : "지지", curY, tileRowH);
+    for (var c5 = 0; c5 < n; c5++){
+      var cc2 = cols[c5] || {}; cellBg(c5, curY, tileRowH);
+      var cx5 = X + 0.7 + labW + c5 * dataW + dataW / 2;
+      if (cc2.unknown){
+        _elTile(doc, cx5, curY + 6 + 17.25, 34.5, "", rr2 === 0 ? "時" : "—", 9.75, rr2 === 0 ? 18 : 16, "unk");
+        tc(doc, rr2 === 0 ? "未知" : "", cx5, curY + 6 + 34.5 + 3 + 5.2, 7.4, {font:"R", color: C("A99B84"), align:"center"});
+      } else {
+        var part = rr2 === 0 ? cc2.stem : cc2.branch;
+        var el5 = elKeyOf(part.el);
+        _elTile(doc, cx5, curY + 6 + 17.25, 34.5, part.el, part.hanja, 9.75, 20);
+        tc(doc, part.ko + " · " + part.el, cx5, curY + 6 + 34.5 + 3 + 5.2, 8.6, {font:"B", color: ELP[el5].d, align:"center"});
+      }
+    }
+    curY += tileRowH;
+  }
+  /* 행 4: 지지 십신 */
+  rowLabel("지지 십신", curY, godH);
+  for (var c6 = 0; c6 < n; c6++){
+    var cc3 = cols[c6] || {}; cellBg(c6, curY, godH);
+    var cxx6 = X + 0.7 + labW + c6 * dataW;
+    var t6 = cc3.unknown ? "—" : ((cc3.branch && cc3.branch.god) || "—");
+    tc(doc, t6, cxx6 + dataW / 2, curY + godH / 2 + 0.3, 9.8, {font:"B", color: cc3.unknown ? C("A99B84") : C("3A3025"), align:"center"});
+  }
+  curY += godH;
+  /* 행 5: 지장간 */
+  rowLabel("지장간", curY, hidRowH);
+  for (var c7 = 0; c7 < n; c7++){
+    var cc4 = cols[c7] || {}; cellBg(c7, curY, hidRowH);
+    var cxx7 = X + 0.7 + labW + c7 * dataW + 5;
+    if (cc4.unknown){
+      tc(doc, cc4.note || "태어난 시각 모름", cxx7, curY + 12.5, 7.4, {font:"R", color: C("A99B84")});
+    } else {
+      var hd4 = cc4.hidden || [];
+      for (var h5 = 0; h5 < hd4.length; h5++){
+        var hd = hd4[h5];
+        var ry5 = curY + 5 + h5 * 11.4;
+        var rw5 = tw(doc, hd.role, 6.4, "B") + 5;
+        doc.rrect(cxx7, ry5 + 0.4, rw5, 9.4, 2.4, C("F4EDDD"));
+        tc(doc, hd.role, cxx7 + rw5 / 2 - tw(doc, hd.role, 6.4, "B") / 2, ry5 + 5.1, 6.4, {font:"B", color: C("9A8A6E")});
+        var hx5 = cxx7 + rw5 + 2.2;
+        doc.text(hd.hanja, hx5, ry5 - 0.5, 11, 8.6, {font:"S", color: ELP[elKeyOf(hd.el)].d});
+        hx5 += tw(doc, hd.hanja, 8.6, "S") + 2;
+        doc.text((hd.ko || "") + " " + (hd.god || ""), hx5, ry5 + 0.5, 10.2, 7.4, {font:"R", color: C("4A4034")});
+      }
+    }
+  }
+  curY += hidRowH;
+  /* 행 6: 12운성 */
+  rowLabel("12운성", curY, stageH);
+  for (var c8 = 0; c8 < n; c8++){
+    var cc5 = cols[c8] || {}; cellBg(c8, curY, stageH);
+    var cxx8 = X + 0.7 + labW + c8 * dataW;
+    var t8 = cc5.unknown ? "—" : (cc5.stage || "—");
+    tc(doc, t8, cxx8 + dataW / 2, curY + stageH / 2 + 0.3, 9.2, {font:"B", color: cc5.unknown ? C("A99B84") : C("3A3025"), align:"center"});
+  }
+  curY += stageH;
+  /* 행 7: 공망 · 신살 · 형충회합 */
+  if (miscH){
+    rowLabel("공망 · 신살", curY, miscH);
+    for (var c9 = 0; c9 < n; c9++){
+      var cc6 = cols[c9] || {}; cellBg(c9, curY, miscH);
+      var cxx9 = X + 0.7 + labW + c9 * dataW + 4;
+      if (cc6.unknown) continue;
+      var my = curY + 4;
+      if (miscChips[c9].length){
+        my += chipFlow(doc, miscChips[c9], cxx9, my, dataW - 8, {size:6.8, h:10.2, padX:3.0, r:2.8, gap:2.0}) + 1.5;
+      }
+      for (var r6 = 0; r6 < miscRels[c9].length; r6++){
+        var rl = wrapPlain(doc, miscRels[c9][r6], 6.9, dataW - 8, "R");
+        for (var r7 = 0; r7 < rl.length; r7++){
+          doc.text(rl[r7], cxx9, my, 9.4, 6.9, {font:"R", color: C("5D5140")});
+          my += 9.4;
+        }
+      }
+    }
+    curY += miscH;
+  }
+  /* 범례 */
+  doc.line(X + 0.7, curY, X + W - 0.7, curY, C("EFE5D0"), 0.5);
+  var lgY = curY + 17 / 2 + 0.3;
+  var lg = [["목","木"],["화","火"],["토","土"],["금","金"],["수","水"]];
+  var totalLg = 0, lgi;
+  for (lgi = 0; lgi < lg.length; lgi++) totalLg += 13 + tw(doc, lg[lgi][0] + " " + lg[lgi][1], 7.2, "R") + 8;
+  var noteLg = "기둥 위가 천간, 아래가 지지 · 지장간은 여기·중기·정기";
+  totalLg += tw(doc, noteLg, 7.2, "R") + 10;
+  var lx = X + 0.7 + Math.max(4, (W - 1.4 - totalLg) / 2);
+  for (lgi = 0; lgi < lg.length; lgi++){
+    doc.circle(lx + 3, lgY, 6, ELP[lg[lgi][0]].c);
+    doc.text(lg[lgi][0] + " " + lg[lgi][1], lx + 9, lgY - 5.5, 11, 7.2, {font:"R", color: C("7B6E5A")});
+    lx += 13 + tw(doc, lg[lgi][0] + " " + lg[lgi][1], 7.2, "R") + 8;
+  }
+  doc.text("|", lx + 1, lgY - 5.5, 11, 7.2, {font:"R", color: C("B3A389")});
+  doc.text(noteLg, lx + 8, lgY - 5.5, 11, 7.2, {font:"R", color: C("7B6E5A")});
+  y += chartH + 10.5;
+
+  /* ---- 아래: 오행 막대 + 핵심 키워드 4카드 ---- */
+  var gapB = 7.5;
+  var barsW = (W - gapB) * 1.06 / 2.06, keysW = W - gapB - barsW;
+  var barsRows = (info.bars && info.bars.rows) || [];
+  var barsH = 7.5 + 17 + barsRows.length * 21 + 15 + 6;
+  var keysH = barsH;
+  /* 왼쪽 막대 카드 */
+  doc.rrect(X, y, barsW, barsH, 8.25, T.card, T.cardEdge, 0.7);
+  var bx = X + 9.75, biw = barsW - 19.5;
+  doc.text("오행 분포", bx, y + 7.2, 15, 12, {font:"S", color: C("2B231B")});
+  doc.text("FIVE ELEMENTS", X + barsW - 9.75, y + 10, 9, 6.6, {font:"B", color: T.goldSoft, sp: 1.35, align:"right"});
+  var btotal = 0, bmax = 1;
+  barsRows.forEach(function(r){ btotal += Number(r.value) || 0; if ((Number(r.max) || 0) > bmax) bmax = Number(r.max); });
+  if (!btotal) btotal = 1;
+  var maxLab = null, zeroLab = null, maxVal = 0;
+  barsRows.forEach(function(r){ if (Number(r.value) > maxVal){ maxVal = Number(r.value); maxLab = r.label; } if (!Number(r.value)) zeroLab = r.label; });
+  var barY = y + 7.5 + 17;
+  for (var br = 0; br < barsRows.length; br++){
+    var row = barsRows[br];
+    var val = Number(row.value) || 0, elb = elKeyOf(row.label), pb = ELP[elb];
+    var cyb = barY + br * 21 + 10.5;
+    doc.circle(bx + 4.5, cyb, 9, pb.c);
+    doc.text(row.label, bx + 13.5, cyb - 7, 14, 10.2, {font:"B", color: C("3A3025")});
+    var trXb = bx + 36, trWb = biw - 36 - 56;
+    doc.rrect(trXb, cyb - 6.5, trWb, 13, 6.5, T.track);
+    if (val > 0){
+      doc.rrect(trXb, cyb - 6.5, Math.max(5, trWb * Math.min(1, val / bmax)), 13, 6.5, pb.c);
+    } else {
+      doc.clipRR(trXb, cyb - 6.5, trWb, 13, 6.5);
+      for (var qx = trXb + 3; qx < trXb + trWb; qx += 8.5) doc.line(qx, cyb + 6.5, qx + 5, cyb - 6.5, T.hatch, 2.2);
+      doc.popClip();
+    }
+    if (val > 0){
+      var pctb = Math.round(val / btotal * 100) + "%";
+      doc.text(String(val), X + barsW - 9.75 - tw(doc, "자 " + pctb, 7.6, "R") - 2, cyb - 6.4, 13, 11.3, {font:"S", color: C("2B231B"), align:"right"});
+      doc.text("자 " + pctb, X + barsW - 9.75, cyb - 4.4, 10, 7.6, {font:"R", color: C("8A7C64"), align:"right"});
+    } else {
+      doc.text("0자 · 결핍", X + barsW - 9.75, cyb - 5.2, 11, 9.2, {font:"B", color: C("A63223"), align:"right"});
+    }
+  }
+  /* 막대 아래 한 줄 설명 */
+  var 시주미상 = false;
+  (cols || []).forEach(function(c){ if (c && c.unknown) 시주미상 = true; });
+  var bn = "합계 " + btotal + "자" + (시주미상 ? "(시주 미상)" : "") + " · 가장 많은 " + (maxLab || "-") + " " + maxVal + "자" + (zeroLab ? ", 비어 있는 " + zeroLab + " 0자" : "");
+  doc.line(bx, y + barsH - 20, X + barsW - 9.75, y + barsH - 20, T.dash, 0.5, [2.4, 2.2]);
+  doc.text(ellipsis(doc, bn, 7.8, biw, "R"), bx, y + barsH - 17, 11, 7.8, {font:"R", color: C("8A7C64")});
+
+  /* 오른쪽 핵심 키워드 4카드 */
+  var kcards = coverKCards(info);
+  var kx = X + barsW + gapB, kgap = 4.5;
+  var kw = (keysW - kgap) / 2, kh = (keysH - kgap) / 2;
+  for (var kc = 0; kc < Math.min(4, kcards.length); kc++){
+    var kd = kcards[kc];
+    var kcx = kx + (kc % 2) * (kw + kgap), kcy = y + Math.floor(kc / 2) * (kh + kgap);
+    doc.rrect(kcx, kcy, kw, kh, 8.25, kd.t, over(C("785F2D"), kd.t, 0.14), 0.6);
+    doc.rrect(kcx + 7, kcy + (kh - 24) / 2, 24, 24, 6.75, kd.c);
+    tc(doc, kd.ico, kcx + 7 + 12, kcy + kh / 2 + 0.4, 14.5, {font:"S", color: T.white, align:"center"});
+    var ktx = kcx + 7 + 24 + 5.5, ktw = kw - (ktx - kcx) - 5;
+    var ktitle = ellipsis(doc, kd.title, 11.2, ktw, "S");
+    var kdescLines = wrapPlain(doc, kd.desc || "", 7.9, ktw, "R");
+    var kbh = 13.5 + (kdescLines.length ? 1.5 + Math.min(2, kdescLines.length) * 10.8 : 0);
+    var kty = kcy + (kh - kbh) / 2;
+    doc.text(ktitle, ktx, kty, 13.5, 11.2, {font:"S", color: kd.c});
+    for (var kdl = 0; kdl < Math.min(2, kdescLines.length); kdl++){
+      var line = kdescLines[kdl];
+      if (kdl === 1 && kdescLines.length > 2) line = line + "…";
+      doc.text(line, ktx, kty + 14 + kdl * 10.8, 10.8, 7.9, {font:"R", color: C("5F5343")});
+    }
+  }
+  /* 꼬리말 */
+  var fy = doc.H - 26.93 - 20;
+  doc.line(X, fy, X + W, fy, C("E3D3AF"), 0.5);
+  doc.text("地 溫 堂 · 지온당 사주 리포트 — " + vName + " 님 · 만세력으로 본 풀이", X, fy + 5, 11, 7.3, {font:"R", color: C("8E816C")});
+  return {footRightX: X + W, footRightY: fy + 5};
+}
+
+/* ---------- 세운 연도 띠 ---------- */
+function paintYearStrip(g, groups, meta, nowYear){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var n = groups.length || 5;
+  var gap = 4.5, cw = (w - gap * (n - 1)) / n, ch = 54;
+  for (var i = 0; i < n; i++){
+    var gr = groups[i];
+    var yn = String(gr.year || "").replace(/년$/, "");
+    var now = (yn === String(nowYear));
+    var cx = x + i * (cw + gap);
+    doc.rrect(cx, y, cw, ch, 7.5, now ? T.nowBg : T.card, now ? T.nowBd : T.cardEdge, now ? 1.0 : 0.7);
+    var ynW = tw(doc, yn, 13, "S"), nuW = tw(doc, "년", 7.5, "R");
+    var ysx = cx + (cw - ynW - nuW - 1) / 2;
+    tc(doc, yn, ysx, y + 13, 13, {font:"S", color: meta.cd});
+    doc.text("년", ysx + ynW + 1, y + 10.4, 10, 7.5, {font:"R", color: meta.cd});
+    tc(doc, gr.gj, cx + cw / 2, y + 26.5, 8, {font:"B", color: C("5D5140"), align:"center"});
+    drawStars(doc, cx + cw / 2, y + 36.5, gr.stars, gr.level, 8.4, "center");
+    tc(doc, gr.level || "", cx + cw / 2, y + 46, 7.2, {font:"B", color: now ? T.nowInk : T.soft, align:"center"});
+    if (now){
+      var tw_ = tw(doc, "올해", 6.4, "B") + 9;
+      doc.rrect(cx + cw - tw_, y - 1, tw_, 10.5, 3, T.seal);
+      tc(doc, "올해", cx + cw - tw_ + 4.5, y + 4.5, 6.4, {font:"B", color: T.white, align:"center"});
+    }
+  }
+  return ch + 8.25;
+}
+
+/* ---------- 세운 카드 ---------- */
+function paintYcard(g, yr, meta, nowYear){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var padX = 9, iw = w - padX * 2;
+  var yn = String(yr.year || "").replace(/년$/, "");
+  var now = (yn === String(nowYear));
+  var headH = 30;
+  /* 태그 */
+  var chips = [];
+  (yr.sipsin || []).forEach(function(s){ chips.push({s:s, bg:T.chipBg, bd:T.chipBd, fg:C("4A3E30")}); });
+  (yr.eks || []).forEach(function(e){ if (e) chips.push(elChip(e)); });
+  if ((yr.kws || []).length) chips.push({s:"키워드", fg:T.white, bg:C("5D5140"), bd:C("5D5140")});
+  (yr.kws || []).forEach(function(k){ if (k.trim()) chips.push({s:k.trim(), fg:C("6B4E14"), bg:T.nowBg, bd:C("EAD193")}); });
+  var chipH = chipFlowH(doc, chips, iw, {size:7.9, h:12.8, padX:4.5, r:3.8, gap:3.2});
+  /* 관계 줄 */
+  var relLines = [];
+  if (yr.rel){
+    var lab = "원국과의 작용", bod = yr.rel;
+    var di = yr.rel.indexOf(" — ");
+    if (di >= 0){ lab = yr.rel.slice(0, di); bod = yr.rel.slice(di + 3); }
+    relLines = wrapPlain(doc, lab + " — " + bod, 8.3, iw, "R");
+  } else if (yr.relText){
+    relLines = wrapPlain(doc, yr.relText, 8.3, iw, "R");
+  }
+  /* 본문 */
+  var bodyLines = [], bodyH = 0;
+  for (var i = 0; i < yr.ps.length; i++){
+    var ls = layoutText(doc, yr.ps[i], 9.7, iw, {emph:true});
+    bodyLines.push(ls); bodyH += ls.length * 16.7 + (i < yr.ps.length - 1 ? 2.4 : 0);
+  }
+  var totalH = headH + (chips.length ? 4.5 + chipH : 0) + (relLines.length ? 3.5 + relLines.length * 12 : 0) + (bodyH ? 4.5 + bodyH + 6 : 6);
+  doc.rrect(x, y, w, totalH, 9, T.card, now ? T.starOn : T.cardEdge, now ? 1.2 : 0.7);
+  doc.clipRR(x, y, w, totalH, 9);
+  doc.rect(x, y, w, headH, meta.ct);
+  doc.popClip();
+  doc.line(x, y + headH, x + w, y + headH, T.dash, 0.55);
+  var cy = y + headH / 2;
+  var yW = tw(doc, yn, 19, "S");
+  doc.text(yn, x + padX, cy - 11.5, 22, 19, {font:"S", color: meta.cd});
+  doc.text("년", x + padX + yW + 1, cy - 2.5, 12, 10, {font:"S", color: meta.cd});
+  var gx = x + padX + yW + 14;
+  doc.text(yr.gj || "", gx, cy - 8, 16, 12.5, {font:"S", color: C("3A3025")});
+  if (now){
+    var tgw = tw(doc, "올해", 6.6, "B") + 10;
+    doc.rrect(gx - 3, cy + 5.5, tgw, 11, 5.5, T.seal);
+    tc(doc, "올해", gx - 3 + tgw / 2 - tw(doc, "올해", 6.6, "B") / 2, cy + 11.4, 6.6, {font:"B", color: T.white});
+  }
+  drawStars(doc, x + w - padX, y + 9, yr.stars, yr.level, 10, "right");
+  doc.text(yr.rate || "", x + w - padX, y + 17.5, 11, 7.6, {font:"B", color: C("5D5140"), align:"right"});
+  var ty = y + headH;
+  if (chips.length){ ty += 4.5; chipFlow(doc, chips, x + padX, ty, iw, {size:7.9, h:12.8, padX:4.5, r:3.8, gap:3.2}); ty += chipH; }
+  if (relLines.length){
+    ty += 3.5;
+    for (var r = 0; r < relLines.length; r++){
+      var s = relLines[r];
+      if (r === 0){
+        var lab0 = "원국과의 작용";
+        var lw = tw(doc, lab0, 8.3, "B");
+        if (s.indexOf(lab0) === 0){
+          doc.text(lab0, x + padX, ty, 12, 8.3, {font:"B", color: C("8A6A2A")});
+          doc.text(s.slice(lab0.length), x + padX + lw, ty, 12, 8.3, {font:"R", color: C("6A5B48")});
+        } else doc.text(s, x + padX, ty, 12, 8.3, {font:"R", color: C("6A5B48")});
+      } else doc.text(s, x + padX, ty, 12, 8.3, {font:"R", color: C("6A5B48")});
+      ty += 12;
+    }
+  }
+  if (bodyH){
+    ty += 4.5;
+    for (var b = 0; b < bodyLines.length; b++){
+      drawLines2(doc, bodyLines[b], x + padX, ty, 16.7, 9.7, C("2F2820"), {kwColor: T.kw});
+      ty += bodyLines[b].length * 16.7 + (b < bodyLines.length - 1 ? 2.4 : 0);
+    }
+  }
+  return totalH + 8.25;
+}
+
+/* ---------- 월운 연도 구분 띠 ---------- */
+function paintYdiv(g, text, meta){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var m = /^(.*?)\s*(\(.*\))\s*$/.exec(String(text || ""));
+  var main_ = m ? m[1] : String(text || ""), sub_ = m ? m[2] : "";
+  var h = 24;
+  doc.rrect(x, y + 7.5, w, h, 6.75, meta.color);
+  doc.text(main_, x + 9, y + 7.5 + 4.4, 16, 13, {font:"S", color: T.white});
+  doc.text(sub_, x + 9 + tw(doc, main_, 13, "S") + 5, y + 7.5 + 7, 12, 9.2, {font:"R", color: mix(meta.color, T.white, 0.88)});
+  doc.text("12개월 · 절기 기준", x + w - 9, y + 7.5 + 7.5, 10, 7.4, {font:"B", color: mix(meta.color, T.white, 0.8), align:"right", sp: 0.3});
+  return 7.5 + h + 5.25;
+}
+
+/* ---------- 월운 카드 ---------- */
+function paintMcard(g, e, nowYear){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var badgeW = 31.5, badgeH = 34.5;
+  var mx = x + 5.25 + badgeW + 6.75, mw = w - (mx - x) - 6.75;
+  var now = e.now;
+  var chipItems = [];
+  (e.sipsin || []).forEach(function(s){ if (s) chipItems.push({s:s, bg:C("F3EBDA"), bd:C("E4D5B8"), fg:C("4A3E30")}); });
+  (e.eks || []).forEach(function(el){ if (el) chipItems.push(elChip(el)); });
+  (e.kws || []).forEach(function(k){ if (k) chipItems.push({s:k, fg:C("6B4E14"), bg:T.nowBg, bd:C("EAD193")}); });
+  var chipH = chipFlowH(doc, chipItems, mw, {size:7.3, h:11.4, padX:4.0, r:3.4, gap:2.8});
+  var txtLines = e.text ? layoutText(doc, e.text, 9.2, mw, {emph:true}) : [];
+  var txtH = txtLines.length * 14.9;
+  var relLines = [];
+  if (e.rel) relLines = wrapPlain(doc, "원국 작용 — " + e.rel, 7.6, mw, "R");
+  var relH = relLines.length ? 1.5 + relLines.length * 11 : 0;
+  var topH = 13.5;
+  var totalH = 4.5 + topH + 2 + chipH + (txtH ? 2 + txtH : 0) + relH + 5.5;
+  doc.rrect(x, y, w, totalH, 7.5, now ? C("FFFBF0") : T.card, now ? T.starOn : T.cardEdge, now ? 1.1 : 0.7);
+  /* 왼쪽 배지 */
+  doc.rrect(x + 5.25, y + 4.5, badgeW, badgeH, 6, now ? T.nowBg : C("F1F2DE"), now ? C("E0BF77") : C("DDE0BD"), 0.6);
+  var mparts = String(e.month || "").split("");
+  if (mparts.length > 2) mparts = [e.month.slice(0, 1), e.month.slice(1)];
+  if (mparts.length === 2){
+    tc(doc, mparts[0], x + 5.25 + badgeW / 2, y + 4.5 + 7.6, 10.2, {font:"S", color: C("4C5520"), align:"center"});
+    tc(doc, mparts[1], x + 5.25 + badgeW / 2, y + 4.5 + 18.6, 10.2, {font:"S", color: C("4C5520"), align:"center"});
+    tc(doc, e.branch || "", x + 5.25 + badgeW / 2, y + 4.5 + 28.2, 8, {font:"S", color: C("8A8F5E"), align:"center"});
+  } else {
+    tc(doc, e.month || "", x + 5.25 + badgeW / 2, y + 4.5 + 11.5, 10.2, {font:"S", color: C("4C5520"), align:"center"});
+    tc(doc, e.branch || "", x + 5.25 + badgeW / 2, y + 4.5 + 24.5, 8.4, {font:"S", color: C("8A8F5E"), align:"center"});
+  }
+  /* 위 줄 */
+  var ty = y + 4.5;
+  var cyTop = ty + 6.5;
+  /* 오른쪽: 점수 · 별 · 등급 */
+  var lvCol = LEVEL_COL[e.level] || T.soft;
+  var scTxt = e.score > 0 ? ("+" + e.score) : String(e.score);
+  var scW = tw(doc, scTxt, 8.2, "B") + 12;
+  var scBg = e.score >= 3 ? T.goldD : (e.score > 0 ? T.nowBg : (e.score < 0 ? C("E3EAF4") : C("EFEAE0")));
+  var scFg = e.score >= 3 ? T.white : (e.score > 0 ? T.nowInk : (e.score < 0 ? C("3A5E89") : C("6B6253")));
+  var rx = x + w - 6.75;
+  doc.rrect(rx - scW, cyTop - 6.2, scW, 12.5, 3.2, scBg);
+  tc(doc, scTxt, rx - scW / 2, cyTop + 0.3, 8.2, {font:"B", color: scFg, align:"center"});
+  var stW = starsWidth(doc, 9);
+  drawStars(doc, rx - scW - 2.5, cyTop, e.stars, e.level, 9, "right");
+  var lvW = tw(doc, e.level || "", 7.8, "B");
+  var lvLabW = tw(doc, "등급", 6.6, "R");
+  doc.text("등급", rx - scW - 2.5 - stW - 2.5 - lvW - 2, cyTop - 4.6, 10, 6.6, {font:"R", color: T.soft, align:"right"});
+  doc.text(e.level || "", rx - scW - 2.5 - stW - 2.5, cyTop - 5.2, 11, 7.8, {font:"B", color: lvCol, align:"right"});
+  /* 왼쪽: 간지 · 날짜 · 지금 */
+  doc.text(e.gj_h + " " + e.gj_k, mx, ty, 15, 11.5, {font:"S", color: C("2B231B")});
+  var dx = mx + tw(doc, e.gj_h + " " + e.gj_k, 11.5, "S") + 4;
+  var availD = (rx - scW - 2.5 - stW - 2.5 - lvW - lvLabW - 5) - dx;
+  var dsz = fitSize2(doc, e.date || "", 7.5, Math.max(30, availD - (now ? 28 : 0)), "R", 0, 5.5);
+  doc.text(e.date || "", dx, ty + 2.4, 11, dsz, {font:"R", color: C("8A7C64")});
+  if (now){
+    var nx0 = dx + tw(doc, e.date || "", dsz, "R") + 3;
+    var nw0 = tw(doc, "지금", 6.6, "B") + 9;
+    if (nx0 + nw0 < rx - scW - 20){
+      doc.rrect(nx0, ty - 0.5, nw0, 10.5, 3, T.seal);
+      tc(doc, "지금", nx0 + 4.5, ty + 4.8, 6.6, {font:"B", color: T.white, align:"center"});
+    }
+  }
+  ty += topH + 2;
+  if (chipH){ chipFlow(doc, chipItems, mx, ty, mw, {size:7.3, h:11.4, padX:4.0, r:3.4, gap:2.8}); ty += chipH; }
+  if (txtH){
+    ty += 2;
+    for (var i = 0; i < txtLines.length; i++){
+      drawLines2(doc, [txtLines[i]], mx, ty, 14.9, 9.2, C("33291F"), {kwColor: T.kw});
+      ty += 14.9;
+    }
+  }
+  if (relLines.length){
+    ty += 1.5;
+    for (var r = 0; r < relLines.length; r++){
+      var s = relLines[r];
+      if (r === 0 && s.indexOf("원국 작용") === 0){
+        var lw = tw(doc, "원국 작용", 7.6, "B");
+        doc.text("원국 작용", mx, ty, 10.5, 7.6, {font:"B", color: T.gold});
+        doc.text(s.slice(4), mx + lw, ty, 10.5, 7.6, {font:"R", color: T.muted});
+      } else doc.text(s, mx, ty, 10.5, 7.6, {font:"R", color: T.muted});
+      ty += 11;
+    }
+  }
+  return totalH + 3.75;
+}
+
+/* ---------- 닫힘 카드 ---------- */
+function paintClosing(g, note){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var padT = 9.75, padB = 9;
+  var noteLines = wrapPlain(doc, note || "", 9.2, w - 30, "R");
+  var h = padT + 25.5 + 4 + 10 + 3 + noteLines.length * 14.3 + padB;
+  doc.clipRR(x, y + 8.25, w, h, 9);
+  doc.gradH(x, y + 8.25, w, h, [[0, C("FBF5E6")], [1, C("F6EEDC")]]);
+  doc.popClip();
+  doc.rrect(x, y + 8.25, w, h, 9, null, T.cardEdge, 0.7);
+  var cx = x + w / 2, cy = y + 8.25 + padT;
+  doc.rrect(cx - 12.75, cy, 25.5, 25.5, 4.5, T.seal);
+  for (var i = 0; i < 3; i++) tc(doc, "地溫堂".charAt(i), cx, cy + 5.6 + i * 7.3, 7.4, {font:"S", color: C("FDF4E3"), align:"center"});
+  doc.text("地 溫 堂 · ZIONDANG", cx, cy + 25.5 + 4, 10, 8, {font:"B", color: T.gold, sp: 2.2, align:"center"});
+  var ty = cy + 25.5 + 14;
+  for (var l = 0; l < noteLines.length; l++){
+    tc(doc, noteLines[l], cx, ty + 7, 9.2, {font:"R", color: T.inkSoft, align:"center"});
+    ty += 14.3;
+  }
+  return 8.25 + h + 7.5;
+}
+
+/* ---------- 궁합 · 오늘 운세용 일반 블록 ---------- */
+function paintBand(g, b){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var seal = 54;
+  doc.clipRR(x, y, seal, seal, 6.75);
+  doc.gradH(x, y, seal, seal, [[0, C("B23A2E")], [1, C("992B21")]]);
+  doc.popClip();
+  doc.rrect(x + 1.3, y + 1.3, seal - 2.6, seal - 2.6, 5.4, null, over(T.white, C("A8342A"), 0.5), 0.7);
+  for (var s = 0; s < 3; s++) tc(doc, "地溫堂".charAt(s), x + 27, y + 12.4 + s * 15.4, 15, {font:"S", color: C("FDF4E3"), align:"center"});
+  var tx = x + seal + 9.75;
+  doc.text(b.brand || "地 溫 堂 · ZIONDANG", tx, y + 1, 11, 8.6, {font:"B", color: T.gold, sp: 2.2});
+  doc.text(b.title || "", tx - 0.4, y + 12, 33, 27, {font:"S", color: C("241C14")});
+  doc.text(b.sub || "", tx, y + 47, 15, 10.5, {font:"R", color: C("6A5E4D")});
+  doc.text(b.meta || "", x + w, y + 4, 12, 8.4, {font:"R", color: C("8A7C64"), align:"right"});
+  var ry = y + 54 + 9;
+  doc.gradH(x, ry, w, 1.2, [[0, C("B08A3E")], [0.55, C("E2C98F")], [1, C("B08A3E")]]);
+  doc.rect(x, ry + 3.6, w, 4, C("E3D2AC"));
+  return 54 + 9 + 14;
+}
+
+function paintScore(g, b){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var cx = x + w / 2;
+  var num = String(b.value == null ? "" : b.value);
+  var nw = tw(doc, num, 31, "S");
+  var uw = tw(doc, b.unit || "점", 11, "R");
+  var tot = nw + 3 + uw;
+  tc(doc, num, cx - tot / 2 + nw / 2, y + 18, 31, {font:"S", color: T.gold, align:"center"});
+  doc.text(b.unit || "점", cx - tot / 2 + nw + 3, y + 22, 14, 11, {font:"R", color: T.soft});
+  var ty = y + 40;
+  if (b.grade){
+    tc(doc, b.grade, cx, ty + 8, 14, {font:"B", color: T.ink, align:"center"});
+    ty += 24;
+  }
+  if (b.desc){
+    var lines = wrapPlain(doc, b.desc, 9.8, w - 60, "R");
+    for (var i = 0; i < lines.length; i++){
+      tc(doc, lines[i], cx, ty + 7, 9.8, {font:"R", color: T.ink2, align:"center"});
+      ty += 15;
+    }
+  }
+  return ty - y + 10;
+}
+
+/* 궁합: 두 사람 카드 */
+function paintGridCompat(g, b, meta){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var cols = b.cols || [];
+  var n = cols.length || 1, gap = 6;
+  var cw = (w - gap * (n - 1)) / n;
+  var plans = [], maxH = 0;
+  for (var i = 0; i < n; i++){
+    var c = cols[i], lines = [], hh = 0;
+    for (var l = 0; l < (c.lines || []).length; l++){
+      var ls = wrapPlain(doc, c.lines[l], 8.9, cw - 14, "R");
+      for (var q = 0; q < ls.length; q++){ lines.push(ls[q]); hh += 13; }
+    }
+    plans.push({title: c.title || "", lines: lines});
+    maxH = Math.max(maxH, 20 + 7 + hh + 8);
+  }
+  for (var k = 0; k < n; k++){
+    var cx = x + k * (cw + gap);
+    doc.rrect(cx, y, cw, maxH, 8.25, T.card, T.cardEdge, 0.7);
+    doc.clipRR(cx, y, cw, maxH, 8.25);
+    doc.rect(cx, y, cw, 20, meta.color);
+    doc.popClip();
+    tc(doc, plans[k].title, cx + cw / 2, y + 10.3, 10.2, {font:"S", color: T.white, align:"center"});
+    for (var m = 0; m < plans[k].lines.length; m++){
+      doc.text(plans[k].lines[m], cx + 7, y + 27 + m * 13, 13, 8.9, {font:"R", color: T.body});
+    }
+  }
+  return maxH + 8;
+}
+/* ===== 05_sections.js — 블록 → 그림(item) 조립 + 쪽 넘김(Flow) ===== */
+
+function padNum(n){ n = String(n); return n.length < 2 ? "0" + n : n; }
+
+/* item 만들기 도우미 */
+function itFn(fn, keep){ return {fn: fn, keep: !!keep}; }
+function itPara(text, opt){
+  opt = opt || {};
+  return {para: true, text: text, size: opt.size || 10.2, lh: opt.lh || 17.95,
+          color: opt.color || T.body, gap: opt.gap != null ? opt.gap : 5.25, kwColor: opt.kwColor || T.kw};
+}
+function itSecHead(ctx){
+  return itFn(function(g){
+    return drawSecHeadHead(g.doc, g.x, g.y, g.w, ctx.title, ctx.meta, ctx.idx, ctx.total) + 9.75;
+  }, true);
+}
+function itNote(text){ return itFn(function(g){ return drawFootnote(g.doc, text, g.x, g.y, g.w); }, false); }
+/* 블록 하나를 클로저로 감싼다(반복문 안 var 공유 방지) */
+function itB(bb, maker, keep){
+  return (function(b){ return {fn: function(g){ return maker(g, b); }, keep: !!keep, sec: null}; })(bb);
+}
+
+/* ---------- 조후 KV 행 파싱 ---------- */
+function parseDaeunGroup(g){
+  var parts = String(g.h3 || "").split(" · ");
+  var gj = parts[0] || "", age = parts[1] || "", yrs = parts[2] || "";
+  var us = (parts[3] || "").replace("12운성 ", "");
+  var now = false;
+  for (var i = 4; i < parts.length; i++) if (parts[i].indexOf("지금") >= 0) now = true;
+  var chips = g.chips || [];
+  var sipsin = String(chips[0] || "").split(" · ").filter(function(x){ return !!x; });
+  var eks = String(chips[1] || "").split("·").map(function(x){ return x.trim(); }).filter(function(x){ return !!x; });
+  var rate = chips[2] || "", stars = chips[3] || "";
+  var lm = /\(([^)]+)\)\s*$/.exec(rate);
+  var level = lm ? lm[1] : "";
+  return {gj: gj, age: age, yrs: yrs, us: us, now: now, sipsin: sipsin, eks: eks,
+          rate: rate, stars: stars, level: level, note: g.note || "", ps: g.ps || []};
+}
+function parseSeunGroup(g){
+  var parts = String(g.h3 || "").split(" ");
+  var year = parts[0] || "", gj = parts.slice(1).join(" ");
+  var chips = g.chips || [];
+  var sipsin = String(chips[0] || "").split(" · ").filter(function(x){ return !!x; });
+  var eks = String(chips[1] || "").split("·").map(function(x){ return x.trim(); }).filter(function(x){ return !!x; });
+  var rate = chips[2] || "", stars = chips[3] || "";
+  var lm = /\(([^)]+)\)\s*$/.exec(rate);
+  var level = lm ? lm[1] : "";
+  var kws = [], rel = "";
+  (g.notes || []).forEach(function(n){
+    if (n.indexOf("키워드") === 0){ var s = n.indexOf(" — ") >= 0 ? n.slice(n.indexOf(" — ") + 3) : n; kws = s.split(" · ").filter(function(x){ return !!x.trim(); }); }
+    else if (n.indexOf("원국") === 0) rel = n;
+    else if (!kws.length && !rel) rel = n;
+  });
+  return {year: year, gj: gj, sipsin: sipsin, eks: eks, rate: rate, stars: stars, level: level, kws: kws, rel: rel, ps: g.ps || []};
+}
+function parseMonthEntry(b){
+  var head = b.head || "", meta = b.meta || "";
+  var hp = head.split(" · ");
+  var first = hp[0] || "", date = hp[1] || "", now = false;
+  for (var i = 2; i < hp.length; i++) if (hp[i].indexOf("지금") >= 0) now = true;
+  var sp = first.indexOf(" ");
+  var mname = sp >= 0 ? first.slice(0, sp) : first;
+  var ganji = sp >= 0 ? first.slice(sp + 1) : "";
+  var gj = ganji.split(" ");
+  var gj_h = gj[0] || "", gj_k = gj[1] || "";
+  var branch = gj_h.charAt(gj_h.length - 1);
+  var keys = ["등급 ", "점수 ", "키워드 ", "원국 작용 "];
+  var idx = [];
+  for (var k = 0; k < keys.length; k++){
+    var p = meta.indexOf(" · " + keys[k]);
+    if (p >= 0) idx.push({k: keys[k].replace(/\s+$/, ""), klen: keys[k].length, p: p});
+  }
+  idx.sort(function(a, b2){ return a.p - b2.p; });
+  var base = idx.length ? meta.slice(0, idx[0].p) : meta;
+  var fields = {};
+  for (var n = 0; n < idx.length; n++){
+    var st = idx[n].p + 3 + idx[n].klen;
+    var en = (n + 1 < idx.length) ? idx[n + 1].p : meta.length;
+    fields[idx[n].k] = meta.slice(st, en).trim();
+  }
+  var baseParts = base.split(" · ").map(function(x){ return x.trim(); }).filter(function(x){ return !!x; });
+  var sipsin = baseParts.slice(0, 2);
+  var eks = String(baseParts[2] || "").split("·").map(function(x){ return x.trim(); }).filter(function(x){ return !!x; });
+  var grade = fields["등급"] || "";
+  var gm = /^(.+?)\s*([★☆]+)\s*$/.exec(grade);
+  var level = gm ? gm[1].trim() : grade;
+  var stars = gm ? gm[2] : "";
+  var score = parseInt(String(fields["점수"] || "0").replace(/[^0-9\-+]/g, ""), 10);
+  if (isNaN(score)) score = 0;
+  var kws = String(fields["키워드"] || "").split(" · ").map(function(x){ return x.trim(); }).filter(function(x){ return !!x; });
+  var rel = fields["원국 작용"] || "";
+  return {month: mname, branch: branch, gj_h: gj_h, gj_k: gj_k, date: date, now: now,
+          sipsin: sipsin, eks: eks, level: level, stars: stars, score: score, kws: kws,
+          rel: rel, text: b.text || ""};
+}
+
+/* ---------- 일반 블록(궁합·오늘 운세, 그리고 사주에서 빠진 블록의 안전망) ---------- */
+function genericItemFor(b, ctx, flow){
+  var t = b.t;
+  if (t === "p") return itPara(b.text);
+  if (t === "note") return itNote(b.text);
+  if (t === "kv") return itFn(function(g){ return paintKv(g, b, "내용", ""); });
+  if (t === "bars") return itFn(function(g){ return paintBarsBig(g, b); }, true);
+  if (t === "score") return itFn(function(g){ return paintScore(g, b); });
+  if (t === "grid") return itFn(function(g){ return paintGridCompat(g, b, ctx.meta); });
+  if (t === "lead") return itFn(function(g){
+    var txt = (b.text || "") + ((b.tags && b.tags.length) ? "  ·  " + b.tags.join(" · ") : "");
+    return paintCallout(g, "", txt, T.gold, C("FBF3E2"), "☞");
+  });
+  if (t === "chips") return itFn(function(g){
+    var doc = g.doc;
+    var items = (b.items || []).map(function(s){ return {s:s, fg:C("6B4E14"), bg:T.nowBg, bd:C("EAD193")}; });
+    var h = chipFlow(doc, items, g.x, g.y, g.w, {size:8.1, h:13.4, padX:5.0, r:3.6, gap:3.2});
+    return h + 7;
+  });
+  if (t === "h3") return itFn(function(g){
+    var doc = g.doc;
+    var lines = wrapPlain(doc, b.text, 11.2, g.w, "B");
+    for (var i = 0; i < lines.length; i++) doc.text(lines[i], g.x, g.y + i * 16, 16, 11.2, {font:"B", color: C("4A3A20")});
+    return lines.length * 16 + 4;
+  });
+  if (t === "entry"){
+    var e = parseMonthEntry(b);
+    return itFn(function(g){ return paintMcard(g, e, rpNow().year); });
+  }
+  if (t === "divider") return itFn(function(g){ g.doc.line(g.x, g.y + 4, g.x + g.w, g.y + 4, T.line, 0.6); return 10; });
+  if (t === "band") return itFn(function(g){ return paintBand(g, b); });
+  return null;
+}
+
+/* ---------- 사주 12섹션 → items ---------- */
+function buildSajuItems(blocks, flow){
+  var items = [];
+  var idxs = [], i;
+  for (i = 0; i < blocks.length; i++) if (blocks[i] && blocks[i].t === "h2") idxs.push(i);
+  for (var k = 0; k < idxs.length; k++){
+    var st = idxs[k], en = (k + 1 < idxs.length) ? idxs[k + 1] : blocks.length;
+    var sb = blocks.slice(st, en);
+    var meta = SEC_META[k] || SEC_META[SEC_META.length - 1];
+    var ctx = {k: k, meta: meta, title: sb[0].text, short: shortOfTitle(sb[0].text),
+               idx: padNum(k + 1), total: (idxs.length === 12) ? "12" : ""};
+    var arr = [];
+    if (k < 12 && idxs.length === 12) arr = buildSajuSection(k, sb, ctx, flow);
+    else arr = buildGenericSection(sb, ctx, flow);
+    for (var j = 0; j < arr.length; j++){ if (!arr[j]) continue; arr[j].sec = ctx; items.push(arr[j]); }
+  }
+  return items;
+}
+
+function buildSajuSection(k, sb, ctx, flow){
+  var out = [], i, b;
+  var meta = ctx.meta;
+  out.push(itSecHead(ctx));
+  if (k === 0){
+    /* 사주 명식: pillars, note, kv */
+    for (i = 1; i < sb.length; i++){
+      b = sb[i];
+      if (b.t === "pillars") out.push(itB(b, function(g, q){ return paintPillars(g, q); }));
+      else if (b.t === "note") out.push(itNote(b.text));
+      else if (b.t === "kv") out.push(itB(b, function(g, q){ return paintKv(g, q, "명식 요약", "KEY FACTS"); }));
+      else { var it = genericItemFor(b, ctx, flow); if (it) out.push(it); }
+    }
+    return out;
+  }
+  if (k === 1){
+    for (i = 1; i < sb.length; i++){
+      b = sb[i];
+      if (b.t === "h3") out.push(itB(b, function(g, q){ return paintHeroSub(g, q.text, meta); }, true));
+      else if (b.t === "p") out.push(itPara(b.text));
+      else if (b.t === "note"){
+        var txt = b.text;
+        if (txt.indexOf(" — ") >= 0){
+          var di = txt.indexOf(" — ");
+          var lab = txt.slice(0, di), body = txt.slice(di + 3);
+          out.push((function(lb, bd){ return itFn(function(g){ return paintCallout(g, lb, bd, T.gold, C("FBF3E2"), "☞"); }); })(lab, body));
+        } else out.push(itNote(txt));
+      } else { var it1 = genericItemFor(b, ctx, flow); if (it1) out.push(it1); }
+    }
+    return out;
+  }
+  if (k === 2){
+    for (i = 1; i < sb.length; i++){
+      b = sb[i];
+      if (b.t === "kv") out.push(itB(b, function(g, q){ return paintClimate(g, q, meta); }));
+      else if (b.t === "p") out.push(itPara(b.text));
+      else if (b.t === "note") out.push(itNote(b.text));
+      else { var it2 = genericItemFor(b, ctx, flow); if (it2) out.push(it2); }
+    }
+    return out;
+  }
+  if (k === 3){
+    var firstP = true;
+    for (i = 1; i < sb.length; i++){
+      b = sb[i];
+      if (b.t === "p" && firstP && b.text.indexOf(" · ") >= 0){
+        firstP = false;
+        out.push(itB(b, function(g, q){ return paintVoid(g, q.text, meta); }, true));
+      } else if (b.t === "p"){ firstP = false; out.push(itPara(b.text)); }
+      else if (b.t === "note") out.push(itNote(b.text));
+      else { var it3 = genericItemFor(b, ctx, flow); if (it3) out.push(it3); }
+    }
+    return out;
+  }
+  if (k === 4){
+    for (i = 1; i < sb.length; i++){
+      b = sb[i];
+      if (b.t === "bars") out.push(itB(b, function(g, q){ return paintBarsBig(g, q); }, true));
+      else if (b.t === "note") out.push(itNote(b.text));
+      else if (b.t === "p") out.push(itPara(b.text));
+      else { var it4 = genericItemFor(b, ctx, flow); if (it4) out.push(it4); }
+    }
+    return out;
+  }
+  if (k === 5){
+    for (i = 1; i < sb.length; i++){
+      b = sb[i]; var bb5 = b;
+      if (b.t === "h3"){
+        var desc = (i + 1 < sb.length && sb[i + 1].t === "p") ? sb[i + 1].text : "";
+        if (i + 1 < sb.length && sb[i + 1].t === "p") i++;
+        (function(h3, d){ out.push(itFn(function(g){ return paintDmCard(g, h3, d, meta); }, true)); })(b.text, desc);
+      } else if (b.t === "chips"){
+        (function(bb){ out.push(itFn(function(g){
+          var doc = g.doc, chips = [];
+          (bb.items || []).forEach(function(s){
+            var el = null; for (var e in ELP) if (s.indexOf(e) >= 0) el = e;
+            if (s.indexOf("신강") >= 0 || s.indexOf("신약") >= 0 || /^강\s/.test(s)) chips.push({s:s, fg:C("F8EFDC"), bg:C("2E251D"), bd:C("2E251D")});
+            else if (el && (s.indexOf("용신") >= 0 || s.indexOf("희신") >= 0 || s.indexOf("기신") >= 0)){ var p = ELP[el]; chips.push({s:s, fg:p.d, bg:p.t, bd:p.b}); }
+            else chips.push({s:s, fg:C("4A3E30"), bg:C("F3EBDA"), bd:C("E4D5B8")});
+          });
+          var hh = chipFlow(doc, chips, g.x, g.y, g.w, {size:8.8, h:16.4, padX:7.5, r:6, gap:4.5});
+          return hh + 8.25;
+        })); })(b);
+      } else if (b.t === "p") out.push(itPara(b.text));
+      else if (b.t === "note") out.push(itNote(b.text));
+      else { var it5 = genericItemFor(b, ctx, flow); if (it5) out.push(it5); }
+    }
+    return out;
+  }
+  if (k === 6){
+    for (i = 1; i < sb.length; i++){
+      b = sb[i];
+      if (b.t === "h3"){
+        var dsc = (i + 1 < sb.length && sb[i + 1].t === "p") ? sb[i + 1].text : "";
+        if (i + 1 < sb.length && sb[i + 1].t === "p") i++;
+        (function(h3, d){ out.push(itFn(function(g){ return paintSinCard(g, h3, d); })); })(b.text, dsc);
+      } else if (b.t === "p") out.push(itPara(b.text));
+      else if (b.t === "note") out.push(itNote(b.text));
+      else { var it6 = genericItemFor(b, ctx, flow); if (it6) out.push(it6); }
+    }
+    return out;
+  }
+  if (k === 7){
+    for (i = 1; i < sb.length; i++){
+      b = sb[i]; var bb7 = b;
+      if (b.t === "chips"){
+        (function(bb){ out.push(itFn(function(g){ return paintRelGrid(g, bb.items || [], meta); })); })(b);
+      } else if (b.t === "note"){
+        if (b.text.indexOf(" — ") >= 0){
+          var di7 = b.text.indexOf(" — ");
+          (function(lab, body){ out.push(itFn(function(g){ return paintRelNote(g, lab, body); })); })(b.text.slice(0, di7), b.text.slice(di7 + 3));
+        } else out.push(itNote(b.text));
+      } else if (b.t === "p") out.push(itPara(b.text));
+      else { var it7 = genericItemFor(b, ctx, flow); if (it7) out.push(it7); }
+    }
+    return out;
+  }
+  if (k === 8){
+    for (i = 1; i < sb.length; i++){
+      b = sb[i];
+      if (b.t === "h3") out.push(itB(b, function(g, q){ return paintDSub(g, q.text, meta); }, true));
+      else if (b.t === "p") out.push(itPara(b.text));
+      else if (b.t === "note") out.push(itNote(b.text));
+      else { var it8 = genericItemFor(b, ctx, flow); if (it8) out.push(it8); }
+    }
+    return out;
+  }
+  if (k === 9){
+    var groups = [], cur = null;
+    for (i = 1; i < sb.length; i++){
+      b = sb[i];
+      if (b.t === "h3"){ cur = {h3: b.text, chips: null, note: "", ps: []}; groups.push(cur); }
+      else if (cur){
+        if (b.t === "chips") cur.chips = b.items || [];
+        else if (b.t === "note") cur.note = cur.note ? (cur.note + " " + b.text) : b.text;
+        else if (b.t === "p") cur.ps.push(b.text);
+      } else { var it9 = genericItemFor(b, ctx, flow); if (it9) out.push(it9); }
+    }
+    var parsed = groups.map(parseDaeunGroup);
+    if (parsed.length){
+      (function(list){ out.push(itFn(function(g){ return paintDvTable(g, list, meta); }, true)); })(parsed);
+      parsed.forEach(function(gr){ out.push(itFn(function(g){ return paintDcard(g, gr, meta); })); });
+    }
+    return out;
+  }
+  if (k === 10){
+    var gs2 = [], c2 = null;
+    for (i = 1; i < sb.length; i++){
+      b = sb[i];
+      if (b.t === "h3"){ c2 = {h3: b.text, chips: null, notes: [], ps: []}; gs2.push(c2); }
+      else if (c2){
+        if (b.t === "chips") c2.chips = b.items || [];
+        else if (b.t === "note") c2.notes.push(b.text);
+        else if (b.t === "p") c2.ps.push(b.text);
+      } else { var it10 = genericItemFor(b, ctx, flow); if (it10) out.push(it10); }
+    }
+    var ps2 = gs2.map(parseSeunGroup);
+    var nowYr = rpNow().year;
+    if (ps2.length){
+      (function(list){ out.push(itFn(function(g){ return paintYearStrip(g, list, meta, nowYr); }, true)); })(ps2);
+      ps2.forEach(function(yr){ out.push(itFn(function(g){ return paintYcard(g, yr, meta, nowYr); })); });
+    }
+    return out;
+  }
+  if (k === 11){
+    for (i = 1; i < sb.length; i++){
+      b = sb[i]; var bb11 = b;
+      if (b.t === "note"){
+        var t11 = String(b.text || "");
+        if (t11.indexOf("지온당") === 0 || t11.indexOf("만세력으로 본 풀이") >= 0){
+          (function(nn){ out.push(itFn(function(g){ return paintClosing(g, nn); }, true)); })(t11);
+        } else if (t11.indexOf("인월") === 0){
+          (function(nn){ out.push(itFn(function(g){ return paintCallout(g, "월운 보는 법", nn, meta.color, meta.ct, "※"); })); })(t11);
+        } else out.push(itNote(t11));
+      } else if (b.t === "h3"){
+        (function(h3){ out.push(itFn(function(g){ return paintYdiv(g, h3, meta); }, true)); })(b.text);
+      } else if (b.t === "entry"){
+        (function(ee){ out.push(itFn(function(g){ return paintMcard(g, ee, rpNow().year); })); })(parseMonthEntry(b));
+      } else if (b.t === "divider"){
+        /* 넘어간다 */
+      } else { var it11 = genericItemFor(b, ctx, flow); if (it11) out.push(it11); }
+    }
+    return out;
+  }
+  return out;
+}
+
+/* 일반(궁합·오늘 운세) 섹션 */
+function buildGenericSection(sb, ctx, flow){
+  var out = [itSecHead(ctx)];
+  for (var i = 1; i < sb.length; i++){
+    var b = sb[i], it = genericItemFor(b, ctx, flow);
+    if (it) out.push(it);
+  }
+  return out;
+}
+
+/* ---------- Flow: 쪽 나눔 + 머리·꼬리 ---------- */
+function Flow(doc, kind, meta){
+  this.doc = doc; this.kind = kind; this.meta = meta || {};
+  this.x0 = 42.52; this.cw = 510.24; this.top = 66.5; this.bot = 790.0;
+  this.pages = []; this.cur = null; this.y = 0; this.coverPage = false;
+  this.coverFoot = null;
+  this.scratch = new Doc(doc.fonts);
+  this.scratch.missing = doc.missing;
+}
+Flow.prototype.newPage = function(noHeader){
+  this.doc.newPage();
+  var rec = {sec: "", color: T.gold, idx: this.doc.pages.length - 1, noHeader: !!noHeader};
+  this.pages.push(rec); this.cur = rec; this.y = this.top;
+  return rec;
+};
+Flow.prototype.startSaju = function(blocks){
+  this.coverFoot = drawCoverSaju(this.doc, blocks, this.meta);
+  this.coverPage = true;
+  this.newPage(false);
+};
+Flow.prototype.startGeneric = function(){
+  this.coverPage = false;
+  var rec = {sec: "", color: T.gold, idx: 0, noHeader: true};
+  this.pages.push(rec); this.cur = rec; this.y = 44;
+};
+Flow.prototype.mark = function(it){
+  if (this.cur && !this.cur.sec && it && it.sec){ this.cur.sec = it.sec.short || ""; this.cur.color = it.sec.meta.color; }
+};
+Flow.prototype.g = function(sec, docOverride){
+  return {doc: docOverride || this.doc, x: this.x0, y: this.y, w: this.cw, sec: sec, flow: this};
+};
+Flow.prototype.paraInfo = function(it){
+  var lines = layoutText(this.scratch, it.text, it.size, this.cw, {emph:true});
+  return {lines: lines, h: lines.length * it.lh + it.gap};
+};
+Flow.prototype.emitPara = function(lines, it){
+  var doc = this.doc;
+  for (var i = 0; i < lines.length; i++){
+    if (lines[i].length) drawLines2(doc, [lines[i]], this.x0, this.y, it.lh, it.size, it.color, {kwColor: it.kwColor});
+    this.y += it.lh;
+  }
+};
+Flow.prototype.run = function(items){
+  var n = items.length, i, heights = [];
+  for (i = 0; i < n; i++) heights[i] = items[i].para ? this.paraInfo(items[i]).h : this.measure(items[i]);
+  var contentH = this.bot - this.top;
+  i = 0;
+  while (i < n){
+    var it = items[i], h = heights[i];
+    if (it.para){
+      var lines = this.paraInfo(it).lines;
+      var li = 0;
+      while (li < lines.length){
+        var avail = this.bot - this.y;
+        var fit = Math.floor(avail / it.lh);
+        var remain = lines.length - li;
+        if (remain <= fit){
+          this.mark(it);
+          this.emitPara(lines.slice(li), it);
+          li = lines.length;
+        } else if (fit < 2 && this.y > this.top + 0.5){
+          this.newPage();
+        } else if (fit < 1){
+          this.mark(it);
+          this.emitPara([lines[li]], it); li++;
+          this.newPage();
+        } else {
+          this.mark(it);
+          this.emitPara(lines.slice(li, li + fit), it);
+          li += fit;
+          this.newPage();
+        }
+      }
+      this.y += it.gap;
+      i++;
+      continue;
+    }
+    /* 덩어리 item */
+    var need = h;
+    if (it.keep){
+      var j = i + 1, cnt = 1;
+      while (j < n && cnt < 3){
+        need += Math.min(heights[j], 200);
+        if (!items[j].keep) break;
+        j++; cnt++;
+      }
+    }
+    if (this.y > this.top + 0.5 && this.y + Math.min(need, contentH) > this.bot + 0.5){
+      this.newPage();
+    }
+    this.mark(it);
+    var g = this.g(it.sec);
+    var used = it.fn(g);
+    this.y += used;
+    i++;
+  }
+};
+Flow.prototype.measure = function(it){
+  var g = {doc: this.scratch, x: this.x0, y: 0, w: this.cw, sec: it.sec, flow: this};
+  return it.fn(g);
 };
 
-/* ---------------- 블록 그리기 ---------------- */
-function rpRenderBlocks(doc, blocks){
-  for (var i = 0; i < blocks.length; i++){
-    var b = blocks[i];
-    if (!b) continue;
-    var t = b.t;
-    if (t === "band"){
-      doc.need(90);
-      doc.rect(doc.ML, doc.y, 26, 52, RP_SEAL);
-      var sch = String(b.seal || "地溫堂").split("");
-      for (var k = 0; k < Math.min(sch.length, 3); k++){
-        var wch = doc.measure(sch[k], 12.5);
-        doc.putText(sch[k], doc.ML + (26 - wch) / 2, doc.y + 5 + k * 15.5, 12.5, {color: [1, 0.97, 0.92], bold: true});
-      }
-      var tx = doc.ML + 36;
-      doc.putText(b.brand || "", tx, doc.y + 1, 8.5, {color: RP_GOLD, bold: true});
-      doc.putText(b.title || "", tx, doc.y + 13, 21, {color: RP_INK, bold: true});
-      if (b.sub) doc.putText(b.sub, tx, doc.y + 40, 11, {color: RP_INK_MID});
-      if (b.meta) doc.putText(b.meta, tx, doc.y + 56, 8.5, {color: RP_SOFT});
-      doc.y += 69;
-      doc.line(doc.ML, doc.y, doc.W - doc.MR, doc.y, RP_GOLD_2, 1.1);
-      doc.line(doc.ML, doc.y + 2.6, doc.W - doc.MR, doc.y + 2.6, RP_LINE, 0.5);
-      doc.y += 14;
-    } else if (t === "lead"){
-      var pad = 8, size = b.size || 10.6, lh = size * 1.55;
-      var tlines = b.text ? rpWrap(doc, b.text, size, doc.CW - pad * 2) : [];
-      var tagStr = (b.tags && b.tags.length) ? b.tags.join(" · ") : "";
-      var tagLines = tagStr ? rpWrap(doc, tagStr, 8.8, doc.CW - pad * 2) : [];
-      var boxH = pad + tlines.length * lh + (tagLines.length ? (tagLines.length * 13.4 + 3) : 0) + pad - 4;
-      doc.need(boxH + 10);
-      doc.rect(doc.ML, doc.y, doc.CW, boxH, [0.975, 0.945, 0.875], RP_LINE, 0.6);
-      var ty = doc.y + pad - 2;
-      for (var a = 0; a < tlines.length; a++){ doc.putText(tlines[a], doc.ML + pad, ty, size, {color: RP_INK, bold: true}); ty += lh; }
-      for (var b2 = 0; b2 < tagLines.length; b2++){ doc.putText(tagLines[b2], doc.ML + pad, ty + 1, 8.8, {color: RP_GOLD}); ty += 13.4; }
-      doc.y += boxH + 10;
-    } else if (t === "h2"){
-      doc.need(44);
-      doc.y += 8;
-      doc.rect(doc.ML, doc.y + 1.5, 4, 15, RP_GOLD_2);
-      doc.putText(b.text, doc.ML + 10, doc.y, 14, {color: RP_INK, bold: true});
-      doc.y += 20;
-      doc.line(doc.ML, doc.y - 1, doc.W - doc.MR, doc.y - 1, RP_LINE, 0.6);
-      doc.y += 6;
-    } else if (t === "h3"){
-      doc.need(34);
-      doc.y += 6;
-      var hl = rpWrap(doc, b.text, 11.2, doc.CW);
-      for (var h = 0; h < hl.length; h++){
-        doc.need(17);
-        doc.putText(hl[h], doc.ML, doc.y, 11.2, {color: b.color || [0.30, 0.22, 0.12], bold: true});
-        doc.y += 16.6;
-      }
-      doc.y += 1;
-    } else if (t === "p"){
-      doc.paraAt(b.text, {size: b.size || 10.2, color: b.color || RP_INK, gap: b.gap != null ? b.gap : 3.5});
-    } else if (t === "note"){
-      doc.paraAt(b.text, {size: 8.8, lh: 13.6, color: RP_SOFT, gap: 3.5});
-    } else if (t === "chips"){
-      var items = (b.items || []).filter(function(x){ return !!x; });
-      if (!items.length) continue;
-      doc.paraAt(items.join("  ·  "), {size: 9.2, lh: 14.2, color: b.color || RP_GOLD, gap: 3.5});
-    } else if (t === "kv"){
-      var LABW = 66;
-      for (var r = 0; r < b.rows.length; r++){
-        var key = b.rows[r][0], val = String(b.rows[r][1] == null ? "" : b.rows[r][1]);
-        if (!val) continue;
-        var vl = rpWrap(doc, val, 9.7, doc.CW - LABW - 2);
-        var vh = Math.max(vl.length, 1) * 15.0 + 3;
-        doc.need(vh + 2);
-        doc.putText(key, doc.ML, doc.y, 9.0, {color: RP_SOFT, bold: true});
-        for (var v = 0; v < vl.length; v++){
-          doc.putText(vl[v], doc.ML + LABW, doc.y, 9.7, {color: RP_INK_MID});
-          doc.y += 15.0;
-        }
-        doc.y += 3;
-      }
-      doc.y += 4;
-    } else if (t === "grid"){
-      var cols = b.cols || [];
-      if (!cols.length) continue;
-      var n = cols.length, gap = 6;
-      var weights = b.widths || cols.map(function(){ return 1; });
-      var sumW = 0;
-      for (var wi2 = 0; wi2 < n; wi2++) sumW += weights[wi2];
-      var cws = weights.map(function(w){ return (doc.CW - gap * (n - 1)) * w / sumW; });
-      var padT = 7, padB = 7, titleH = 17, lineH = 12.6, lsize = 8.9, tsz = 9.9;
-      var maxH = 0, lays = [];
-      for (var ci = 0; ci < n; ci++){
-        var srcLines = cols[ci].lines || [], flat = [];
-        for (var li = 0; li < srcLines.length; li++){
-          var wrapped = rpWrap(doc, srcLines[li], lsize, cws[ci] - 12);
-          for (var wj = 0; wj < wrapped.length; wj++) flat.push(wrapped[wj]);
-        }
-        var ch = padT + titleH + flat.length * lineH + padB;
-        if (ch > maxH) maxH = ch;
-        lays.push({title: cols[ci].title || "", lines: flat});
-      }
-      doc.need(maxH + 12);
-      var gx = doc.ML, gtop = doc.y;
-      for (var gi = 0; gi < n; gi++){
-        doc.rect(gx, gtop, cws[gi], maxH, RP_CARD, RP_LINE, 0.7);
-        doc.rect(gx + 0.5, gtop + 0.5, cws[gi] - 1, titleH, RP_CHIP);
-        var tw = doc.measure(lays[gi].title, tsz);
-        doc.putText(lays[gi].title, gx + Math.max(4, (cws[gi] - tw) / 2), gtop + 3, tsz, {color: RP_INK, bold: true});
-        var ly2 = gtop + titleH + 5.5;
-        for (var lj = 0; lj < lays[gi].lines.length; lj++){
-          doc.putText(lays[gi].lines[lj], gx + 6, ly2, lsize, {color: RP_INK_MID});
-          ly2 += lineH;
-        }
-        gx += cws[gi] + gap;
-      }
-      doc.y = gtop + maxH + 12;
-    } else if (t === "bars"){
-      var rows = b.rows || [], labW = 74, valW = 42;
-      for (var ri = 0; ri < rows.length; ri++){
-        doc.need(17.5);
-        var rr = rows[ri];
-        doc.putText(rr.label, doc.ML, doc.y + 1, 9.5, {color: RP_INK_MID});
-        var bx = doc.ML + labW, bw = doc.CW - labW - valW;
-        var mx = rr.max || 1, pct = Math.max(0, Math.min(1, (Number(rr.value) || 0) / mx));
-        doc.rect(bx, doc.y + 3.2, bw, 8.5, [0.94, 0.905, 0.83], null, 0);
-        if (pct > 0) doc.rect(bx, doc.y + 3.2, Math.max(2, bw * pct), 8.5, rr.color || RP_GOLD, null, 0);
-        doc.putText(String(rr.text != null ? rr.text : rr.value) + (rr.suffix || ""), bx + bw + 6, doc.y + 1, 9.6, {color: RP_INK_MID, bold: true});
-        doc.y += 17.5;
-      }
-      doc.y += 4;
-    } else if (t === "entry"){
-      doc.need(30);
-      var eh = rpWrap(doc, b.head || "", 10.1, doc.CW);
-      for (var ei = 0; ei < eh.length; ei++){
-        doc.need(15.5);
-        doc.putText(eh[ei], doc.ML, doc.y, 10.1, {color: [0.30, 0.22, 0.12], bold: true});
-        doc.y += 15.2;
-      }
-      if (b.meta){
-        var em = rpWrap(doc, b.meta, 8.7, doc.CW);
-        for (var ej = 0; ej < em.length; ej++){
-          doc.need(13);
-          doc.putText(em[ej], doc.ML, doc.y, 8.7, {color: RP_SOFT});
-          doc.y += 12.8;
-        }
-      }
-      if (b.text){
-        doc.paraAt(b.text, {size: 9.5, lh: 14.6, color: RP_INK_MID, gap: 2});
-      }
-      doc.y += 5;
-    } else if (t === "score"){
-      doc.need(100);
-      var cx = doc.W / 2;
-      var num = String(b.value == null ? "" : b.value);
-      var nw = doc.measure(num, 31), uw = doc.measure(b.unit || "점", 11);
-      var total = nw + 3 + uw;
-      doc.putText(num, cx - total / 2, doc.y, 31, {color: RP_GOLD, bold: true});
-      doc.putText(b.unit || "점", cx - total / 2 + nw + 3, doc.y + 16, 11, {color: RP_SOFT});
-      doc.y += 39;
-      if (b.grade){
-        var gw = doc.measure(b.grade, 14);
-        doc.putText(b.grade, cx - gw / 2, doc.y, 14, {color: RP_INK, bold: true});
-        doc.y += 23;
-      }
-      if (b.desc){
-        var dl = rpWrap(doc, b.desc, 9.8, doc.CW - 50);
-        for (var di = 0; di < dl.length; di++){
-          var dw = doc.measure(dl[di], 9.8);
-          doc.putText(dl[di], cx - dw / 2, doc.y, 9.8, {color: RP_INK_MID});
-          doc.y += 15;
-        }
-      }
-      doc.y += 10;
-    } else if (t === "divider"){
-      doc.need(12);
-      doc.line(doc.ML, doc.y + 2, doc.W - doc.MR, doc.y + 2, RP_LINE, 0.6);
-      doc.y += 10;
+/* 머리·꼬리 그리기 */
+Flow.prototype.decorate = function(){
+  var doc = this.doc;
+  var bodyCount = this.pages.length;
+  var total = bodyCount + (this.coverPage ? 1 : 0);
+  var person = String(this.meta.sub || "");
+  var X = this.x0, W = this.cw;
+  for (var i = 0; i < bodyCount; i++){
+    var rec = this.pages[i];
+    doc.ops = doc.pages[rec.idx];
+    var pageNo = rec.idx + 1;
+    if (!rec.noHeader){
+      /* 머리 */
+      doc.rrect(X, 34.0, 13.5, 13.5, 3.0, T.seal);
+      tc(doc, "堂", X + 6.75, 40.9, 8.4, {font:"S", color: C("FDF4E3"), align:"center"});
+      var hx = X + 19.5;
+      doc.text("地 溫 堂", hx, 37.4, 13, 9.5, {font:"S", color: C("3B2F22")});
+      hx += tw(doc, "地 溫 堂", 9.5, "S") + 2;
+      doc.text("·", hx, 37.4, 13, 9.5, {font:"S", color: C("B08A3E")});
+      hx += tw(doc, "·", 9.5, "S") + 2;
+      doc.text("지온당 사주 리포트", hx, 37.4, 13, 9.5, {font:"S", color: C("3B2F22")});
+      if (person) doc.text(ellipsis(doc, person, 8, W - 200, "R"), X + W, 39.2, 11, 8, {font:"R", color: C("857863"), align:"right"});
+      doc.line(X, 54.2, X + W, 54.2, C("D9C59B"), 1.1);
+      doc.line(X, 57.4, X + W, 57.4, C("EADFC7"), 0.5);
+    }
+    /* 꼬리 */
+    var fy = 791.6;
+    doc.line(X, fy, X + W, fy, C("E2D4B8"), 0.6);
+    doc.text("지온당 사주·궁합 — 만세력으로 본 풀이입니다 · 참고용", X, fy + 5.5, 11, 7.3, {font:"R", color: C("8E816C")});
+    var num = padNum(pageNo) + " / " + padNum(total);
+    var nw = tw(doc, num, 8.6, "S");
+    doc.text(num, X + W, fy + 4.4, 12, 8.6, {font:"S", color: C("4D3F2C"), align:"right"});
+    var sepX = X + W - nw - 5;
+    doc.text("│", sepX, fy + 5.4, 10, 7.2, {font:"R", color: C("D3C5AA"), align:"right"});
+    if (rec.sec){
+      doc.text(rec.sec, sepX - 8, fy + 5.2, 11, 7.6, {font:"B", color: rec.color, align:"right"});
     }
   }
-}
+  if (this.coverPage && this.coverFoot){
+    doc.ops = doc.pages[0];
+    doc.text("01 / " + padNum(total), this.coverFoot.footRightX, this.coverFoot.footRightY, 12, 8.6, {font:"S", color: C("4D3F2C"), align:"right"});
+  }
+  doc.ops = doc.pages[doc.pages.length - 1];
+  return total;
+};
 
-/* ---------------- PDF 파일 바이트로 묶기 ---------------- */
-function rpFinalize(doc, meta){
+/* 리포트 하나를 조판한다 */
+function layoutReport(doc, blocks, meta){
   meta = meta || {};
-  var ttf = doc.ttf;
-  var pageCount = doc.pages.length;
-  var title = meta.title || "지온당 리포트";
-  var subTitle = meta.sub || "";
-
-  /* 꼬리말 · 쪽수 · 뒤쪽 머리말 */
-  for (var pi = 0; pi < pageCount; pi++){
-    doc.ops = doc.pages[pi];
-    var fy = doc.H - 32;
-    doc.putText("地 溫 堂 · " + title + " — 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", doc.ML, fy - 6, 7.6, {color: RP_SOFT});
-    var pn = (pi + 1) + " / " + pageCount;
-    var pw = doc.measure(pn, 7.6);
-    doc.putText(pn, doc.W - doc.MR - pw, fy - 6, 7.6, {color: RP_SOFT});
-    doc.line(doc.ML, fy - 11, doc.W - doc.MR, fy - 11, RP_LINE, 0.5);
-    if (pi > 0){
-      doc.putText("地 溫 堂 · " + title + (subTitle ? " · " + subTitle : ""), doc.ML, 22, 8.0, {color: RP_SOFT});
-      doc.line(doc.ML, 34, doc.W - doc.MR, 34, RP_LINE, 0.5);
+  /* 사주 리포트 판별: 기둥 카드(pillars) 블록이 있으면 사주, 없으면 궁합·오늘 운세(일반) */
+  var hasPillars = false;
+  for (var i = 0; i < blocks.length; i++){ if (blocks[i] && blocks[i].t === "pillars"){ hasPillars = true; break; } }
+  var isSaju = hasPillars || meta.kind === "saju";
+  var flow = new Flow(doc, isSaju ? "saju" : "generic", meta);
+  if (isSaju){
+    flow.startSaju(blocks);
+    var items = buildSajuItems(blocks, flow);
+    flow.run(items);
+    flow.person = "";
+    if (meta.sub) flow.meta.sub = meta.sub;
+  } else {
+    flow.startGeneric();
+    /* band 가 있으면 먼저 그린다 */
+    var items2 = [];
+    var titleShort = "리포트";
+    var tt = String((blocks[0] && blocks[0].title) || (meta.title || ""));
+    if (tt.indexOf("궁합") >= 0) titleShort = "궁합";
+    else if (tt.indexOf("오늘") >= 0) titleShort = "오늘의 운세";
+    var baseCtx = {k: -1, meta: {no: "", en: "", color: SEC_META[0].color, cd: SEC_META[0].cd, ct: SEC_META[0].ct}, title: tt, short: titleShort, idx: "", total: ""};
+    var i2 = 0;
+    if (blocks[0] && blocks[0].t === "band"){
+      var band = blocks[0];
+      var bi = itFn(function(g){ return paintBand(g, band); });
+      bi.sec = baseCtx; items2.push(bi); i2 = 1;
     }
-  }
-
-  var contentBytes = doc.pages.map(function(ops){ return rpAscii(ops.join("\n")); });
-
-  /* 사용한 글리프 → W 배열 · ToUnicode */
-  var gids = Object.keys(doc.used).map(Number).sort(function(a, b){ return a - b; });
-  var W = [];
-  for (var g = 0; g < gids.length; g++) W.push(gids[g] + " [" + Math.round(ttf.adv(gids[g])) + "]");
-  var toUni = "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n" +
-    "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n" +
-    "/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n" +
-    "1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n";
-  for (var s0 = 0; s0 < gids.length; s0 += 100){
-    var chunk = gids.slice(s0, s0 + 100), lines = [];
-    for (var c0 = 0; c0 < chunk.length; c0++){
-      lines.push("<" + rpHex4(chunk[c0]) + "> <" + rpUtf16beHex(doc.used[chunk[c0]]) + ">");
-    }
-    toUni += chunk.length + " beginbfchar\n" + lines.join("\n") + "\nendbfchar\n";
-  }
-  toUni += "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n";
-  var toUniBytes = rpAscii(toUni);
-
-  var ttfCopy = ttf.bytes;   /* 원본 TTF 바이트 */
-  var jobs = [rpDeflate(ttfCopy)];
-  for (var ci2 = 0; ci2 < contentBytes.length; ci2++) jobs.push(rpDeflate(contentBytes[ci2]));
-  jobs.push(rpDeflate(toUniBytes));
-
-  return Promise.all(jobs).then(function(comp){
-    var fZ = comp[0], cZ = comp.slice(1, 1 + contentBytes.length), tZ = comp[comp.length - 1];
-
-    var objs = [null];
-    function reserve(){ objs.push(null); return objs.length - 1; }
-    function set(id, val){ objs[id] = val; }
-    function streamObj(dict, data, compBytes){
-      if (compBytes && compBytes.length){
-        return {stream: true, dict: dict + " /Filter /FlateDecode /Length " + compBytes.length, data: compBytes};
+    var curCtx = null, secNo = 0;
+    for (; i2 < blocks.length; i2++){
+      var b = blocks[i2]; if (!b) continue;
+      if (b.t === "h2"){
+        var mm0 = SEC_META[Math.min(11, secNo)] || SEC_META[0];
+        var mm = {no: mm0.no, en: "", color: mm0.color, cd: mm0.cd, ct: mm0.ct};
+        curCtx = {k: secNo, meta: mm, title: b.text, short: shortOfTitle(b.text), idx: padNum(secNo + 1), total: ""};
+        secNo++;
+        var head = itSecHead(curCtx); head.sec = curCtx; items2.push(head);
+        continue;
       }
-      return {stream: true, dict: dict + " /Length " + data.length, data: data};
+      var cc = curCtx || baseCtx;
+      var it = genericItemFor(b, cc, flow);
+      if (it){ it.sec = cc; items2.push(it); }
     }
-
-    var idCatalog = reserve();
-    var idPages = reserve();
-    var idFont = reserve();
-    var idCid = reserve();
-    var idFD = reserve();
-    var idFile = reserve();
-    var idToUni = reserve();
-    var idInfo = reserve();
-
-    var t = rpNow();
-    var stamp = "D:" + t.year + rpPad2(t.month) + rpPad2(t.day) + rpPad2(t.hour) + rpPad2(t.min) + "00+09'00'";
-    set(idCatalog, "<< /Type /Catalog /Pages " + idPages + " 0 R >>");
-    set(idFont, "<< /Type /Font /Subtype /Type0 /BaseFont /JDReport /Encoding /Identity-H /DescendantFonts [" + idCid + " 0 R] /ToUnicode " + idToUni + " 0 R >>");
-    set(idCid, "<< /Type /Font /Subtype /CIDFontType2 /BaseFont /JDReport /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor " + idFD + " 0 R /CIDToGIDMap /Identity /DW 1000 /W [" + W.join(" ") + "] >>");
-    set(idFD, "<< /Type /FontDescriptor /FontName /JDReport /Flags 4 /FontBBox [" + ttf.bbox.join(" ") + "] /ItalicAngle 0 /Ascent " + ttf.ascent1000 + " /Descent " + ttf.descent1000 + " /CapHeight " + ttf.cap1000 + " /StemV 80 /FontFile2 " + idFile + " 0 R >>");
-    set(idFile, streamObj("/Length1 " + ttfCopy.length, ttfCopy, fZ));
-    set(idToUni, streamObj("", toUniBytes, tZ));
-    set(idInfo, "<< /Title <FEFF" + (function(){ var h = ""; for (var i = 0; i < title.length; i++) h += rpHex4(title.charCodeAt(i)); return h; })() +
-      "> /Creator <FEFF" + (function(){ var h = ""; var s = "지온당 사주·궁합"; for (var i = 0; i < s.length; i++) h += rpHex4(s.charCodeAt(i)); return h; })() +
-      "> /Producer (Jiondang Saju Report PDF) /CreationDate (" + stamp + ") >>");
-
-    var pageIds = [];
-    for (var p = 0; p < pageCount; p++){
-      var idContent = reserve();
-      var idPage = reserve();
-      set(idContent, streamObj("", contentBytes[p], cZ[p]));
-      set(idPage, "<< /Type /Page /Parent " + idPages + " 0 R /MediaBox [0 0 " + doc.W.toFixed(2) + " " + doc.H.toFixed(2) +
-        "] /Resources << /Font << /F1 " + idFont + " 0 R >> >> /Contents " + idContent + " 0 R >>");
-      pageIds.push(idPage + " 0 R");
-    }
-    set(idPages, "<< /Type /Pages /Kids [" + pageIds.join(" ") + "] /Count " + pageCount + " >>");
-
-    /* 직렬화 */
-    var parts = [], total = 0;
-    function push(x){
-      var u = (typeof x === "string") ? rpAscii(x) : x;
-      parts.push(u); total += u.length;
-    }
-    push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
-    var offs = [0];
-    for (var id = 1; id < objs.length; id++){
-      offs[id] = total;
-      push(id + " 0 obj\n");
-      var o = objs[id];
-      if (typeof o === "string") push(o);
-      else { push("<< " + o.dict + " >>\nstream\n"); push(o.data); push("\nendstream"); }
-      push("\nendobj\n");
-    }
-    var xref = total;
-    push("xref\n0 " + objs.length + "\n0000000000 65535 f \n");
-    for (var id2 = 1; id2 < objs.length; id2++){
-      var s = String(offs[id2]);
-      while (s.length < 10) s = "0" + s;
-      push(s + " 00000 n \n");
-    }
-    push("trailer\n<< /Size " + objs.length + " /Root " + idCatalog + " 0 R /Info " + idInfo + " 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
-    var out = new Uint8Array(total), pos = 0;
-    for (var pi2 = 0; pi2 < parts.length; pi2++){ out.set(parts[pi2], pos); pos += parts[pi2].length; }
-    return {bytes: out, pages: pageCount, missing: Object.keys(doc.missing)};
-  });
+    flow.run(items2);
+  }
+  var total = flow.decorate();
+  return {pages: total, flow: flow};
 }
+/* ===== 06_reports.js — 리포트 내용(블록) 만들기 + 인쇄용 HTML ===== */
 
-function rpBuildPdf(blocks, meta){
-  return rpLoadFontData().then(function(ttf){
-    var doc = new RPW(ttf);
-    rpRenderBlocks(doc, blocks);
-    return rpFinalize(doc, meta);
-  });
-}
-
-/* ================================================================
-   리포트 내용(블록) 만들기 — 화면에 나오는 모든 항목을 빠짐없이 담는다
-   ================================================================ */
 function rpElemLine(d){
   var c = (d && d.elements) || {}, order = ["wood","fire","earth","metal","water"];
   return order.map(function(k){ return RP_EL_KR[k] + " " + (c[k] || 0); }).join(" · ");
@@ -6052,6 +8323,58 @@ function rpDateLabel(now){
   var t = now || rpNow();
   return t.year + "년 " + t.month + "월 " + t.day + "일";
 }
+/* 명식 요약 글 — 시주 · 일주 · 월주 · 년주 순서 */
+function rpSummaryText(d){
+  var order = ["시주", "일주", "월주", "년주"], out = [];
+  for (var i = 0; i < order.length; i++){
+    var p = rpFindPillar(d, order[i]);
+    if (!p || p.empty || !p.stem) out.push("시간모름");
+    else out.push(p.ganji || ((p.stem || "") + (p.branch || "")));
+  }
+  return out.join(" ");
+}
+
+/* 기둥 카드 4장 블록 — 시주 · 일주 · 월주 · 년주 차례, 사진(만세력)과 같은 세로 배열 */
+function rpBuildPillarsBlock(d){
+  var m = (d && d.manse) || {};
+  var gmPillars = (((m.gongmang || {}).pillars) || []);
+  var jmap = {};
+  (m.jijanggan || []).forEach(function(x){ if (x) jmap[x.key] = x; });
+  var order = ["시주", "일주", "월주", "년주"];
+  var starsBy = {};
+  (d.shinsal || []).forEach(function(s){
+    if (!s || !s.name) return;
+    var pos = String(s.position || "");
+    var key = pos.indexOf("년") === 0 ? "년주" : pos.indexOf("월") === 0 ? "월주" : pos.indexOf("일") === 0 ? "일주" : pos.indexOf("시") === 0 ? "시주" : "";
+    if (!key) return;
+    (starsBy[key] = starsBy[key] || []).push(s.name);
+  });
+  var relsBy = {};
+  (m.interactions || []).forEach(function(x){
+    if (!x || !x.pos || !x.desc) return;
+    String(x.pos).split("·").forEach(function(kk){
+      kk = kk.trim();
+      if (order.indexOf(kk) >= 0) (relsBy[kk] = relsBy[kk] || []).push(x.desc);
+    });
+  });
+  var cols = order.map(function(k){
+    var p = rpFindPillar(d, k);
+    if (!p || p.empty || !p.stem){
+      return {key: k, title: k, unknown: true, note: (p && p.label === "시간 모름") ? "태어난 시각 모름" : "태어난 시각 모름"};
+    }
+    var jg = jmap[k] || {};
+    var hidden = (jg.hidden || []).map(function(h){
+      return {role: h.role || "", hanja: h.hanja || "", ko: h.stem || "", el: h.el || "", god: h.god || ""};
+    });
+    var stars = (starsBy[k] || []).slice();
+    return {key: k, title: k, me: k === "일주", void: gmPillars.indexOf(k) >= 0, unknown: false,
+      ganji: p.ganji || "",
+      stem: {hanja: p.stem_hanja || "", ko: p.stem || "", el: p.stem_el || "", god: (k === "일주" ? "일간" : (p.god_stem || ""))},
+      branch: {hanja: p.branch_hanja || "", ko: p.branch || "", el: p.branch_el || "", god: p.god_branch || ""},
+      stage: p.stage || "", hidden: hidden, stars: stars, rels: (relsBy[k] || []).slice()};
+  });
+  return {t: "pillars", cols: cols};
+}
 
 function rpSajuReport(d, now){
   var m = d.manse || {}, dm = d.day_master || {}, ys = d.yongshin || {}, dt = d.detail || {};
@@ -6062,43 +8385,14 @@ function rpSajuReport(d, now){
     title: "지온당 사주 리포트", sub: (nm || "무명") + " · " + (d.birth_label || ""),
     meta: "작성일 " + rpDateLabel(now)});
 
-  if (d.summary_text) blocks.push({t: "lead", text: d.summary_text});
+  blocks.push({t: "lead", text: rpSummaryText(d)});
   if (dt.headline || (dt.tags && dt.tags.length)){
     blocks.push({t: "lead", text: dt.headline || "", tags: dt.tags || []});
   }
 
   /* ── 사주 명식 ── */
-  var gmPillars = (((m.gongmang || {}).pillars) || []);
-  var jmap = {};
-  (m.jijanggan || []).forEach(function(x){ if (x) jmap[x.key] = x; });
-  var ORDER4 = ["년주", "월주", "일주", "시주"];
-  var cols = ORDER4.map(function(k){
-    var p = rpFindPillar(d, k);
-    var lines = [], colTitle = k;
-    if (!p || p.empty){
-      lines.push("時 未知");
-      lines.push("태어난 시각 모름");
-      return {title: colTitle, lines: lines};
-    }
-    if (k === "일주") colTitle += " · 나";
-    if (gmPillars.indexOf(k) >= 0) colTitle += " · 空亡";
-    lines.push((p.stem_hanja || "") + " " + (p.stem || "") + " · " + (p.stem_el || ""));
-    lines.push((p.branch_hanja || "") + " " + (p.branch || "") + " · " + (p.branch_el || ""));
-    lines.push("십신 " + (p.god_stem || "–") + " / " + (p.god_branch || "–"));
-    lines.push("12운성 " + (p.stage || "–"));
-    var jg = jmap[k];
-    if (jg && jg.hidden && jg.hidden.length){
-      lines.push("지장간");
-      jg.hidden.forEach(function(h){
-        lines.push("· " + h.role + " " + (h.hanja || "") + " " + h.stem + " " + (h.god || ""));
-      });
-    } else {
-      lines.push("지장간 없음");
-    }
-    return {title: colTitle, lines: lines};
-  });
   blocks.push({t: "h2", text: "사주 명식 — 여덟 글자"});
-  blocks.push({t: "grid", cols: cols, widths: [1, 1, 1, 1]});
+  blocks.push(rpBuildPillarsBlock(d));
   blocks.push({t: "note", text: "기둥마다 위가 천간, 아래가 지지입니다. 지장간은 그 지지 속에 숨어 있는 천간으로, 여기·중기·정기 순이며 뒤가 십신입니다."});
 
   var keyRows = [];
@@ -6130,8 +8424,6 @@ function rpSajuReport(d, now){
   var rels = (m.interactions || []).filter(function(x){ return x && x.desc; });
   if (rels.length) keyRows.push(["기둥 관계", rels.map(function(x){ return x.pos + " " + x.desc; }).join(" · ")]);
   blocks.push({t: "kv", rows: keyRows});
-
-  /* ── 상세 풀이 먼저? 화면 순서: 명식 → 격국·조후·공망 → 오행 → 일간 → 신살·관계 → 상세 풀이 → 대운·세운·월운 ── */
 
   /* 격국 */
   if (g && g.name){
@@ -6267,10 +8559,10 @@ function rpSajuReport(d, now){
   blocks.push({t: "note", text: "지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
 
   var t = now || rpNow();
-  var ymd = t.year + rpPad2(t.month) + rpPad2(t.day);
+  var ymd = t.year + pad2(t.month) + pad2(t.day);
   return {
     kind: "saju", title: title,
-    filename: "지온당_사주리포트_" + rpNameSafe(nm) + "_" + ymd + ".pdf",
+    filename: "지온당_사주리포트_" + nameSafe(nm) + "_" + ymd + ".pdf",
     blocks: blocks
   };
 }
@@ -6309,10 +8601,10 @@ function rpCompatReport(d, now){
   blocks.push({t: "divider"});
   blocks.push({t: "note", text: "지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
   var t = now || rpNow();
-  var ymd = t.year + rpPad2(t.month) + rpPad2(t.day);
+  var ymd = t.year + pad2(t.month) + pad2(t.day);
   return {
     kind: "match", title: title,
-    filename: "지온당_궁합리포트_" + rpNameSafe(na) + "_" + rpNameSafe(nb) + "_" + ymd + ".pdf",
+    filename: "지온당_궁합리포트_" + nameSafe(na) + "_" + nameSafe(nb) + "_" + ymd + ".pdf",
     blocks: blocks
   };
 }
@@ -6343,10 +8635,10 @@ function rpDailyReport(d, stem, now){
   blocks.push({t: "divider"});
   blocks.push({t: "note", text: "지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
   var t = now || rpNow();
-  var ymd = t.year + rpPad2(t.month) + rpPad2(t.day);
+  var ymd = t.year + pad2(t.month) + pad2(t.day);
   return {
     kind: "daily", title: title,
-    filename: "지온당_오늘운세_" + rpNameSafe(d.day_master || stem || "일간") + "_" + ymd + ".pdf",
+    filename: "지온당_오늘운세_" + nameSafe(d.day_master || stem || "일간") + "_" + ymd + ".pdf",
     blocks: blocks
   };
 }
@@ -6355,8 +8647,7 @@ function rpDailyReport(d, stem, now){
    인쇄용 HTML (PDF 글꼴을 못 받았을 때 브라우저 인쇄 → PDF로 저장)
    ================================================================ */
 var RP_PRINT_CSS = [
-  "#rpPrintWrap{display:none}",
-  "#rpPrintCss{display:none}",
+  "#rpPrintWrap{display:none}", "#rpPrintCss{display:none}",
   "@media print{",
   "  html.rp-printing, html.rp-printing body{background:#fff !important;}",
   "  html.rp-printing body > *:not(#rpPrintWrap){display:none !important;}",
@@ -6385,6 +8676,10 @@ var RP_PRINT_CSS = [
   "#rpPrintWrap .rgl{font-size:8.9pt; color:#4a4238; padding:1px 6px}",
   "#rpPrintWrap .rgl:first-of-type{padding-top:5px}",
   "#rpPrintWrap .rgl:last-of-type{padding-bottom:5px}",
+  "#rpPrintWrap table.rpil{width:100%; border-collapse:collapse; margin:0 0 8px}",
+  "#rpPrintWrap table.rpil th{background:#2f5d50; color:#fff; font-size:10pt; padding:4px 3px}",
+  "#rpPrintWrap table.rpil td{border:1px solid #e2d3b2; padding:4px 5px; font-size:9pt; vertical-align:top; text-align:center}",
+  "#rpPrintWrap table.rpil td b{font-size:13pt}",
   "#rpPrintWrap .rbar{display:grid; grid-template-columns:74px 1fr 46px; gap:6px; align-items:center; margin:3px 0}",
   "#rpPrintWrap .rbtrack{height:8px; background:#efe6d3; border-radius:4px; overflow:hidden}",
   "#rpPrintWrap .rbfill{height:100%}",
@@ -6397,7 +8692,7 @@ var RP_PRINT_CSS = [
   "#rpPrintWrap .rentry .rm{font-size:8.7pt; color:#796e5d}",
   "#rpPrintWrap hr{border:0; border-top:1px solid #ddcfb3; margin:12px 0}",
   "#rpPrintWrap h2,#rpPrintWrap h3{break-after:avoid}",
-  "#rpPrintWrap .rgcol{break-inside:avoid}"
+  "#rpPrintWrap .rgcol,#rpPrintWrap .rentry{break-inside:avoid}"
 ].join("\n");
 
 function rpBlocksHtml(blocks){
@@ -6412,17 +8707,12 @@ function rpBlocksHtml(blocks){
     } else if (t === "lead"){
       out.push('<div class="rlead"><p><b>' + rpEsc(b.text || "") + '</b></p>' +
         ((b.tags && b.tags.length) ? '<div class="rtags">' + rpEsc(b.tags.join(" · ")) + '</div>' : "") + '</div>');
-    } else if (t === "h2"){
-      out.push("<h2>" + rpEsc(b.text) + "</h2>");
-    } else if (t === "h3"){
-      out.push("<h3>" + rpEsc(b.text) + "</h3>");
-    } else if (t === "p"){
-      out.push("<p>" + rpEsc(b.text) + "</p>");
-    } else if (t === "note"){
-      out.push('<p class="rnote">' + rpEsc(b.text) + "</p>");
-    } else if (t === "chips"){
-      out.push('<p class="rchips">' + rpEsc((b.items || []).join("  ·  ")) + "</p>");
-    } else if (t === "kv"){
+    } else if (t === "h2"){ out.push("<h2>" + rpEsc(b.text) + "</h2>"); }
+    else if (t === "h3"){ out.push("<h3>" + rpEsc(b.text) + "</h3>"); }
+    else if (t === "p"){ out.push("<p>" + rpEsc(b.text) + "</p>"); }
+    else if (t === "note"){ out.push('<p class="rnote">' + rpEsc(b.text) + "</p>"); }
+    else if (t === "chips"){ out.push('<p class="rchips">' + rpEsc((b.items || []).join("  ·  ")) + "</p>"); }
+    else if (t === "kv"){
       out.push('<table class="rkv">' + (b.rows || []).map(function(r){
         return "<tr><th>" + rpEsc(r[0]) + "</th><td>" + rpEsc(r[1]) + "</td></tr>";
       }).join("") + "</table>");
@@ -6433,6 +8723,32 @@ function rpBlocksHtml(blocks){
           return '<div class="rgcol"><div class="rgt">' + rpEsc(c.title) + "</div>" +
             (c.lines || []).map(function(l){ return '<div class="rgl">' + rpEsc(l) + "</div>"; }).join("") + "</div>";
         }).join("") + "</div>");
+    } else if (t === "pillars"){
+      var cs = b.cols || [];
+      out.push('<table class="rpil"><tr><th></th>' + cs.map(function(c){
+        return "<th>" + rpEsc(c.title || c.key || "") + (c.me ? " (나)" : "") + (c.void ? " 空亡" : "") + "</th>";
+      }).join("") + "</tr>");
+      function row(lab, fn){
+        return "<tr><th>" + lab + "</th>" + cs.map(function(c){ return "<td>" + fn(c) + "</td>"; }).join("") + "</tr>";
+      }
+      out.push(row("천간 십신", function(c){ return c.unknown ? "—" : (c.me ? "일간(나)" : rpEsc((c.stem && c.stem.god) || "—")); }));
+      out.push(row("천간", function(c){ return c.unknown ? "時 未知" : "<b>" + rpEsc(c.stem.hanja) + "</b> " + rpEsc(c.stem.ko + " · " + c.stem.el); }));
+      out.push(row("지지", function(c){ return c.unknown ? "—" : "<b>" + rpEsc(c.branch.hanja) + "</b> " + rpEsc(c.branch.ko + " · " + c.branch.el); }));
+      out.push(row("지지 십신", function(c){ return c.unknown ? "—" : rpEsc((c.branch && c.branch.god) || "—"); }));
+      out.push(row("지장간", function(c){
+        if (c.unknown) return rpEsc(c.note || "태어난 시각 모름");
+        return (c.hidden || []).map(function(h){ return rpEsc(h.role + " " + h.hanja + " " + h.ko + " " + h.god); }).join("<br>");
+      }));
+      out.push(row("12운성", function(c){ return c.unknown ? "—" : rpEsc(c.stage || "—"); }));
+      out.push(row("공망·신살·형충", function(c){
+        if (c.unknown) return "";
+        var bits = [];
+        if (c.void) bits.push("공망");
+        (c.stars || []).forEach(function(s){ bits.push(s); });
+        (c.rels || []).forEach(function(r){ bits.push(r); });
+        return rpEsc(bits.join(" · "));
+      }));
+      out.push("</table>");
     } else if (t === "bars"){
       out.push((b.rows || []).map(function(r){
         var pct = Math.max(0, Math.min(100, (Number(r.value) || 0) / (r.max || 1) * 100));
@@ -6448,6 +8764,136 @@ function rpBlocksHtml(blocks){
     }
   });
   return out.join("\n");
+}
+/* ===== 07_api.js — PDF 파일로 묶기 · 저장/공유 · 공개 API ===== */
+
+function rpFinalizeDoc(doc, meta){
+  meta = meta || {};
+  var pageCount = doc.pages.length;
+  var title = meta.title || "지온당 리포트";
+  var contentBytes = doc.pages.map(function(ops){ return asciiBytes(ops.join("\n")); });
+
+  var usedKeys = FONT_KEYS.filter(function(k){
+    var f = doc.fonts[k];
+    return f && f.used && Object.keys(f.used).length > 0;
+  });
+  var finfo = {};
+  for (var ki = 0; ki < usedKeys.length; ki++){
+    var k = usedKeys[ki], f = doc.fonts[k];
+    var gids = Object.keys(f.used).map(Number).sort(function(a, b){ return a - b; });
+    var W = [];
+    for (var g = 0; g < gids.length; g++) W.push(gids[g] + " [" + Math.round(f.adv(gids[g])) + "]");
+    var toUni = "/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n" +
+      "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n" +
+      "/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n" +
+      "1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n";
+    for (var s0 = 0; s0 < gids.length; s0 += 100){
+      var chunk = gids.slice(s0, s0 + 100), lines = [];
+      for (var c0 = 0; c0 < chunk.length; c0++){
+        lines.push("<" + hex4(chunk[c0]) + "> <" + utf16beHex(f.used[chunk[c0]]) + ">");
+      }
+      toUni += chunk.length + " beginbfchar\n" + lines.join("\n") + "\nendbfchar\n";
+    }
+    toUni += "endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n";
+    finfo[k] = {W: W.join(" "), toUniBytes: asciiBytes(toUni), bytes: f.bytes, bbox: f.bbox,
+                asc: f.ascent1000, desc: f.descent1000, cap: f.cap1000};
+  }
+
+  /* 압축 작업 목록 */
+  var jobs = [], jobIdx = {font: [], content: [], toUni: []};
+  usedKeys.forEach(function(k){ jobIdx.font.push({k: k, i: jobs.length}); jobs.push(deflate(finfo[k].bytes)); });
+  for (var p = 0; p < pageCount; p++){ jobIdx.content.push(jobs.length); jobs.push(deflate(contentBytes[p])); }
+  usedKeys.forEach(function(k){ jobIdx.toUni.push({k: k, i: jobs.length}); jobs.push(deflate(finfo[k].toUniBytes)); });
+
+  return Promise.all(jobs).then(function(comp){
+    var objs = [null];
+    function reserve(){ objs.push(null); return objs.length - 1; }
+    function set(id, val){ objs[id] = val; }
+    function streamObj(dict, data, compBytes){
+      if (compBytes && compBytes.length){
+        return {stream: true, dict: dict + " /Filter /FlateDecode /Length " + compBytes.length, data: compBytes};
+      }
+      return {stream: true, dict: dict + " /Length " + data.length, data: data};
+    }
+
+    var idCatalog = reserve();
+    var idPages = reserve();
+    var idInfo = reserve();
+    var fIds = {};
+    usedKeys.forEach(function(k){
+      fIds[k] = {font: reserve(), cid: reserve(), fd: reserve(), file: reserve(), touni: reserve()};
+    });
+
+    var t = nowKST();
+    var stamp = "D:" + t.year + pad2(t.month) + pad2(t.day) + pad2(t.hour) + pad2(t.min) + "00+09'00'";
+    set(idCatalog, "<< /Type /Catalog /Pages " + idPages + " 0 R >>");
+    usedKeys.forEach(function(k){
+      var fi = finfo[k], ids = fIds[k];
+      var pick = {}, j;
+      for (j = 0; j < jobIdx.font.length; j++) if (jobIdx.font[j].k === k) pick.file = comp[jobIdx.font[j].i];
+      for (j = 0; j < jobIdx.toUni.length; j++) if (jobIdx.toUni[j].k === k) pick.toUni = comp[jobIdx.toUni[j].i];
+      var fname = "JDReport" + k;
+      set(ids.font, "<< /Type /Font /Subtype /Type0 /BaseFont /" + fname + " /Encoding /Identity-H /DescendantFonts [" + ids.cid + " 0 R] /ToUnicode " + ids.touni + " 0 R >>");
+      set(ids.cid, "<< /Type /Font /Subtype /CIDFontType2 /BaseFont /" + fname + " /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor " + ids.fd + " 0 R /CIDToGIDMap /Identity /DW 1000 /W [" + fi.W + "] >>");
+      set(ids.fd, "<< /Type /FontDescriptor /FontName /" + fname + " /Flags 4 /FontBBox [" + fi.bbox.join(" ") + "] /ItalicAngle 0 /Ascent " + fi.asc + " /Descent " + fi.desc + " /CapHeight " + fi.cap + " /StemV 80 /FontFile2 " + ids.file + " 0 R >>");
+      set(ids.file, streamObj("/Length1 " + fi.bytes.length, fi.bytes, pick.file));
+      set(ids.touni, streamObj("", finfo[k].toUniBytes, pick.toUni));
+    });
+    var titleHex = "";
+    for (var ti = 0; ti < title.length; ti++) titleHex += hex4(title.charCodeAt(ti));
+    var creator = "지온당 사주·궁합", creatorHex = "";
+    for (var ci = 0; ci < creator.length; ci++) creatorHex += hex4(creator.charCodeAt(ci));
+    set(idInfo, "<< /Title <FEFF" + titleHex + "> /Creator <FEFF" + creatorHex + "> /Producer (Jiondang Saju Report PDF) /CreationDate (" + stamp + ") >>");
+
+    /* 글꼴 자원 */
+    var resFonts = [];
+    usedKeys.forEach(function(k){ resFonts.push("/F" + doc.fkeys[k].slice(1) + " " + fIds[k].font + " 0 R"); });
+    if (!resFonts.length) resFonts.push("/F1 " + fIds["R"].font + " 0 R");
+
+    var pageIds = [];
+    for (var pg = 0; pg < pageCount; pg++){
+      var idContent = reserve();
+      var idPage = reserve();
+      set(idContent, streamObj("", contentBytes[pg], comp[jobIdx.content[pg]]));
+      set(idPage, "<< /Type /Page /Parent " + idPages + " 0 R /MediaBox [0 0 " + doc.W.toFixed(2) + " " + doc.H.toFixed(2) +
+        "] /Resources << /Font << " + resFonts.join(" ") + " >> >> /Contents " + idContent + " 0 R >>");
+      pageIds.push(idPage + " 0 R");
+    }
+    set(idPages, "<< /Type /Pages /Kids [" + pageIds.join(" ") + "] /Count " + pageCount + " >>");
+
+    var parts = [], total = 0;
+    function push(x){ var u = (typeof x === "string") ? asciiBytes(x) : x; parts.push(u); total += u.length; }
+    push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    var offs = [0];
+    for (var id = 1; id < objs.length; id++){
+      offs[id] = total;
+      push(id + " 0 obj\n");
+      var o = objs[id];
+      if (typeof o === "string") push(o);
+      else { push("<< " + o.dict + " >>\nstream\n"); push(o.data); push("\nendstream"); }
+      push("\nendobj\n");
+    }
+    var xref = total;
+    push("xref\n0 " + objs.length + "\n0000000000 65535 f \n");
+    for (var id2 = 1; id2 < objs.length; id2++){
+      var s = String(offs[id2]);
+      while (s.length < 10) s = "0" + s;
+      push(s + " 00000 n \n");
+    }
+    push("trailer\n<< /Size " + objs.length + " /Root " + idCatalog + " 0 R /Info " + idInfo + " 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
+    var out = new Uint8Array(total), pos = 0;
+    for (var pi2 = 0; pi2 < parts.length; pi2++){ out.set(parts[pi2], pos); pos += parts[pi2].length; }
+    return {bytes: out, pages: pageCount, missing: Object.keys(doc.missing)};
+  });
+}
+
+function rpBuildPdf(blocks, meta){
+  return loadFonts().then(function(fonts){
+    var doc = new Doc(fonts);
+    meta = meta || {};
+    layoutReport(doc, blocks, meta);
+    return rpFinalizeDoc(doc, meta);
+  });
 }
 
 /* ================================================================
@@ -6511,7 +8957,7 @@ function rpDeliver(bytes, filename, action, title){
         var token = "rp" + (++rpDeliverSeq);
         rpPendingNative = {resolve: resolve, token: token, action: action};
         ab.pdfBegin(filename, action, token);
-        var CH = 96 * 1024;           /* 4의 배수 */
+        var CH = 96 * 1024;
         for (var i = 0; i < b64.length; i += CH) ab.pdfChunk(b64.substring(i, i + CH));
         ab.pdfEnd(token);
         setTimeout(function(){
@@ -6565,8 +9011,8 @@ function rpOnNativeResult(token, ok, message, fileName){
 }
 
 var rpApi = {
-  version: 1,
-  fontUrl: FONT_URL,
+  version: 2,
+  fontUrl: FONT_URLS.R,
   sajuReport: rpSajuReport,
   compatReport: rpCompatReport,
   dailyReport: rpDailyReport,
@@ -6576,7 +9022,7 @@ var rpApi = {
   printFallback: rpPrintFallback,
   onNativeResult: rpOnNativeResult,
   bytesToBase64: rpBytesToBase64,
-  _debug: { rpWrap: rpWrap, parseTTF: parseTTF }
+  _debug: { parseTTF: parseTTF, layoutText: layoutText, coverInfoOf: coverInfoOf }
 };
 try { if (typeof window !== "undefined") window.JDReport = rpApi; } catch(e){}
 try { if (typeof reportFor === "function") rpApi._currentReport = reportFor; } catch(e){}

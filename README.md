@@ -17,4 +17,6 @@
   - 안드로이드 앱(APK): `AndroidBridge.pdfBegin/pdfChunk/pdfEnd` 로 PDF 바이트를 넘겨
     다운로드 폴더에 저장하거나 `ACTION_SEND`(application/pdf) 공유 시트로 카카오톡에 전송.
   - 모바일 브라우저: Web Share(파일) → 안 되면 파일 내려받기 → 인쇄(PDF로 저장) 순으로 동작.
-- 한글 글꼴은 `jd-report-font.ttf`(Noto Sans KR 부분 집합, OFL)를 내장해 깨지지 않습니다.
+- 한글 글꼴은 `jd-report-font.ttf`(본문) · `jd-report-font-b.ttf`(굵은 글씨) · `jd-report-font-serif.ttf`(제목, Noto Serif KR 부분 집합, OFL)를 PDF 만들 때 내장해 깨지지 않습니다.
+- 리포트 PDF 는 2026-12-19 새 디자인(표지 한눈에 보기 · 12색 섹션 헤더 · 카드 · 오행 막대 · 대운 표 · 세운 띠 · 월운 카드)으로 조판되며,
+  화면과 PDF 모두 명식 기둥은 왼쪽부터 **시주 · 일주 · 월주 · 년주** 차례입니다.
