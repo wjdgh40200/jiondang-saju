@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f1e3">
+<meta name="theme-color" content="#0F1117">
 <meta name="color-scheme" content="light dark">
 <title>지온당 사주 리포트 — 1회 사주보기 1만원</title>
 <meta name="description" content="지온당 철학관 사주 리포트 — 1회 사주보기 리포트 1만원. 토스·카카오페이·네이버페이로 결제 후 사주 풀이 전체를 봅니다.">
@@ -748,6 +748,257 @@
   .sbtn.kakao small{color:#5b3a1e}
 </style>
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+<style id="pay-dark-theme">
+/* =====================================================================
+   지온당 다크 톤 시안 — 먹색·밤남색 바탕 + 금색 포인트 + 인장 붉은색
+   (pay.html 의 :root 변수와 하드코딩 색을 덮어쓴다. 맨 뒤에 오므로 우선)
+   ===================================================================== */
+:root{
+  color-scheme: dark;
+  --paper:#0F1117; --paper-2:#131822; --card:#1B202C; --card-2:#232A38;
+  --ink:#F3EFE6; --ink-mid:#D6D0C3; --ink-soft:#A8A093;
+  --line:rgba(212,175,110,.24); --line-2:rgba(212,175,110,.42);
+  --gold:#DFB96B; --gold-2:#B8934F;
+  --seal:#B83B35; --seal-ink:#FFF6EA;
+  --wood:#6FB58A; --fire:#E58A72; --earth:#D4B36A; --metal:#C4C0B4; --water:#7FB0DE;
+  --g-big:#86B7E6; --g-sik:#E9917A; --g-jae:#E5C272; --g-gwan:#7FC79A; --g-in:#BFA6EE;
+  --tint:rgba(223,185,107,.12);
+  --shadow:inset 0 1px 0 rgba(255,255,255,.035), 0 14px 30px -22px rgba(0,0,0,.9);
+}
+html{background:#0F1117}
+body{
+  background-color:#0F1117;
+  background-image:
+    radial-gradient(120% 70% at 8% -8%, rgba(223,185,107,.15), transparent 58%),
+    radial-gradient(85% 60% at 102% 0%, rgba(74,104,168,.20), transparent 55%),
+    radial-gradient(70% 55% at 50% 108%, rgba(184,59,53,.11), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(223,185,107,.026) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgba(223,185,107,.018) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg, #0E1016 0%, #161A23 48%, #0F1117 100%);
+  background-attachment:fixed;
+}
+
+/* ── 머리 ── */
+.seal,.pseal,.lock-seal{
+  box-shadow:inset 0 0 0 1.5px rgba(255,220,170,.38), 0 4px 12px -4px rgba(0,0,0,.75);
+}
+.todayline{border-top-color:var(--line)}
+
+/* ── 탭 ── */
+.tabs{background:linear-gradient(var(--paper) 62%, rgba(15,17,23,0))}
+.subnav{background:linear-gradient(var(--paper) 72%, rgba(15,17,23,0))}
+.tab{background:var(--card); border-color:var(--line); color:var(--ink-soft)}
+.tab[aria-selected="true"]{
+  color:var(--gold); background:var(--tint); border-color:var(--gold);
+  box-shadow:inset 0 0 0 1px var(--gold-2);
+}
+.subnav button{background:var(--card-2); border-color:var(--line); color:var(--ink-soft)}
+.subnav button[aria-selected="true"]{
+  background:linear-gradient(180deg,#C44841,#A2302B); border-color:var(--gold);
+  color:#FFF6EA; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), 0 4px 12px -8px rgba(184,59,53,.9);
+}
+
+/* ── 공통 ── */
+.card{background:var(--card); border-color:var(--line)}
+h2.sec::before{background:linear-gradient(180deg,#F0D493,#B8934F)}
+button.primary{
+  background:linear-gradient(180deg,#F4D793 0%,#DEB762 52%,#C99C4A 100%);
+  color:#1A1306; border:1px solid rgba(255,236,190,.55);
+  text-shadow:0 1px 0 rgba(255,255,255,.28);
+  box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 -1px 0 rgba(120,80,20,.35) inset,
+             0 10px 22px -12px rgba(223,185,107,.55);
+}
+button.primary[disabled]{
+  opacity:1; background:linear-gradient(180deg,#3A4050,#292E3C); color:#9096A6;
+  border:1px solid rgba(212,175,110,.18); text-shadow:none; box-shadow:none;
+}
+.msg{color:#FF9A8C; border-left-color:#E0665A}
+.msg.ok{color:var(--ink-soft); border-left-color:var(--gold-2)}
+.fatal{color:#FF9A8C; border-color:#D9574C; background:rgba(184,59,53,.12)}
+.muted.onetime.is-used{color:#FF9A8C}
+
+/* ── 입력 ── */
+.fld > span, .seg .lbl, .calseg .lbl{color:var(--ink-soft)}
+.fld input, .fld select{
+  background-color:#121620; border-color:rgba(212,175,110,.30); color:var(--ink);
+}
+.fld input::placeholder{color:#7C7A78; opacity:1}
+.fld input:focus, .fld select:focus{
+  outline:none; border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(223,185,107,.22);
+}
+.seg-btn, .calseg-btn{
+  background:#121620; border-color:rgba(212,175,110,.32); color:#C7C0B2;
+}
+.seg-btn[aria-pressed="true"], .calseg-btn[aria-pressed="true"]{
+  background:linear-gradient(180deg,#F2D492,#CFA657); border-color:#E6C782; color:#1A1306;
+  font-weight:700; box-shadow:0 1px 0 rgba(255,255,255,.35) inset, 0 4px 12px -8px rgba(223,185,107,.7);
+}
+.hr{background:var(--line)}
+.leapbox{background:var(--card-2); border-color:var(--line)}
+
+/* ── 앞표지: 가격 · 칩 ── */
+.card .price-line{
+  color:#F0CE84; font-weight:700; letter-spacing:.06em;
+  text-shadow:0 0 14px rgba(223,185,107,.28);
+}
+.card .price-line::before, .card .price-line::after{background:var(--gold); opacity:.65}
+.report-chip{
+  color:#F5D78F; font-weight:600;
+  background:linear-gradient(180deg, rgba(223,185,107,.20), rgba(223,185,107,.07));
+  border:1px solid var(--gold);
+  box-shadow:0 0 0 1px rgba(223,185,107,.12), 0 6px 16px -10px rgba(223,185,107,.55);
+}
+.report-chip:active{background:rgba(223,185,107,.24)}
+
+/* ── 안내 카드 · 결제 창 ── */
+.infomodal{background:rgba(5,7,12,.70)}
+.infobox{background:var(--card); border:1px solid rgba(223,185,107,.42); box-shadow:0 18px 44px -18px #000}
+.info-x{background:var(--card-2); border-color:rgba(212,175,110,.35); color:var(--ink-soft)}
+.info-list li::before{background:var(--gold)}
+
+.paymodal{background:rgba(5,7,12,.74); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+.paybox{
+  background:var(--card); border:1px solid rgba(223,185,107,.42); border-bottom:0;
+  box-shadow:0 -18px 50px -18px #000, inset 0 1px 0 rgba(255,255,255,.05);
+}
+@media (min-width:560px){ .paybox{border-bottom:1px solid rgba(223,185,107,.42)} }
+.payx{background:var(--card-2); border-color:rgba(212,175,110,.38); color:var(--ink-soft)}
+.paysum{background:var(--card-2); border-color:rgba(212,175,110,.30)}
+.payamt{border-top-color:var(--line-2)}
+.payamt b{color:var(--gold)}
+.paylabel{color:var(--ink-soft)}
+.pm-btn{background:#1F2532; border-color:rgba(212,175,110,.34); color:var(--ink)}
+.pm-btn .pm-chk{border-color:rgba(212,175,110,.55)}
+.pm-btn[aria-pressed="true"]{
+  background:rgba(223,185,107,.14); border-color:var(--gold);
+  box-shadow:inset 0 0 0 1px rgba(223,185,107,.55);
+}
+.pm-btn[aria-pressed="true"] .pm-chk{background:var(--gold); border-color:var(--gold); color:#1A1306}
+.payguide{background:rgba(223,185,107,.10); border-color:rgba(223,185,107,.50); color:var(--ink-mid)}
+.payguide .pg-title{color:var(--gold)}
+.payguide .pg-amt b{color:var(--gold)}
+.pg-acct{background:#121620; border-color:rgba(212,175,110,.45)}
+.paynote b{color:var(--ink)}
+
+/* ── 결과: 전송 줄 · 버튼 ── */
+.sbtn{background:var(--card-2); border-color:rgba(212,175,110,.38); color:var(--ink)}
+.sbtn small{color:var(--ink-soft)}
+.sbtn.call{
+  background:linear-gradient(180deg,#C44841,#A02E29); border-color:rgba(223,185,107,.70);
+  color:#FFF6EA; box-shadow:0 4px 14px -10px rgba(184,59,53,.9);
+}
+.sbtn.call small{color:#FFE9DC; opacity:.92}
+.sbtn.sms{background:#1F2532; border-color:rgba(212,175,110,.38); color:var(--ink)}
+.sbtn.kakao{background:#FEE500; border-color:#F2D64C; color:#3C1E1E}
+.sbtn.kakao small{color:#5B3A1E}
+.act{background:#1F2532; border-color:rgba(212,175,110,.42); color:var(--ink-mid)}
+.act:active{background:var(--tint); border-color:var(--gold)}
+
+/* ── 결과: 명식 카드 · 글자 대비 ── */
+.who .nm{color:var(--ink)}
+.sumline{color:#E4DCCB; border-top-color:var(--line-2)}
+.chip{background:var(--card-2); border-color:var(--line); color:var(--ink-mid)}
+.chip.gold{border-color:var(--gold); background:rgba(223,185,107,.16); color:#F5D78F}
+.pil{background:#1E2532; border-color:var(--line)}
+.pil.me{
+  border-color:var(--gold);
+  box-shadow:inset 0 0 0 1px var(--gold-2), 0 10px 22px -16px rgba(223,185,107,.55);
+  background:linear-gradient(180deg, rgba(223,185,107,.10), rgba(223,185,107,.02) 46%), #1E2532;
+}
+.pil .pos{color:#B3AB9C}
+.pil .pos i{color:var(--gold)}
+.pil .pos .gm{color:#FF9E90; border-color:rgba(255,158,144,.75); background:rgba(184,59,53,.28)}
+.char-row .hz{color:var(--ink)}
+.char-row .kr{color:var(--ink-mid)}
+.char-row .kr em{color:var(--ink-soft)}
+.pil .stg{color:var(--ink-soft); border-top-color:rgba(212,175,110,.24)}
+.jgg{border-top-color:rgba(212,175,110,.24)}
+.jgg-h{color:var(--gold)}
+.jgg-row{color:#B8B0A2}
+.jgg-row .role, .jgg-row .kn{color:#A39C8F; opacity:1}
+.jgg-row .hj{color:var(--ink)}
+.gb{background:rgba(223,185,107,.12); color:var(--ink-mid)}
+.gb-big{color:#9CCBF5; background:rgba(127,176,222,.16); box-shadow:inset 0 0 0 1px rgba(127,176,222,.45)}
+.gb-sik{color:#F5A994; background:rgba(229,138,114,.16); box-shadow:inset 0 0 0 1px rgba(229,138,114,.45)}
+.gb-jae{color:#EFD28C; background:rgba(229,194,114,.16); box-shadow:inset 0 0 0 1px rgba(229,194,114,.45)}
+.gb-gwan{color:#9ADFB5; background:rgba(127,199,154,.16); box-shadow:inset 0 0 0 1px rgba(127,199,154,.45)}
+.gb-in{color:#D4C0F7; background:rgba(191,166,238,.16); box-shadow:inset 0 0 0 1px rgba(191,166,238,.45)}
+.legend{color:var(--ink-soft)}
+
+/* 격국 · 조후 · 오행 · 일간 */
+.gyeok-badge{background:rgba(223,185,107,.12); border-color:var(--gold)}
+.gyeok-head .bs{color:var(--ink-soft)}
+.meter .tr{
+  background:linear-gradient(90deg, rgba(127,176,222,.48), rgba(212,175,110,.20), rgba(229,138,114,.48));
+  border-color:var(--line);
+}
+.meter .nd{background:var(--ink); box-shadow:0 0 0 2px var(--card)}
+.needline{border-top-color:var(--line-2); color:var(--ink-mid)}
+.el-row .nm{color:var(--ink)}
+.el-track{background:#121620; border-color:var(--line)}
+.el-row .n{color:var(--ink-soft)}
+.dm .big{background:rgba(223,185,107,.12); border-color:var(--gold)}
+.dm .txt p{color:var(--ink-soft)}
+.quote{border-left-color:var(--gold); color:var(--ink-mid)}
+
+/* 대운 · 세운 · 월운 · 신살 · 상세 풀이 */
+.dae{background:#1E2532; border-color:var(--line)}
+.dae .ag,.dae .gd{color:#B3AB9C}
+.dae.now, .dae[aria-pressed="true"]{border-color:var(--gold); background:rgba(223,185,107,.12); box-shadow:inset 0 0 0 1px var(--gold)}
+details.sy, details.sal-item{background:#1E2532; border-color:var(--line)}
+details.sy .st, details.sy .kw, details.sal-item summary .dot{color:var(--gold)}
+details.sal-item summary .dot{background:var(--gold)}
+details.sy .sy-body p{color:var(--ink-mid)}
+.dot-최상{background:#5BC98A} .dot-상{background:#9ED36A} .dot-중{background:#E0B85E}
+.dot-중하{background:#E8965F} .dot-하{background:#E57C6B}
+.yr-chips button{background:#1E2532; border-color:var(--line); color:var(--ink-soft)}
+.yr-chips button[aria-pressed="true"]{background:linear-gradient(180deg,#F2D492,#CFA657); border-color:#E6C782; color:#1A1306}
+.dmchip{background:#121620; border-color:rgba(212,175,110,.32); color:var(--ink-mid)}
+.dmchip[aria-pressed="true"]{background:linear-gradient(180deg,#F2D492,#CFA657); border-color:#E6C782; color:#1A1306}
+.dd p{color:var(--ink-mid)}
+.dd-meta{color:var(--ink-soft)}
+
+/* 궁합 · 오늘 운세 */
+.ring .bg{stroke:#2C3446}
+.ring .fg{stroke:var(--gold)}
+.mini{background:#1E2532; border-color:var(--line)}
+.bar-row .top{color:var(--ink-mid)}
+
+/* 상세 풀이 */
+.rd-lead{background:radial-gradient(120% 110% at 100% 0%, rgba(223,185,107,.16), transparent 62%), #1E2532; border-color:var(--line)}
+.rd-lead .k{color:var(--gold)}
+.rd-jump button{background:var(--card-2); border-color:var(--line); color:var(--ink-soft)}
+details.rd-acc{background:var(--card); border-color:var(--line)}
+details.rd-acc[open]{border-color:var(--gold)}
+details.rd-acc .no{background:linear-gradient(180deg,#C44841,#A2302B); color:#FFF6EA; box-shadow:inset 0 0 0 1.2px rgba(255,220,170,.45)}
+details.rd-acc .rd-body p{color:var(--ink-mid)}
+details.rd-acc .rd-body p:first-of-type{color:var(--ink)}
+.rd-inline p{color:var(--ink-mid)}
+
+/* ── 잠금 · 저장 목록 · 복사 칸 · 알림 띠 ── */
+#lock{
+  background-color:#0F1117;
+  background-image:
+    radial-gradient(120% 70% at 10% -10%, rgba(223,185,107,.15), transparent 60%),
+    radial-gradient(90% 60% at 100% 100%, rgba(74,104,168,.20), transparent 58%),
+    linear-gradient(180deg, #0E1016, #161A23);
+}
+.lock-card{background:var(--card); border-color:var(--line); box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 26px 50px -30px #000}
+.pin{background:#121620; border-color:rgba(212,175,110,.35); color:var(--ink)}
+.pin::placeholder{color:#5E5B55}
+.saved-list .srow{border-top-color:rgba(212,175,110,.20)}
+.sopen:active{background:var(--tint)}
+.sdel{background:var(--card-2); border-color:rgba(212,175,110,.35); color:var(--ink-soft)}
+#copyBox{background:rgba(5,7,12,.72)}
+.copybox-in{background:var(--card); border-color:rgba(223,185,107,.42)}
+#copyText{background:#121620; border-color:rgba(212,175,110,.35); color:var(--ink)}
+.toast{
+  background:rgba(34,41,56,.97); color:var(--ink); border:1px solid rgba(223,185,107,.55);
+  box-shadow:0 12px 26px -12px #000, 0 0 0 4px rgba(15,17,23,.55);
+}
+.skeleton{background:linear-gradient(100deg,#1E2532,#232A38,#1E2532); background-size:200% 100%}
+</style>
 </head>
 <body>
 
