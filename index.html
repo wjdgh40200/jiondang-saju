@@ -4991,10 +4991,21 @@ function reportSubTitle(rep){
   var d = state.last || {};
   return (((d.person && d.person.name) || "무명") + " · " + (d.birth_label || "")).replace(/^ · $/, "");
 }
+function reportNativeBridge(){
+  try{ return !!(typeof window !== "undefined" && window.AndroidBridge && typeof window.AndroidBridge.pdfBegin === "function"); }catch(e){ return false; }
+}
+function reportNeedsAppUpdate(){
+  /* 예전 APK(v1.0)의 WebView: PDF 저장 다리도 없고 blob 내려받기도 막혀 있다 */
+  return !reportNativeBridge() && webviewNoDownload();
+}
+function reportAppUpdateToast(){
+  showToast("새 앱(v1.1)으로 업데이트하면 PDF 저장·카톡 PDF 전송이 됩니다 — 지금은 카톡용 복사로 보내 주세요");
+}
 function saveSajuFile(kind){
   kind = kind || "saju";
   var rep = reportFor(kind);
   if(!rep) return;
+  if(reportNeedsAppUpdate()){ reportAppUpdateToast(); return; }
   showToast("PDF 리포트를 만드는 중…");
   RP.buildPdf(rep.blocks, {title: rep.title, sub: reportSubTitle(rep)}).then(function(res){
     return RP.deliverPdf(res.bytes, rep.filename, "save", rep.title);
@@ -5009,6 +5020,7 @@ function shareSajuFile(kind){
   kind = kind || "saju";
   var rep = reportFor(kind);
   if(!rep) return;
+  if(reportNeedsAppUpdate()){ reportAppUpdateToast(); return; }
   showToast("PDF 리포트를 만드는 중…");
   RP.buildPdf(rep.blocks, {title: rep.title, sub: reportSubTitle(rep)}).then(function(res){
     return RP.deliverPdf(res.bytes, rep.filename, "share", rep.title);
