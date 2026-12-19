@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0F1117">
 <meta name="color-scheme" content="light dark">
 <title>지온당 사주 리포트 — 1회 사주보기 1만원</title>
-<meta name="description" content="지온당 철학관 사주 리포트 — 1회 사주보기 리포트 1만원. 토스·카카오페이·네이버페이로 결제 후 사주 풀이 전체를 봅니다.">
+<meta name="description" content="지온당 사주 리포트 — 1회 사주보기 리포트 1만원. 토스·카카오페이·네이버페이로 결제 후 사주 풀이 전체를 봅니다.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1041,7 +1041,7 @@ details.rd-acc .rd-body p:first-of-type{color:var(--ink)}
   <footer>
     <div class="fseal">地 溫 堂</div>
     <div>사주 풀이는 참고로만 받아들이세요. 오늘 하루의 방향을 잡는 데 쓰면 좋습니다.</div>
-    <div class="foot-tel">지온당 철학관 · <a href="tel:01072007784">010-7200-7784</a></div>
+    <div class="foot-tel">지온당 · <a href="tel:01036352488">010-3635-2488</a></div>
   </footer>
 </div>
 
@@ -1110,8 +1110,8 @@ var PAY_CONFIG = {
   priceText: "1회 사주보기 리포트 1만원",
   amountLabel: "10,000원",
   oneTimeNote: "1회 결제에 사주보기 1회 — 고객 문자·카톡 전송·결과지 저장을 하면 결제권이 사용 완료됩니다.",
-  contactPhone: "01072007784",
-  contactPhoneLabel: "010-7200-7784",
+  contactPhone: "01036352488",
+  contactPhoneLabel: "010-3635-2488",
   bankAccount: "",          /* 예) "카카오뱅크 3333-00-0000000 (예금주 지온당)" — 비우면 안 보입니다 */
   /* ── 1회용 결제권 · 추후 서버 검증(토스 paymentKey 1회 사용 처리) 연결 자리 ──
      · 지금은 이 화면의 메모리 상태(state.paid/paidKey/voucherUsed)만으로 판단합니다.
@@ -5594,7 +5594,7 @@ function bindReportInfo(){
 /* ---------------- 결과 위·아래 연락·전송 줄 ---------------- */
 function smsBodyText(){
   var nm = (state.last && state.last.person && state.last.person.name) || "";
-  return "[지온당] " + (nm ? nm + "님, " : "") + "사주 리포트가 나왔습니다. 문의 " + (PAY_CONFIG.contactPhoneLabel || "010-7200-7784");
+  return "[지온당] " + (nm ? nm + "님, " : "") + "사주 리포트가 나왔습니다. 문의 " + (PAY_CONFIG.contactPhoneLabel || "010-3635-2488");
 }
 function smsHref(){
   var to = digitsOnly(state.phone);
@@ -5607,9 +5607,9 @@ function smsHref(){
 }
 function sendBarHtml(){
   var phone = prettyPhone(state.phone) || "연락처 없음";
-  var tel = "tel:" + digitsOnly(PAY_CONFIG.contactPhone || "01072007784");
+  var tel = "tel:" + digitsOnly(PAY_CONFIG.contactPhone || "01036352488");
   return '<div class="sendbar" role="group" aria-label="리포트 연락·전송">' +
-      '<a class="sbtn call" href="' + esc(tel) + '"><b>지온당 전화</b><small>' + esc(PAY_CONFIG.contactPhoneLabel || "010-7200-7784") + '</small></a>' +
+      '<a class="sbtn call" href="' + esc(tel) + '"><b>지온당 전화</b><small>' + esc(PAY_CONFIG.contactPhoneLabel || "010-3635-2488") + '</small></a>' +
       '<a class="sbtn sms" href="' + esc(smsHref()) + '" data-send="sms"><b>고객 문자</b><small>' + esc(phone) + '</small></a>' +
       '<button type="button" class="sbtn kakao" data-send="kakao"><b>카톡 전송</b><small>공유 · 복사</small></button>' +
     '</div>';
