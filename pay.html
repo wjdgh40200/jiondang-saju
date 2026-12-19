@@ -595,6 +595,35 @@
   .calhint{flex:1 1 100%; font-size:11.5px; color:var(--ink-soft); line-height:1.5}
 
   /* ── 유료 페이지: 가격 문구 · 결제 창 · 전송 줄 ── */
+  .fld .fld-hint{
+    display:block; margin-top:1px; font-size:11px; line-height:1.45;
+    color:var(--ink-soft); letter-spacing:0; word-break:keep-all;
+  }
+  .muted.onetime.is-paid{color:var(--gold); font-weight:600}
+  .muted.onetime.is-used{color:var(--seal); font-weight:600}
+  details.report-inc{margin:8px 0 0}
+  details.report-inc > summary{
+    list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:4px;
+    padding:3px 0; font-size:11.5px; letter-spacing:.01em; color:var(--ink-soft);
+    -webkit-tap-highlight-color:transparent; user-select:none;
+  }
+  details.report-inc > summary::-webkit-details-marker{display:none}
+  details.report-inc > summary .ri-arrow{display:inline-block; font-size:10px; line-height:1; transition:transform .18s}
+  details.report-inc[open] > summary{color:var(--gold); font-weight:600}
+  details.report-inc[open] > summary .ri-arrow{transform:rotate(180deg)}
+  details.report-inc ul{
+    margin:7px 0 0; padding:9px 12px; list-style:none; display:grid; gap:3px;
+    background:var(--card-2); border:1px dashed var(--line-2); border-radius:12px;
+  }
+  details.report-inc li{
+    position:relative; padding-left:10px; font-size:11.5px; line-height:1.6;
+    color:var(--ink-mid); word-break:keep-all;
+  }
+  details.report-inc li::before{
+    content:""; position:absolute; left:0; top:7px; width:4px; height:4px; border-radius:50%;
+    background:var(--gold-2);
+  }
+  details.report-inc li b{color:var(--ink); font-weight:700; margin-right:5px}
   .card .price-line{
     margin:14px 0 0; text-align:center;
     font-size:12.5px; line-height:1.5; letter-spacing:.04em;
@@ -736,7 +765,17 @@
         <div style="margin-top:10px">
           <button class="primary" id="btn-saju" type="button">사주보기</button>
         </div>
+        <details class="report-inc" id="reportInc">
+          <summary>리포트에 무엇이 포함되나요? <span class="ri-arrow" aria-hidden="true">▾</span></summary>
+          <ul>
+            <li><b>만세력·명식</b> 사주 8글자, 오행·용신, 격국·조후, 12운성·공망</li>
+            <li><b>12가지 상세 풀이</b> 성격·재물·직업·초/중/말년운·배우자·자식·건강·개운법</li>
+            <li><b>대운·연운·월운</b> 대운 10개 · 5년 연운(2026~2030) · 12개월 월운</li>
+            <li><b>결과지 저장·전송</b> 결과지 저장 + 문자·카톡 바로 전송</li>
+          </ul>
+        </details>
         <p class="muted" style="margin-top:9px">태어난 시각을 모르면 ‘시간 모름’으로 두세요. 세 기둥으로 봅니다.</p>
+        <p class="muted onetime" id="oneTimeNote" aria-live="polite" style="margin-top:5px; font-size:11.5px; line-height:1.55; word-break:keep-all">1회 결제에 사주보기 1회 — 고객 문자·카톡 전송·결과지 저장을 하면 결제권이 사용 완료됩니다.</p>
       </div>
       <div id="out-saju"></div>
     </section>
@@ -768,7 +807,7 @@
     <div class="paymethods" id="payMethods"></div>
     <div class="payguide" id="payGuide" hidden></div>
     <button class="primary" id="payDone" type="button" disabled>결제 완료 확인(사주 열기)</button>
-    <p class="paynote">결제를 마치면 <b>결제 완료 확인(사주 열기)</b>를 눌러 주세요. 사주 풀이 전체가 바로 열립니다.</p>
+    <p class="paynote">결제를 마치면 <b>결제 완료 확인(사주 열기)</b>를 눌러 주세요. 사주 풀이 전체가 바로 열리며, <b>1회 결제권은 고객 문자·카톡 전송·결과지 저장을 할 때 사용 완료</b>됩니다. 전송 전까지는 실수로 다시 눌러도 결제 없이 열립니다.</p>
   </div>
 </div>
 
@@ -799,9 +838,29 @@ var PAY_CONFIG = {
   itemLabel: "1회 사주보기 리포트",
   priceText: "1회 사주보기 리포트 1만원",
   amountLabel: "10,000원",
+  oneTimeNote: "1회 결제에 사주보기 1회 — 고객 문자·카톡 전송·결과지 저장을 하면 결제권이 사용 완료됩니다.",
   contactPhone: "01072007784",
   contactPhoneLabel: "010-7200-7784",
   bankAccount: "",          /* 예) "카카오뱅크 3333-00-0000000 (예금주 지온당)" — 비우면 안 보입니다 */
+  /* ── 1회용 결제권 · 추후 서버 검증(토스 paymentKey 1회 사용 처리) 연결 자리 ──
+     · 지금은 이 화면의 메모리 상태(state.paid/paidKey/voucherUsed)만으로 판단합니다.
+       결제를 마치면 그 사람의 1회용 결제권(state.paid)이 생기고,
+       - 같은 본인 사주(이름·생년월일시·성별·달력)로 [사주보기]를 다시 눌러도 결제 창 없이 다시 열립니다.
+       - 다른 사람 정보로 바꿔 [사주보기]를 누르면 그 즉시 결제권을 소진하고 새 결제 창이 뜹니다.
+       - [고객 문자]·[카톡 전송]·[카톡용 복사]·[결과지 저장]·[공유] 같은 전송·내보내기를 실행하면
+         그 즉시 결제권을 소진하여, 그 뒤에는 같은 본인 정보라도 새 결제 창이 뜹니다.
+       결제 상태는 저장하지 않으므로 새로고침하면 초기화됩니다.
+     · 추후 서버를 붙일 때:
+       1) 토스페이먼츠 결제창에서 돌려받은 paymentKey 를 서버로 보냅니다(아래 paymentKeyParam).
+       2) 서버가 토스 결제 승인(/v1/payments/confirm)을 호출하고 paymentKey 를 1회만 승인·사용 처리합니다.
+       3) 서버가 "아직 쓰지 않은 결제"임을 확인해 주면(ok) 그때만 결제권을 세우고,
+          전송·내보내기(consumeVoucher) 때 서버에도 사용 완료를 기록해 같은 paymentKey·같은 사람의 재사용을 막습니다.
+       4) 연결 지점: confirmPay() 의 [추후 서버 검증 자리] 주석과 consumeVoucher(). */
+  serverVerify: {
+    enabled: false,                 /* true 로 바꾸면 결제 완료 확인 때 서버 검증 호출(아직 미연결) */
+    endpoint: "",                   /* 예) "https://api.jiondang.example/pay/verify" — paymentKey 1회 사용 확인 */
+    paymentKeyParam: "paymentKey"   /* 토스 결제 승인 후 받는 paymentKey 파라미터 이름 */
+  },
   methods: {
     toss: {
       label: "토스",
@@ -3452,7 +3511,8 @@ function personFormHtml(p, opt){
       '</div>' +
       (opt.phone ?
         '<div class="row"><label class="fld"><span>고객 연락처 (전화번호)</span>' +
-          '<input type="tel" inputmode="tel" data-f="phone" value="'+esc(p.phone || "")+'" placeholder="예) 010-1234-5678" maxlength="20" autocomplete="tel"></label></div>' : "") +
+          '<input type="tel" inputmode="tel" data-f="phone" value="'+esc(p.phone || "")+'" placeholder="예) 010-1234-5678" maxlength="20" autocomplete="tel">' +
+          '<small class="fld-hint">결제 후 이 번호로 리포트를 전송할 수 있어요</small></label></div>' : "") +
     "</div>";
 }
 function calHintText(lunar){
@@ -4177,7 +4237,10 @@ function busy(btn, isBusy, label){
 var state = {
   tab: "saju", sub: "chart", dailyStem: null,
   manse: null, daeunSel: 0, wolunYear: null, last: null,
-  phone: "", pendingPerson: null, payMethod: "", paid: false, paidKey: ""
+  phone: "", pendingPerson: null, payMethod: "",
+  /* 1회용 결제권 — 메모리에만 둔다(새로고침하면 초기화).
+     paid/paidKey: 결제를 마치고 아직 전송·내보내기를 하지 않은 결제권. voucherUsed: 한 번 소진된 뒤 표시용. */
+  paid: false, paidKey: "", voucherUsed: false
 };
 
 function bindPersonForm(host){
@@ -4376,6 +4439,7 @@ function loadSaju(person, btn){
   busy(btn, true);
   fetchSaju(person).then(function(d){
     renderSaju(d);
+    /* 1회용 결제권은 여기서 소진하지 않는다 — 전송·내보내기 전까지 같은 본인 사주는 다시 열 수 있다. */
     setTimeout(function(){ scrollToBox("out-saju"); }, 60);
   }).catch(function(e){
     setHTML("out-saju", "");
@@ -4459,8 +4523,11 @@ function bindShell(){
     if(!bad) bad = validPhone(p.phone);
     if(bad){ showMsg("msg-saju", bad); return; }
     showMsg("msg-saju", "");
-    /* 이번 화면에서 이미 결제한 사주(같은 생년월일시·성별)면 결제 창 없이 바로 연다 */
+    /* 1회용 결제권 — 결제 후 전송·내보내기 전까지는 같은 본인 사주(이름·생년월일시·성별·달력)면
+       결제 창 없이 다시 연다(실수로 다시 눌러도 재결제 없음). */
     if(state.paid && state.paidKey === personKey(p)){ loadSaju(p, this); return; }
+    /* 다른 사람 정보로 바꿔 눌렀으면 기존 결제권을 소진한다 — 다시 본인 정보로 돌아와도 새 결제 */
+    if(state.paid){ consumeVoucher("other"); }
     openPayModal(p);
   });
   on(byId("btn-match"), "click", function(){ runMatch(this); });
@@ -5046,10 +5113,13 @@ function bindSajuActions(host){
     (function(b){
       on(b, "click", function(){
         var act = b.getAttribute("data-act");
+        var send = b.getAttribute("data-send");
         if(act === "copy") copySajuText();
         else if(act === "save") saveSajuFile();
         else if(act === "share") shareSajuFile();
-        else if(b.getAttribute("data-send") === "kakao") sendKakao();
+        else if(send === "kakao") sendKakao();
+        /* 1회용 결제권 — 전송·내보내기(고객 문자·카톡 전송·카톡용 복사·결과지 저장·공유)를 실행하면 소진한다. */
+        if(act === "copy" || act === "save" || act === "share" || send === "kakao" || send === "sms") consumeVoucher(send === "sms" ? "sms" : "export");
       });
     })(btns[i]);
   }
@@ -5078,18 +5148,42 @@ function validPhone(v){
   if(d.charAt(0) !== "0" || d.length < 9 || d.length > 11) return "연락처를 010-1234-5678 처럼 넣어 주세요.";
   return null;
 }
-/* 같은 사주인지 가리는 열쇠 — 이름·연락처가 바뀌어도 같은 생년월일시·성별이면 같은 결제로 본다 */
+/* 같은 본인 사주인지 가리는 열쇠 — 이름·생년월일시·성별·달력(양력/음력·윤달)이 모두 같아야 같은 사주로 본다.
+   1회용 결제권은 이 열쇠가 같은 동안에만 다시 열 수 있다. */
 function personKey(p){
-  return [p.year, p.month, p.day, p.hour, p.gender, p.cal || "solar", p.leap ? 1 : 0].join("-");
+  var nm = String((p && p.name) || "").replace(/^\s+|\s+$/g, "");
+  return [nm, p.year, p.month, p.day, p.hour, p.gender, p.cal || "solar", p.leap ? 1 : 0].join("|");
+}
+/* 1회용 결제권 소진 — 전송·내보내기(고객 문자·카톡 전송·카톡용 복사·결과지 저장·공유)를 실행하거나
+   다른 사람 정보로 [사주보기]를 눌렀을 때 호출한다. 이 뒤에는 같은 본인 정보라도 새 결제 창이 뜬다. */
+function consumeVoucher(reason){
+  if(!state.paid && !state.paidKey) return;
+  state.paid = false;
+  state.paidKey = "";
+  state.voucherUsed = true;
+  paintVoucherNote();
+  /* [추후 서버 검증 자리] 서버 검증을 붙이면 여기서 사용한 paymentKey 를 서버에 '사용 완료'로 기록한다. */
+  if(reason === "sms") showToast("결제권이 사용 완료되었습니다 — 다시 보시려면 새로 결제해 주세요");
 }
 
 /* ---------------- 결제 창 ---------------- */
 var PAY_KEYS = ["toss", "kakaopay", "naverpay"];
 var PAY_ICON = {toss: "toss", kakaopay: "pay", naverpay: "N"};
+function paintVoucherNote(){
+  var ot = byId("oneTimeNote");
+  if(!ot) return;
+  var text = "";
+  if(state.paid) text = "결제 완료 — 전송·저장하기 전까지는 [사주보기]를 다시 눌러도 결제 없이 열립니다.";
+  else if(state.voucherUsed) text = "결제권 사용 완료 — 다시 보시려면 새로 결제해 주세요.";
+  else text = PAY_CONFIG.oneTimeNote || "";
+  ot.textContent = text;
+  ot.className = "muted onetime" + (state.paid ? " is-paid" : (state.voucherUsed ? " is-used" : ""));
+}
 function paintPayTexts(){
   var pl = byId("priceLine"); if(pl) pl.textContent = PAY_CONFIG.priceText;
   var pt = byId("payPriceText"); if(pt) pt.textContent = PAY_CONFIG.itemLabel || "1회 사주보기 리포트";
   var am = byId("payAmount"); if(am) am.textContent = PAY_CONFIG.amountLabel;
+  paintVoucherNote();
 }
 function payMethodHtml(key){
   var m = PAY_CONFIG.methods[key] || {};
@@ -5174,8 +5268,12 @@ function confirmPay(){
   if(!state.payMethod || !state.pendingPerson) return;
   var p = state.pendingPerson;
   state.phone = digitsOnly(p.phone);
-  state.paid = true;
+  /* [추후 서버 검증 자리] PAY_CONFIG.serverVerify.enabled 이면 여기서 토스 paymentKey 를
+     서버(serverVerify.endpoint)로 보내 1회 사용 여부를 확인한 뒤에만 결제권을 세운다. */
+  state.paid = true;                 /* 1회용 결제권 — 전송·내보내기(consumeVoucher) 전까지 같은 본인 사주는 다시 열 수 있다 */
   state.paidKey = personKey(p);
+  state.voucherUsed = false;
+  paintVoucherNote();
   closePayModal();
   showToast("결제가 확인되었습니다 — 사주를 엽니다");
   loadSaju(p, byId("btn-saju"));
@@ -5211,7 +5309,7 @@ function sendBarHtml(){
   var tel = "tel:" + digitsOnly(PAY_CONFIG.contactPhone || "01072007784");
   return '<div class="sendbar" role="group" aria-label="리포트 연락·전송">' +
       '<a class="sbtn call" href="' + esc(tel) + '"><b>지온당 전화</b><small>' + esc(PAY_CONFIG.contactPhoneLabel || "010-7200-7784") + '</small></a>' +
-      '<a class="sbtn sms" href="' + esc(smsHref()) + '"><b>고객 문자</b><small>' + esc(phone) + '</small></a>' +
+      '<a class="sbtn sms" href="' + esc(smsHref()) + '" data-send="sms"><b>고객 문자</b><small>' + esc(phone) + '</small></a>' +
       '<button type="button" class="sbtn kakao" data-send="kakao"><b>카톡 전송</b><small>공유 · 복사</small></button>' +
     '</div>';
 }
