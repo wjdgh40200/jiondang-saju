@@ -1211,19 +1211,27 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
   .payscope .topscope-rows{gap:6px}
   .payscope .scope-chip{padding:8px 4px; font-size:11.4px}
 
+  /* 금액 줄 — 왼쪽에 10번째 주제 버튼(💕 연애·결혼), 오른쪽에 선택 N개 · N원 */
   .scope-total{
-    margin:10px 0 0; padding:9px 4px 0; border-top:1px dashed var(--line-2);
-    text-align:center; font-size:12.5px; line-height:1.5; color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin:10px 0 0; padding:9px 0 0; border-top:1px dashed var(--line-2);
+    font-size:12.5px; line-height:1.5; color:var(--ink-soft);
     letter-spacing:.01em; font-variant-numeric:tabular-nums; word-break:keep-all;
   }
   .scope-total.on{color:var(--ink)}
   .scope-total b{color:var(--gold); font-weight:800; font-size:14.5px}
   .scope-total.cap b{color:#FFB3A4}
   .scope-total .capnote{font-size:11px; font-weight:700; color:#FFB3A4}
+  /* 위 3×3 주제 버튼과 같은 모양·크기 — 한 칸 너비((100% - 4px*2) / 3) */
+  .scope-total .scope-chip{flex:0 0 calc((100% - 8px) / 3); padding:8px 4px; font-size:11.4px}
+  .scope-total #scopeSummary{flex:1 1 auto; min-width:0; text-align:right}
 
   .allcard{margin-top:12px}
   .allcard .all-lead{margin:-4px 0 0; font-size:12.5px; line-height:1.6; word-break:keep-all}
   .allcard .price-line{margin-top:12px}
+
+  /* 궁합 결과 미니 카드 — 두 사람의 태어난 시각 줄(예: 남 · 10시) */
+  .mini .mini-who{margin-top:1px; font-variant-numeric:tabular-nums}
 
   .mphone{margin-top:12px}
   .payitems{
@@ -1288,7 +1296,10 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
             <button type="button" class="scope-chip" data-scope="samjae" aria-pressed="false">⚡ 삼재·주의할 시기</button>
           </div>
         </div>
-        <div class="scope-total" id="scopeTotal" aria-live="polite"><span id="scopeSummary">선택 0개 · <b>0원</b></span></div>
+        <div class="scope-total" id="scopeTotal">
+          <button type="button" class="scope-chip scope-chip-love" data-scope="love" aria-pressed="false">💕 연애·결혼</button>
+          <span id="scopeSummary" aria-live="polite">선택 0개 · <b>0원</b></span>
+        </div>
       </div>
 
       <div class="card">
@@ -1305,7 +1316,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
       </div>
 
       <div class="card allcard" id="allCard">
-        <h2 class="sec">전체 사주 종합 <span class="hint">9개 주제 한 번에</span></h2>
+        <h2 class="sec">전체 사주 종합 <span class="hint">10개 주제 한 번에</span></h2>
         <p class="muted all-lead">주제를 하나씩 고르지 않고 명식·상세 풀이 12갈래·대운·연운·월운·신살까지 전체를 한 번에 봅니다.</p>
         <p class="price-line" id="allPriceLine">1회 전체 사주 종합 리포트 · 30,000원</p>
         <div style="margin-top:10px">
@@ -1317,8 +1328,8 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 
     <section id="panel-match" role="tabpanel" aria-labelledby="tab-match" hidden>
       <div class="card">
-        <h2 class="sec">두 사람의 생년월일</h2>
-        <p class="muted" style="margin-bottom:10px">두 사람의 생년월일을 넣어 주세요. 태어난 시각을 몰라도 됩니다.</p>
+        <h2 class="sec">두 사람의 생년월일·태어난 시각</h2>
+        <p class="muted" style="margin-bottom:10px">두 사람의 생년월일을 넣어 주세요. 태어난 시각을 알면 골라 주세요(모르면 그대로).</p>
         <div id="form-a"></div>
         <div class="hr"></div>
         <div id="form-b"></div>
@@ -1344,8 +1355,8 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
         <p class="msg" id="msg-daily"></p>
         <div class="dmnote" id="dailyStemNote" hidden></div>
         <div class="daily-acts">
-          <button class="primary" id="btn-daily" type="button">오늘 운세 보기</button>
-          <button class="primary alt" id="btn-daily-tomorrow" type="button">내일 운세 보기</button>
+          <button class="primary alt" id="btn-daily" type="button" aria-pressed="false">오늘 운세 보기</button>
+          <button class="primary alt" id="btn-daily-tomorrow" type="button" aria-pressed="false">내일 운세 보기</button>
         </div>
       </div>
       <div id="out-daily"></div>
@@ -4708,9 +4719,13 @@ function renderMatch(d){
   }).join("");
   var pa = d.person_a || {}, pb = d.person_b || {};
   function mini(p){
+    var bl = String(p.birth_label || "").split(" · ");
+    var datePart = bl[0] || "";
+    var whoPart = bl.slice(1).join(" · ");   /* "남 · 10시" 또는 "남 · 시간 모름" */
     return '<div class="mini"><div class="nm">'+esc(p.name || "이 사람")+"</div>" +
       '<div class="dmz">'+esc(p.day_master)+"</div>" +
-      '<div class="el">'+esc(p.element)+" · "+(p.birth_label ? esc(p.birth_label.split(" · ").slice(0,1).join("")) : "")+"</div>" +
+      '<div class="el">'+esc(p.element)+(datePart ? " · " + esc(datePart) : "")+"</div>" +
+      (whoPart ? '<div class="el mini-who">'+esc(whoPart)+"</div>" : "") +
       '<div class="zo">'+esc(p.zodiac || "")+"띠</div></div>";
   }
   return sendBarHtml("match") + rpActs + '<div class="card">' +
@@ -5540,8 +5555,10 @@ var state = {
 };
 
 /* ===== 주제별 조회 범위 (유료 사이트 pay.html) =====
-   · TOPIC_LIST: 상단 작은 주제 버튼 9개 (화면의 data-scope 와 짝)
-     — 궁합 탭이 따로 있어 '연애·결혼·궁합'은 뺀다
+   · TOPIC_LIST: 주제 버튼 10개 (화면의 data-scope 와 짝)
+     — 위 3×3 9개 + '선택 N개 · N원' 금액 줄 바로 왼쪽에 💕 연애·결혼 1개
+     — 궁합 보기 탭이 따로 있어 사주 풀이의 연애·결혼 주제는 배우자운·가정운(일지 배우자궁)·
+       대인관계와 애정 중심으로 풀고, 궁합 탭은 궁합 보기(5,000원)로 따로 둔다
    · state.topics: 지금 고른 주제 키 목록 — 1개당 5,000원, 6개 이상은 30,000원 상한
      (Math.min(선택개수 * 5000, 30000))
    · '전체 사주 종합'은 상단 주제와 별개인 하단 버튼(30,000원) */
@@ -5554,7 +5571,8 @@ var TOPIC_LIST = [
   {key:"family", emoji:"👨‍👩‍👧‍👦", label:"자녀·가족운"},
   {key:"life",   emoji:"⏳", label:"초년·중년·말년"},
   {key:"people", emoji:"🤝", label:"대인·귀인운"},
-  {key:"samjae", emoji:"⚡", label:"삼재·주의할 시기"}
+  {key:"samjae", emoji:"⚡", label:"삼재·주의할 시기"},
+  {key:"love",   emoji:"💕", label:"연애·결혼"}
 ];
 function topicMeta(key){
   for(var i=0;i<TOPIC_LIST.length;i++) if(TOPIC_LIST[i].key === key) return TOPIC_LIST[i];
@@ -5793,6 +5811,7 @@ function loadDaily(mode, btn){
   updateDailyStemNote();
   var info = dailyDateInfo(mode);
   showMsg("msg-daily", "");
+  setDailyActive(mode);          /* 지금 보고 있는 쪽 버튼만 금색(활성) */
   if(!getHTML("out-daily")) setHTML("out-daily", skeletonHtml());
   var b = btn || byId(mode === "tomorrow" ? "btn-daily-tomorrow" : "btn-daily");
   busy(b, true, "보는 중…");
@@ -5812,6 +5831,8 @@ function loadDaily(mode, btn){
     rpDailyData = null;
     setHTML("out-daily", "");
     showMsg("msg-daily", errText(e));
+    var dh = byId("out-daily");
+    setDailyActive((dh && dh.getAttribute("data-mode")) || null);   /* 실패하면 보던 쪽 표시로 되돌림 */
   }).then(function(){ busy(b, false); });
 }
 
@@ -10597,7 +10618,7 @@ function startSajuOrder(){
   if(bad){ showMsg("msg-saju", bad); return; }
   var topics = selectedTopics();
   if(!topics.length){
-    showMsg("msg-saju", "주제를 하나 이상 골라 주세요. 9개 주제 전체를 보시려면 아래 ‘전체 사주 종합’을 눌러 주세요.");
+    showMsg("msg-saju", "주제를 하나 이상 골라 주세요. 10개 주제 전체를 보시려면 아래 ‘전체 사주 종합’을 눌러 주세요.");
     return;
   }
   showMsg("msg-saju", "");
@@ -10708,6 +10729,23 @@ function sendBarHtml(kind){
       '<a class="sbtn sms" href="' + esc(smsHref(kind)) + '" data-send="sms"><b>고객 문자</b><small>' + esc(phone) + '</small></a>' +
       '<button type="button" class="sbtn kakao" data-send="kakao"><b>카톡 전송</b><small>PDF 파일</small></button>' +
     '</div>';
+}
+
+/* ---------------- 오늘의 운세 — 누른 쪽 버튼만 금색(활성) 표시 ----------------
+   · 지금 보고 있는 쪽(오늘/내일) 버튼은 금색(button.primary), 다른 쪽은 남색·금테(button.primary.alt)
+   · 클릭 전 초기 상태에서는 두 버튼 모두 남색·금테(기본 상태)다. */
+function setDailyActive(mode){
+  var bt = byId("btn-daily"), bm = byId("btn-daily-tomorrow");
+  if(bt){
+    var onT = (mode === "today");
+    if(onT) bt.classList.remove("alt"); else bt.classList.add("alt");
+    bt.setAttribute("aria-pressed", onT ? "true" : "false");
+  }
+  if(bm){
+    var onM = (mode === "tomorrow");
+    if(onM) bm.classList.remove("alt"); else bm.classList.add("alt");
+    bm.setAttribute("aria-pressed", onM ? "true" : "false");
+  }
 }
 
 /* ---------------- 궁합 결과 맨 밑 — 카톡으로 PDF 보내기 · 카톡용 복사 ---------------- */
