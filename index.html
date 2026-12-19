@@ -403,13 +403,19 @@
   .bar-row .top b{font-variant-numeric:tabular-nums; font-weight:600}
 
   /* ── 오늘 운세 ── */
-  .dmchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px}
-  .dmchip{
-    appearance:none; font:inherit; font-size:14px; font-family:Hahmlet, serif; cursor:pointer;
-    width:40px; height:40px; border-radius:10px; border:1px solid var(--line-2);
-    background:var(--card-2); color:var(--ink-mid);
+  .daily-acts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px}
+  .daily-acts button.primary{padding:15px 6px; font-size:15px; white-space:nowrap}
+  button.primary.alt{
+    background:linear-gradient(180deg,#3c362d,#2a251f); color:#f3e3c4;
+    border:1px solid var(--line-2); text-shadow:none;
   }
-  .dmchip[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+  .dmnote{
+    margin:10px 0 0; padding:9px 11px; border:1px solid var(--gold-2); border-radius:10px;
+    background:var(--tint); color:var(--ink-mid); font-size:13px; line-height:1.6; word-break:keep-all;
+  }
+  .dmnote[hidden]{display:none}
+  .dmnote b{font-family:Hahmlet, serif; color:var(--ink); font-size:15px; letter-spacing:.02em}
+  .daily-title{font-family:Hahmlet, serif; font-size:16px; font-weight:600; letter-spacing:.01em; margin:0 0 10px; color:var(--ink)}
   .dailyhead{display:flex; align-items:center; gap:14px}
   .dailyhead .scorebox{width:104px; height:104px; margin:0; flex:0 0 auto}
   .dailyhead .ring{width:104px; height:104px}
@@ -858,8 +864,13 @@ details.sy .sy-body p{color:var(--ink-mid)}
 .dot-중하{background:#E8965F} .dot-하{background:#E57C6B}
 .yr-chips button{background:#1E2532; border-color:var(--line); color:var(--ink-soft)}
 .yr-chips button[aria-pressed="true"]{background:linear-gradient(180deg,#F2D492,#CFA657); border-color:#E6C782; color:#1A1306}
-.dmchip{background:#121620; border-color:rgba(212,175,110,.32); color:var(--ink-mid)}
-.dmchip[aria-pressed="true"]{background:linear-gradient(180deg,#F2D492,#CFA657); border-color:#E6C782; color:#1A1306}
+button.primary.alt{
+  background:linear-gradient(180deg,#242c3b,#1a202c); color:#F0D89E;
+  border:1px solid var(--gold); text-shadow:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 10px 22px -14px rgba(223,185,107,.45);
+}
+.dmnote{background:rgba(223,185,107,.10); border-color:rgba(223,185,107,.5); color:var(--ink-mid)}
+.dmnote b{color:#F2D492}
 .dd p{color:var(--ink-mid)}
 .dd-meta{color:var(--ink-soft)}
 
@@ -1148,12 +1159,14 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
 
     <section id="panel-daily" role="tabpanel" aria-labelledby="tab-daily" hidden>
       <div class="card">
-        <h2 class="sec">일간 고르기</h2>
-        <p class="muted">태어난 날의 천간이 일간입니다. 열 글자 중 하나를 고르면 그 일간의 오늘 운세를 봅니다.</p>
-        <div class="dmchips" id="dmChips"></div>
+        <h2 class="sec">생년월일 넣기</h2>
+        <p class="muted">태어난 날의 천간이 일간입니다. 생년월일을 넣으면 그 날의 일간(갑~계)을 찾아 오늘·내일 운세를 봅니다.</p>
+        <div class="person" id="form-daily"></div>
         <p class="msg" id="msg-daily"></p>
-        <div style="margin-top:14px">
+        <div class="dmnote" id="dailyStemNote" hidden></div>
+        <div class="daily-acts">
           <button class="primary" id="btn-daily" type="button">오늘 운세 보기</button>
+          <button class="primary alt" id="btn-daily-tomorrow" type="button">내일 운세 보기</button>
         </div>
       </div>
       <div id="out-daily"></div>
@@ -3716,25 +3729,28 @@ function buildCompatDetail(score, breakdown, pa, pb, countsA, countsB){
 }
 
 /* ---------------- 오늘의 운세 상세 ---------------- */
-function buildDailyDetail(dayMaster, dayStem, dayBranch, score, adviceLabel){
+function buildDailyDetail(dayMaster, dayStem, dayBranch, score, adviceLabel, dayWord){
+  var dw = dayWord || "오늘";
   var dm = strip(dayMaster || "").substring(0, 1);
   if(!dm || !STEM_EL[dm] || !dayStem) return null;
   var gs = godOf(dm, dayStem);
   var gb = godOf(dm, BRANCH_MAIN[dayBranch] || "");
   var se = STEM_EL[dayStem] || "", be = BRANCH_EL[dayBranch] || "";
   var paras = [];
-  paras.push("오늘은 " + dayStem + dayBranch + "일로, 일간 " + dm + "(" + se + ")에게 천간 " + dayStem +
+  paras.push(dw + "은 " + dayStem + dayBranch + "일로, 일간 " + dm + "(" + se + ")에게 천간 " + dayStem +
     "은 " + (gs || "-") + ", 지지 " + dayBranch + "의 기운은 " + (gb || "-") + "입니다.");
 
   var advice = [];
   [gs, gb].forEach(function(g){
     if(g === "상관" || g === "식신") advice.push("말과 재주가 잘 풀리는 날이라 미뤄 둔 연락·촬영·글쓰기를 꺼내기 좋습니다");
-    else if(g === "정재" || g === "편재") advice.push("돈의 흐름이 눈에 보이는 날이라, 계산하고 정산하고 값을 매기는 일을 오늘 처리하세요");
+    else if(g === "정재" || g === "편재") advice.push("돈의 흐름이 눈에 보이는 날이라, 계산하고 정산하고 값을 매기는 일을 " + dw + " 처리하세요");
     else if(g === "정관" || g === "편관") advice.push("맡은 일과 약속을 지키는 쪽에 신경이 가는 날입니다. 서류와 마감을 먼저 챙기면 점수가 됩니다");
     else if(g === "정인" || g === "편인") advice.push("생각이 길어지는 날이라 결정을 미루기 쉽습니다. 고민은 30분으로 끊고 하나만 정하세요");
     else if(g === "비견" || g === "겁재") advice.push("내 일에 집중하기보다 남의 일이 눈에 들어오는 날입니다. 남과 견주지 말고 내 페이스를 지키세요");
   });
-  if(advice.length) paras.push("활용할 점: " + advice.slice(0, 2).join(", ") + ".");
+  var uniqAdv = [];
+  advice.forEach(function(a){ if(uniqAdv.indexOf(a) < 0) uniqAdv.push(a); });
+  if(uniqAdv.length) paras.push("활용할 점: " + uniqAdv.slice(0, 2).join(", ") + ".");
 
   var caution = [];
   if(gs === "상관") caution.push("말이 세져 윗사람이나 가까운 사람을 불편하게 할 수 있으니 한 번 더 삼키세요");
@@ -3742,10 +3758,12 @@ function buildDailyDetail(dayMaster, dayStem, dayBranch, score, adviceLabel){
   if(gb === "충") caution.push("이동과 일정 변동이 생기기 쉽습니다. 약속 시간을 일찍 잡으세요");
   if(be && se && GEUK[be] === se) caution.push("지지가 천간을 누르는 날이라 몸이 무겁고 일이 꼬이기 쉽습니다. 큰 결정은 하루 미루세요");
   if(!caution.length) caution.push("크게 조심할 자리는 없지만 과음과 밤샘은 다음 날까지 남습니다");
-  paras.push("조심할 점: " + caution.slice(0, 2).join(", ") + ".");
+  var uniqCau = [];
+  caution.forEach(function(a){ if(uniqCau.indexOf(a) < 0) uniqCau.push(a); });
+  paras.push("조심할 점: " + uniqCau.slice(0, 2).join(", ") + ".");
 
   if(adviceLabel){
-    paras.push("오늘의 결론은 ‘" + adviceLabel + "’입니다. 점수 " + score +
+    paras.push(dw + "의 결론은 ‘" + adviceLabel + "’입니다. 점수 " + score +
       "점은 하루의 방향을 잡는 참고로만 쓰세요.");
   }
   return {v: DETAIL_V, paras: paras, god_stem: gs, god_branch: gb};
@@ -3833,8 +3851,8 @@ function readPerson(host){
     leap: !!(lunar && leap && leap.checked)
   };
 }
-function validPerson(p){
-  if(!p.year || isNaN(p.year) || p.year < 1920 || p.year > 2050) return "생년을 1920~2050 사이로 넣어 주세요.";
+function validBirthDate(p){
+  if(!p || !p.year || isNaN(p.year) || p.year < 1920 || p.year > 2050) return "생년을 1920~2050 사이로 넣어 주세요.";
   if(!p.month || !p.day) return "생월과 생일을 골라 주세요.";
   if(p.cal === "lunar"){
     var last = LUNAR_LAST;
@@ -3851,8 +3869,155 @@ function validPerson(p){
     var max = new Date(p.year, p.month, 0).getDate();
     if(p.day > max) return "그 달은 " + max + "일까지입니다. 생일을 확인해 주세요.";
   }
+  return null;
+}
+function validPerson(p){
+  var b = validBirthDate(p);
+  if(b) return b;
   if(!p.gender) return "성별을 골라 주세요. 대운이 흐르는 방향이 달라집니다.";
   return null;
+}
+
+/* ---------------- 오늘의 운세 — 생년월일 → 일간 자동 계산 ---------------- */
+/* 양력 날짜의 율리우스일(JDN, 정오 기준). 일주는 60갑자 순환만으로 정해져 절기와 상관없다. */
+function jdnOfDate(y, m, d){
+  var a = Math.floor((14 - m) / 12);
+  var yy = y + 4800 - a;
+  var mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+}
+/* 사주 API /daily 의 day_pillar 와 대조해 맞춘 공식
+   (2000-01-01 무오 · 2024-01-01 갑자 · 1968-12-11 을묘 · 1990-05-20 을유 · 2026-12-19 정묘 모두 일치) */
+function dayGanjiOfSolar(y, m, d){
+  var idx = ((jdnOfDate(y, m, d) + 49) % 60 + 60) % 60;
+  return {index: idx, stem: STEMS[idx % 10], branch: BRANCHES[idx % 12]};
+}
+/* 생년월일(양력/음력)을 양력 날짜로 바꾼다 */
+function solarOfBirth(p){
+  if(!p) return null;
+  if(p.cal === "lunar"){
+    var s = lunarToSolar(p.year, p.month, p.day, p.leap);
+    return s ? {year: s.year, month: s.month, day: s.day} : null;
+  }
+  return {year: p.year, month: p.month, day: p.day};
+}
+/* 생년월일 → 일간(갑~계) 1글자 */
+function dayStemOfBirth(p){
+  var s = solarOfBirth(p);
+  if(!s) return null;
+  return dayGanjiOfSolar(s.year, s.month, s.day).stem;
+}
+
+/* ‘오늘의 운세’ 탭 입력칸 — 생년월일만(태어난 시각·성별은 일간 계산에 필요 없다) */
+function dailyFormHtml(p){
+  p = p || {};
+  var lunar = (p.cal === "lunar");
+  return '<div class="row">' +
+      '<label class="fld"><span>이름 (선택)</span>' +
+        '<input type="text" data-f="name" value="'+esc(p.name || "")+'" placeholder="이름 (선택)" maxlength="20" autocomplete="off"></label>' +
+    '</div>' +
+    '<div class="calseg" data-cal="'+(lunar ? "lunar" : "solar")+'">' +
+      '<span class="lbl">달력</span>' +
+      '<button type="button" class="calseg-btn" data-cal-v="solar" aria-pressed="'+(!lunar)+'">양력</button>' +
+      '<button type="button" class="calseg-btn" data-cal-v="lunar" aria-pressed="'+lunar+'">음력</button>' +
+      '<label class="leapbox"'+(lunar ? "" : " hidden")+'><input type="checkbox" data-f="leap"'+(p.leap ? " checked" : "")+'><span>윤달</span></label>' +
+      '<span class="calhint" data-calhint>'+esc(calHintText(lunar))+'</span>' +
+    '</div>' +
+    '<div class="row c3">' +
+      '<label class="fld"><span>생년</span><input type="number" inputmode="numeric" data-f="year" min="1920" max="2050" value="'+(p.year || "")+'" placeholder="예) 1990"></label>' +
+      '<label class="fld"><span>월</span><select data-f="month">'+optsRange(1,12,p.month)+'</select></label>' +
+      '<label class="fld"><span>일</span><select data-f="day">'+optsRange(1,31,p.day)+'</select></label>' +
+    '</div>';
+}
+function readDailyPerson(host){
+  host = host || byId("form-daily");
+  if(!host) return null;
+  function q(f){ return host.querySelector('[data-f="'+f+'"]'); }
+  if(!q("year")) return null;
+  var calseg = host.querySelector(".calseg");
+  var lunar = !!(calseg && calseg.getAttribute("data-cal") === "lunar");
+  var leap = q("leap");
+  return {
+    name: (q("name").value || "").replace(/^\s+|\s+$/g, ""),
+    year: parseInt(q("year").value, 10),
+    month: parseInt(q("month").value, 10),
+    day: parseInt(q("day").value, 10),
+    cal: lunar ? "lunar" : "solar",
+    leap: !!(lunar && leap && leap.checked)
+  };
+}
+function fillDailyForm(src){
+  var host = byId("form-daily");
+  if(!host || !src) return;
+  host.innerHTML = dailyFormHtml(src);
+  bindCalSeg(host);
+}
+/* ‘오늘의 운세’ 탭 — 생년월일이 바뀔 때마다 일간을 다시 찾아 안내 문구를 띄운다 */
+function updateDailyStemNote(){
+  var note = byId("dailyStemNote");
+  if(!note) return;
+  var p = readDailyPerson();
+  if(!p || !p.year || !p.month || !p.day){ note.hidden = true; note.innerHTML = ""; return; }
+  if(validBirthDate(p)){ note.hidden = true; note.innerHTML = ""; return; }
+  var s = solarOfBirth(p);
+  if(!s){ note.hidden = true; note.innerHTML = ""; return; }
+  var g = dayGanjiOfSolar(s.year, s.month, s.day);
+  state.dailyStem = g.stem;
+  var when = (p.cal === "lunar")
+    ? "음력 " + p.year + "년 " + (p.leap ? "윤" : "") + p.month + "월 " + p.day + "일 (양력 " + s.year + "년 " + s.month + "월 " + s.day + "일)"
+    : p.year + "년 " + p.month + "월 " + p.day + "일";
+  note.innerHTML = esc(when) + " · 일간: <b>" + esc(g.stem) + "(" + esc(STEM_HZ[g.stem] || "") + ")</b>이 자동 선택되었습니다";
+  note.hidden = false;
+  showMsg("msg-daily", "");
+}
+function bindDailyForm(host){
+  if(!host) return;
+  bindCalSeg(host);
+  on(host, "input", function(){ updateDailyStemNote(); });
+  on(host, "change", function(){ updateDailyStemNote(); });
+  on(host, "click", function(e){
+    var t = e && e.target;
+    if(t && t.closest && t.closest(".calseg-btn")) updateDailyStemNote();
+  });
+}
+
+/* ‘사주 풀이’ 탭에 이미 넣어 둔 생년월일을 ‘오늘의 운세’ 탭으로 이어받는다.
+   · 사주 폼에 날짜가 있고, (아직 이어받은 적이 없거나) 사주 폼 값이 바뀌었을 때만 채운다.
+   · 오늘의 운세 탭에서 따로 고친 값은 사주 폼이 그대로면 덮어쓰지 않는다. */
+var dailySyncKey = "";
+function personDateKey(p){
+  return [p.cal || "solar", p.leap ? 1 : 0, p.year, p.month, p.day].join("|");
+}
+function syncDailyFromSaju(){
+  var src = byId("form-saju"), dst = byId("form-daily");
+  if(!src || !dst) return;
+  var sp = readDailyPerson(src);
+  if(!sp || !sp.year || !sp.month || !sp.day) return;
+  if(validBirthDate(sp)) return;
+  var key = personDateKey(sp);
+  var dp = readDailyPerson(dst);
+  var empty = !dp || !dp.year;
+  if(key === dailySyncKey && !empty) return;
+  fillDailyForm({name: sp.name, cal: sp.cal, leap: sp.leap, year: sp.year, month: sp.month, day: sp.day});
+  dailySyncKey = key;
+  updateDailyStemNote();
+}
+
+/* 오늘/내일 날짜 (한국 시간 기준) */
+var KWD = ["일","월","화","수","목","금","토"];
+function dailyDateInfo(mode){
+  var t = kstNow();
+  var off = (mode === "tomorrow") ? 1 : 0;
+  var d = new Date(Date.UTC(t.year, t.month - 1, t.day + off));
+  var y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, da = d.getUTCDate(), wd = d.getUTCDay();
+  var isTom = (mode === "tomorrow");
+  return {
+    mode: isTom ? "tomorrow" : "today",
+    year: y, month: mo, day: da, weekday: wd,
+    date: y + "-" + pad2(mo) + "-" + pad2(da),
+    dayWord: isTom ? "내일" : "오늘",
+    label: (isTom ? "내일의 운세" : "오늘의 운세") + " (" + y + "년 " + mo + "월 " + da + "일 " + KWD[wd] + "요일)"
+  };
 }
 function ring(score){
   var s = Math.max(0, Math.min(100, Number(score) || 0));
@@ -4227,7 +4392,7 @@ function reportActionsHtml(kind, topicMode){
   return '<div class="acts">' +
     '<button type="button" class="act act-pdf" data-act="save">' + saveLbl + '</button>' +
     '<button type="button" class="act act-kakao" data-act="kakao">' + kakaoLbl + '</button>' +
-    (kind === "saju" ? '<button type="button" class="act" data-act="copy">' + copyLbl + '</button>' : "") +
+    (kind === "saju" || kind === "daily" ? '<button type="button" class="act" data-act="copy">' + copyLbl + '</button>' : "") +
   "</div>";
 }
 function sajuActionsHtml(){ return reportActionsHtml("saju"); }
@@ -4273,40 +4438,39 @@ function renderMatch(d){
       "지지 충은 서로 부딪히는 자리라 점수를 깎습니다.</p></div>" + rpActs;
 }
 
-function dailyText(score){
-  if(score >= 80) return "기운이 크게 열리는 날입니다. 미뤄 둔 일을 오늘 밀어붙이면 잘 풀립니다.";
-  if(score >= 65) return "흐름이 좋은 날입니다. 중요한 이야기나 부탁은 오늘 꺼내 보세요.";
+function dailyText(score, dayWord){
+  var dw = dayWord || "오늘";
+  if(score >= 80) return "기운이 크게 열리는 날입니다. 미뤄 둔 일을 " + dw + " 밀어붙이면 잘 풀립니다.";
+  if(score >= 65) return "흐름이 좋은 날입니다. 중요한 이야기나 부탁은 " + dw + " 꺼내 보세요.";
   if(score >= 50) return "무난하게 흐르는 날입니다. 서두르기보다 하나씩 챙기면 좋습니다.";
   if(score >= 35) return "조금 가라앉는 날입니다. 큰 결정은 하루 미루는 편이 낫습니다.";
   return "기운이 약한 날입니다. 몸을 아끼고 쉬는 쪽이 이롭습니다.";
 }
 
-function renderDaily(d, stem){
+function renderDaily(d, stem, info){
+  info = info || dailyDateInfo(state.dailyMode === "tomorrow" ? "tomorrow" : "today");
   var s = Number(d.score) || 0;
   var dp = d.day_pillar || {};
   var adv = d.advice_label || "";
+  var dayWord = info.dayWord || (info.mode === "tomorrow" ? "내일" : "오늘");
   var rpActs = reportActionsHtml("daily");
   return rpActs + '<div class="card">' +
+      '<h2 class="daily-title">' + esc(info.label) + '</h2>' +
       '<div class="dailyhead">' +
         ring(s) +
         '<div class="txt">' +
           '<div class="muted">'+esc(d.date || "")+"</div>" +
-          '<div class="adv">'+esc(d.day_master)+" 일간의 오늘</div>" +
-          '<div class="dp">오늘의 간지 <b>'+esc(dp.stem || "")+esc(dp.branch || "")+"</b> ("+esc(dp.hanja || "")+")</div>" +
+          '<div class="adv">'+esc(d.day_master)+" 일간의 "+dayWord+"</div>" +
+          '<div class="dp">'+dayWord+'의 간지 <b>'+esc(dp.stem || "")+esc(dp.branch || "")+"</b> ("+esc(dp.hanja || "")+")" +
+            ((d.day_master || stem) ? " · " + esc(d.day_master || stem) + " 일간" : "") + "</div>" +
         "</div>" +
       "</div>" +
       (adv ? '<div class="chips"><span class="chip gold">'+esc(adv)+"</span></div>" : "") +
-      '<p class="quote">'+esc(dailyText(s))+"</p>" +
+      '<p class="quote">'+esc(dailyText(s, dayWord))+"</p>" +
       (d.detail && d.detail.paras && d.detail.paras.length ?
         '<div class="rd-inline">'+ d.detail.paras.map(function(pp){ return "<p>"+esc(pp)+"</p>"; }).join("") +"</div>" : "") +
-      '<p class="muted" style="margin-top:10px">점수가 높을수록 오늘 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다.</p>' +
+      '<p class="muted" style="margin-top:10px">점수가 높을수록 '+dayWord+' 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다.</p>' +
     "</div>" + rpActs;
-}
-
-function dmChipsHtml(cur){
-  return STEMS.map(function(s){
-    return '<button type="button" class="dmchip" data-s="'+s+'" aria-pressed="'+(cur === s)+'">'+s+"</button>";
-  }).join("");
 }
 
 
@@ -5005,7 +5169,7 @@ function attachCompat(d, pa, pb){
     sa ? sa.elements : null, sb ? sb.elements : null);
   return d;
 }
-function fetchDaily(dayMaster, date){
+function fetchDaily(dayMaster, date, dayWord){
   var dm = String(dayMaster || STEMS[0]).substring(0, 1);
   var day = date || kstDateStr();
   var key = day + "_" + dm;
@@ -5013,19 +5177,19 @@ function fetchDaily(dayMaster, date){
   if(cached){
     var d0 = cloneJson(cached);
     d0.cached = true;
-    return Promise.resolve(attachDailyDetail(d0));
+    return Promise.resolve(attachDailyDetail(d0, dayWord));
   }
   return apiRequest("GET", "/daily?day_master=" + encodeURIComponent(dm) +
     "&date=" + encodeURIComponent(day) + "&lang=ko").then(function(raw){
     var data = normalizeDaily(raw);
     data.cached = false;
     cacheSave("daily", key, data);
-    return attachDailyDetail(data);
+    return attachDailyDetail(data, dayWord);
   });
 }
-function attachDailyDetail(d){
+function attachDailyDetail(d, dayWord){
   var dp = d.day_pillar || {};
-  d.detail = buildDailyDetail(d.day_master, dp.stem, dp.branch, d.score, d.advice_label);
+  d.detail = buildDailyDetail(d.day_master, dp.stem, dp.branch, d.score, d.advice_label, dayWord);
   return d;
 }
 
@@ -5297,42 +5461,40 @@ function renderSaju(d){
   setSub(state.sub);
 }
 
-/* 오늘의 운세는 늘 기본 일간(갑)에서 시작하고, 누구의 일간인지 표시하지 않는다. */
-function ensureDailyStem(){
-  if(!state.dailyStem || STEMS.indexOf(state.dailyStem) < 0) state.dailyStem = STEMS[0];
-  paintDmChips();
-}
-function paintDmChips(){
-  var host = byId("dmChips");
-  if(!host) return;
-  host.innerHTML = dmChipsHtml(state.dailyStem);
-  var btns = host.querySelectorAll(".dmchip");
-  for(var i=0;i<btns.length;i++){
-    (function(b){
-      on(b, "click", function(){
-        state.dailyStem = b.getAttribute("data-s");
-        paintDmChips();
-        loadDaily();
-      });
-    })(btns[i]);
-  }
-}
-function loadDaily(){
+/* 오늘의 운세는 생년월일로 찾은 일간으로 시작한다. */
+function loadDaily(mode, btn){
+  mode = (mode === "tomorrow") ? "tomorrow" : "today";
+  var p = readDailyPerson();
+  if(!p || !p.year || !p.month || !p.day){ showMsg("msg-daily", "생년월일을 넣어 주세요."); return; }
+  var bad = validBirthDate(p);
+  if(bad){ showMsg("msg-daily", bad); return; }
+  var s = solarOfBirth(p);
+  if(!s){ showMsg("msg-daily", "생년월일을 다시 확인해 주세요."); return; }
+  var g = dayGanjiOfSolar(s.year, s.month, s.day);
+  state.dailyStem = g.stem;
+  updateDailyStemNote();
+  var info = dailyDateInfo(mode);
   showMsg("msg-daily", "");
   if(!getHTML("out-daily")) setHTML("out-daily", skeletonHtml());
-  fetchDaily(state.dailyStem, kstDateStr()).then(function(d){
+  var b = btn || byId(mode === "tomorrow" ? "btn-daily-tomorrow" : "btn-daily");
+  busy(b, true, "보는 중…");
+  fetchDaily(g.stem, info.date, info.dayWord).then(function(d){
     rpDailyData = d;
-    setHTML("out-daily", renderDaily(d, state.dailyStem));
+    rpDailyMode = info.mode;
+    rpDailyInfo = info;
+    setHTML("out-daily", renderDaily(d, g.stem, info));
     var host = byId("out-daily");
     if(host){
-      host.setAttribute("data-date", d.date || "");
+      host.setAttribute("data-date", d.date || info.date);
+      host.setAttribute("data-mode", info.mode);
       bindSajuActions(host);
     }
+    try{ if(host && host.scrollIntoView) host.scrollIntoView({behavior: "smooth", block: "start"}); }catch(e){}
   }).catch(function(e){
     rpDailyData = null;
     setHTML("out-daily", "");
     showMsg("msg-daily", errText(e));
-  });
+  }).then(function(){ busy(b, false); });
 }
 
 function setTab(name){
@@ -5343,7 +5505,12 @@ function setTab(name){
     var t = byId("tab-" + k);
     if(t) t.setAttribute("aria-selected", k === name ? "true" : "false");
   });
-  if(name === "daily" && !getHTML("out-daily")) showMsg("msg-daily", "일간을 고르거나 ‘오늘 운세 보기’를 누르면 오늘의 운세를 봅니다.");
+  if(name === "daily"){
+    syncDailyFromSaju();
+    updateDailyStemNote();
+    var dn = byId("dailyStemNote");
+    if(!getHTML("out-daily") && (!dn || dn.hidden)) showMsg("msg-daily", "생년월일을 넣고 ‘오늘 운세 보기’ 또는 ‘내일 운세 보기’를 누르면 운세를 봅니다.");
+  }
   var sTop = byId("scope-top");
   if(sTop) sTop.hidden = (name !== "saju");
   try{ window.scrollTo({top: 0, behavior: "smooth"}); }catch(e){}
@@ -5434,6 +5601,7 @@ function lockNow(){
   setHTML("out-saju", "");
   setHTML("out-match", "");
   setHTML("out-daily", "");
+  rpDailyData = null; rpDailyMode = "today"; rpDailyInfo = null;
   state.last = null;
   state.topics = [];
   try{ syncScopeUI(); }catch(e){}
@@ -5467,7 +5635,13 @@ function startApp(){
   /* 저장해 둔 사주 목록(이 기기의 localStorage) — 잠금을 풀어야 보인다. */
   paintSaved();
 
-  ensureDailyStem();
+  /* 오늘의 운세 탭 입력칸 — 생년월일만 넣는 칸으로 비워 둔다. */
+  var fd = byId("form-daily");
+  if(fd){ fd.innerHTML = dailyFormHtml(EMPTY_PERSON); bindDailyForm(fd); }
+  var dn = byId("dailyStemNote");
+  if(dn){ dn.hidden = true; dn.innerHTML = ""; }
+  state.dailyStem = null;
+  dailySyncKey = "";
 
   var lastTab = ssGet(SS_TAB);
   state.tab = (lastTab === "match" || lastTab === "daily") ? lastTab : "saju";
@@ -5499,7 +5673,8 @@ function bindShell(){
     loadSaju(p, this);
   });
   on(byId("btn-match"), "click", function(){ runMatch(this); });
-  on(byId("btn-daily"), "click", function(){ loadDaily(); });
+  on(byId("btn-daily"), "click", function(){ loadDaily("today", this); });
+  on(byId("btn-daily-tomorrow"), "click", function(){ loadDaily("tomorrow", this); });
   on(byId("btn-lock"), "click", function(){ lockNow(); });
 
   on(byId("copyClose"), "click", function(){ closeCopyBox(); });
@@ -5508,7 +5683,8 @@ function bindShell(){
     if(document.visibilityState === "visible" && state.tab === "daily"){
       var host = byId("out-daily");
       var shown = host ? host.getAttribute("data-date") : "";
-      if(shown && shown !== kstDateStr()) loadDaily();
+      var mode = (host && host.getAttribute("data-mode") === "tomorrow") ? "tomorrow" : "today";
+      if(shown && shown !== dailyDateInfo(mode).date) loadDaily(mode);
     }
   });
 
@@ -6048,6 +6224,35 @@ function currentSaju(){
   if(state.last && state.last.manse) return state.last;
   return null;
 }
+function copyDailyText(){
+  if(!rpDailyData){ showToast("먼저 운세를 봐 주세요"); return; }
+  var info = rpDailyInfo || dailyDateInfo(rpDailyMode || "today");
+  var text = dailyPlainText(rpDailyData, state.dailyStem, info);
+  copyText(text).then(function(ok){
+    if(ok){ showToast("복사되었습니다"); }
+    else { openCopyBox(text); showToast("길게 눌러 복사해 주세요"); }
+  });
+}
+function dailyPlainText(d, stem, info){
+  info = info || dailyDateInfo(rpDailyMode || "today");
+  var dp = d.day_pillar || {};
+  var s = Number(d.score) || 0;
+  var dayWord = info.dayWord || (info.mode === "tomorrow" ? "내일" : "오늘");
+  var L = [];
+  L.push("[지온당] " + info.label);
+  L.push(dayWord + "의 간지 " + (dp.stem || "") + (dp.branch || "") + " (" + (dp.hanja || "") + ")");
+  L.push((d.day_master || stem || "") + " 일간 · " + s + "점" + (d.advice_label ? " · " + d.advice_label : ""));
+  L.push("────────────────────");
+  L.push(dailyText(s, dayWord));
+  if(d.detail && d.detail.paras && d.detail.paras.length){
+    L.push("");
+    d.detail.paras.forEach(function(pp){ if(pp) L.push(pp); });
+  }
+  L.push("");
+  L.push("점수가 높을수록 " + dayWord + " 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다.");
+  L.push("지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요.");
+  return L.join("\n");
+}
 function copySajuText(){
   var d = currentSaju();
   if(!d){ showToast("먼저 사주를 봐 주세요"); return; }
@@ -6059,7 +6264,7 @@ function copySajuText(){
   });
 }
 /* ---------------- 전체 리포트 PDF 저장 · 카톡 PDF 전송 ---------------- */
-var rpMatchData = null, rpDailyData = null;
+var rpMatchData = null, rpDailyData = null, rpDailyMode = "today", rpDailyInfo = null;
 function reportKindOf(host){
   var id = host && host.id;
   if(id === "out-match") return "match";
@@ -6072,14 +6277,15 @@ function reportFor(kind){
     return RP.compatReport(rpMatchData, kstNow());
   }
   if(kind === "daily"){
-    if(!rpDailyData){ showToast("먼저 오늘의 운세를 봐 주세요"); return null; }
-    return RP.dailyReport(rpDailyData, state.dailyStem, kstNow());
+    if(!rpDailyData){ showToast("먼저 운세를 봐 주세요"); return null; }
+    return RP.dailyReport(rpDailyData, state.dailyStem, kstNow(), rpDailyMode || "today");
   }
   var d = currentSaju();
   if(!d){ showToast("먼저 사주를 봐 주세요"); return null; }
   return RP.sajuReport(d, kstNow(), selectedTopics());
 }
 function reportSubTitle(rep){
+  if(rep.kind === "daily") return rep.subTitle || "";
   if(rep.kind !== "saju") return "";
   var d = state.last || {};
   return (((d.person && d.person.name) || "무명") + " · " + (d.birth_label || "")).replace(/^ · $/, "");
@@ -6132,7 +6338,7 @@ function bindSajuActions(host){
     (function(b){
       on(b, "click", function(){
         var act = b.getAttribute("data-act");
-        if(act === "copy") copySajuText();
+        if(act === "copy"){ if(kind === "daily") copyDailyText(); else copySajuText(); }
         else if(act === "save") saveSajuFile(kind);
         else if(act === "share") shareSajuFile(kind);
         else if(act === "kakao") shareSajuFile(kind);
@@ -9490,36 +9696,39 @@ function rpCompatReport(d, now){
   };
 }
 
-function rpDailyReport(d, stem, now){
+function rpDailyReport(d, stem, now, mode){
+  var isTom = (mode === "tomorrow");
+  var dayWord = isTom ? "내일" : "오늘";
   var dp = d.day_pillar || {};
   var score = Number(d.score) || 0;
   var adv = d.advice_label || "";
   var gradeText = "";
-  if (typeof dailyText === "function") gradeText = dailyText(score);
-  var title = "지온당 오늘의 운세";
+  if (typeof dailyText === "function") gradeText = dailyText(score, dayWord);
+  var title = "지온당 " + dayWord + "의 운세";
+  var subTitle = (d.date || rpDateLabel(now)) + " · " + (d.day_master || stem || "") + " 일간";
   var blocks = [];
   blocks.push({t: "band", seal: "地溫堂", brand: "地 溫 堂 · ZIONDANG",
-    title: "지온당 오늘의 운세", sub: (d.date || rpDateLabel(now)) + " · " + (d.day_master || "") + " 일간",
+    title: title, sub: subTitle + " · " + dayWord,
     meta: "작성일 " + rpDateLabel(now)});
   blocks.push({t: "score", value: score, unit: "점", grade: adv, desc: gradeText});
   blocks.push({t: "kv", rows: [
     ["날짜", d.date || ""],
     ["일간", d.day_master || ""],
-    ["오늘의 간지", (dp.stem || "") + (dp.branch || "") + " (" + (dp.hanja || "") + ")"],
-    ["오늘의 조언", adv]
+    [dayWord + "의 간지", (dp.stem || "") + (dp.branch || "") + " (" + (dp.hanja || "") + ")"],
+    [dayWord + "의 조언", adv]
   ]});
   if (d.detail && (d.detail.paras || []).length){
-    blocks.push({t: "h2", text: "오늘의 운세 풀이"});
+    blocks.push({t: "h2", text: dayWord + "의 운세 풀이"});
     d.detail.paras.forEach(function(pp){ if (pp) blocks.push({t: "p", text: pp}); });
   }
-  blocks.push({t: "note", text: "점수가 높을수록 오늘 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다."});
+  blocks.push({t: "note", text: "점수가 높을수록 " + dayWord + " 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다."});
   blocks.push({t: "divider"});
   blocks.push({t: "note", text: "지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
   var t = now || rpNow();
   var ymd = t.year + pad2(t.month) + pad2(t.day);
   return {
-    kind: "daily", title: title,
-    filename: "지온당_오늘운세_" + nameSafe(d.day_master || stem || "일간") + "_" + ymd + ".pdf",
+    kind: "daily", title: title, subTitle: subTitle,
+    filename: "지온당_" + dayWord + "운세_" + nameSafe(d.day_master || stem || "일간") + "_" + ymd + ".pdf",
     blocks: blocks
   };
 }
