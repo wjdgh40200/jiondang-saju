@@ -4442,6 +4442,12 @@ function bindShell(){
   if(shellBound) return;
   shellBound = true;
 
+  var fSaju = byId("form-saju");
+  if(fSaju){
+    on(fSaju, "input", clearSajuMsg);
+    on(fSaju, "change", clearSajuMsg);
+  }
+
   on(byId("tab-saju"), "click", function(){ setTab("saju"); });
   on(byId("tab-match"), "click", function(){ setTab("match"); });
   on(byId("tab-daily"), "click", function(){ setTab("daily"); });
@@ -5053,6 +5059,10 @@ function bindSajuActions(host){
 /* ================================================================
    7. 유료 결제 창(모달) · 고객 전송(전화·문자·카톡)
    ================================================================ */
+function clearSajuMsg(){
+  var n = byId("msg-saju");
+  if(n && n.className && n.className.indexOf(" on") >= 0) showMsg("msg-saju", "");
+}
 function digitsOnly(v){ return String(v == null ? "" : v).replace(/[^0-9]/g, ""); }
 function prettyPhone(v){
   var d = digitsOnly(v);
