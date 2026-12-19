@@ -10,8 +10,8 @@ android {
         applicationId "com.jiondang.saju"
         minSdk 24
         targetSdk 34
-        versionCode 2
-        versionName "1.1 (전체 리포트 PDF 저장·카톡 PDF 전송)"
+        versionCode 3
+        versionName "1.2"
     }
 
     buildTypes {

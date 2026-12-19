@@ -3,6 +3,7 @@ package com.jiondang.saju;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Intent;
@@ -28,6 +29,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.concurrent.CountDownLatch;
 
 /**
  * 지온당 사주·궁합 — GitHub Pages에 올린 웹앱(https://wjdgh40200.github.io/jiondang-saju/)을
@@ -46,6 +48,11 @@ public class MainActivity extends Activity {
 
     private WebView webView;
     private ProgressBar progressBar;
+
+    // WebView.getUrl() 은 UI 스레드에서만 부를 수 있다. @JavascriptInterface 메서드는 JavaBridge
+    // 백그라운드 스레드에서 불리므로, UI 스레드(WebViewClient 콜백)에서 갱신한 주소를 여기(
+    // volatile)에 두고 JsBridge 는 이 값만 읽는다.
+    private volatile String currentUrl = HOME_URL;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -91,12 +98,20 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                currentUrl = url == null ? "" : url;
                 progressBar.setVisibility(View.VISIBLE);
             }
 
             @Override
             public void onPageFinished(WebView view, String url) {
+                currentUrl = url == null ? "" : url;
                 progressBar.setVisibility(View.GONE);
+            }
+
+            @Override
+            public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
+                // 해시 이동처럼 새 문서를 불러오지 않는 주소 변경도 반영한다.
+                currentUrl = url == null ? "" : url;
             }
         });
 
@@ -144,34 +159,51 @@ public class MainActivity extends Activity {
        ===================================================================== */
     private final class JsBridge {
         private final StringBuilder buffer = new StringBuilder();
+        // pdfBegin 과 pdfEnd 사이에만 조각을 받는다. begin 을 거치지 않았거나 도중에
+        // 상태가 깨진 경우 남아 있던 buffer 로 엉뚱한 파일을 저장하지 않도록 막는다.
+        private boolean receiving = false;
         private String fileName = "지온당_사주리포트.pdf";
         private String action = "save";
         private String token = "";
 
         private boolean fromHome() {
-            try {
-                String u = webView == null ? null : webView.getUrl();
-                return u != null && u.startsWith(HOME_URL);
-            } catch (Exception e) {
-                return false;
-            }
+            // @JavascriptInterface 메서드는 UI 스레드가 아닌 JavaBridge 스레드에서 불린다.
+            // 여기서 webView.getUrl() 을 부르면 "Calling View methods on another thread" 예외가
+            // 나므로, UI 스레드에서 갱신되는 currentUrl 만 읽는다.
+            String u = currentUrl;
+            return u != null && u.startsWith(HOME_URL);
         }
 
         @JavascriptInterface
         public synchronized void pdfBegin(String name, String act, String tok) {
-            if (!fromHome()) return;
+            // 이전 호출의 상태가 남지 않도록 매번 action·fileName·token 을 먼저 확실히 세팅한다.
             buffer.setLength(0);
-            buffer.ensureCapacity(1024 * 1024);
+            receiving = false;
             fileName = sanitizeFileName(name);
-            action = "share".equals(act) ? "share" : "save";
+            action = "share".equalsIgnoreCase(act == null ? "" : act.trim()) ? "share" : "save";
             token = tok == null ? "" : tok;
+            if (!fromHome()) {
+                // 지온당 페이지가 아니면 받지 않는다(pdfEnd 가 실패로 알린다).
+                return;
+            }
+            try {
+                buffer.ensureCapacity(1024 * 1024);
+            } catch (OutOfMemoryError ignored) {
+                // 미리 잡아 두기만 하는 용량이라 실패해도 조각을 받으면서 늘어난다.
+            }
+            receiving = true;
         }
 
         @JavascriptInterface
         public synchronized void pdfChunk(String chunk) {
-            if (chunk == null) return;
+            if (chunk == null || !receiving) return;
             // 비정상적으로 큰 입력은 막는다(리포트 PDF 는 1~3MB 수준).
-            if (buffer.length() + chunk.length() > 24 * 1024 * 1024) return;
+            // 한도를 넘으면 이번 전송은 통째로 버린다(잘린 PDF 를 저장하지 않는다).
+            if (buffer.length() + chunk.length() > 24 * 1024 * 1024) {
+                receiving = false;
+                buffer.setLength(0);
+                return;
+            }
             buffer.append(chunk);
         }
 
@@ -179,12 +211,26 @@ public class MainActivity extends Activity {
         public void pdfEnd(String tok) {
             final String fName, fAction, fToken;
             final String base64;
+            final boolean fReady;
             synchronized (this) {
+                fReady = receiving;
                 fName = fileName;
                 fAction = action;
                 fToken = (tok == null || tok.isEmpty()) ? token : tok;
-                base64 = buffer.toString();
+                base64 = fReady ? buffer.toString() : "";
                 buffer.setLength(0);
+                receiving = false;
+                fileName = "지온당_사주리포트.pdf";
+                action = "save";
+                token = "";
+            }
+            if (!fReady) {
+                // pdfBegin 이 거절되었거나 조각이 한도를 넘어 버려진 상태 — 저장하지 않고 실패를 알린다.
+                final String fToken2 = fToken;
+                final String fName2 = fName;
+                runOnUiThread(() -> notifyJs(fToken2, false,
+                        "PDF를 저장하지 못했습니다. 지온당 페이지를 새로 열고 다시 눌러 주세요.", fName2));
+                return;
             }
             new Thread(() -> {
                 boolean ok = false;
@@ -285,16 +331,39 @@ public class MainActivity extends Activity {
             fos.write(pdf);
             fos.flush();
         }
-        Uri uri = ReportFileProvider.uriFor(fileName);
-        Intent send = new Intent(Intent.ACTION_SEND);
-        send.setType("application/pdf");
-        send.putExtra(Intent.EXTRA_STREAM, uri);
-        send.putExtra(Intent.EXTRA_SUBJECT, fileName);
-        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        Intent chooser = Intent.createChooser(send, "PDF 보내기");
-        chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        startActivity(chooser);
-        return "공유 창을 열었습니다 — 카톡을 골라 주세요";
+        final Uri uri = ReportFileProvider.uriFor(fileName);
+        // startActivity 는 UI 스레드에서만 부른다(pdfEnd 는 작업 스레드에서 돈다).
+        // ActivityNotFoundException(공유할 앱 없음)은 그대로 pdfEnd 로 던져 다운로드 저장으로 넘어가게 한다.
+        final String[] result = new String[1];
+        final Exception[] error = new Exception[1];
+        final CountDownLatch latch = new CountDownLatch(1);
+        runOnUiThread(() -> {
+            try {
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setType("application/pdf");
+                send.putExtra(Intent.EXTRA_STREAM, uri);
+                send.putExtra(Intent.EXTRA_SUBJECT, fileName);
+                // 최신 안드로이드(One UI·Android 11+)에서 EXTRA_STREAM 만으로는 임시 읽기
+                // 권한이 카카오톡까지 전달되지 않는 경우가 있다. ClipData 에 같은 URI 를 넣어
+                // FLAG_GRANT_READ_URI_PERMISSION 이 URI 와 함께 넘어가게 한다.
+                send.setClipData(ClipData.newUri(getContentResolver(), fileName, uri));
+                send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                Intent chooser = Intent.createChooser(send, "PDF 보내기");
+                chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                startActivity(chooser);
+                result[0] = "공유 창을 열었습니다 — 카톡을 골라 주세요";
+            } catch (ActivityNotFoundException e) {
+                error[0] = e;
+            } catch (Exception e) {
+                error[0] = e;
+            } finally {
+                latch.countDown();
+            }
+        });
+        latch.await();
+        if (error[0] instanceof ActivityNotFoundException) throw (ActivityNotFoundException) error[0];
+        if (error[0] != null) throw error[0];
+        return result[0] == null ? "공유 창을 열었습니다 — 카톡을 골라 주세요" : result[0];
     }
 
     @Override
