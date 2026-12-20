@@ -1198,6 +1198,117 @@ details.rd-acc .rd-body p:first-of-type{color:var(--ink)}
 /* 비활성(처리 중) 주 버튼 — 흐린 회색 글씨를 조금 밝혀 읽히게 */
 button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-image:linear-gradient(180deg,#3A4050,#2D3342)}
 
+/* ===== 상단 탭 4개 (사주 풀이 · 궁합 보기 · 오늘의 운세 · 🍀 사주 로또) =====
+   390px 폭에서도 한 줄로 가지런히 — 네 탭을 같은 폭(flex:1)으로 나눠 채운다. */
+@media (max-width: 480px){
+  .tabs{gap:5px; padding-left:12px; padding-right:12px; overflow:visible}
+  .tabs .tab{flex:1 1 0; min-width:0; padding:8px 2px; font-size:12.5px; letter-spacing:-.02em; text-align:center}
+}
+
+/* ===== 🍀 사주 로또 — 토요일 운세·로또 ===== */
+.lot-target{
+  margin:10px 0 0; padding:9px 11px; border-radius:10px; border:1px solid var(--line-2);
+  background:var(--tint); font-size:12.5px; line-height:1.55; color:var(--ink-mid); word-break:keep-all;
+}
+.lot-target b{font-family:Hahmlet, serif; color:var(--ink); font-size:13.5px; letter-spacing:.01em}
+.lot-target .lt-sub{display:block; margin-top:2px; font-size:11px; color:var(--ink-soft)}
+.lot-sec{margin-top:2px}
+.lot-h2{margin-top:18px}
+.lot-h2 .lot-emoji{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif; font-size:15px; line-height:1}
+.lot-h2 .hint{font-family:Pretendard, sans-serif; font-size:11px; font-weight:500; color:var(--ink-soft); margin-left:auto; white-space:nowrap}
+.lot-inline{margin-top:6px; padding-top:2px}
+.lot-card{padding:14px 13px 12px}
+.lot-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
+.lot-title{display:inline-flex; align-items:center; gap:6px; white-space:nowrap; font-family:Hahmlet, serif; font-weight:600; font-size:13.5px; color:#ECCD8C; letter-spacing:.005em}
+.lot-spark{display:inline-block; width:8px; height:8px; flex:0 0 auto; background:linear-gradient(180deg,#F7E2B2,#D8B063);
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.lot-round{font-size:11px; color:#B9AE97; letter-spacing:.01em; white-space:nowrap; font-variant-numeric:tabular-nums}
+.lot-round b{color:#F2D694; font-weight:700; font-size:12px}
+.lot-balls{display:flex; align-items:flex-start; justify-content:center; gap:7px; margin-top:14px}
+.lot-balls .bcol{display:flex; flex-direction:column; align-items:center; gap:5px; flex:0 0 auto}
+.lball{
+  position:relative; width:41px; height:41px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-family:Hahmlet, serif; font-weight:700; font-size:16.5px; line-height:1; letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 4px 8px -2px rgba(0,0,0,.55), inset 0 -4px 6px rgba(0,0,0,.26), inset 0 2px 2px rgba(255,255,255,.35);
+}
+.lball::before{content:""; position:absolute; top:6px; left:9px; width:12px; height:6px; border-radius:50%; background:rgba(255,255,255,.58); filter:blur(1.2px); transform:rotate(-24deg); pointer-events:none}
+.lball::after{content:""; position:absolute; inset:0; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.18); pointer-events:none}
+.c-yellow{background:radial-gradient(circle at 34% 28%, #FFE88E 0%, #F5C544 36%, #D79D1E 76%, #A9730C 100%); color:#3B2A00; text-shadow:0 1px 0 rgba(255,255,255,.28)}
+.c-blue{background:radial-gradient(circle at 34% 28%, #9BCBFF 0%, #4D96EA 38%, #2566C0 78%, #184A91 100%); color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.c-red{background:radial-gradient(circle at 34% 28%, #FFA394 0%, #ED5D51 38%, #C5352E 78%, #96201C 100%); color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.c-grey{background:radial-gradient(circle at 34% 28%, #D3D8DC 0%, #949CA2 40%, #676F77 78%, #4A5259 100%); color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.c-green{background:radial-gradient(circle at 34% 28%, #A6E6B8 0%, #4DB271 40%, #27804B 78%, #195F37 100%); color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.4)}
+.ltag{display:inline-block; font-size:10px; font-weight:700; line-height:1; letter-spacing:.02em; padding:3.5px 6px; border-radius:99px; white-space:nowrap}
+.tag-mok{color:#96D9AB; background:rgba(111,181,138,.15); border:1px solid rgba(111,181,138,.45)}
+.tag-hwa{color:#F5A58D; background:rgba(229,138,114,.15); border:1px solid rgba(229,138,114,.5)}
+.tag-to{color:#E8C780; background:rgba(212,179,106,.15); border:1px solid rgba(212,179,106,.5)}
+.tag-geum{color:#DCD8CD; background:rgba(201,197,186,.12); border:1px solid rgba(201,197,186,.42)}
+.tag-su{color:#9CC4EC; background:rgba(127,176,222,.14); border:1px solid rgba(127,176,222,.45)}
+.lot-note{margin:12px 0 0; padding-top:9px; border-top:1px dashed rgba(212,175,110,.22); text-align:center; font-size:10.5px; color:#9A907B; letter-spacing:.01em; line-height:1.4}
+.lot-reading{
+  margin-top:9px; padding:12px 14px 13px 15px; border-radius:13px;
+  background:linear-gradient(135deg, rgba(223,185,107,.15) 0%, rgba(223,185,107,.055) 55%, rgba(184,59,53,.08) 100%);
+  border:1px solid rgba(212,175,110,.3); border-left:3px solid var(--gold);
+  color:#F0E7D3; font-size:13px; line-height:1.72; letter-spacing:-.005em; word-break:keep-all;
+}
+.lot-reading p{margin:0}
+.lot-reading b{color:#F5D58F; font-weight:700}
+.lot-acts{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+button.lot-redraw{border-radius:13px; font-family:Hahmlet, serif; font-weight:700; font-size:15px; letter-spacing:.005em; padding:14px 10px; width:100%}
+button.lot-ghost{
+  width:100%; appearance:none; cursor:pointer; font:inherit; font-size:13.5px; font-weight:600; letter-spacing:.01em;
+  color:#E7CA8A; background:rgba(223,185,107,.07); border:1px solid rgba(212,175,110,.4); border-radius:13px; padding:12px 10px;
+}
+button.lot-ghost:active{background:rgba(223,185,107,.14)}
+.lot-btn-emoji{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif; line-height:1}
+.lot-why{padding:12px 13px 13px}
+.lot-base{display:flex; flex-direction:column; gap:6px; padding:9px 10px; border-radius:11px; background:rgba(255,255,255,.03); border:1px solid rgba(212,175,110,.18)}
+.lb-row{display:flex; gap:8px; align-items:flex-start}
+.lb-k{flex:0 0 auto; min-width:30px; text-align:center; font-size:10px; font-weight:700; color:#231A08; background:linear-gradient(180deg,#F0D28F,#CFA657); padding:2px 6px 2.5px; border-radius:6px; line-height:1.4; letter-spacing:.02em; margin-top:1px}
+.lb-v{font-size:11.5px; color:#C6BCA8; line-height:1.55; word-break:keep-all; letter-spacing:.005em}
+.lb-v b{color:#EFD492; font-weight:700}
+.lb-v em{font-style:normal; color:#F0997F; font-weight:700}
+.lot-why-list{list-style:none; margin:9px 0 0; padding:0; display:flex; flex-direction:column; gap:5px}
+.lot-why-list li{display:flex; gap:8px; align-items:flex-start; padding:7px 9px 8px; border-radius:10px; background:rgba(255,255,255,.024); border:1px solid rgba(212,175,110,.13)}
+.wnum{position:relative; flex:0 0 auto; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:Hahmlet, serif; font-weight:700; font-size:11.5px; line-height:1; letter-spacing:-.02em;
+  box-shadow:0 2px 4px -1px rgba(0,0,0,.5), inset 0 -2px 4px rgba(0,0,0,.25), inset 0 1px 1px rgba(255,255,255,.3)}
+.wnum.c-yellow{color:#3B2A00}
+.lot-why-list p{margin:0; padding-top:3px; font-size:11.5px; line-height:1.55; color:#BDB39F; letter-spacing:.005em; word-break:keep-all}
+.lot-why-list p b{color:#EFE2C6; font-weight:700}
+.lot-howto{padding:13px 13px 12px}
+.ht-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 1px}
+.ht-title{font-size:12px; font-weight:700; color:#E5C584; letter-spacing:.04em}
+.ht-hint{font-size:10.5px; color:#9A907C; letter-spacing:.01em}
+.oh-grid{display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:9px}
+.oh{display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 1px 7px; border-radius:10px; border:1px solid; line-height:1.15}
+.oh-name{font-size:11px; font-weight:600; letter-spacing:.005em}
+.oh-num{font-family:Hahmlet, serif; font-weight:700; font-size:15.5px; letter-spacing:0}
+.oh-water{color:#8BB8E4; background:rgba(127,176,222,.11); border-color:rgba(127,176,222,.36)}
+.oh-fire{color:#EE9A82; background:rgba(229,138,114,.11); border-color:rgba(229,138,114,.4)}
+.oh-wood{color:#84C99C; background:rgba(111,181,138,.11); border-color:rgba(111,181,138,.38)}
+.oh-metal{color:#D3CFC4; background:rgba(201,197,186,.09); border-color:rgba(201,197,186,.3)}
+.oh-earth{color:#DDBB72; background:rgba(212,179,106,.11); border-color:rgba(212,179,106,.36)}
+.lot-steps{display:flex; flex-direction:column; gap:7px; margin-top:11px}
+.lot-step{display:flex; gap:10px; padding:10px 11px 10px 10px; border-radius:12px; background:rgba(255,255,255,.028); border:1px solid rgba(212,175,110,.16)}
+.lot-step .snum{flex:0 0 auto; width:21px; height:21px; margin-top:1px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:Hahmlet, serif; font-weight:700; font-size:12px; line-height:1; color:#231A08;
+  background:linear-gradient(180deg,#F0D28F,#CFA657); box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.lot-step .stxt{min-width:0}
+.lot-step .stxt b{display:block; font-size:13px; font-weight:700; color:#F0E5CE; letter-spacing:-.005em; line-height:1.4; word-break:keep-all}
+.lot-step .stxt p{margin:3px 0 0; font-size:12px; line-height:1.62; color:#B7AD99; word-break:keep-all}
+/* 🔮 내 사주 자세히 보기 — 눈에 잘 띄는 금색 버튼 (누르면 사주 풀이 탭으로 생년월일시를 그대로 옮긴다) */
+button.lot-goto{
+  width:100%; margin-top:12px; appearance:none; cursor:pointer; font-family:Hahmlet, serif; font-weight:700; font-size:15px; letter-spacing:.005em;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  color:#1A1306; background:linear-gradient(180deg,#F5D891 0%, #E0BA6C 48%, #C69C4D 100%);
+  border:1px solid #F2D492; border-radius:14px; padding:15px 12px;
+  text-shadow:0 1px 0 rgba(255,255,255,.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 10px 22px -10px rgba(223,185,107,.55);
+}
+button.lot-goto:active{transform:translateY(1px); filter:brightness(.97)}
 </style>
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <style id="pay-v2">
@@ -1281,7 +1392,8 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
   <nav class="tabs" role="tablist" aria-label="보기 선택">
     <button class="tab" role="tab" id="tab-saju" aria-selected="true" data-panel="saju">사주 풀이</button>
     <button class="tab" role="tab" id="tab-match" aria-selected="false" data-panel="match">궁합 보기</button>
-    <button class="tab" role="tab" id="tab-daily" aria-selected="false" data-panel="daily">오늘의 운세 (무료)</button>
+    <button class="tab" role="tab" id="tab-daily" aria-selected="false" data-panel="daily">오늘의 운세</button>
+    <button class="tab" role="tab" id="tab-lotto" aria-selected="false" data-panel="lotto">🍀 사주 로또</button>
   </nav>
 
   <main>
@@ -1363,7 +1475,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 
     <section id="panel-daily" role="tabpanel" aria-labelledby="tab-daily" hidden>
       <div class="card">
-        <h2 class="sec">생년월일 넣기</h2>
+        <h2 class="sec">오늘의 운세 <span class="hint">무료</span></h2>
         <p class="muted">태어난 날의 천간이 일간입니다. 생년월일을 넣으면 그 날의 일간(갑~계)을 찾아 오늘·내일 운세를 봅니다.</p>
         <div class="person" id="form-daily"></div>
         <p class="msg" id="msg-daily"></p>
@@ -1374,6 +1486,22 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
         </div>
       </div>
       <div id="out-daily"></div>
+    </section>
+
+    <section id="panel-lotto" role="tabpanel" aria-labelledby="tab-lotto" hidden>
+      <div class="card">
+        <h2 class="sec">사주 로또 — 생년월일·태어난 시각</h2>
+        <p class="muted">다가오는 토요일의 운세와, 그날 일진과 내 사주 오행으로 뽑은 로또 번호 6개를 봅니다.</p>
+        <div class="lot-target" id="lottoTarget">다가오는 토요일을 계산하는 중…</div>
+        <div class="person" id="form-lotto"></div>
+        <p class="msg" id="msg-lotto"></p>
+        <p class="price-line" id="lottoPriceLine">1회 토요일 로또 보기 리포트 · 5,000원</p>
+        <div style="margin-top:10px">
+          <button class="primary" id="btn-lotto" type="button">토요일 로또 보기 · 5,000원 결제</button>
+        </div>
+        <p class="muted" style="margin-top:9px">생년월일·성별·태어난 시각은 다른 탭에 넣은 값을 그대로 이어받습니다.</p>
+      </div>
+      <div id="out-lotto"></div>
     </section>
   </main>
 
@@ -1450,13 +1578,16 @@ var PAY_CONFIG = {
   perTopic: 5000,            /* 주제 1개당 */
   cap: 30000,                /* 여러 개 골라도 이 금액을 넘지 않는다 */
   matchPrice: 5000,          /* 1회 궁합 보기 리포트 */
+  lottoPrice: 5000,          /* 1회 토요일 로또 보기 리포트(토요일 운세 + 로또 번호 6개) */
   allPrice: 30000,           /* 1회 전체 사주 종합 리포트 */
   itemLabels: {
     match: "1회 궁합 보기 리포트",
+    lotto: "1회 토요일 로또 보기 리포트",
     all: "1회 전체 사주 종합 리포트"
   },
   priceTexts: {
     match: "1회 궁합 보기 리포트 · 5,000원",
+    lotto: "1회 토요일 로또 보기 리포트 · 5,000원",
     all: "1회 전체 사주 종합 리포트 · 30,000원"
   },
   oneTimeNote: "1회 결제에 1회 열람 — 고객 문자·카톡 전송·결과지 저장을 하면 결제권이 사용 완료됩니다. 전송 전까지는 다시 눌러도 결제 없이 열립니다.",
@@ -4349,20 +4480,22 @@ function syncDailyFromSaju(){
   updateDailyStemNote();
 }
 
-/* 오늘/내일 날짜 (한국 시간 기준) */
+/* 오늘/내일/토요일 날짜 (한국 시간 기준)
+   · "saturday": 오늘이 토요일이면 오늘, 아니면 다가오는 토요일 (사주 로또의 추첨 기준일) */
 var KWD = ["일","월","화","수","목","금","토"];
 function dailyDateInfo(mode){
   var t = kstNow();
-  var off = (mode === "tomorrow") ? 1 : 0;
+  var isTom = (mode === "tomorrow");
+  var isSat = (mode === "saturday");
+  var off = isTom ? 1 : (isSat ? ((6 - t.weekday + 7) % 7) : 0);
   var d = new Date(Date.UTC(t.year, t.month - 1, t.day + off));
   var y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, da = d.getUTCDate(), wd = d.getUTCDay();
-  var isTom = (mode === "tomorrow");
   return {
-    mode: isTom ? "tomorrow" : "today",
+    mode: isSat ? "saturday" : (isTom ? "tomorrow" : "today"),
     year: y, month: mo, day: da, weekday: wd,
     date: y + "-" + pad2(mo) + "-" + pad2(da),
-    dayWord: isTom ? "내일" : "오늘",
-    label: (isTom ? "내일의 운세" : "오늘의 운세") + " (" + y + "년 " + mo + "월 " + da + "일 " + KWD[wd] + "요일)"
+    dayWord: isSat ? "토요일" : (isTom ? "내일" : "오늘"),
+    label: (isSat ? "토요일 운세" : (isTom ? "내일의 운세" : "오늘의 운세")) + " (" + y + "년 " + mo + "월 " + da + "일 " + KWD[wd] + "요일)"
   };
 }
 function ring(score){
@@ -4794,8 +4927,9 @@ function renderMatch(d){
 
 function dailyText(score, dayWord){
   var dw = dayWord || "오늘";
-  if(score >= 80) return "기운이 크게 열리는 날입니다. 미뤄 둔 일을 " + dw + " 밀어붙이면 잘 풀립니다.";
-  if(score >= 65) return "흐름이 좋은 날입니다. 중요한 이야기나 부탁은 " + dw + " 꺼내 보세요.";
+  var dwp = (dw === "토요일") ? "토요일에" : dw;
+  if(score >= 80) return "기운이 크게 열리는 날입니다. 미뤄 둔 일을 " + dwp + " 밀어붙이면 잘 풀립니다.";
+  if(score >= 65) return "흐름이 좋은 날입니다. 중요한 이야기나 부탁은 " + dwp + " 꺼내 보세요.";
   if(score >= 50) return "무난하게 흐르는 날입니다. 서두르기보다 하나씩 챙기면 좋습니다.";
   if(score >= 35) return "조금 가라앉는 날입니다. 큰 결정은 하루 미루는 편이 낫습니다.";
   return "기운이 약한 날입니다. 몸을 아끼고 쉬는 쪽이 이롭습니다.";
@@ -4827,6 +4961,739 @@ function renderDaily(d, stem, info){
         '<div class="rd-inline">'+ d.detail.paras.map(function(pp){ return "<p>"+esc(pp)+"</p>"; }).join("") +"</div>" : "") +
       '<p class="muted" style="margin-top:10px">점수가 높을수록 '+dayWord+' 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다.</p>' +
     "</div>" + rpActs;
+}
+
+
+/* =====================================================================
+   🍀 사주 로또 — 토요일 운세·로또 (사주 로또 탭 + 사주 풀이 결과 공용)
+   · 다가오는 토요일(오늘이 토요일이면 오늘, 아니면 다음 토요일)의 운세와
+     그날의 일진(간지·오행)으로 뽑은 로또 번호 6개(보너스 없음)를 보여 준다.
+   · 생년월일시(양/음력·시각)의 만세력 사주(일간·8자 오행·용신/희신)와
+     토요일 일진에서 나온 수를 결정론적 seed 로 조합한다 —
+     같은 사주 + 같은 토요일이면 1~5회차 번호는 언제나 같다.
+   · 용신·희신·부족 오행의 하도낙서 끝수(수 1·6, 화 2·7, 목 3·8, 금 4·9, 토 5·0) 우선.
+   · 다시 뽑기는 사주+토요일 기준 총 5회 제한(localStorage 에 회차를 저장).
+   ===================================================================== */
+var LOT_DIGIT_EL = {1:"수", 6:"수", 2:"화", 7:"화", 3:"목", 8:"목", 4:"금", 9:"금", 5:"토", 0:"토"};
+var LOT_EL_DIGITS = {"수":[1,6], "화":[2,7], "목":[3,8], "금":[4,9], "토":[5,0]};
+var LOT_EL_HZ = {"목":"木", "화":"火", "토":"土", "금":"金", "수":"水"};
+var LOT_MAX_ROUNDS = 5;
+var LOT_THEMES = [
+  {name:"용신·희신 중심",     w:{useful:10, favored:8,  weak:6, sat:3, dm:2, source:3, other:1}},
+  {name:"희신·부족 오행 중심", w:{useful:6,  favored:10, weak:8, sat:3, dm:2, source:3, other:1}},
+  {name:"토요일 일진 중심",    w:{useful:6,  favored:5,  weak:4, sat:9, dm:2, source:4, other:1}},
+  {name:"일간·생년월일 중심",  w:{useful:7,  favored:5,  weak:4, sat:4, dm:8, source:4, other:1}},
+  {name:"전체 균형",          w:{useful:6,  favored:5,  weak:5, sat:5, dm:5, source:4, other:2}}
+];
+var LOTTO_BOXES = {};
+var lottoBoxSeq = 0;
+var rpLottoData = null, rpLottoCtx = null, rpLottoInfo = null, rpLottoStem = "";
+var lottoLastTouch = "";
+
+function lotPad2(n){ n = String(n); return n.length < 2 ? ("0" + n) : n; }
+function lotDigitSum(n){ var s = 0; n = Math.abs(parseInt(n, 10) || 0); while(n > 0){ s += n % 10; n = Math.floor(n / 10); } return s; }
+function lotElDigits(el){ return LOT_EL_DIGITS[el] || []; }
+function lotBallClass(n){ return n <= 10 ? "c-yellow" : (n <= 20 ? "c-blue" : (n <= 30 ? "c-red" : (n <= 40 ? "c-grey" : "c-green"))); }
+function lotTagClass(el){ return el === "화" ? "tag-hwa" : (el === "토" ? "tag-to" : (el === "금" ? "tag-geum" : (el === "수" ? "tag-su" : "tag-mok"))); }
+function lotHash32(str){
+  var h = 2166136261 >>> 0;
+  for(var i = 0; i < str.length; i++){ h ^= (str.charCodeAt(i) & 0xFF); h = Math.imul(h, 16777619) >>> 0; }
+  return h >>> 0;
+}
+function lotRng(seed){
+  var a = seed >>> 0;
+  return function(){
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1) >>> 0;
+    t = (t ^ ((t + Math.imul(t ^ (t >>> 7), t | 61)) >>> 0)) >>> 0;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------------- 사주 로또 탭 입력 사람 → 양력·시각·표시 문구 ---------------- */
+function lottoPersonOfInput(p){
+  if(!p || !p.year) return null;
+  var s = solarOfBirth(p);
+  if(!s) return null;
+  var when = (p.cal === "lunar")
+    ? "음력 " + p.year + "년 " + (p.leap ? "윤" : "") + p.month + "월 " + p.day + "일 (양력 " + s.year + "년 " + s.month + "월 " + s.day + "일)"
+    : p.year + "년 " + p.month + "월 " + p.day + "일";
+  return {solar: {year: s.year, month: s.month, day: s.day}, hour: (p.hour == null ? -1 : parseInt(p.hour, 10)), name: p.name || "", when: when};
+}
+function lottoPersonOfSaju(d){
+  var p = d && d.person;
+  if(!p || !p.year) return null;
+  var when;
+  if(p.cal === "lunar" && p.lunar){
+    when = "음력 " + p.lunar.year + "년 " + (p.lunar.leap ? "윤" : "") + p.lunar.month + "월 " + p.lunar.day + "일 (양력 " + p.year + "년 " + p.month + "월 " + p.day + "일)";
+  } else {
+    when = p.year + "년 " + p.month + "월 " + p.day + "일";
+  }
+  return {solar: {year: p.year, month: p.month, day: p.day}, hour: (p.hour == null ? -1 : parseInt(p.hour, 10)), name: p.name || "", when: when};
+}
+
+/* ---------------- 토요일 로또 문맥 (사주 + 토요일 일진) ---------------- */
+function lottoPrepare(lp, saju, info){
+  if(!lp || !lp.solar || !saju) return null;
+  var s = lp.solar;
+  var hour = (lp.hour == null ? -1 : parseInt(lp.hour, 10));
+  if(isNaN(hour) || hour < 0 || hour > 23) hour = -1;
+  var elc = elCounts(saju);
+  var ys = ysOf(saju);
+  var dm = saju.day_master || {};
+  var dmStem = String(dm.stem || "").substring(0, 1);
+  if(!dmStem) return null;
+  var pillars = realPillars(saju);
+  var pillarsText = pillars.map(function(x){
+    return (x.stem_hanja || STEM_HZ[x.stem] || "") + (x.branch_hanja || BRANCH_HZ[x.branch] || "");
+  }).join(" ");
+  var satG = dayGanjiOfSolar(info.year, info.month, info.day);
+  var ygz = ganjiOfYear(info.year);
+  var zero = EL_ORDER.filter(function(e){ return (elc[e] || 0) === 0; });
+  var weak;
+  if(zero.length) weak = zero.slice();
+  else {
+    var mn = 99;
+    EL_ORDER.forEach(function(e){ if((elc[e] || 0) < mn) mn = elc[e] || 0; });
+    weak = EL_ORDER.filter(function(e){ return (elc[e] || 0) === mn; });
+  }
+  var hb = (hour < 0) ? -1 : (Math.floor((hour + 1) / 2) % 12);
+  var ctx = {
+    personName: lp.name || "",
+    when: lp.when || "",
+    solar: {year: s.year, month: s.month, day: s.day},
+    hour: hour, hb: hb,
+    pillars: pillars, pillarsText: pillarsText,
+    elc: elc, zero: zero, weak: weak,
+    dm: dmStem, dmHz: STEM_HZ[dmStem] || "", dmEl: STEM_EL[dmStem] || "", dmNum: STEMS.indexOf(dmStem) + 1,
+    useful: ys.useful || "", favored: ys.favored || "", avoid: ys.avoid || "",
+    sat: {year: info.year, month: info.month, day: info.day, date: info.date, weekday: info.weekday,
+          stem: satG.stem, branch: satG.branch, si: STEMS.indexOf(satG.stem), bi: BRANCHES.indexOf(satG.branch),
+          stemEl: STEM_EL[satG.stem], branchEl: BRANCH_EL[satG.branch]},
+    ygz: {stem: ygz[0], branch: ygz[1], si: STEMS.indexOf(ygz[0]), bi: BRANCHES.indexOf(ygz[1])}
+  };
+  ctx.seedKey = [ctx.solar.year, ctx.solar.month, ctx.solar.day, ctx.hour, ctx.pillarsText,
+                 ctx.useful, ctx.favored, ctx.sat.date, ctx.sat.stem, ctx.sat.branch].join("|");
+  ctx.storageKey = "jd.lotto.draw." + lotHash32(ctx.seedKey).toString(36);
+  ctx.sources = lottoSources(ctx);
+  var n = 1;
+  try{ n = parseInt(lsGet(ctx.storageKey) || "1", 10); }catch(e){ n = 1; }
+  if(isNaN(n) || n < 1) n = 1;
+  if(n > LOT_MAX_ROUNDS) n = LOT_MAX_ROUNDS;
+  ctx.round = n;
+  return ctx;
+}
+
+/* 번호마다 ‘어디서 나온 수인지’ — 사주(일간·생년월일시·8자·용신/희신 끝수)와 토요일 일진의 수 */
+function lottoSources(ctx){
+  var S = {};
+  function add(n, desc){
+    n = parseInt(n, 10);
+    if(!(n >= 1 && n <= 45) || !desc) return;
+    if(!S[n]) S[n] = [];
+    if(S[n].indexOf(desc) < 0) S[n].push(desc);
+  }
+  var b = ctx.solar, sat = ctx.sat, dm = ctx.dm, dmn = ctx.dmNum, h = ctx.hour, hb = ctx.hb;
+  var y = b.year, m = b.month, d = b.day;
+  var ss = sat.si + 1, sb = sat.bi + 1;
+  var SP = "일진 " + sat.stem + "(" + ss + ")";
+  var BP = "일진 " + sat.branch + "(" + sb + ")";
+  var ysum = lotDigitSum(y);
+  var satSum = sat.month + sat.day;
+  var ygzSt = ctx.ygz.stem, ygzBr = ctx.ygz.branch, ygzSi = ctx.ygz.si + 1, ygzBi = ctx.ygz.bi + 1;
+
+  /* 1) 토요일 일진 + 사주 수 조합 */
+  add(ss + sb, SP + " + " + BP + " = " + (ss + sb));
+  add(ss + dmn, SP + " + 일간 " + dm + "(" + dmn + ") = " + (ss + dmn));
+  add(sb + dmn, BP + " + 일간 " + dm + "(" + dmn + ") = " + (sb + dmn));
+  add(ss + m, SP + " + 생월 " + m + " = " + (ss + m));
+  add(sb + m, BP + " + 생월 " + m + " = " + (sb + m));
+  add(ss + d, SP + " + 생일 " + d + " = " + (ss + d));
+  add(sb + d, BP + " + 생일 " + d + " = " + (sb + d));
+  add(sat.day + dmn, "토요일 " + sat.day + "일 + 일간 " + dm + "(" + dmn + ") = " + (sat.day + dmn));
+  add(sat.day + ss, "토요일 " + sat.day + "일 + " + SP + " = " + (sat.day + ss));
+  add(sat.day + sb, "토요일 " + sat.day + "일 + " + BP + " = " + (sat.day + sb));
+  add(sat.day + d, "생일 " + d + " + 토요일 " + sat.day + "일 = " + (sat.day + d));
+  if(h >= 0) add(sat.day + h, "토요일 " + sat.day + "일 + 생시 " + h + " = " + (sat.day + h));
+  add(sat.day + m, "토요일 " + sat.day + "일 + 생월 " + m + " = " + (sat.day + m));
+  add(satSum + dmn, "토요일 " + sat.month + "." + sat.day + " 합 " + satSum + " + 일간 " + dm + "(" + dmn + ") = " + (satSum + dmn));
+  if(h >= 0){
+    add(satSum + hb + 1, "토요일 " + sat.month + "." + sat.day + " 합 " + satSum + " + 태어난 " + BRANCHES[hb] + "시(" + (hb + 1) + ") = " + (satSum + hb + 1));
+    add(satSum + h, "토요일 " + sat.month + "." + sat.day + " 합 " + satSum + " + 생시 " + h + " = " + (satSum + h));
+  }
+  add(satSum + ss, "토요일 " + sat.month + "." + sat.day + " 합 " + satSum + " + " + SP + " = " + (satSum + ss));
+
+  /* 2) 용신·희신·부족 오행의 하도낙서 끝수 조합 */
+  var digs = [], seen = {};
+  [ctx.useful, ctx.favored].concat(ctx.weak).forEach(function(e){
+    lotElDigits(e).forEach(function(dg){
+      var k = e + ":" + dg;
+      if(!seen[k]){ seen[k] = 1; digs.push({el: e, dg: dg}); }
+    });
+  });
+  digs.forEach(function(x){
+    var e = x.el, dg = x.dg;
+    var role = (e === ctx.useful) ? "용신" : (e === ctx.favored ? "희신" : "부족");
+    add(dg, role + " " + e + "(" + LOT_EL_HZ[e] + ") 끝수 " + dg);
+    add(dmn * 10 + dg, "일간 " + dm + "(" + STEM_HZ[dm] + ") " + dmn + "0 + " + role + " " + e + " 끝수 " + dg + " = " + (dmn * 10 + dg));
+    add(dmn + dg, "일간 " + dm + "(" + dmn + ") + " + role + " " + e + " 끝수 " + dg + " = " + (dmn + dg));
+    add(m + dg, "생월 " + m + " + " + role + " " + e + " 끝수 " + dg + " = " + (m + dg));
+    add(d + dg, "생일 " + d + " + " + role + " " + e + " 끝수 " + dg + " = " + (d + dg));
+    add(ss + dg, SP + " + " + role + " " + e + " 끝수 " + dg + " = " + (ss + dg));
+    add(sb + dg, BP + " + " + role + " " + e + " 끝수 " + dg + " = " + (sb + dg));
+    add(ysum + dg, "생년 합수 " + ysum + " + " + role + " " + e + " 끝수 " + dg + " = " + (ysum + dg));
+    if(h >= 0) add(h + dg, "생시 " + h + " + " + role + " " + e + " 끝수 " + dg + " = " + (h + dg));
+  });
+
+  /* 3) 생년월일시와 연간지 수 */
+  add(m + d, "생월 " + m + " + 생일 " + d + " = " + (m + d));
+  add(ysum, "생년 " + y + "의 합수 " + String(y).split("").join("+") + " = " + ysum);
+  add(lotDigitSum(m), "생월 " + m + "의 합수 " + String(m).split("").join("+") + " = " + lotDigitSum(m));
+  add(lotDigitSum(d), "생일 " + d + "의 합수 " + String(d).split("").join("+") + " = " + lotDigitSum(d));
+  if(h >= 0){
+    add(d + h, "생일 " + d + " + 생시 " + h + " = " + (d + h));
+    add(m + h, "생월 " + m + " + 생시 " + h + " = " + (m + h));
+    add(hb + 1, "태어난 " + BRANCHES[hb] + "시(" + BRANCH_HZ[BRANCHES[hb]] + "=" + (hb + 1) + ")");
+    add(ysum + h, "생년 합수 " + ysum + " + 생시 " + h + " = " + (ysum + h));
+    add(m + d + h, "생월 " + m + " + 생일 " + d + " + 생시 " + h + " = " + (m + d + h));
+  }
+  add(ysum + m, "생년 합수 " + ysum + " + 생월 " + m + " = " + (ysum + m));
+  add(ysum + d, "생년 합수 " + ysum + " + 생일 " + d + " = " + (ysum + d));
+  add(y % 45 || 45, "생년 " + y + "을 45로 나눈 나머지 " + (y % 45 || 45));
+  add(ygzSi + ygzBi, sat.year + "년 " + ygzSt + ygzBr + "년 " + ygzSi + "+" + ygzBi + " = " + (ygzSi + ygzBi));
+  add(ygzBi, sat.year + "년 " + ygzSt + ygzBr + "년의 " + ygzBr + "(" + BRANCH_HZ[ygzBr] + "=" + ygzBi + ")");
+  add(ygzSi, sat.year + "년 " + ygzSt + ygzBr + "년의 " + ygzSt + "(" + STEM_HZ[ygzSt] + "=" + ygzSi + ")");
+
+  /* 4) 사주 8자 기둥별 천간·지지 수의 합 */
+  ctx.pillars.forEach(function(p){
+    var sn = STEMS.indexOf(p.stem) + 1, bn = BRANCHES.indexOf(p.branch) + 1;
+    if(sn > 0 && bn > 0) add(sn + bn, p.key + " " + p.stem + p.branch + " — 천간 " + sn + " + 지지 " + bn + " = " + (sn + bn));
+  });
+
+  /* 5) 기본 수 (단독) */
+  add(dmn, "일간 " + dm + "(" + STEM_HZ[dm] + ") = " + dmn + "번째 천간");
+  add(m, "생월 " + m);
+  add(d, "생일 " + d);
+  if(h >= 0) add(h, "생시 " + h + "시");
+  add(sat.day, "토요일 " + sat.day + "일");
+  add(sat.month, "토요일 " + sat.month + "월");
+  add(satSum, "토요일 " + sat.month + "." + sat.day + "의 " + sat.month + "+" + sat.day + " = " + satSum);
+  add(lotDigitSum(sat.month) + lotDigitSum(sat.day), "토요일 " + sat.month + "." + sat.day + " 합수 " + (String(sat.month) + String(sat.day)).split("").join("+") + " = " + (lotDigitSum(sat.month) + lotDigitSum(sat.day)));
+  add(ss, SP);
+  add(sb, BP);
+  return S;
+}
+
+function lottoRoleOf(n, ctx){
+  var el = LOT_DIGIT_EL[n % 10];
+  if(el === ctx.useful) return {key:"useful", el:el};
+  if(el === ctx.favored) return {key:"favored", el:el};
+  if(ctx.weak.indexOf(el) >= 0) return {key:"weak", el:el};
+  if(el === ctx.sat.stemEl || el === ctx.sat.branchEl) return {key:"sat", el:el};
+  if(el === ctx.dmEl) return {key:"dm", el:el};
+  return {key:"other", el:el};
+}
+function lottoRoleText(n, ctx){
+  var r = lottoRoleOf(n, ctx), el = r.el, hz = LOT_EL_HZ[el] || "", dgs = lotElDigits(el).join("·");
+  if(r.key === "useful") return "용신 " + el + "(" + dgs + ") 끝수";
+  if(r.key === "favored") return "희신 " + el + "(" + dgs + ") 끝수";
+  if(r.key === "weak") return "부족한 " + el + "(" + dgs + ") 보충";
+  if(r.key === "sat") return "토요일 일진 " + el + "(" + dgs + ")";
+  if(r.key === "dm") return "일간 " + ctx.dm + el + "(" + ctx.dmHz + hz + ")";
+  return "오행 균형 " + el + "(" + hz + ", " + dgs + ")";
+}
+
+/* 회차 하나의 번호 6개 — 같은 사주+같은 토요일이면 회차별로 늘 같은 결과 */
+function lottoRound(ctx, roundNo){
+  var r = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(roundNo, 10) || 1));
+  var theme = LOT_THEMES[(r - 1) % LOT_THEMES.length];
+  var w = theme.w;
+  var rng = lotRng(lotHash32(ctx.seedKey + "#" + r));
+  var pool = [];
+  for(var n = 1; n <= 45; n++){ if(ctx.sources[n] && ctx.sources[n].length) pool.push(n); }
+  var weights = {};
+  pool.forEach(function(num){
+    var role = lottoRoleOf(num, ctx);
+    var wt = w.other;
+    if(role.el === ctx.useful) wt += w.useful;
+    if(role.el === ctx.favored) wt += w.favored;
+    if(ctx.weak.indexOf(role.el) >= 0) wt += w.weak;
+    if(role.el === ctx.sat.stemEl || role.el === ctx.sat.branchEl) wt += w.sat;
+    if(role.el === ctx.dmEl) wt += w.dm;
+    wt += w.source;
+    wt += rng() * 0.8;
+    weights[num] = wt;
+  });
+  var picked = [], remain = pool.slice();
+  for(var k = 0; k < 6 && remain.length; k++){
+    var tot = 0;
+    remain.forEach(function(num){ tot += weights[num]; });
+    var x = rng() * tot, acc = 0, idx = remain.length - 1;
+    for(var i = 0; i < remain.length; i++){
+      acc += weights[remain[i]];
+      if(x <= acc){ idx = i; break; }
+    }
+    picked.push(remain[idx]);
+    remain.splice(idx, 1);
+  }
+  picked.sort(function(a, b){ return a - b; });
+  var whys = picked.map(function(num){
+    var srcs = ctx.sources[num] || [];
+    return srcs.length ? srcs[0] : "사주·일진의 수에서 골랐어요";
+  });
+  return {round: r, theme: theme, numbers: picked, why: whys};
+}
+
+function lottoBallsHtml(r){
+  var h = "";
+  for(var i = 0; i < r.numbers.length; i++){
+    var n = r.numbers[i], el = LOT_DIGIT_EL[n % 10];
+    h += '<div class="bcol"><div class="lball ' + lotBallClass(n) + '">' + lotPad2(n) + '</div>' +
+         '<span class="ltag ' + lotTagClass(el) + '">' + el + '</span></div>';
+  }
+  return h;
+}
+function lottoWhyListHtml(ctx, r){
+  var h = "";
+  for(var i = 0; i < r.numbers.length; i++){
+    var n = r.numbers[i];
+    h += '<li><span class="wnum ' + lotBallClass(n) + '">' + lotPad2(n) + '</span>' +
+         '<p><b>' + esc(lottoRoleText(n, ctx)) + '</b> · ' + esc(r.why[i]) + '</p></li>';
+  }
+  return h;
+}
+function lottoReadingHtml(ctx, r){
+  var fav = [];
+  if(ctx.useful) fav.push("용신 " + ctx.useful + "(" + lotElDigits(ctx.useful).join("·") + ")");
+  if(ctx.favored) fav.push("희신 " + ctx.favored + "(" + lotElDigits(ctx.favored).join("·") + ")");
+  var dmTxt = ctx.dm + "(" + ctx.dmHz + ")" + ctx.dmEl;
+  var lack = ctx.zero.length
+    ? " · " + ctx.zero.map(function(e){ return e + "(" + LOT_EL_HZ[e] + ")"; }).join("·") + "가 0개로 부족해 "
+    : " · 오행의 균형을 맞추는 ";
+  var satTxt = "토요일 " + ctx.sat.stem + ctx.sat.branch + "(" + STEM_HZ[ctx.sat.stem] + BRANCH_HZ[ctx.sat.branch] + ")";
+  var satEls = [];
+  [ctx.sat.stemEl, ctx.sat.branchEl].forEach(function(v){ if(v && satEls.indexOf(v) < 0) satEls.push(v); });
+  var h = "<p><b>" + esc(dmTxt) + "</b> 사주" + lack;
+  if(fav.length) h += "<b>" + esc(fav.join("·")) + "</b> 기운을 우선 담고, ";
+  else h += "사주 오행에 ";
+  h += esc(satTxt) + " 일진의 <b>" + esc(satEls.join("·")) + "</b> 기운과 생년월일시의 수를 합쳐 <b>" + r.round + "회차</b> 번호 6개를 골랐어요.</p>";
+  return h;
+}
+function lottoBaseHtml(ctx){
+  var elLine = EL_ORDER.map(function(e){ return e + (ctx.elc[e] || 0); }).join(" · ");
+  var weakTxt = ctx.zero.length
+    ? "부족한 <em>" + ctx.zero.map(function(e){ return e + "(" + LOT_EL_HZ[e] + ")"; }).join("·") + "</em>"
+    : "가장 적은 <em>" + ctx.weak.join("·") + "</em>";
+  var ysTxt = [];
+  if(ctx.useful) ysTxt.push("용신 " + ctx.useful + "(" + LOT_EL_HZ[ctx.useful] + ")");
+  if(ctx.favored) ysTxt.push("희신 " + ctx.favored + "(" + LOT_EL_HZ[ctx.favored] + ")");
+  return '<div class="lot-base">' +
+    '<div class="lb-row"><span class="lb-k">사주</span><span class="lb-v">' + esc(ctx.pillarsText) + ' · 일간 <b>' + esc(ctx.dm + "(" + ctx.dmHz + ")" + ctx.dmEl) + '</b></span></div>' +
+    '<div class="lb-row"><span class="lb-k">오행</span><span class="lb-v">' + esc(elLine) + '<br>→ ' + weakTxt + (ysTxt.length ? '를 채우는 <b>' + esc(ysTxt.join("·")) + '</b>' : '의 균형을 맞추는 번호') + '</span></div>' +
+    '<div class="lb-row"><span class="lb-k">일진</span><span class="lb-v">' + ctx.sat.year + '.' + lotPad2(ctx.sat.month) + '.' + lotPad2(ctx.sat.day) + ' (토) · <b>' + esc(ctx.sat.stem + ctx.sat.branch) + ' (' + STEM_HZ[ctx.sat.stem] + BRANCH_HZ[ctx.sat.branch] + ')</b> · ' + esc(ctx.sat.stemEl + '·' + ctx.sat.branchEl) + '</span></div>' +
+  '</div>';
+}
+function lottoGuideHtml(ctx){
+  var fav = [];
+  if(ctx.useful) fav.push("용신 " + ctx.useful + " " + lotElDigits(ctx.useful).join("·"));
+  if(ctx.favored) fav.push("희신 " + ctx.favored + " " + lotElDigits(ctx.favored).join("·"));
+  var ex1 = fav.length ? fav.join(", ") : "부족한 오행의 끝수";
+  var satHz = ctx.sat.stem + ctx.sat.branch + "(" + STEM_HZ[ctx.sat.stem] + BRANCH_HZ[ctx.sat.branch] + ")";
+  var satEls = [];
+  [ctx.sat.stemEl, ctx.sat.branchEl].forEach(function(v){ if(v && satEls.indexOf(v) < 0) satEls.push(v); });
+  return '<h2 class="sec lot-h2"><span class="lot-emoji" aria-hidden="true">📖</span>사주 로또 번호는 어떻게 뽑나요?</h2>' +
+    '<div class="card lot-howto">' +
+      '<div class="ht-head"><span class="ht-title">하도낙서 오행 끝수</span><span class="ht-hint">숫자 끝자리 기준</span></div>' +
+      '<div class="oh-grid">' +
+        '<div class="oh oh-water"><span class="oh-name">수(물)</span><span class="oh-num">1·6</span></div>' +
+        '<div class="oh oh-fire"><span class="oh-name">화(불)</span><span class="oh-num">2·7</span></div>' +
+        '<div class="oh oh-wood"><span class="oh-name">목(나무)</span><span class="oh-num">3·8</span></div>' +
+        '<div class="oh oh-metal"><span class="oh-name">금(쇠)</span><span class="oh-num">4·9</span></div>' +
+        '<div class="oh oh-earth"><span class="oh-name">토(흙)</span><span class="oh-num">5·0</span></div>' +
+      '</div>' +
+      '<div class="lot-steps">' +
+        '<div class="lot-step"><span class="snum">1</span><div class="stxt"><b>내 사주 용신·부족한 오행 우선 배정</b>' +
+          '<p>사주 8자에서 부족하거나 나를 도와주는 용신·희신 오행을 먼저 찾아, 그 오행의 끝수(' + esc(ex1) + ')를 번호에 우선 담아요.</p></div></div>' +
+        '<div class="lot-step"><span class="snum">2</span><div class="stxt"><b>생년월일시와 토요일 일진 오행 결합</b>' +
+          '<p>태어난 연·월·일·시에서 나온 수에 토요일 일진 ' + esc(satHz) + '의 ' + esc(satEls.join("·")) + ' 오행을 겹쳐 6개 번호를 골라요. 같은 사주·같은 토요일이면 1~5회차 번호는 언제나 같아요.</p></div></div>' +
+      '</div>' +
+    '</div>';
+}
+
+function lottoRedrawLabel(round){
+  if(round >= LOT_MAX_ROUNDS) return "5회 추천 완료";
+  return "🎲 다시 뽑기 (남은 " + (LOT_MAX_ROUNDS - round) + "회)";
+}
+function registerLottoBox(ctx){
+  var id = "lot" + (++lottoBoxSeq);
+  ctx.boxId = id;
+  LOTTO_BOXES[id] = ctx;
+  return id;
+}
+
+/* 토요일 로또 섹션 (사주 로또 탭=전체, 사주 풀이 결과=compact inline) */
+function saturdayLottoSectionHtml(ctx, opt){
+  opt = opt || {};
+  var id = registerLottoBox(ctx);
+  var r = lottoRound(ctx, ctx.round);
+  var h = '<section class="lot-sec' + (opt.inline ? ' lot-inline' : '') + '" data-lot-box="' + id + '" aria-label="토요일 로또 번호">';
+  h += '<h2 class="sec lot-h2"><span class="lot-emoji" aria-hidden="true">🎰</span>' + (opt.inline ? '이번 주 토요일 사주 맞춤 로또 번호' : '토요일 로또 번호') +
+       '<span class="hint">' + ctx.sat.month + '.' + lotPad2(ctx.sat.day) + ' (토) 추첨 · ' + ctx.sat.stem + ctx.sat.branch + '일</span></h2>';
+  h += '<div class="card lot-card">' +
+      '<div class="lot-head">' +
+        '<span class="lot-title"><i class="lot-spark" aria-hidden="true"></i>행운 번호 6개</span>' +
+        '<span class="lot-round"><b data-lot-round>' + ctx.round + ' / ' + LOT_MAX_ROUNDS + '회</b><span data-lot-theme> · ' + esc(r.theme.name) + '</span></span>' +
+      '</div>' +
+      '<div class="lot-balls" data-lot-balls aria-live="polite">' + lottoBallsHtml(r) + '</div>' +
+      '<p class="lot-note">※ 이 번호는 재미로만 봐 주세요.</p>' +
+    '</div>';
+  h += '<div class="lot-reading" data-lot-reading>' + lottoReadingHtml(ctx, r) + '</div>';
+  h += '<div class="lot-acts">' +
+      '<button type="button" class="primary lot-redraw" data-lot-redraw' + (ctx.round >= LOT_MAX_ROUNDS ? ' disabled' : '') + '>' + lottoRedrawLabel(ctx.round) + '</button>' +
+      '<button type="button" class="lot-ghost" data-lot-copy><span class="lot-btn-emoji" aria-hidden="true">📋</span> 번호 복사</button>' +
+    '</div>';
+  h += '<h2 class="sec lot-h2"><span class="lot-emoji" aria-hidden="true">🧭</span>왜 이 번호가 나왔나요?</h2>';
+  h += '<div class="card lot-why">' + lottoBaseHtml(ctx) + '<ul class="lot-why-list" data-lot-why>' + lottoWhyListHtml(ctx, r) + '</ul></div>';
+  if(!opt.inline){
+    h += lottoGuideHtml(ctx);
+    h += '<button type="button" class="lot-goto" data-lot-goto-saju><span class="lot-btn-emoji" aria-hidden="true">🔮</span> 내 사주 자세히 보기</button>';
+  }
+  h += '</section>';
+  return h;
+}
+
+function lottoPaintBox(id){
+  var ctx = LOTTO_BOXES[id];
+  if(!ctx) return;
+  var box = document.querySelector('[data-lot-box="' + id + '"]');
+  if(!box) return;
+  var r = lottoRound(ctx, ctx.round);
+  var el = box.querySelector("[data-lot-balls]"); if(el) el.innerHTML = lottoBallsHtml(r);
+  el = box.querySelector("[data-lot-why]"); if(el) el.innerHTML = lottoWhyListHtml(ctx, r);
+  el = box.querySelector("[data-lot-reading]"); if(el) el.innerHTML = lottoReadingHtml(ctx, r);
+  el = box.querySelector("[data-lot-round]"); if(el) el.textContent = ctx.round + " / " + LOT_MAX_ROUNDS + "회";
+  el = box.querySelector("[data-lot-theme]"); if(el) el.textContent = " · " + r.theme.name;
+  var btn = box.querySelector("[data-lot-redraw]");
+  if(btn){ btn.textContent = lottoRedrawLabel(ctx.round); btn.disabled = (ctx.round >= LOT_MAX_ROUNDS); }
+}
+function lottoRedraw(id){
+  var ctx = LOTTO_BOXES[id];
+  if(!ctx || ctx.round >= LOT_MAX_ROUNDS) return;
+  ctx.round = ctx.round + 1;
+  try{ lsSet(ctx.storageKey, String(ctx.round)); }catch(e){}
+  var ids = Object.keys(LOTTO_BOXES);
+  for(var i = 0; i < ids.length; i++){
+    var c2 = LOTTO_BOXES[ids[i]];
+    if(c2 && c2.storageKey === ctx.storageKey){
+      c2.round = ctx.round;
+      lottoPaintBox(ids[i]);
+    }
+  }
+  showToast("같은 기운으로 다시 뽑았어요 (" + ctx.round + " / " + LOT_MAX_ROUNDS + "회)");
+}
+function lottoNumbersText(ctx){
+  var r = lottoRound(ctx, ctx.round);
+  return "[지온당] 토요일 로또 " + ctx.round + "/" + LOT_MAX_ROUNDS + "회 (" + ctx.sat.date + " 토요일 추첨)\n" +
+    r.numbers.map(lotPad2).join(" ") + "\n※ 이 번호는 재미로만 봐 주세요.";
+}
+function lottoCopyNumbers(id){
+  var ctx = LOTTO_BOXES[id];
+  if(!ctx) return;
+  var text = lottoNumbersText(ctx);
+  copyText(text).then(function(ok){
+    if(ok) showToast("번호를 복사했어요");
+    else { openCopyBox(text); showToast("길게 눌러 복사해 주세요"); }
+  });
+}
+function bindLottoActions(host){
+  if(!host) return;
+  var boxes = host.querySelectorAll("[data-lot-box]");
+  for(var i = 0; i < boxes.length; i++){
+    (function(box){
+      var id = box.getAttribute("data-lot-box");
+      var rd = box.querySelector("[data-lot-redraw]");
+      if(rd) on(rd, "click", function(){ lottoRedraw(id); });
+      var cp = box.querySelector("[data-lot-copy]");
+      if(cp) on(cp, "click", function(){ lottoCopyNumbers(id); });
+      var go = box.querySelector("[data-lot-goto-saju]");
+      if(go) on(go, "click", function(){ lottoGotoSaju(); });
+    })(boxes[i]);
+  }
+}
+
+/* ---------------- 토요일 운세 카드 + 로또 결과 (사주 로또 탭) ---------------- */
+function lottoBirthLine(d, ctx){
+  var hourTxt = dailyHourText(ctx.hour);
+  var dm = String((d && d.day_master) || ctx.dm || "");
+  if(!dm) return "";
+  return (ctx.when ? ctx.when + " · " : "") + (hourTxt ? hourTxt + " · " : "") + "일간: " + dm + "(" + (STEM_HZ[dm] || "") + ")";
+}
+function renderLottoFortuneCard(d, stem, info, birthLine){
+  var s = Number(d.score) || 0;
+  var dp = d.day_pillar || {};
+  var adv = d.advice_label || "";
+  var dayWord = "토요일";
+  return '<div class="card">' +
+      '<h2 class="daily-title">' + esc(info.label) + '</h2>' +
+      '<div class="dailyhead">' +
+        ring(s) +
+        '<div class="txt">' +
+          '<div class="muted">' + esc(d.date || info.date) + '</div>' +
+          '<div class="adv">' + esc(d.day_master) + ' 일간의 ' + dayWord + '</div>' +
+          '<div class="dp">' + dayWord + '의 간지 <b>' + esc(dp.stem || "") + esc(dp.branch || "") + '</b> (' + esc(dp.hanja || "") + ')' +
+            ((d.day_master || stem) ? " · " + esc(d.day_master || stem) + " 일간" : "") + '</div>' +
+        '</div>' +
+      '</div>' +
+      (birthLine ? '<div class="daily-birth">' + esc(birthLine) + '</div>' : "") +
+      (adv ? '<div class="chips"><span class="chip gold">' + esc(adv) + '</span></div>' : "") +
+      '<p class="quote">' + esc(dailyText(s, dayWord)) + '</p>' +
+      (d.detail && d.detail.paras && d.detail.paras.length ?
+        '<div class="rd-inline">' + d.detail.paras.map(function(pp){ return "<p>" + esc(pp) + "</p>"; }).join("") + "</div>" : "") +
+      '<p class="muted" style="margin-top:10px">점수가 높을수록 토요일 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다.</p>' +
+    '</div>';
+}
+function lottoActsHtml(){
+  return '<div class="acts acts-lotto">' +
+    '<button type="button" class="act act-pdf" data-act="save">토요일 로또 PDF 저장</button>' +
+    '<button type="button" class="act act-kakao" data-act="kakao">카톡으로 PDF 보내기</button>' +
+    '<button type="button" class="act act-copy" data-act="copy">카톡용 복사</button>' +
+  '</div>';
+}
+function renderLottoResult(d, ctx, info){
+  var acts = lottoActsHtml();
+  return acts +
+    renderLottoFortuneCard(d, "", info, lottoBirthLine(d, ctx)) +
+    saturdayLottoSectionHtml(ctx, {inline: false}) +
+    acts;
+}
+/* 사주 풀이 결과 화면 안에 함께 넣는 이번 주 토요일 사주 맞춤 로또 섹션 */
+function sajuLottoInlineHtml(d){
+  var lp = lottoPersonOfSaju(d);
+  if(!lp) return "";
+  var info = dailyDateInfo("saturday");
+  var ctx = null;
+  try{ ctx = lottoPrepare(lp, d, info); }catch(e){ ctx = null; }
+  if(!ctx) return "";
+  return saturdayLottoSectionHtml(ctx, {inline: true});
+}
+
+/* ---------------- 사주 로또 탭 — 조회 ---------------- */
+function loadLotto(btn){
+  var host = byId("form-lotto");
+  var p = host ? readPerson(host) : null;
+  var bad = validPerson(p);
+  if(bad){ showMsg("msg-lotto", bad); return; }
+  var lp = lottoPersonOfInput(p);
+  if(!lp){ showMsg("msg-lotto", "생년월일을 다시 확인해 주세요."); return; }
+  var dg = dayGanjiOfSolar(lp.solar.year, lp.solar.month, lp.solar.day);
+  showMsg("msg-lotto", "");
+  if(!getHTML("out-lotto")) setHTML("out-lotto", skeletonHtml());
+  busy(btn, true, "보는 중…");
+  var info = dailyDateInfo("saturday");
+  var dailyP = fetchDaily(dg.stem, info.date, info.dayWord);
+  var sajuP = fetchLottoSaju(p).then(function(x){ return x; }, function(){ return null; });
+  Promise.all([dailyP, sajuP]).then(function(res){
+    var d = res[0], saju = res[1];
+    if(!saju) throw new Error("사주를 불러오지 못해 로또 번호를 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+    var ctx = lottoPrepare(lp, saju, info);
+    if(!ctx) throw new Error("로또 번호를 만들지 못했습니다. 생년월일을 다시 확인해 주세요.");
+    rpLottoData = d;
+    rpLottoCtx = ctx;
+    rpLottoInfo = info;
+    rpLottoStem = dg.stem;
+    setHTML("out-lotto", renderLottoResult(d, ctx, info));
+    var out = byId("out-lotto");
+    if(out){
+      out.setAttribute("data-date", info.date);
+      out.setAttribute("data-mode", "saturday");
+      bindSajuActions(out);
+      bindLottoActions(out);
+    }
+    try{ if(out && out.scrollIntoView) out.scrollIntoView({behavior: "smooth", block: "start"}); }catch(e){}
+  }).catch(function(e){
+    rpLottoData = null; rpLottoCtx = null; rpLottoInfo = null;
+    setHTML("out-lotto", "");
+    showMsg("msg-lotto", errText(e));
+  }).then(function(){ busy(btn, false); });
+}
+
+/* 사주(만세력 원국) — 사주 풀이 탭·궁합 탭과 같은 캐시(interpret)를 함께 쓴다 */
+function fetchLottoSaju(p){
+  var src = {
+    name: p.name || "", year: p.year, month: p.month, day: p.day,
+    hour: (p.hour == null ? -1 : p.hour), gender: (p.gender || "M"),
+    cal: (p.cal === "lunar") ? "lunar" : "solar",
+    leap: !!(p.cal === "lunar" && p.leap)
+  };
+  return fetchSaju(src);
+}
+
+function lottoPlainText(d, ctx, info){
+  var dp = d.day_pillar || {};
+  var s = Number(d.score) || 0;
+  var r = lottoRound(ctx, ctx.round);
+  var L = [];
+  L.push("[지온당] " + info.label);
+  var bl = lottoBirthLine(d, ctx);
+  if(bl) L.push(bl);
+  L.push("토요일의 간지 " + (dp.stem || "") + (dp.branch || "") + " (" + (dp.hanja || "") + ")");
+  L.push((d.day_master || ctx.dm || "") + " 일간 · " + s + "점" + (d.advice_label ? " · " + d.advice_label : ""));
+  L.push("────────────────────");
+  L.push(dailyText(s, "토요일"));
+  if(d.detail && d.detail.paras && d.detail.paras.length){
+    L.push("");
+    d.detail.paras.forEach(function(pp){ if(pp) L.push(pp); });
+  }
+  L.push("");
+  L.push("🎰 토요일 로또 번호 (" + ctx.round + " / " + LOT_MAX_ROUNDS + "회)");
+  L.push(r.numbers.map(lotPad2).join(" "));
+  L.push("※ 이 번호는 재미로만 봐 주세요.");
+  L.push("");
+  L.push("지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요.");
+  return L.join("\n");
+}
+function copyLottoText(){
+  if(!rpLottoData || !rpLottoCtx){ showToast("먼저 토요일 운세·로또를 봐 주세요"); return; }
+  var info = rpLottoInfo || dailyDateInfo("saturday");
+  var text = lottoPlainText(rpLottoData, rpLottoCtx, info);
+  copyText(text).then(function(ok){
+    if(ok){ showToast("복사되었습니다"); }
+    else { openCopyBox(text); showToast("길게 눌러 복사해 주세요"); }
+  });
+}
+function lottoReportFor(){
+  if(!rpLottoData || !rpLottoCtx) return null;
+  var ctx = rpLottoCtx, d = rpLottoData;
+  var rep = RP.dailyReport(d, rpLottoStem, kstNow(), "saturday");
+  var blocks = (rep.blocks || []).slice();
+  var tail = [];
+  while(blocks.length && (blocks[blocks.length - 1].t === "note" || blocks[blocks.length - 1].t === "divider")) tail.unshift(blocks.pop());
+  var r = lottoRound(ctx, ctx.round);
+  var elLine = EL_ORDER.map(function(e){ return e + (ctx.elc[e] || 0); }).join(" · ");
+  var ysLine = [];
+  if(ctx.useful) ysLine.push("용신 " + ctx.useful + "(" + LOT_EL_HZ[ctx.useful] + ")");
+  if(ctx.favored) ysLine.push("희신 " + ctx.favored + "(" + LOT_EL_HZ[ctx.favored] + ")");
+  if(ctx.weak.length) ysLine.push("부족 " + ctx.weak.join("·"));
+  blocks.push({t:"h2", text:"토요일 로또 번호 (" + ctx.round + " / " + LOT_MAX_ROUNDS + "회 · " + r.theme.name + ")"});
+  blocks.push({t:"kv", rows:[
+    ["번호", r.numbers.map(lotPad2).join("  ")],
+    ["추첨일", ctx.sat.year + "년 " + ctx.sat.month + "월 " + ctx.sat.day + "일 토요일"],
+    ["토요일 일진", ctx.sat.stem + ctx.sat.branch + " (" + STEM_HZ[ctx.sat.stem] + BRANCH_HZ[ctx.sat.branch] + ") · " + ctx.sat.stemEl + "·" + ctx.sat.branchEl],
+    ["사주", ctx.pillarsText + " · 일간 " + ctx.dm + "(" + ctx.dmHz + ")" + ctx.dmEl],
+    ["오행", elLine],
+    ["용신·희신", ysLine.join(" · ")]
+  ]});
+  blocks.push({t:"h2", text:"왜 이 번호가 나왔나요?"});
+  r.numbers.forEach(function(n, i){
+    blocks.push({t:"p", text:lotPad2(n) + " — " + lottoRoleText(n, ctx) + " · " + r.why[i]});
+  });
+  blocks.push({t:"note", text:"※ 이 번호는 재미로만 봐 주세요."});
+  blocks = blocks.concat(tail);
+  rep.blocks = blocks;
+  rep.title = "지온당 토요일 운세·로또";
+  rep.filename = "지온당_토요일운세로또_" + ctx.dm + "_" + ctx.sat.year + lotPad2(ctx.sat.month) + lotPad2(ctx.sat.day) + ".pdf";
+  return rep;
+}
+
+/* ---------------- 입력값 이어받기 · 탭 이동 · 추첨 기준일 표시 ---------------- */
+function applyPersonToForm(host, src){
+  if(!host || !src) return;
+  function q(f){ return host.querySelector('[data-f="' + f + '"]'); }
+  var nEl = q("name"); if(nEl) nEl.value = src.name || "";
+  var yEl = q("year"); if(yEl) yEl.value = (src.year == null || isNaN(src.year)) ? "" : String(src.year);
+  var mEl = q("month"); if(mEl) mEl.value = (src.month == null || isNaN(src.month)) ? "" : String(src.month);
+  var dEl = q("day"); if(dEl) dEl.value = (src.day == null || isNaN(src.day)) ? "" : String(src.day);
+  var hEl = q("hour");
+  if(hEl){
+    var hv = (src.hour == null ? -1 : parseInt(src.hour, 10));
+    hEl.value = (isNaN(hv) || hv < 0) ? "" : String(hv);
+  }
+  var v = (src.cal === "lunar") ? "lunar" : "solar";
+  var calseg = host.querySelector(".calseg");
+  if(calseg) calseg.setAttribute("data-cal", v);
+  var btns = host.querySelectorAll(".calseg-btn");
+  for(var i = 0; i < btns.length; i++){
+    btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-cal-v") === v ? "true" : "false");
+  }
+  var box = host.querySelector(".leapbox");
+  var cb = q("leap");
+  if(box) box.hidden = (v !== "lunar");
+  if(cb) cb.checked = !!(v === "lunar" && src.leap);
+  var hint = host.querySelector("[data-calhint]");
+  if(hint) hint.textContent = calHintText(v === "lunar");
+  if(src.gender){
+    var seg = host.querySelector(".seg");
+    if(seg) seg.setAttribute("data-gender", src.gender);
+    var gbs = host.querySelectorAll(".seg-btn");
+    for(var k = 0; k < gbs.length; k++){
+      gbs[k].setAttribute("aria-pressed", gbs[k].getAttribute("data-g") === src.gender ? "true" : "false");
+    }
+  }
+}
+function lottoPersonKeyOf(p){
+  if(!p || !p.year || isNaN(p.year)) return "";
+  return [p.name || "", p.cal || "solar", p.leap ? 1 : 0, p.year, p.month, p.day,
+          (p.hour == null ? -1 : p.hour), p.gender || ""].join("|");
+}
+function bindLottoSync(){
+  function mark(which){
+    return function(){
+      lottoLastTouch = which;
+    };
+  }
+  function markClick(which){
+    return function(e){
+      var t = e && e.target;
+      if(t && t.closest && t.closest(".seg-btn,.calseg-btn")) lottoLastTouch = which;
+    };
+  }
+  var fs = byId("form-saju"), fd = byId("form-daily"), fl = byId("form-lotto");
+  if(fs){ on(fs, "input", mark("saju")); on(fs, "change", mark("saju")); on(fs, "click", markClick("saju")); }
+  if(fd){ on(fd, "input", mark("daily")); on(fd, "change", mark("daily")); on(fd, "click", markClick("daily")); }
+  if(fl){ on(fl, "input", mark("lotto")); on(fl, "change", mark("lotto")); on(fl, "click", markClick("lotto")); }
+}
+function syncLottoFromOthers(){
+  var fl = byId("form-lotto");
+  if(!fl) return;
+  if(lottoLastTouch === "lotto") return;
+  var cur = readPerson(fl);
+  var curKey = lottoPersonKeyOf(cur);
+  var fromSaju = null, fromDaily = null;
+  var fs = byId("form-saju"), fd = byId("form-daily");
+  if(fs){ var a = readPerson(fs); if(a && a.year && !isNaN(a.year) && !validBirthDate(a)) fromSaju = a; }
+  if(fd){ var b = readDailyPerson(fd); if(b && b.year && !isNaN(b.year) && !validBirthDate(b)) fromDaily = b; }
+  var src = null;
+  if(lottoLastTouch === "daily") src = fromDaily || fromSaju;
+  else if(lottoLastTouch === "saju") src = fromSaju || fromDaily;
+  else src = fromSaju || fromDaily;
+  if(!src) return;
+  var next = {
+    name: src.name || (cur && cur.name) || "",
+    cal: (src.cal === "lunar") ? "lunar" : "solar",
+    leap: !!src.leap,
+    year: src.year, month: src.month, day: src.day,
+    hour: (src.hour == null ? -1 : src.hour),
+    gender: src.gender || (cur && cur.gender) || ""
+  };
+  if(lottoPersonKeyOf(next) === curKey) return;
+  applyPersonToForm(fl, next);
+}
+function lottoGotoSaju(){
+  var src = readPerson(byId("form-lotto"));
+  var host = byId("form-saju");
+  if(host && src && src.year) applyPersonToForm(host, src);
+  setTab("saju");
+  showToast("생년월일시를 사주 풀이로 옮겼어요 — 사주 보기를 눌러 주세요");
+}
+function paintLottoTarget(){
+  var n = byId("lottoTarget");
+  if(!n) return;
+  var info = dailyDateInfo("saturday");
+  var g = dayGanjiOfSolar(info.year, info.month, info.day);
+  var hz = (STEM_HZ[g.stem] || "") + (BRANCH_HZ[g.branch] || "");
+  n.innerHTML = '추첨 기준일 <b>' + info.year + '년 ' + info.month + '월 ' + info.day + '일 (' + KWD[info.weekday] + ')</b> · 일진 <b>' + g.stem + g.branch + '(' + hz + ')</b>' +
+    '<span class="lt-sub">오늘이 토요일이면 오늘, 아니면 다가오는 토요일이 자동으로 기준이 됩니다.</span>';
 }
 
 
@@ -5832,16 +6699,18 @@ function renderSaju(d){
   var topics = viewedTopics();
   if(topics.length){
     /* 개별 주제 모드 — 기본 사주 명식 4기둥 + 결제한 주제 섹션만 */
-    host.innerHTML = sajuTopicsHtml(d, topics);
+    host.innerHTML = sajuTopicsHtml(d, topics) + sajuLottoInlineHtml(d);
     bindSajuActions(host);
     bindTopicBar(host);
+    bindLottoActions(host);
     return;
   }
-  host.innerHTML = sajuPanelsHtml(d, state.sub, state.daeunSel, state.wolunYear);
+  host.innerHTML = sajuPanelsHtml(d, state.sub, state.daeunSel, state.wolunYear) + sajuLottoInlineHtml(d);
   bindSubnav(host);
   bindJump(host);
   bindTime(host);
   bindSajuActions(host);
+  bindLottoActions(host);
   setSub(state.sub);
 }
 
@@ -5908,7 +6777,7 @@ function setDailyActive(mode){
 function setTab(name){
   state.tab = name;
   ssSet(SS_TAB, name);
-  ["saju","match","daily"].forEach(function(k){
+  ["saju","match","daily","lotto"].forEach(function(k){
     show("panel-" + k, k === name);
     var t = byId("tab-" + k);
     if(t) t.setAttribute("aria-selected", k === name ? "true" : "false");
@@ -5918,6 +6787,12 @@ function setTab(name){
     updateDailyStemNote();
     var dn = byId("dailyStemNote");
     if(!getHTML("out-daily") && (!dn || dn.hidden)) showMsg("msg-daily", "생년월일을 넣고 ‘오늘 운세 보기’ 또는 ‘내일 운세 보기’를 누르면 운세를 봅니다.");
+  }
+  if(name === "lotto"){
+    syncLottoFromOthers();
+    paintLottoTarget();
+    if(getHTML("out-lotto")){ showMsg("msg-lotto", ""); }
+    else showMsg("msg-lotto", "생년월일·성별·태어난 시각을 넣고 아래 버튼을 누르면 다가오는 토요일 운세와 로또 번호 6개를 봅니다.");
   }
   var sTop = byId("scope-top");
   if(sTop) sTop.hidden = (name !== "saju");
@@ -5997,8 +6872,17 @@ function startApp(){
   setDailyActive(null);          /* 다시 열면 두 버튼 모두 남색·금테(클릭 전 상태) */
   dailySyncKey = "";
 
+  /* 🍀 사주 로또 탭 입력칸 — 생년월일(양/음력)·성별·태어난 시각. 다른 탭 값을 이어받는다. */
+  var fl = byId("form-lotto");
+  if(fl){ fl.innerHTML = personFormHtml(EMPTY_PERSON, {namePh: "이름 (선택)"}); bindPersonForm(fl); }
+  var ml = byId("msg-lotto"); if(ml) showMsg("msg-lotto", "");
+  var ol = byId("out-lotto"); if(ol) setHTML("out-lotto", "");
+  rpLottoData = null; rpLottoCtx = null; rpLottoInfo = null; rpLottoStem = "";
+  lottoLastTouch = "";
+  paintLottoTarget();
+
   var lastTab = ssGet(SS_TAB);
-  state.tab = (lastTab === "match" || lastTab === "daily") ? lastTab : "saju";
+  state.tab = (lastTab === "match" || lastTab === "daily" || lastTab === "lotto") ? lastTab : "saju";
   var lastSub = ssGet(SS_SUB);
   if(lastSub === "read" || lastSub === "time" || lastSub === "chart") state.sub = lastSub;
 
@@ -6024,12 +6908,14 @@ function bindShell(){
   on(byId("tab-saju"), "click", function(){ setTab("saju"); });
   on(byId("tab-match"), "click", function(){ setTab("match"); });
   on(byId("tab-daily"), "click", function(){ setTab("daily"); });
+  on(byId("tab-lotto"), "click", function(){ setTab("lotto"); });
 
   on(byId("btn-saju"), "click", function(){ startSajuOrder(); });
   on(byId("btn-saju-all"), "click", function(){ startAllOrder(); });
   on(byId("btn-match"), "click", function(){ startMatchOrder(); });
   on(byId("btn-daily"), "click", function(){ loadDaily("today", this); });
   on(byId("btn-daily-tomorrow"), "click", function(){ loadDaily("tomorrow", this); });
+  on(byId("btn-lotto"), "click", function(){ startLottoOrder(); });
 
   on(byId("copyClose"), "click", function(){ closeCopyBox(); });
 
@@ -6043,6 +6929,7 @@ function bindShell(){
   });
 
   bindScope();
+  bindLottoSync();
 }
 
 /* 유료 페이지는 비밀번호 잠금 없이 바로 연다. API 키는 기존 앱과 같은 방식으로 풀어 둔다. */
@@ -6613,9 +7500,14 @@ function reportKindOf(host){
   var id = host && host.id;
   if(id === "out-match") return "match";
   if(id === "out-daily") return "daily";
+  if(id === "out-lotto") return "lotto";
   return "saju";
 }
 function reportFor(kind){
+  if(kind === "lotto"){
+    if(!rpLottoData || !rpLottoCtx){ showToast("먼저 토요일 운세·로또를 봐 주세요"); return null; }
+    return lottoReportFor();
+  }
   if(kind === "match"){
     if(!rpMatchData){ showToast("먼저 궁합을 봐 주세요"); return null; }
     return RP.compatReport(rpMatchData, kstNow());
@@ -6683,14 +7575,14 @@ function bindSajuActions(host){
       on(b, "click", function(){
         var act = b.getAttribute("data-act");
         var send = b.getAttribute("data-send");
-        if(act === "copy"){ if(kind === "daily") copyDailyText(); else if(kind === "match") copyMatchText(); else copySajuText(); }
+        if(act === "copy"){ if(kind === "daily") copyDailyText(); else if(kind === "match") copyMatchText(); else if(kind === "lotto") copyLottoText(); else copySajuText(); }
         else if(act === "save") saveSajuFile(kind);
         else if(act === "share") shareSajuFile(kind);
         else if(act === "kakao") shareSajuFile(kind);
-        else if(send === "kakao") shareSajuFile(kind === "match" ? "match" : "saju");
-        /* 1회용 결제권 — 유료 결과(사주·궁합)를 전송·저장하면 소진한다. 무료(오늘의 운세)는 그대로 둔다. */
+        else if(send === "kakao") shareSajuFile(kind === "match" ? "match" : (kind === "lotto" ? "lotto" : "saju"));
+        /* 1회용 결제권 — 유료 결과(사주·궁합·로또)를 전송·저장하면 소진한다. 무료(오늘의 운세)는 그대로 둔다. */
         if(act === "copy" || act === "save" || act === "share" || send === "kakao" || send === "sms"){
-          if(kind === "saju" || kind === "match") consumeVoucher(send === "sms" ? "sms" : "export");
+          if(kind === "saju" || kind === "match" || kind === "lotto") consumeVoucher(send === "sms" ? "sms" : "export");
         }
       });
     })(btns[i]);
@@ -10838,13 +11730,14 @@ function rpCompatReport(d, now){
 
 function rpDailyReport(d, stem, now, mode){
   var isTom = (mode === "tomorrow");
-  var dayWord = isTom ? "내일" : "오늘";
+  var isSat = (mode === "saturday");
+  var dayWord = isSat ? "토요일" : (isTom ? "내일" : "오늘");
   var dp = d.day_pillar || {};
   var score = Number(d.score) || 0;
   var adv = d.advice_label || "";
   var gradeText = "";
   if (typeof dailyText === "function") gradeText = dailyText(score, dayWord);
-  var title = "지온당 " + dayWord + "의 운세";
+  var title = isSat ? "지온당 토요일 운세" : ("지온당 " + dayWord + "의 운세");
   var subTitle = (d.date || rpDateLabel(now)) + " · " + (d.day_master || stem || "") + " 일간";
   var blocks = [];
   blocks.push({t: "band", seal: "地溫堂", brand: "地 溫 堂 · ZIONDANG",
@@ -10852,7 +11745,9 @@ function rpDailyReport(d, stem, now, mode){
     meta: "작성일 " + rpDateLabel(now)});
   blocks.push({t: "score", value: score, unit: "점", grade: adv, desc: gradeText});
   var kvRows = [];
-  var birthLine = (typeof dailyBirthLine === "function") ? dailyBirthLine(d, stem) : "";
+  var birthLine = "";
+  if(isSat && typeof rpLottoCtx !== "undefined" && rpLottoCtx) birthLine = lottoBirthLine(d, rpLottoCtx);
+  else if (typeof dailyBirthLine === "function") birthLine = dailyBirthLine(d, stem);
   if(birthLine) kvRows.push(["태어난 날·시각", birthLine]);
   kvRows.push(["날짜", d.date || ""], ["일간", d.day_master || ""],
     [dayWord + "의 간지", (dp.stem || "") + (dp.branch || "") + " (" + (dp.hanja || "") + ")"],
@@ -10869,7 +11764,7 @@ function rpDailyReport(d, stem, now, mode){
   var ymd = t.year + pad2(t.month) + pad2(t.day);
   return {
     kind: "daily", title: title, subTitle: subTitle,
-    filename: "지온당_" + dayWord + "운세_" + nameSafe(d.day_master || stem || "일간") + "_" + ymd + ".pdf",
+    filename: "지온당_" + (isSat ? "토요일운세" : (dayWord + "운세")) + "_" + nameSafe(d.day_master || stem || "일간") + "_" + ymd + ".pdf",
     blocks: blocks
   };
 }
@@ -11321,6 +12216,7 @@ function personKey(p){
 function sajuPayKey(p, topics){ return "topics|" + personKey(p) + "|" + (topics || []).join(","); }
 function allPayKey(p){ return "all|" + personKey(p); }
 function matchPayKey(pa, pb){ return "match|" + personKey(pa) + "~" + personKey(pb); }
+function lottoPayKey(p){ return "lotto|" + personKey(p); }
 
 /* 1회용 결제권 소진 — 전송·내보내기(고객 문자·카톡 전송·카톡용 복사·결과지 저장)를 실행하거나
    다른 사람·다른 조건으로 눌렀을 때 호출한다. 이 뒤에는 같은 조건이라도 새 결제 창이 뜬다. */
@@ -11342,7 +12238,7 @@ function paintVoucherNote(){
   if(!ot) return;
   var text = "";
   if(state.paid){
-    var lbl = (state.paidKind === "match") ? "궁합 보기" : (state.paidKind === "all" ? "전체 사주 종합" : "선택 주제");
+    var lbl = (state.paidKind === "match") ? "궁합 보기" : (state.paidKind === "lotto" ? "사주 로또" : (state.paidKind === "all" ? "전체 사주 종합" : "선택 주제"));
     text = "결제 완료(" + lbl + ") — 전송·저장하기 전까지는 같은 조건으로 다시 눌러도 결제 없이 열립니다.";
   }
   else if(state.voucherUsed) text = "결제권 사용 완료 — 다시 보시려면 새로 결제해 주세요.";
@@ -11352,6 +12248,7 @@ function paintVoucherNote(){
 }
 function paintPayTexts(){
   var ml = byId("matchPriceLine"); if(ml) ml.textContent = PAY_CONFIG.priceTexts.match;
+  var ll = byId("lottoPriceLine"); if(ll) ll.textContent = PAY_CONFIG.priceTexts.lotto;
   var al = byId("allPriceLine"); if(al) al.textContent = PAY_CONFIG.priceTexts.all;
   paintVoucherNote();
   paintScopePrice();
@@ -11435,7 +12332,7 @@ function openPayModal(pd){
     if(nm) nm.textContent = p.name || "이름 없음";
     if(bt){
       var q = p; try{ q = resolvePerson(p); }catch(e){ q = p; }
-      bt.textContent = birthLabel(q) + " · 연락처 " + prettyPhone(p.phone);
+      bt.textContent = birthLabel(q) + (p.phone ? " · 연락처 " + prettyPhone(p.phone) : "");
     }
   }
   var pt = byId("payPriceText"); if(pt) pt.textContent = pd.itemLabel || "";
@@ -11494,6 +12391,7 @@ function runSajuPurchase(pd){
 }
 function executePayProduct(pd){
   if(pd.kind === "match"){ runMatch(byId("btn-match")); return; }
+  if(pd.kind === "lotto"){ loadLotto(byId("btn-lotto")); return; }
   runSajuPurchase(pd);
 }
 /* 사주 풀이 — 고른 주제(1개 5,000원 · 6개 이상 30,000원 상한) 결제 */
@@ -11560,6 +12458,23 @@ function startMatchOrder(){
     amount: PAY_CONFIG.matchPrice,
     title: "궁합 보기 결제",
     itemLabel: PAY_CONFIG.itemLabels.match
+  });
+}
+/* 🍀 사주 로또 — 토요일 운세·로또 5,000원 (궁합 보기와 같은 1회용 결제권 방식) */
+function startLottoOrder(){
+  var host = byId("form-lotto");
+  var p = readPerson(host);
+  var bad = validPerson(p);
+  if(bad){ showMsg("msg-lotto", bad); return; }
+  showMsg("msg-lotto", "");
+  var key = lottoPayKey(p);
+  if(state.paid && state.paidKey === key){ loadLotto(byId("btn-lotto")); return; }
+  if(state.paid) consumeVoucher("other");
+  openPayModal({
+    kind: "lotto", key: key, person: p,
+    amount: PAY_CONFIG.lottoPrice,
+    title: "사주 로또 결제",
+    itemLabel: PAY_CONFIG.itemLabels.lotto
   });
 }
 
