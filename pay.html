@@ -1226,6 +1226,13 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 .lot-round b{color:#F2D694; font-weight:700; font-size:12px}
 .lot-balls{display:flex; align-items:flex-start; justify-content:center; gap:7px; margin-top:14px}
 .lot-balls .bcol{display:flex; flex-direction:column; align-items:center; gap:5px; flex:0 0 auto}
+.lot-rounds{display:flex; flex-direction:column; margin-top:2px}
+.lot-rset{padding:11px 0 12px; border-top:1px dashed rgba(212,175,110,.2)}
+.lot-rset:first-child{border-top:0; padding-top:4px}
+.lot-rhead{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px; font-size:11.5px; color:#C9BEA6; letter-spacing:.01em; line-height:1.4; text-align:center}
+.lot-rhead b{font-family:Hahmlet, serif; color:#F2D694; font-weight:700; font-size:12.5px}
+.lot-rhead .lot-cur{margin-left:5px; padding:2px 6px 2.5px; border-radius:99px; font-size:9.5px; font-weight:700; letter-spacing:.02em; color:#231A08; background:linear-gradient(180deg,#F0D28F,#CFA657)}
+.lot-rset .lot-balls{margin-top:8px}
 .lball{
   position:relative; width:41px; height:41px; border-radius:50%;
   display:flex; align-items:center; justify-content:center;
@@ -5318,6 +5325,20 @@ function lottoGuideHtml(ctx){
     '</div>';
 }
 
+function lottoRoundsHtml(ctx){
+  var last = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(ctx.round, 10) || 1));
+  var h = "";
+  for(var rr = 1; rr <= last; rr++){
+    var r = lottoRound(ctx, rr);
+    h += '<div class="lot-rset" data-lot-set="' + rr + '">' +
+         '<div class="lot-rhead"><b>' + rr + '회차</b><span> · ' + esc(r.theme.name) + '</span>' +
+         (rr === last ? '<span class="lot-cur">최신</span>' : '') + '</div>' +
+         '<div class="lot-balls" data-lot-balls="' + rr + '">' + lottoBallsHtml(r) + '</div>' +
+         '</div>';
+  }
+  return h;
+}
+
 function lottoRedrawLabel(round){
   if(round >= LOT_MAX_ROUNDS) return "5회 추천 완료";
   return "🎲 다시 뽑기 (남은 " + (LOT_MAX_ROUNDS - round) + "회)";
@@ -5334,15 +5355,17 @@ function saturdayLottoSectionHtml(ctx, opt){
   opt = opt || {};
   var id = registerLottoBox(ctx);
   var r = lottoRound(ctx, ctx.round);
+  var last = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(ctx.round, 10) || 1));
   var h = '<section class="lot-sec' + (opt.inline ? ' lot-inline' : '') + '" data-lot-box="' + id + '" aria-label="토요일 로또 번호">';
   h += '<h2 class="sec lot-h2"><span class="lot-emoji" aria-hidden="true">🎰</span>' + (opt.inline ? '이번 주 토요일 사주 맞춤 로또 번호' : '토요일 로또 번호') +
        '<span class="hint">' + ctx.sat.month + '.' + lotPad2(ctx.sat.day) + ' (토) 추첨 · ' + ctx.sat.stem + ctx.sat.branch + '일</span></h2>';
   h += '<div class="card lot-card">' +
       '<div class="lot-head">' +
         '<span class="lot-title"><i class="lot-spark" aria-hidden="true"></i>행운 번호 6개</span>' +
-        '<span class="lot-round"><b data-lot-round>' + ctx.round + ' / ' + LOT_MAX_ROUNDS + '회</b><span data-lot-theme> · ' + esc(r.theme.name) + '</span></span>' +
+        '<span class="lot-round"><b data-lot-round>' + last + ' / ' + LOT_MAX_ROUNDS + '회</b></span>' +
       '</div>' +
-      '<div class="lot-balls" data-lot-balls aria-live="polite">' + lottoBallsHtml(r) + '</div>' +
+      /* 뽑은 회차(1~N회차, 최대 5회)를 모두 차곡차곡 보여 준다 */
+      '<div class="lot-rounds" data-lot-rounds aria-live="polite">' + lottoRoundsHtml(ctx) + '</div>' +
       '<p class="lot-note">※ 이 번호는 재미로만 봐 주세요.</p>' +
     '</div>';
   h += '<div class="lot-reading" data-lot-reading>' + lottoReadingHtml(ctx, r) + '</div>';
@@ -5350,7 +5373,7 @@ function saturdayLottoSectionHtml(ctx, opt){
       '<button type="button" class="primary lot-redraw" data-lot-redraw' + (ctx.round >= LOT_MAX_ROUNDS ? ' disabled' : '') + '>' + lottoRedrawLabel(ctx.round) + '</button>' +
       '<button type="button" class="lot-ghost" data-lot-copy><span class="lot-btn-emoji" aria-hidden="true">📋</span> 번호 복사</button>' +
     '</div>';
-  h += '<h2 class="sec lot-h2"><span class="lot-emoji" aria-hidden="true">🧭</span>왜 이 번호가 나왔나요?</h2>';
+  h += '<h2 class="sec lot-h2"><span class="lot-emoji" aria-hidden="true">🧭</span>왜 이 번호가 나왔나요?<span class="hint" data-lot-why-round>' + last + '회차 기준</span></h2>';
   h += '<div class="card lot-why">' + lottoBaseHtml(ctx) + '<ul class="lot-why-list" data-lot-why>' + lottoWhyListHtml(ctx, r) + '</ul></div>';
   if(!opt.inline){
     h += lottoGuideHtml(ctx);
@@ -5366,10 +5389,11 @@ function lottoPaintBox(id){
   var box = document.querySelector('[data-lot-box="' + id + '"]');
   if(!box) return;
   var r = lottoRound(ctx, ctx.round);
-  var el = box.querySelector("[data-lot-balls]"); if(el) el.innerHTML = lottoBallsHtml(r);
+  var el = box.querySelector("[data-lot-rounds]"); if(el) el.innerHTML = lottoRoundsHtml(ctx);
   el = box.querySelector("[data-lot-why]"); if(el) el.innerHTML = lottoWhyListHtml(ctx, r);
   el = box.querySelector("[data-lot-reading]"); if(el) el.innerHTML = lottoReadingHtml(ctx, r);
   el = box.querySelector("[data-lot-round]"); if(el) el.textContent = ctx.round + " / " + LOT_MAX_ROUNDS + "회";
+  el = box.querySelector("[data-lot-why-round]"); if(el) el.textContent = ctx.round + "회차 기준";
   el = box.querySelector("[data-lot-theme]"); if(el) el.textContent = " · " + r.theme.name;
   var btn = box.querySelector("[data-lot-redraw]");
   if(btn){ btn.textContent = lottoRedrawLabel(ctx.round); btn.disabled = (ctx.round >= LOT_MAX_ROUNDS); }
@@ -5390,9 +5414,14 @@ function lottoRedraw(id){
   showToast("같은 기운으로 다시 뽑았어요 (" + ctx.round + " / " + LOT_MAX_ROUNDS + "회)");
 }
 function lottoNumbersText(ctx){
-  var r = lottoRound(ctx, ctx.round);
-  return "[지온당] 토요일 로또 " + ctx.round + "/" + LOT_MAX_ROUNDS + "회 (" + ctx.sat.date + " 토요일 추첨)\n" +
-    r.numbers.map(lotPad2).join(" ") + "\n※ 이 번호는 재미로만 봐 주세요.";
+  var last = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(ctx.round, 10) || 1));
+  var L = ["[지온당] 토요일 로또 " + last + "/" + LOT_MAX_ROUNDS + "회 (" + ctx.sat.date + " 토요일 추첨)"];
+  for(var rr = 1; rr <= last; rr++){
+    var rg = lottoRound(ctx, rr);
+    L.push(rg.round + "회차 · " + rg.theme.name + " — " + rg.numbers.map(lotPad2).join(" "));
+  }
+  L.push("※ 이 번호는 재미로만 봐 주세요.");
+  return L.join("\n");
 }
 function lottoCopyNumbers(id){
   var ctx = LOTTO_BOXES[id];
@@ -5529,7 +5558,6 @@ function fetchLottoSaju(p){
 function lottoPlainText(d, ctx, info){
   var dp = d.day_pillar || {};
   var s = Number(d.score) || 0;
-  var r = lottoRound(ctx, ctx.round);
   var L = [];
   L.push("[지온당] " + info.label);
   var bl = lottoBirthLine(d, ctx);
@@ -5543,8 +5571,12 @@ function lottoPlainText(d, ctx, info){
     d.detail.paras.forEach(function(pp){ if(pp) L.push(pp); });
   }
   L.push("");
-  L.push("🎰 토요일 로또 번호 (" + ctx.round + " / " + LOT_MAX_ROUNDS + "회)");
-  L.push(r.numbers.map(lotPad2).join(" "));
+  var last = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(ctx.round, 10) || 1));
+  L.push("🎰 토요일 로또 번호 (" + last + " / " + LOT_MAX_ROUNDS + "회)");
+  for(var rr = 1; rr <= last; rr++){
+    var rg = lottoRound(ctx, rr);
+    L.push(rg.round + "회차 · " + rg.theme.name + " — " + rg.numbers.map(lotPad2).join(" "));
+  }
   L.push("※ 이 번호는 재미로만 봐 주세요.");
   L.push("");
   L.push("지온당 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요.");
@@ -5567,21 +5599,28 @@ function lottoReportFor(){
   var tail = [];
   while(blocks.length && (blocks[blocks.length - 1].t === "note" || blocks[blocks.length - 1].t === "divider")) tail.unshift(blocks.pop());
   var r = lottoRound(ctx, ctx.round);
+  var lastR = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(ctx.round, 10) || 1));
   var elLine = EL_ORDER.map(function(e){ return e + (ctx.elc[e] || 0); }).join(" · ");
   var ysLine = [];
   if(ctx.useful) ysLine.push("용신 " + ctx.useful + "(" + LOT_EL_HZ[ctx.useful] + ")");
   if(ctx.favored) ysLine.push("희신 " + ctx.favored + "(" + LOT_EL_HZ[ctx.favored] + ")");
   if(ctx.weak.length) ysLine.push("부족 " + ctx.weak.join("·"));
-  blocks.push({t:"h2", text:"토요일 로또 번호 (" + ctx.round + " / " + LOT_MAX_ROUNDS + "회 · " + r.theme.name + ")"});
-  blocks.push({t:"kv", rows:[
-    ["번호", r.numbers.map(lotPad2).join("  ")],
+  blocks.push({t:"h2", text:"토요일 로또 번호 (" + lastR + " / " + LOT_MAX_ROUNDS + "회)"});
+  /* 뽑은 1~N회차(최대 5회)를 모두 한 표에 — 회차별 번호 6개와 테마 */
+  var lotRows = [];
+  for(var rr = 1; rr <= lastR; rr++){
+    var rg = lottoRound(ctx, rr);
+    lotRows.push([rg.round + "회차", rg.numbers.map(lotPad2).join("  ") + " · " + rg.theme.name]);
+  }
+  blocks.push({t:"kv", kvTitle:"뽑은 번호", kvEn:"MY NUMBERS", rows: lotRows});
+  blocks.push({t:"kv", kvTitle:"오늘의 기준", kvEn:"KEY FACTS", rows:[
     ["추첨일", ctx.sat.year + "년 " + ctx.sat.month + "월 " + ctx.sat.day + "일 토요일"],
     ["토요일 일진", ctx.sat.stem + ctx.sat.branch + " (" + STEM_HZ[ctx.sat.stem] + BRANCH_HZ[ctx.sat.branch] + ") · " + ctx.sat.stemEl + "·" + ctx.sat.branchEl],
     ["사주", ctx.pillarsText + " · 일간 " + ctx.dm + "(" + ctx.dmHz + ")" + ctx.dmEl],
     ["오행", elLine],
     ["용신·희신", ysLine.join(" · ")]
   ]});
-  blocks.push({t:"h2", text:"왜 이 번호가 나왔나요?"});
+  blocks.push({t:"h2", text:"왜 이 번호가 나왔나요? (" + lastR + "회차 기준)"});
   r.numbers.forEach(function(n, i){
     blocks.push({t:"p", text:lotPad2(n) + " — " + lottoRoleText(n, ctx) + " · " + r.why[i]});
   });
