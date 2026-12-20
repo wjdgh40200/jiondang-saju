@@ -802,7 +802,7 @@
   .paynote{margin:8px 0 0; font-size:11.5px; color:var(--ink-soft); line-height:1.6; word-break:keep-all}
   .paynote b{color:var(--ink-mid)}
 
-  .sendbar{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin:0 0 10px}
+  .sendbar{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:0 0 10px}
   .sbtn{
     appearance:none; cursor:pointer; font:inherit; text-decoration:none;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
@@ -1508,7 +1508,6 @@ button.lot-goto:active{transform:translateY(1px); filter:brightness(.97)}
   <footer>
     <div class="fseal">地 溫 堂</div>
     <div>사주 풀이는 참고로만 받아들이세요. 오늘 하루의 방향을 잡는 데 쓰면 좋습니다.</div>
-    <div class="foot-tel">지온당 · <a href="tel:01036352488">010-3635-2488</a></div>
   </footer>
 </div>
 
@@ -1591,8 +1590,6 @@ var PAY_CONFIG = {
     all: "1회 전체 사주 종합 리포트 · 30,000원"
   },
   oneTimeNote: "1회 결제에 1회 열람 — 고객 문자·카톡 전송·결과지 저장을 하면 결제권이 사용 완료됩니다. 전송 전까지는 다시 눌러도 결제 없이 열립니다.",
-  contactPhone: "01036352488",
-  contactPhoneLabel: "010-3635-2488",
   bankAccount: "",          /* 예) "카카오뱅크 3333-00-0000000 (예금주 지온당)" — 비우면 안 보입니다 */
   /* ── 1회용 결제권 · 추후 서버 검증(토스 paymentKey 1회 사용 처리) 연결 자리 ──
      · 지금은 이 화면의 메모리 상태(state.paid/paidKey/voucherUsed)만으로 판단합니다.
@@ -10371,11 +10368,13 @@ function itNote(text){ return {fn: function(g){ return drawFootnote(g.doc, text,
 
 function drawFootnote(doc, text, x, y, w, color){
   var size = 7.6, lh = 12.2;
+  text = String(text == null ? "" : text).replace(/^\s*※\s*/, "");
   var lines = wrapPlain(doc, text, size, w - 10, "R");
   for (var i = 0; i < lines.length; i++){
     var s = lines[i];
     if (!s) continue;
-    if (i === 0) doc.text("※", x, y, lh, 7.4, {font: "R", color: T.goldSoft});
+    /* 앞머리 기호는 글꼴 글자(※) 대신 금색 작은 점으로 그린다 — 휴대폰 PDF 뷰어에서 ※가 □로 보이던 문제 방지 */
+    if (i === 0) doc.circle(x + 3.2, y + lh / 2, 3.0, T.goldSoft);
     doc.text(s, x + 10, y + i * lh, lh, size, {font: "R", color: color || T.muted});
   }
   return Math.max(1, lines.length) * lh + 5;
@@ -10628,10 +10627,13 @@ Flow.prototype.decorate = function(){
           toc.push({no: rq.head.no, title: shortOfTitle(rq.head.title), page: rq.idx + 1});
         }
       }
-      var bx = X + 20, bw = W - 40, by = 452, colW2 = (bw - 20) / 2;
+      /* 상자(배경)를 먼저 그리고 그 위에 글자를 올린다 — 상자가 글자를 덮지 않게. 닫힘 안내 카드(끝 ~488) 아래에서 시작 */
+      var bx = X + 20, bw = W - 40, by = 504, colW2 = (bw - 20) / 2;
+      var cols2 = Math.ceil(toc.length / 2);
+      var boxH = 28 + cols2 * 17 + 8;
+      doc.rrect(bx, by, bw, boxH, 8, C("FBF7EC"), C("E5D5B2"), 0.7);
       doc.text("수록 안내", bx + 12, by + 8, 15, 11.6, {font: "S", color: C("3A2E1E")});
       doc.text("CONTENTS", bx + 12 + tw(doc, "수록 안내", 11.6, "S") + 6, by + 10.6, 9, 6.4, {font: "B", color: T.goldSoft, sp: 1.2});
-      var cols2 = Math.ceil(toc.length / 2);
       for (var q2 = 0; q2 < toc.length; q2++){
         var colI = Math.floor(q2 / cols2), rowI = q2 % cols2;
         var ix = bx + 12 + colI * (colW2 + 8), iy = by + 28 + rowI * 17;
@@ -10641,8 +10643,6 @@ Flow.prototype.decorate = function(){
         doc.text(String(toc[q2].page) + "쪽", ix + colW2 - 8, iy + 0.6, 11, 7.4, {font: "B", color: T.muted, align: "right"});
         doc.line(ix + 20, iy + 12.4, ix + colW2 - 8, iy + 12.4, C("EFE6D2"), 0.4);
       }
-      var boxH = 28 + cols2 * 17 + 8;
-      doc.rrect(bx, by, bw, boxH, 8, C("FBF7EC"), C("E5D5B2"), 0.7);
     }
   }
   doc.ops = doc.pages[doc.pages.length - 1];
@@ -12511,7 +12511,7 @@ function bindReportInfo(){
 function smsBodyText(kind){
   var nm = (kind === "match") ? "" : ((state.last && state.last.person && state.last.person.name) || "");
   return "[지온당] " + (nm ? nm + "님, " : "") + (kind === "match" ? "궁합 리포트가" : "사주 리포트가") +
-    " 나왔습니다. 문의 " + (PAY_CONFIG.contactPhoneLabel || "010-3635-2488");
+    " 나왔습니다.";
 }
 function smsHref(kind){
   var to = digitsOnly(state.phone);
@@ -12525,9 +12525,7 @@ function smsHref(kind){
 function sendBarHtml(kind){
   kind = kind || "saju";
   var phone = prettyPhone(state.phone) || "연락처 없음";
-  var tel = "tel:" + digitsOnly(PAY_CONFIG.contactPhone || "01036352488");
   return '<div class="sendbar" role="group" aria-label="리포트 연락·전송">' +
-      '<a class="sbtn call" href="' + esc(tel) + '"><b>지온당 전화</b><small>' + esc(PAY_CONFIG.contactPhoneLabel || "010-3635-2488") + '</small></a>' +
       '<a class="sbtn sms" href="' + esc(smsHref(kind)) + '" data-send="sms"><b>고객 문자</b><small>' + esc(phone) + '</small></a>' +
       '<button type="button" class="sbtn kakao" data-send="kakao"><b>카톡 전송</b><small>PDF 파일</small></button>' +
     '</div>';

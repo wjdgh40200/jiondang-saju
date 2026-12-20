@@ -10075,11 +10075,13 @@ function itNote(text){ return {fn: function(g){ return drawFootnote(g.doc, text,
 
 function drawFootnote(doc, text, x, y, w, color){
   var size = 7.6, lh = 12.2;
+  text = String(text == null ? "" : text).replace(/^\s*※\s*/, "");
   var lines = wrapPlain(doc, text, size, w - 10, "R");
   for (var i = 0; i < lines.length; i++){
     var s = lines[i];
     if (!s) continue;
-    if (i === 0) doc.text("※", x, y, lh, 7.4, {font: "R", color: T.goldSoft});
+    /* 앞머리 기호는 글꼴 글자(※) 대신 금색 작은 점으로 그린다 — 휴대폰 PDF 뷰어에서 ※가 □로 보이던 문제 방지 */
+    if (i === 0) doc.circle(x + 3.2, y + lh / 2, 3.0, T.goldSoft);
     doc.text(s, x + 10, y + i * lh, lh, size, {font: "R", color: color || T.muted});
   }
   return Math.max(1, lines.length) * lh + 5;
@@ -10332,10 +10334,13 @@ Flow.prototype.decorate = function(){
           toc.push({no: rq.head.no, title: shortOfTitle(rq.head.title), page: rq.idx + 1});
         }
       }
-      var bx = X + 20, bw = W - 40, by = 452, colW2 = (bw - 20) / 2;
+      /* 상자(배경)를 먼저 그리고 그 위에 글자를 올린다 — 상자가 글자를 덮지 않게. 닫힘 안내 카드(끝 ~488) 아래에서 시작 */
+      var bx = X + 20, bw = W - 40, by = 504, colW2 = (bw - 20) / 2;
+      var cols2 = Math.ceil(toc.length / 2);
+      var boxH = 28 + cols2 * 17 + 8;
+      doc.rrect(bx, by, bw, boxH, 8, C("FBF7EC"), C("E5D5B2"), 0.7);
       doc.text("수록 안내", bx + 12, by + 8, 15, 11.6, {font: "S", color: C("3A2E1E")});
       doc.text("CONTENTS", bx + 12 + tw(doc, "수록 안내", 11.6, "S") + 6, by + 10.6, 9, 6.4, {font: "B", color: T.goldSoft, sp: 1.2});
-      var cols2 = Math.ceil(toc.length / 2);
       for (var q2 = 0; q2 < toc.length; q2++){
         var colI = Math.floor(q2 / cols2), rowI = q2 % cols2;
         var ix = bx + 12 + colI * (colW2 + 8), iy = by + 28 + rowI * 17;
@@ -10345,8 +10350,6 @@ Flow.prototype.decorate = function(){
         doc.text(String(toc[q2].page) + "쪽", ix + colW2 - 8, iy + 0.6, 11, 7.4, {font: "B", color: T.muted, align: "right"});
         doc.line(ix + 20, iy + 12.4, ix + colW2 - 8, iy + 12.4, C("EFE6D2"), 0.4);
       }
-      var boxH = 28 + cols2 * 17 + 8;
-      doc.rrect(bx, by, bw, boxH, 8, C("FBF7EC"), C("E5D5B2"), 0.7);
     }
   }
   doc.ops = doc.pages[doc.pages.length - 1];
