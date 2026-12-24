@@ -8695,8 +8695,8 @@ function drawCoverSaju(doc, blocks, meta){
   var fy = 795;
   doc.line(X, fy, X + W, fy, C("E3D5B5"), 0.55);
   doc.text("地溫 · 지온사주 사주 리포트 — " + vName + " 님 · 만세력으로 본 풀이", X, fy + 5.5, 11, 7.1, {font: "R", color: C("8E816C")});
-  doc.text("01", X + W, fy + 4.4, 12, 8.4, {font: "S", color: C("4D3F2C"), align: "right"});
-  return {footRightX: X + W, footRightY: fy + 5.5};
+  /* 쪽번호(01 / 총쪽수)는 Flow.decorate 에서 한 번만 그린다 — 여기서 "01"을 또 그리면 겹친다 */
+  return {footRightX: X + W, footRightY: fy + 4.4};
 }
 
 /* ---------------- 선택 주제 리포트 표지 ---------------- */
@@ -8765,8 +8765,8 @@ function drawCoverTopic(doc, blocks, meta){
   var fy = 795;
   doc.line(X, fy, X + W, fy, C("E3D5B5"), 0.55);
   doc.text("地溫 · 지온사주 사주 리포트 — " + vName + " 님 · 만세력으로 본 풀이", X, fy + 5.5, 11, 7.1, {font: "R", color: C("8E816C")});
-  doc.text("01", X + W, fy + 4.4, 12, 8.4, {font: "S", color: C("4D3F2C"), align: "right"});
-  return {footRightX: X + W, footRightY: fy + 5.5};
+  /* 쪽번호(01 / 총쪽수)는 Flow.decorate 에서 한 번만 그린다 — 여기서 "01"을 또 그리면 겹친다 */
+  return {footRightX: X + W, footRightY: fy + 4.4};
 }
 
 /* ===== 04_blocks1.js — 명식표 · 명식 요약 · 격국 · 조후 · 오행 오각형 · 일간 ===== */
