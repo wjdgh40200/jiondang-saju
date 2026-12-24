@@ -41,8 +41,8 @@ jobs:
       - name: APK 모으기
         run: |
           mkdir -p dist
-          cp android/app/build/outputs/apk/release/app-release.apk "dist/지온당_사주궁합.apk"
-          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/지온당_사주궁합_디버그.apk"
+          cp android/app/build/outputs/apk/release/app-release.apk "dist/지온사주_사주궁합.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "dist/지온사주_사주궁합_디버그.apk"
           ls -lh dist
 
       - name: 산출물 보관
@@ -60,18 +60,18 @@ jobs:
         run: |
           gh release view apk-latest >/dev/null 2>&1 || \
             gh release create apk-latest \
-              --title "지온당 사주·궁합 APK" \
-              --notes "휴대폰에 설치하는 안드로이드 앱 파일입니다. 아래 Assets 목록에서 지온당_사주궁합.apk 를 내려받아 실행하세요."
-          gh release upload apk-latest "dist/지온당_사주궁합.apk" --clobber
+              --title "지온사주 사주·궁합 APK" \
+              --notes "휴대폰에 설치하는 안드로이드 앱 파일입니다. 아래 Assets 목록에서 지온사주_사주궁합.apk 를 내려받아 실행하세요."
+          gh release upload apk-latest "dist/지온사주_사주궁합.apk" --clobber
 
       - name: 결과 안내
         if: always()
         run: |
           {
-            echo "### 지온당 사주·궁합 APK"
+            echo "### 지온사주 사주·궁합 APK"
             echo ""
             ls -lh dist 2>/dev/null || true
             echo ""
             echo "- 내려받기 1: 이 실행 화면 맨 아래 **Artifacts** → jiondang-saju-apk (zip)"
-            echo "- 내려받기 2: 저장소 **Releases** → apk-latest → 지온당_사주궁합.apk"
+            echo "- 내려받기 2: 저장소 **Releases** → apk-latest → 지온사주_사주궁합.apk"
           } >> "$GITHUB_STEP_SUMMARY"

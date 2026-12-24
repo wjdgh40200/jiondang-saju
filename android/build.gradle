@@ -1,4 +1,4 @@
-// 지온당 사주·궁합 안드로이드 앱 (WebView 래퍼)
+// 지온사주 사주·궁합 안드로이드 앱 (WebView 래퍼)
 plugins {
     id 'com.android.application' version '8.2.2' apply false
 }

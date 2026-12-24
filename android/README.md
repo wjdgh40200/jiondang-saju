@@ -1,10 +1,10 @@
-# 지온당 사주·궁합 — 안드로이드 앱 (WebView)
+# 지온사주 사주·궁합 — 안드로이드 앱 (WebView)
 
 `https://wjdgh40200.github.io/jiondang-saju/` 사이트를 그대로 감싼 안드로이드 앱입니다.
 앱은 웹사이트를 열어 보여 주므로, 사이트를 고치면 앱을 다시 설치하지 않아도 최신 내용이 보입니다.
 
 - 패키지명: `com.jiondang.saju`
-- 앱 이름: 지온당 사주·궁합
+- 앱 이름: 지온사주 사주·궁합
 - minSdk 24 (안드로이드 7.0 이상) / targetSdk 34
 - AGP 8.2.2 + Gradle 8.5, JDK 17
 
@@ -14,7 +14,7 @@
    (`android/github-workflow-build-apk.yml` 파일 내용을 그대로 붙여넣으면 됩니다.)
 2. **Actions** 탭 → **APK 빌드** → **Run workflow** 를 누릅니다.
    (`android/` 폴더가 바뀌면 자동으로도 실행됩니다.)
-3. 빌드가 끝나면 **Releases** 의 `apk-latest` 에서 `지온당_사주궁합.apk` 를 내려받습니다.
+3. 빌드가 끝나면 **Releases** 의 `apk-latest` 에서 `지온사주_사주궁합.apk` 를 내려받습니다.
    같은 파일이 해당 실행 화면의 **Artifacts**(`jiondang-saju-apk`)에도 들어 있습니다.
 
 ## 내 컴퓨터에서 빌드하기
@@ -39,6 +39,6 @@ Android Studio가 물어볼 때 wrapper 생성을 허용하면 됩니다.
 
 ## 아이콘
 
-`지온당_웹앱_아이콘.png` 원본에서 문양 부분만 잘라 각 밀도(mdpi 48 ~ xxxhdpi 192)의
+`지온사주_웹앱_아이콘.png` 원본에서 문양 부분만 잘라 각 밀도(mdpi 48 ~ xxxhdpi 192)의
 `ic_launcher.png` / `ic_launcher_round.png` 와 적응형 아이콘 전경(`ic_launcher_foreground.png`)을
 만들어 넣었습니다. 배경색은 `#0A131A`.

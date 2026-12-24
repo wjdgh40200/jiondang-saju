@@ -32,7 +32,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CountDownLatch;
 
 /**
- * 지온당 사주·궁합 — GitHub Pages에 올린 웹앱(https://wjdgh40200.github.io/jiondang-saju/)을
+ * 지온사주 사주·궁합 — GitHub Pages에 올린 웹앱(https://wjdgh40200.github.io/jiondang-saju/)을
  * 안드로이드 WebView로 감싼 앱. 웹사이트를 고치면 앱도 자동으로 최신 내용을 보여 준다.
  *
  * 전체 리포트 PDF 저장·카톡 PDF 전송:
@@ -126,7 +126,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** 지온당 페이지는 앱 안에서, 다른 사이트·전화·메일 링크는 밖으로 넘긴다. */
+    /** 지온사주 페이지는 앱 안에서, 다른 사이트·전화·메일 링크는 밖으로 넘긴다. */
     private boolean handleUri(Uri uri) {
         if (uri == null) {
             return false;
@@ -162,7 +162,7 @@ public class MainActivity extends Activity {
         // pdfBegin 과 pdfEnd 사이에만 조각을 받는다. begin 을 거치지 않았거나 도중에
         // 상태가 깨진 경우 남아 있던 buffer 로 엉뚱한 파일을 저장하지 않도록 막는다.
         private boolean receiving = false;
-        private String fileName = "지온당_사주리포트.pdf";
+        private String fileName = "지온사주_사주리포트.pdf";
         private String action = "save";
         private String token = "";
 
@@ -183,7 +183,7 @@ public class MainActivity extends Activity {
             action = "share".equalsIgnoreCase(act == null ? "" : act.trim()) ? "share" : "save";
             token = tok == null ? "" : tok;
             if (!fromHome()) {
-                // 지온당 페이지가 아니면 받지 않는다(pdfEnd 가 실패로 알린다).
+                // 지온사주 페이지가 아니면 받지 않는다(pdfEnd 가 실패로 알린다).
                 return;
             }
             try {
@@ -220,7 +220,7 @@ public class MainActivity extends Activity {
                 base64 = fReady ? buffer.toString() : "";
                 buffer.setLength(0);
                 receiving = false;
-                fileName = "지온당_사주리포트.pdf";
+                fileName = "지온사주_사주리포트.pdf";
                 action = "save";
                 token = "";
             }
@@ -229,7 +229,7 @@ public class MainActivity extends Activity {
                 final String fToken2 = fToken;
                 final String fName2 = fName;
                 runOnUiThread(() -> notifyJs(fToken2, false,
-                        "PDF를 저장하지 못했습니다. 지온당 페이지를 새로 열고 다시 눌러 주세요.", fName2));
+                        "PDF를 저장하지 못했습니다. 지온사주 페이지를 새로 열고 다시 눌러 주세요.", fName2));
                 return;
             }
             new Thread(() -> {
@@ -282,7 +282,7 @@ public class MainActivity extends Activity {
         String n = name == null ? "" : name;
         n = n.replaceAll("[\\\\/:*?\"<>|\\r\\n\\t]+", "_").trim();
         if (n.length() > 80) n = n.substring(0, 80);
-        if (n.isEmpty()) n = "지온당_사주리포트";
+        if (n.isEmpty()) n = "지온사주_사주리포트";
         if (!n.toLowerCase().endsWith(".pdf")) n = n + ".pdf";
         return n;
     }
