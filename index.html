@@ -1261,6 +1261,7 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
           <button class="primary" id="btn-saju" type="button">사주 보기</button>
         </div>
         <p class="muted" style="margin-top:9px">태어난 시각을 모르면 ‘시간 모름’으로 두세요. 세 기둥으로 봅니다.</p>
+        <p class="muted" id="allBonusNote" style="margin-top:4px">리포트 끝에 보너스 — 사주 행운 로또 5게임 + 풀이 설명서가 함께 들어갑니다.</p>
       </div>
       <div class="card saved-card" id="saved-card">
         <details class="saved" id="savedDetails">
@@ -10065,6 +10066,158 @@ function paintClosingPage(g, meta, an){
   return 420;
 }
 
+
+/* ---------- 보너스 쪽 — 🍀 내 사주 행운 로또 5게임 + 풀이 설명서 ---------- */
+var RP_BALL_COL = {
+  yellow: {a: C("F7CC57"), b: C("D79D1E"), hi: C("FFF2C0"), txt: C("3B2A00")},
+  blue:   {a: C("5A9FEC"), b: C("2566C0"), hi: C("BFDCFF"), txt: T.white},
+  red:    {a: C("EE695D"), b: C("C5352E"), hi: C("FFC6BD"), txt: T.white},
+  grey:   {a: C("9DA5AB"), b: C("676F77"), hi: C("DEE3E7"), txt: T.white},
+  green:  {a: C("58B77A"), b: C("27804B"), hi: C("BCEFCC"), txt: T.white}
+};
+function rpBallStyle(n){ return n <= 10 ? "yellow" : (n <= 20 ? "blue" : (n <= 30 ? "red" : (n <= 40 ? "grey" : "green"))); }
+function rpDrawLottoBall(doc, n, cx, cy, d){
+  var st = RP_BALL_COL[rpBallStyle(n)];
+  doc.circle(cx, cy + d * 0.08, d, over(st.b, T.paper, 0.80));
+  doc.circle(cx, cy, d, st.b);
+  doc.circle(cx, cy, d - 2.4, st.a);
+  doc.circle(cx - d * 0.16, cy - d * 0.18, d * 0.24, over(st.hi, st.a, 0.60));
+  tc(doc, pad2(n), cx, cy + 0.3, d * 0.40, {font: "B", color: st.txt, align: "center"});
+}
+function rpLottoNumsByDigits(digits){
+  var out = [];
+  for (var n = 1; n <= 45; n++) if (digits.indexOf(n % 10) >= 0) out.push(pad2(n));
+  return out.join("·");
+}
+function paintLottoPage(g, data, meta, an){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  if (!data) return 0;
+  var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
+  var ctx = data.ctx || {}, info = data.info || {}, games = data.games || [];
+  var ED = ctx.elDigits || {}, HZ = ctx.elHz || {};
+  var dateTxt = info.year + "년 " + info.month + "월 " + info.day + "일 (토)";
+  drawBodyHead(doc, x, 26, w, {no: "09", title: "보너스 · 사주 행운 로또 5게임",
+    en: "행운 로또 · LUCKY LOTTO 5 GAMES", meta: dateTxt + " 추첨 기준"}, pageNo);
+  var cy = y;
+
+  /* 한 줄 소개 */
+  var intro = "내 사주(" + (ctx.pillarsText || "") + " · " + (ctx.dm || "") + " 일간)와 다가오는 " + info.month + "월 " + info.day + "일 토요일 일진으로 뽑은 행운 번호 5게임입니다.";
+  var ils = wrapPlain(doc, intro, 8.9, w - 14, "S");
+  doc.circle(x + 3.4, cy + 7.4, 3.4, T.gold);
+  for (var i = 0; i < ils.length; i++) doc.text(ils[i], x + 13, cy + i * 14.4, 14.4, 8.9, {font: "S", color: C("3A3025")});
+  cy += ils.length * 14.4 + 1.2;
+  doc.text("‘사주 로또’ 탭과 같은 오행·용신 끝수 로직이라, 같은 사주·같은 토요일이면 언제 봐도 같은 번호입니다.", x + 13, cy, 12.4, 7.8, {font: "R", color: T.muted});
+  cy += 12.4 + 7;
+
+  /* 5게임 카드 */
+  var padX = 12, headH = 21, rowH = 59;
+  var cardH = headH + games.length * rowH + 5;
+  doc.rrect(x, cy, w, cardH, 9, C("FCF9F2"), T.cardEdge, 0.7);
+  doc.clipRR(x, cy, w, cardH, 9);
+  doc.rect(x, cy, w, headH, C("F4ECDA"));
+  doc.popClip();
+  doc.line(x, cy + headH, x + w, cy + headH, C("E6D8BC"), 0.6);
+  var gt = "내 사주 행운 로또";
+  doc.text(gt, x + padX, cy + 4.4, 13.5, 10.6, {font: "S", color: C("3B2F22")});
+  doc.text("MY LUCKY LOTTO · 5 GAMES", x + padX + tw(doc, gt, 10.6, "S") + 6, cy + 7.4, 9, 6.5, {font: "B", color: T.goldSoft, sp: 1.4});
+  doc.text(dateTxt + " 추첨", x + w - padX, cy + 6.2, 11, 7.4, {font: "B", color: T.muted, align: "right"});
+  var ry = cy + headH + 3;
+  var ballD = 31, ballGap = 7, bx0 = x + padX + 92;
+  for (var gi = 0; gi < games.length; gi++){
+    var gm = games[gi], nums = gm.numbers || [];
+    if (gi > 0) doc.line(x + padX, ry, x + w - padX, ry, C("EADFC7"), 0.5, [2.4, 2.2]);
+    var midY = ry + rowH / 2;
+    doc.text(gm.round + "게임", x + padX, midY - 12.5, 15, 11.8, {font: "S", color: T.gold});
+    doc.text(gm.theme || "", x + padX, midY + 1.4, 11, 7.5, {font: "B", color: C("6A5B48")});
+    for (var bi = 0; bi < nums.length; bi++){
+      var n = nums[bi], cx0 = bx0 + bi * (ballD + ballGap) + ballD / 2;
+      rpDrawLottoBall(doc, n, cx0, midY - 4.4, ballD);
+      var el = (gm.els || [])[bi] || "";
+      doc.text(el, cx0, midY + ballD / 2 - 1.6, 9.4, 7.6, {font: "B", color: RP_EL_COL[el] || T.muted, align: "center"});
+    }
+    /* 오른쪽: 이 게임에 담긴 기운 */
+    var cts = gm.counts || {}, bits = [];
+    if (cts.useful) bits.push("용신 " + ctx.useful + " " + cts.useful);
+    if (cts.favored) bits.push("희신 " + ctx.favored + " " + cts.favored);
+    if (cts.weak) bits.push("부족 " + (ctx.weak || []).join("·") + " " + cts.weak);
+    if (cts.other) bits.push("그 밖 " + cts.other);
+    var rtx = bx0 + 6 * ballD + 5 * ballGap + 14;
+    var rtw = (x + w - padX) - rtx;
+    doc.text("이 게임의 기운", rtx, midY - 12.4, 10, 6.8, {font: "B", color: T.goldSoft, sp: 0.4});
+    var bl = wrapPlain(doc, bits.join(" · "), 7.4, rtw, "R");
+    for (var li = 0; li < bl.length && li < 2; li++) doc.text(bl[li], rtx, midY - 2.6 + li * 10.4, 10.4, 7.4, {font: "R", color: C("5D5140")});
+    ry += rowH;
+  }
+  cy += cardH + 8;
+
+  /* 1) 오행 끝수 — 숫자와 다섯 기운 */
+  cy += paintDSub({doc: doc, x: x, y: cy, w: w}, "1 · 오행 끝수 — 숫자와 다섯 기운", {});
+  var bws = (w - 4 * 6) / 5, bh = 41;
+  var elo = ["수", "화", "목", "금", "토"];
+  for (var ei = 0; ei < elo.length; ei++){
+    var e = elo[ei], ex = x + ei * (bws + 6), ey = cy;
+    var role = (e === ctx.useful) ? "용신" : (e === ctx.favored ? "희신" : ((ctx.weak || []).indexOf(e) >= 0 ? "부족" : ""));
+    var bg = role === "용신" ? T.nowBg : (role === "희신" ? C("EDF4E6") : (role === "부족" ? C("F6EFE2") : C("FBF7EC")));
+    var bd = role === "용신" ? T.nowBd : (role === "희신" ? C("BDD3A9") : T.cardEdge);
+    doc.rrect(ex, ey, bws, bh, 7, bg, bd, role ? 1.0 : 0.7);
+    tc(doc, e + "(" + (HZ[e] || "") + ")", ex + bws / 2, ey + 12.0, 8.8, {font: "B", color: RP_EL_COL[e] || T.ink, align: "center"});
+    tc(doc, (ED[e] || []).join(" · "), ex + bws / 2, ey + 26.5, 12.6, {font: "S", color: C("2F2820"), align: "center"});
+    if (role){
+      doc.rrect(ex + bws - 29, ey - 5, 29, 12, 3.5, role === "용신" ? T.gold : (role === "희신" ? C("5C8A4A") : C("9A8A6A")));
+      doc.text(role, ex + bws - 14.5, ey - 5 + 2.4, 9, 6.4, {font: "B", color: T.white, align: "center"});
+    }
+  }
+  cy += bh + 7;
+
+  /* 2) 용신·희신 기운이 담긴 번호대 */
+  cy += paintDSub({doc: doc, x: x, y: cy, w: w}, "2 · 용신·희신 기운이 담긴 번호대", {});
+  var elLine = ["목", "화", "토", "금", "수"].map(function(e2){ return e2 + " " + ((ctx.elc || {})[e2] || 0); }).join(" · ");
+  var zeroTxt = (ctx.zero || []).length ? (ctx.zero || []).map(function(e2){ return e2 + "(" + (HZ[e2] || "") + ")"; }).join("·") + "가 0자로 비어 " : "";
+  var tt = data.totals || {};
+  var p1 = "내 사주 오행은 " + elLine + " — " + zeroTxt + "용신 " + ctx.useful + "(" + (ED[ctx.useful] || []).join("·") + ") · 희신 " + ctx.favored + "(" + (ED[ctx.favored] || []).join("·") + ") 기운을 먼저 담았습니다.";
+  var p2 = "";
+  if (ctx.useful) p2 += "용신 " + ctx.useful + " 끝수는 " + rpLottoNumsByDigits(ED[ctx.useful] || []);
+  if (ctx.favored) p2 += (p2 ? ", 희신 " : "희신 ") + ctx.favored + " 끝수는 " + rpLottoNumsByDigits(ED[ctx.favored] || []);
+  p2 += " 번호대입니다. 이 5게임 30개 번호에 용신 " + ctx.useful + " " + (tt.useful || 0) + "개 · 희신 " + ctx.favored + " " + (tt.favored || 0) + "개, 토요일 일진 " + (ctx.satHz || "") + "(" + (ctx.satEls || "") + ") 기운이 함께 담겼습니다.";
+  var plist = [p1, p2];
+  for (var pi2 = 0; pi2 < plist.length; pi2++){
+    var lns = layoutText(doc, plist[pi2], 8.6, w - 14, {emph: true, font: "S"});
+    doc.circle(x + 3.4, cy + 7.0, 2.6, T.gold2);
+    for (var lj = 0; lj < lns.length; lj++){
+      drawLines2(doc, [lns[lj]], x + 12, cy, 14.2, 8.6, C("3A3025"), {kwColor: T.kw});
+      cy += 14.2;
+    }
+    cy += 2.2;
+  }
+  cy += 3;
+
+  /* 3) 활용 팁 */
+  cy += paintDSub({doc: doc, x: x, y: cy, w: w}, "3 · 행운 번호 활용 팁", {});
+  var tips = [
+    "마음에 드는 게임 한두 개만 골라 가볍게 즐겨 보세요. 토요일이 지나면 일진이 바뀌어 번호도 새로 뽑힙니다.",
+    "같은 사주·같은 토요일이면 번호는 언제나 같습니다. 앱의 사주 로또 탭에서 다음 주에 다시 확인해 보세요.",
+    "번호를 고르는 데 오래 고민하기보다, 그날 하루를 기분 좋게 보내는 데 마음을 쓰면 더 좋습니다."
+  ];
+  for (var ti = 0; ti < tips.length; ti++){
+    var tls = layoutText(doc, tips[ti], 8.5, w - 14, {emph: false, font: "R"});
+    doc.circle(x + 3.4, cy + 6.9, 2.6, T.gold);
+    for (var tj = 0; tj < tls.length; tj++){
+      drawLines2(doc, [tls[tj]], x + 12, cy, 13.8, 8.5, C("453A2C"), {kw: false});
+      cy += 13.8;
+    }
+    cy += 1.0;
+  }
+  cy += 5;
+
+  /* 재미로만 고지 — 눈에 띄게 (사용자 필수 규칙) */
+  var dTxt = "※ 이 번호는 재미로만 봐 주세요.";
+  var dh = 31;
+  doc.rrect(x + 52, cy, w - 104, dh, 8, T.keyBg, T.keyBd, 0.9);
+  tc(doc, dTxt, x + w / 2, cy + dh / 2 + 0.2, 11.6, {font: "B", color: C("7A4A16"), align: "center"});
+  cy += dh;
+  return cy - y + 4;
+}
+
 /* ---------- 일반(궁합·오늘 운세) 부품 ---------- */
 function paintBand(g, b){
   var doc = g.doc, x = g.x, y = g.y, w = g.w;
@@ -10360,6 +10513,8 @@ Flow.prototype.run = function(items){
     if (it.forcePage){
       if (this.y > this.top + 0.5 || this.cur) this.newPage();
       this.cur.noHeader = true; this.cur.head = null; this.cur.sec = "";
+      if (it.closing) this.cur.closing = true;
+      if (it.bonus) this.cur.bonus = true;
     }
     var need = h;
     if (it.keep && h > 0 && this.y > this.top + 0.5 && h < 60){
@@ -10424,7 +10579,9 @@ Flow.prototype.decorate = function(){
     doc.text(ellipsis(doc, footL, 7.0, W - 70, "R"), X, fy + 5.4, 11, 7.0, {font: "R", color: C("8E816C")});
     if (rec.sec) doc.text(rec.sec, X + W - 44, fy + 5.2, 10, 6.8, {font: "B", color: C("8A7347"), align: "right"});
     doc.text(padNum(pageNo) + " / " + padNum(total), X + W, fy + 4.2, 12, 8.2, {font: "S", color: C("4D3F2C"), align: "right"});
-    if (rec.noHeader && i === bodyCount - 1){
+    var bonusPageNo = 0;
+    for (var qb = 0; qb < bodyCount; qb++) if (this.pages[qb] && this.pages[qb].bonus) bonusPageNo = this.pages[qb].idx + 1;
+    if (rec.closing || (rec.noHeader && i === bodyCount - 1 && !bonusPageNo)){
       /* 닫힘 쪽 — 수록 안내 (섹션별 시작 쪽) */
       var toc = [], seenNo = {};
       for (var q = 0; q < bodyCount; q++){
@@ -10434,6 +10591,7 @@ Flow.prototype.decorate = function(){
           toc.push({no: rq.head.no, title: shortOfTitle(rq.head.title), page: rq.idx + 1});
         }
       }
+      if (bonusPageNo) toc.push({no: "09", title: "보너스 · 사주 행운 로또 5게임", page: bonusPageNo});
       /* 상자(배경)를 먼저 그리고 그 위에 글자를 올린다 — 상자가 글자를 덮지 않게. 닫힘 안내 카드(끝 ~488) 아래에서 시작 */
       var bx = X + 20, bw = W - 40, by = 504, colW2 = (bw - 20) / 2;
       var cols2 = Math.ceil(toc.length / 2);
@@ -10792,8 +10950,18 @@ function buildSajuItems(blocks, flow){
   }
   if (wNote) items.push(itNote(wNote));
 
+  /* 보너스 — 내 사주 행운 로또 5게임 (전체 사주 종합 리포트에만 blocks 에 들어온다) */
+  var lottoBonus = null;
+  for (i = 0; i < s11.blocks.length; i++) if (s11.blocks[i] && s11.blocks[i].t === "lotto"){ lottoBonus = s11.blocks[i].lotto; break; }
+
   /* 닫힘 쪽 */
-  items.push({forcePage: true, fn: function(g){ return paintClosingPage(g, flow.meta, flow.an); }});
+  items.push({forcePage: true, closing: true, fn: function(g){ return paintClosingPage(g, flow.meta, flow.an); }});
+  if (lottoBonus){
+    (function(lb){
+      items.push({forcePage: true, bonus: true, sec: {short: "보너스"},
+        fn: function(g){ return paintLottoPage(g, lb, flow.meta, flow.an); }});
+    })(lottoBonus);
+  }
   return items;
 }
 
@@ -11300,6 +11468,50 @@ function rpTopicReport(d, topics, now){
 }
 
 
+/* =====================================================================
+   보너스 — 내 사주 행운 로또 5게임 (전체 사주 종합 리포트 마지막 쪽)
+   · 사주 로또 탭과 같은 lottoPrepare / lottoRound 로직을 그대로 쓴다.
+   · 같은 사주 + 같은 토요일이면 1~5회차(5게임) 번호는 언제나 같다.
+   ===================================================================== */
+function rpBonusLotto(d){
+  try{
+    if (!d) return null;
+    if (typeof lottoPersonOfSaju !== "function" || typeof lottoPrepare !== "function" ||
+        typeof lottoRound !== "function" || typeof dailyDateInfo !== "function" ||
+        typeof lottoRoleOf !== "function") return null;
+    var lp = lottoPersonOfSaju(d);
+    if (!lp) return null;
+    var info = dailyDateInfo("saturday");
+    var ctx = lottoPrepare(lp, d, info);
+    if (!ctx) return null;
+    var ED = (typeof LOT_EL_DIGITS !== "undefined") ? LOT_EL_DIGITS : {"수":[1,6], "화":[2,7], "목":[3,8], "금":[4,9], "토":[5,0]};
+    var DE = (typeof LOT_DIGIT_EL !== "undefined") ? LOT_DIGIT_EL : {1:"수",6:"수",2:"화",7:"화",3:"목",8:"목",4:"금",9:"금",5:"토",0:"토"};
+    var EH = (typeof LOT_EL_HZ !== "undefined") ? LOT_EL_HZ : {"목":"木", "화":"火", "토":"土", "금":"金", "수":"水"};
+    var games = [], tot = {useful: 0, favored: 0, weak: 0, other: 0};
+    for (var r = 1; r <= 5; r++){
+      var g = lottoRound(ctx, r);
+      var ro = {useful: 0, favored: 0, weak: 0, other: 0};
+      var els = g.numbers.map(function(n){
+        var rd = lottoRoleOf(n, ctx);
+        var k2 = rd.key === "useful" ? "useful" : (rd.key === "favored" ? "favored" : (rd.key === "weak" ? "weak" : "other"));
+        ro[k2]++; tot[k2]++;
+        return DE[n % 10] || "";
+      });
+      games.push({round: r, theme: g.theme.name, numbers: g.numbers.slice(), els: els, counts: ro});
+    }
+    var sat = ctx.sat || {}, satEls = [];
+    [sat.stemEl, sat.branchEl].forEach(function(v){ if (v && satEls.indexOf(v) < 0) satEls.push(v); });
+    var satHz = "";
+    if (typeof STEM_HZ !== "undefined" && typeof BRANCH_HZ !== "undefined") satHz = (STEM_HZ[sat.stem] || "") + (BRANCH_HZ[sat.branch] || "");
+    return {games: games, info: info, totals: tot, ctx: {
+      dm: ctx.dm, dmHz: ctx.dmHz, dmEl: ctx.dmEl, pillarsText: ctx.pillarsText,
+      elc: ctx.elc, zero: ctx.zero, weak: ctx.weak, useful: ctx.useful, favored: ctx.favored,
+      sat: sat, satHz: satHz, satEls: satEls.join("·"),
+      elDigits: ED, elHz: EH
+    }};
+  }catch(e){ return null; }
+}
+
 function rpSajuReport(d, now, topics){
   var selTopics = (topics || []).filter(function(k){ return !!topicMeta(k); });
   if (selTopics.length) return rpTopicReport(d, selTopics, now);
@@ -11483,6 +11695,10 @@ function rpSajuReport(d, now, topics){
 
   blocks.push({t: "divider"});
   blocks.push({t: "note", text: "지온사주 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
+
+  /* 보너스 1쪽 — 내 사주 행운 로또 5게임 + 풀이 설명서 (전체 사주 종합에만) */
+  var bonusLotto = rpBonusLotto(d);
+  if (bonusLotto) blocks.push({t: "lotto", lotto: bonusLotto});
 
   var t = now || rpNow();
   var ymd = t.year + pad2(t.month) + pad2(t.day);
@@ -11692,6 +11908,13 @@ function rpBlocksHtml(blocks){
         (b.text ? "<p>" + rpEsc(b.text) + "</p>" : "") + "</div>");
     } else if (t === "score"){
       out.push('<div class="rscore"><div class="rnum">' + rpEsc(String(b.value)) + rpEsc(b.unit || "점") + '</div><div class="rgrade">' + rpEsc(b.grade || "") + '</div><div class="rdesc">' + rpEsc(b.desc || "") + "</div></div>");
+    } else if (t === "lotto"){
+      var lt = (b.lotto || {}), lgs = lt.games || [];
+      out.push("<h2>보너스 · 사주 행운 로또 5게임</h2>");
+      lgs.forEach(function(lg){
+        out.push("<p><b>" + lg.round + "게임 · " + rpEsc(lg.theme) + "</b> — " + (lg.numbers || []).map(function(n){ return pad2(n); }).join("  ") + "</p>");
+      });
+      out.push('<p class="rnote">※ 이 번호는 재미로만 봐 주세요.</p>');
     } else if (t === "divider"){
       out.push("<hr>");
     }
@@ -11966,7 +12189,7 @@ function rpOnNativeResult(token, ok, message, fileName){
 }
 
 var rpApi = {
-  version: 3,
+  version: 4,
   fontUrl: FONT_URLS.R,
   sajuReport: rpSajuReport,
   compatReport: rpCompatReport,
