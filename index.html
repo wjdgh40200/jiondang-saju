@@ -1137,124 +1137,188 @@ details.rd-acc .rd-body p:first-of-type{color:var(--ink)}
 /* 비활성(처리 중) 주 버튼 — 흐린 회색 글씨를 조금 밝혀 읽히게 */
 button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-image:linear-gradient(180deg,#3A4050,#2D3342)}
 
-/* ===== 상단 탭 4개 (사주 풀이 · 궁합 보기 · 오늘의 운세 · 🍀 사주 로또) =====
+/* ===== 상단 탭 4개 (사주 풀이 · 궁합 보기 · 오늘의 운세 · 📅 일운 달력) =====
    390px 폭에서도 한 줄로 가지런히 — 네 탭을 같은 폭(flex:1)으로 나눠 채운다. */
 @media (max-width: 480px){
   .tabs{gap:5px; padding-left:12px; padding-right:12px; overflow:visible}
   .tabs .tab{flex:1 1 0; min-width:0; padding:8px 2px; font-size:12.5px; letter-spacing:-.02em; text-align:center}
 }
 
-/* ===== 🍀 사주 로또 — 토요일 운세·로또 ===== */
-.lot-target{
-  margin:10px 0 0; padding:9px 11px; border-radius:10px; border:1px solid var(--line-2);
-  background:var(--tint); font-size:12.5px; line-height:1.55; color:var(--ink-mid); word-break:keep-all;
-}
-.lot-target b{font-family:Hahmlet, serif; color:var(--ink); font-size:13.5px; letter-spacing:.01em}
-.lot-target .lt-sub{display:block; margin-top:2px; font-size:11px; color:var(--ink-soft)}
-.lot-sec{margin-top:2px}
-.lot-h2{margin-top:18px}
-.lot-h2 .lot-emoji{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif; font-size:15px; line-height:1}
-.lot-h2 .hint{font-family:Pretendard, sans-serif; font-size:11px; font-weight:500; color:var(--ink-soft); margin-left:auto; white-space:nowrap}
-.lot-inline{margin-top:6px; padding-top:2px}
-.lot-card{padding:14px 13px 12px}
-.lot-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
-.lot-title{display:inline-flex; align-items:center; gap:6px; white-space:nowrap; font-family:Hahmlet, serif; font-weight:600; font-size:13.5px; color:#ECCD8C; letter-spacing:.005em}
-.lot-spark{display:inline-block; width:8px; height:8px; flex:0 0 auto; background:linear-gradient(180deg,#F7E2B2,#D8B063);
-  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.lot-round{font-size:11px; color:#B9AE97; letter-spacing:.01em; white-space:nowrap; font-variant-numeric:tabular-nums}
-.lot-round b{color:#F2D694; font-weight:700; font-size:12px}
-.lot-balls{display:flex; align-items:flex-start; justify-content:center; gap:7px; margin-top:14px}
-.lot-balls .bcol{display:flex; flex-direction:column; align-items:center; gap:5px; flex:0 0 auto}
-.lot-rounds{display:flex; flex-direction:column; margin-top:2px}
-.lot-rset{padding:11px 0 12px; border-top:1px dashed rgba(212,175,110,.2)}
-.lot-rset:first-child{border-top:0; padding-top:4px}
-.lot-rhead{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2px; font-size:11.5px; color:#C9BEA6; letter-spacing:.01em; line-height:1.4; text-align:center}
-.lot-rhead b{font-family:Hahmlet, serif; color:#F2D694; font-weight:700; font-size:12.5px}
-.lot-rhead .lot-cur{margin-left:5px; padding:2px 6px 2.5px; border-radius:99px; font-size:9.5px; font-weight:700; letter-spacing:.02em; color:#231A08; background:linear-gradient(180deg,#F0D28F,#CFA657)}
-.lot-rset .lot-balls{margin-top:8px}
-.lball{
-  position:relative; width:41px; height:41px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center;
-  font-family:Hahmlet, serif; font-weight:700; font-size:16.5px; line-height:1; letter-spacing:-.02em;
-  font-variant-numeric:tabular-nums;
-  box-shadow:0 4px 8px -2px rgba(0,0,0,.55), inset 0 -4px 6px rgba(0,0,0,.26), inset 0 2px 2px rgba(255,255,255,.35);
-}
-.lball::before{content:""; position:absolute; top:6px; left:9px; width:12px; height:6px; border-radius:50%; background:rgba(255,255,255,.58); filter:blur(1.2px); transform:rotate(-24deg); pointer-events:none}
-.lball::after{content:""; position:absolute; inset:0; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.18); pointer-events:none}
-.c-yellow{background:radial-gradient(circle at 34% 28%, #FFE88E 0%, #F5C544 36%, #D79D1E 76%, #A9730C 100%); color:#3B2A00; text-shadow:0 1px 0 rgba(255,255,255,.28)}
-.c-blue{background:radial-gradient(circle at 34% 28%, #9BCBFF 0%, #4D96EA 38%, #2566C0 78%, #184A91 100%); color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.4)}
-.c-red{background:radial-gradient(circle at 34% 28%, #FFA394 0%, #ED5D51 38%, #C5352E 78%, #96201C 100%); color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.4)}
-.c-grey{background:radial-gradient(circle at 34% 28%, #D3D8DC 0%, #949CA2 40%, #676F77 78%, #4A5259 100%); color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.4)}
-.c-green{background:radial-gradient(circle at 34% 28%, #A6E6B8 0%, #4DB271 40%, #27804B 78%, #195F37 100%); color:#fff; text-shadow:0 1px 1px rgba(0,0,0,.4)}
-.ltag{display:inline-block; font-size:10px; font-weight:700; line-height:1; letter-spacing:.02em; padding:3.5px 6px; border-radius:99px; white-space:nowrap}
+/* ===== 📅 일운 달력 — 월 선택 · 막대 그래프 · 달력 그리드 · 상세 풀이 · 12시진 · 토요일 오행 숫자 ===== */
+.cal-monthbar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 0 2px; padding:7px 8px; border:1px solid var(--line); border-radius:12px; background:var(--tint)}
+.cal-mnav{appearance:none; cursor:pointer; font:inherit; font-size:12.5px; font-weight:600; color:var(--ink-mid); background:var(--card-2); border:1px solid var(--line-2); border-radius:9px; padding:7px 10px; white-space:nowrap}
+.cal-mnav:active{background:rgba(223,185,107,.2)}
+.cal-mlabel{font-family:Hahmlet, serif; font-weight:600; font-size:16.5px; color:var(--gold); letter-spacing:.02em; white-space:nowrap}
+.cal-back{margin-top:4px}
+.calhead{padding:12px 13px 0}
+.calhead-k{font-size:10px; letter-spacing:.3em; color:#B08B4A; font-weight:600}
+.calhead-t{margin:2px 0 0; font-family:Hahmlet, serif; font-weight:600; font-size:17.5px; color:var(--ink); line-height:1.35}
+.calhead-t small{display:block; font-family:Pretendard, sans-serif; font-weight:400; font-size:11.5px; color:var(--ink-soft); letter-spacing:0; margin-top:2px}
+.cal-wave{margin:8px 10px 0; padding:10px 10px 9px; border-radius:14px; border:1px solid var(--line); background:var(--card)}
+.callegend{display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center}
+.clg{display:inline-flex; align-items:center; gap:4px; font-size:10.5px; color:var(--ink-mid); white-space:nowrap}
+.cdot{width:9px; height:9px; border-radius:50%; display:inline-block; flex:0 0 auto}
+.cdot.good{background:linear-gradient(180deg,#F8E5B4,#EBC97F); border:1px solid #C08F2E}
+.cdot.mid{background:#FFFDF7; border:1.5px solid #3F8C77}
+.cdot.warn{background:#E6DCF3; border:1.5px solid #8A72A8}
+.cdot.now{background:#E0605A; border:1.5px solid #FFF8EC}
+.calbars{position:relative; display:flex; align-items:stretch; gap:2px; height:142px; margin-top:9px}
+.calzero{position:absolute; left:0; right:0; top:50%; height:1px; background:rgba(223,185,107,.55); z-index:0}
+.calcol{position:relative; flex:1 1 0; min-width:0; display:flex; flex-direction:column; appearance:none; background:none; border:0; padding:0; cursor:pointer; font:inherit; z-index:1}
+.calcol-up, .calcol-dn{flex:1 1 50%; display:flex; justify-content:center; align-items:flex-end}
+.calcol-dn{align-items:flex-start}
+.calbar{display:block; width:74%; max-width:9px; min-width:3px; border-radius:3px 3px 0 0}
+.calcol-dn .calbar{border-radius:0 0 3px 3px}
+.calbar.good{background:linear-gradient(180deg,#F9E3A8,#D9A63C)}
+.calcol-dn .calbar.good{background:linear-gradient(180deg,#E9C66E,#F9E3A8)}
+.calbar.mid{background:linear-gradient(180deg,#A6D7C5,#3F8C77)}
+.calcol-dn .calbar.mid{background:linear-gradient(180deg,#3F8C77,#A6D7C5)}
+.calbar.warn{background:linear-gradient(180deg,#CBB8E4,#8A72A8)}
+.calcol-dn .calbar.warn{background:linear-gradient(180deg,#8A72A8,#CBB8E4)}
+.calbar.zero{background:#59A48E; border-radius:2px; width:64%}
+.calcol.today .calbar{box-shadow:0 0 0 1.4px #E0605A}
+.calcol.today .caldaynum{color:#FF9A8C; font-weight:700}
+.caldaynum{display:block; text-align:center; font-size:8.5px; color:var(--ink-soft); margin-top:2px; line-height:1.2; font-variant-numeric:tabular-nums}
+.calaxis{display:flex; justify-content:space-between; font-size:8.5px; color:var(--ink-soft); padding:1px 1px 0; opacity:.85}
+.cal-best{margin:8px 0 0; font-size:11px; line-height:1.6; color:var(--ink-mid); word-break:keep-all}
+.cal-best b{color:#F3D48E; font-weight:700}
+.cal-foot{margin:4px 0 0; font-size:10px; color:var(--ink-soft); line-height:1.5}
+.cal-cal{margin:10px 10px 0; padding:10px 8px 12px; border-radius:14px; border:1px solid var(--line); background:var(--card)}
+.calm-month{display:flex; align-items:center; gap:8px; justify-content:center; margin-bottom:8px}
+.calm-line{flex:1; height:1px; background:linear-gradient(90deg, rgba(223,185,107,0), rgba(223,185,107,.45))}
+.calm-line:last-child{background:linear-gradient(90deg, rgba(223,185,107,.45), rgba(223,185,107,0))}
+.calm-month b{font-family:Hahmlet, serif; font-weight:600; font-size:17px; color:var(--ink); white-space:nowrap; letter-spacing:.02em}
+.calm-month em{font-style:normal; color:#FF8F84}
+.calwds{display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:4px}
+.calwd{text-align:center; font-size:10.5px; font-weight:700; color:var(--ink-soft); padding:1px 0; letter-spacing:.06em}
+.calwd.sun{color:#FF8F84}
+.calwd.sat{color:#8FB8E8}
+.calgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:4px}
+.calcell{position:relative; min-width:0; height:58px; border-radius:8px; padding:3px 2px 0; text-align:left; appearance:none; font:inherit; cursor:pointer; overflow:hidden; border:1px solid var(--line); background:var(--card-2); color:var(--ink)}
+.calcell.good{background:linear-gradient(180deg, rgba(223,185,107,.24), rgba(223,185,107,.07)); border-color:rgba(223,185,107,.5)}
+.calcell.mid{background:linear-gradient(180deg, rgba(111,181,138,.14), rgba(111,181,138,.04)); border-color:rgba(111,181,138,.38)}
+.calcell.warn{background:linear-gradient(180deg, rgba(154,122,201,.24), rgba(154,122,201,.07)); border-color:rgba(154,122,201,.48)}
+.calcell.empty{border:1px dashed rgba(212,175,110,.2); background:transparent; cursor:default; opacity:.55}
+.calcell.today{border:1.8px solid #E0605A; box-shadow:0 0 0 2px rgba(224,96,90,.22)}
+.calcell.sel{outline:2px solid var(--gold); outline-offset:-2px}
+.cdt{display:flex; align-items:center; height:17px}
+.cdn{font-family:Hahmlet, serif; font-weight:600; font-size:13px; line-height:17px; color:var(--ink)}
+.calcell.sun .cdn{color:#FF9A8C}
+.calcell.sat .cdn{color:#9FC4EE}
+.calcell.empty .cdn{color:rgba(214,208,195,.4); font-weight:400; font-size:11px}
+.cdn.circ{width:17px; height:17px; border-radius:50%; background:#C8483A; color:#FFF7E8; display:flex; align-items:center; justify-content:center; font-size:10.5px; line-height:17px}
+.todaytag{font-size:8px; font-weight:700; color:#FF9A8C; margin-left:2px; white-space:nowrap}
+.cgp{margin-left:auto; padding:1px 3px; border-radius:5px; font-size:7.5px; font-weight:700; line-height:1.3; white-space:nowrap}
+.cgp.good{background:rgba(223,185,107,.24); color:#F3D48E}
+.cgp.mid{background:rgba(111,181,138,.2); color:#93D2AF}
+.cgp.warn{background:rgba(154,122,201,.28); color:#CBB3F0}
+.cgz{display:block; margin-top:1px; white-space:nowrap; overflow:hidden; letter-spacing:-.01em}
+.chz{font-family:Hahmlet, serif; font-weight:600; font-size:11px; color:var(--ink); letter-spacing:0; line-height:15px}
+.cko{font-size:7.5px; color:var(--ink-soft); margin-left:1px}
+.cstars{position:absolute; left:4px; bottom:2px; font-size:7px; line-height:1.2; opacity:.95}
+.cscore{position:absolute; right:4px; bottom:1px; font-family:Hahmlet, serif; font-weight:600; font-size:10.5px; line-height:1.3}
+.cstars.good, .cscore.good{color:#F3D48E}
+.cstars.mid, .cscore.mid{color:#93D2AF}
+.cstars.warn, .cscore.warn{color:#CBB3F0}
+.cstars.todaymark{color:#FF9A8C; font-weight:700; font-size:8px; letter-spacing:0}
+.caldetail{margin-top:10px; border-radius:12px; border:1px solid var(--line-2); background:linear-gradient(180deg, rgba(223,185,107,.09), rgba(223,185,107,.02)); padding:11px 11px 12px}
+.cald-empty{margin:0; font-size:11.5px; color:var(--ink-soft); text-align:center; padding:8px 0}
+.cald-head{border-bottom:1px dashed var(--line); padding-bottom:8px; margin-bottom:8px}
+.cald-date{display:flex; flex-wrap:wrap; align-items:center; gap:5px 7px}
+.cald-date b{font-family:Hahmlet, serif; font-weight:600; font-size:15px; color:var(--ink)}
+.cald-gz{font-family:Hahmlet, serif; font-weight:600; font-size:13px; color:var(--gold)}
+.cald-gz em{font-style:normal; font-size:11px; color:var(--ink-soft); font-family:Pretendard, sans-serif}
+.cald-badge{padding:2px 7px; border-radius:99px; font-size:10px; font-weight:700; white-space:nowrap}
+.cald-badge.good{background:rgba(223,185,107,.22); color:#F3D48E; border:1px solid rgba(223,185,107,.5)}
+.cald-badge.mid{background:rgba(111,181,138,.18); color:#93D2AF; border:1px solid rgba(111,181,138,.42)}
+.cald-badge.warn{background:rgba(154,122,201,.24); color:#CBB3F0; border:1px solid rgba(154,122,201,.52)}
+.cald-grade{margin:5px 0 0; font-size:11px; color:var(--ink-soft); line-height:1.5; word-break:keep-all}
+.cald-paras p{margin:0 0 6px; font-size:12.5px; line-height:1.68; color:var(--ink-mid); word-break:keep-all}
+.cald-paras p:last-child{margin-bottom:0}
+.cal-subttl{margin:12px 0 6px; font-family:Hahmlet, serif; font-weight:600; font-size:13.5px; color:#F0D493; display:flex; align-items:baseline; gap:5px; flex-wrap:wrap; line-height:1.4}
+.cal-subttl small{font-family:Pretendard, sans-serif; font-weight:500; font-size:10.5px; color:var(--ink-soft)}
+.calhours{display:flex; flex-direction:column; gap:3px}
+.ch-row{display:grid; grid-template-columns:1.5fr 1fr .5fr .55fr; align-items:center; gap:4px; padding:4px 6px; border-radius:7px; background:rgba(255,255,255,.03); font-size:11px; color:var(--ink-mid)}
+.ch-head{background:none; font-size:9.5px; color:var(--ink-soft); padding:0 6px 1px}
+.ch-t{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ch-g{font-family:Hahmlet, serif; font-weight:600; color:var(--ink); white-space:nowrap}
+.ch-g em{font-style:normal; font-family:Pretendard, sans-serif; font-weight:400; font-size:9px; color:var(--ink-soft); margin-left:2px}
+.ch-s{font-family:Hahmlet, serif; font-weight:700; text-align:right; font-size:12px}
+.ch-s.good, .ch-k.good{color:#F3D48E}
+.ch-s.mid, .ch-k.mid{color:#93D2AF}
+.ch-s.warn, .ch-k.warn{color:#CBB3F0}
+.ch-k{font-size:10px; white-space:nowrap}
+.ch-row.best{background:rgba(223,185,107,.14); box-shadow:inset 2px 0 0 var(--gold)}
+.ch-row.worst{background:rgba(184,59,53,.16); box-shadow:inset 2px 0 0 #C8483A}
+.calh-sum{margin:8px 0 0; font-size:11.5px; line-height:1.6; color:var(--ink-mid); word-break:keep-all}
+.cal-oh{margin-top:12px; padding-top:2px}
+.oh-lead{margin:0 0 8px; font-size:11.5px; line-height:1.62; color:var(--ink-mid); word-break:keep-all}
+.oh-lead b{color:#F0D493}
+.oh-balls{display:flex; justify-content:center; gap:7px; margin:6px 0 4px}
+.obcol{display:flex; flex-direction:column; align-items:center; gap:4px}
+.lball{position:relative; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:Hahmlet, serif; font-weight:700; font-size:15.5px; line-height:1; letter-spacing:-.02em;
+  box-shadow:0 4px 8px -2px rgba(0,0,0,.55), inset 0 -4px 6px rgba(0,0,0,.26), inset 0 2px 2px rgba(255,255,255,.35)}
+.c-yellow{background:radial-gradient(circle at 34% 28%, #FFE88E 0%, #F5C544 36%, #D79D1E 76%, #A9730C 100%); color:#3B2A00}
+.c-blue{background:radial-gradient(circle at 34% 28%, #9BCBFF 0%, #4D96EA 38%, #2566C0 78%, #184A91 100%); color:#fff}
+.c-red{background:radial-gradient(circle at 34% 28%, #FFA394 0%, #ED5D51 38%, #C5352E 78%, #96201C 100%); color:#fff}
+.c-grey{background:radial-gradient(circle at 34% 28%, #D3D8DC 0%, #949CA2 40%, #676F77 78%, #4A5259 100%); color:#fff}
+.c-green{background:radial-gradient(circle at 34% 28%, #A6E6B8 0%, #4DB271 40%, #27804B 78%, #195F37 100%); color:#fff}
+.ltag{display:inline-block; font-size:9.5px; font-weight:700; line-height:1; letter-spacing:.02em; padding:3px 6px; border-radius:99px; white-space:nowrap}
 .tag-mok{color:#96D9AB; background:rgba(111,181,138,.15); border:1px solid rgba(111,181,138,.45)}
 .tag-hwa{color:#F5A58D; background:rgba(229,138,114,.15); border:1px solid rgba(229,138,114,.5)}
 .tag-to{color:#E8C780; background:rgba(212,179,106,.15); border:1px solid rgba(212,179,106,.5)}
 .tag-geum{color:#DCD8CD; background:rgba(201,197,186,.12); border:1px solid rgba(201,197,186,.42)}
 .tag-su{color:#9CC4EC; background:rgba(127,176,222,.14); border:1px solid rgba(127,176,222,.45)}
-.lot-note{margin:12px 0 0; padding-top:9px; border-top:1px dashed rgba(212,175,110,.22); text-align:center; font-size:10.5px; color:#9A907B; letter-spacing:.01em; line-height:1.4}
-.lot-reading{
-  margin-top:9px; padding:12px 14px 13px 15px; border-radius:13px;
-  background:linear-gradient(135deg, rgba(223,185,107,.15) 0%, rgba(223,185,107,.055) 55%, rgba(184,59,53,.08) 100%);
-  border:1px solid rgba(212,175,110,.3); border-left:3px solid var(--gold);
-  color:#F0E7D3; font-size:13px; line-height:1.72; letter-spacing:-.005em; word-break:keep-all;
-}
-.lot-reading p{margin:0}
-.lot-reading b{color:#F5D58F; font-weight:700}
-.lot-acts{display:flex; flex-direction:column; gap:8px; margin-top:10px}
-button.lot-redraw{border-radius:13px; font-family:Hahmlet, serif; font-weight:700; font-size:15px; letter-spacing:.005em; padding:14px 10px; width:100%}
-button.lot-ghost{
-  width:100%; appearance:none; cursor:pointer; font:inherit; font-size:13.5px; font-weight:600; letter-spacing:.01em;
-  color:#E7CA8A; background:rgba(223,185,107,.07); border:1px solid rgba(212,175,110,.4); border-radius:13px; padding:12px 10px;
-}
-button.lot-ghost:active{background:rgba(223,185,107,.14)}
-.lot-btn-emoji{font-family:"Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif; line-height:1}
-.lot-why{padding:12px 13px 13px}
-.lot-base{display:flex; flex-direction:column; gap:6px; padding:9px 10px; border-radius:11px; background:rgba(255,255,255,.03); border:1px solid rgba(212,175,110,.18)}
-.lb-row{display:flex; gap:8px; align-items:flex-start}
-.lb-k{flex:0 0 auto; min-width:30px; text-align:center; font-size:10px; font-weight:700; color:#231A08; background:linear-gradient(180deg,#F0D28F,#CFA657); padding:2px 6px 2.5px; border-radius:6px; line-height:1.4; letter-spacing:.02em; margin-top:1px}
-.lb-v{font-size:11.5px; color:#C6BCA8; line-height:1.55; word-break:keep-all; letter-spacing:.005em}
-.lb-v b{color:#EFD492; font-weight:700}
-.lb-v em{font-style:normal; color:#F0997F; font-weight:700}
-.lot-why-list{list-style:none; margin:9px 0 0; padding:0; display:flex; flex-direction:column; gap:5px}
-.lot-why-list li{display:flex; gap:8px; align-items:flex-start; padding:7px 9px 8px; border-radius:10px; background:rgba(255,255,255,.024); border:1px solid rgba(212,175,110,.13)}
-.wnum{position:relative; flex:0 0 auto; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-  font-family:Hahmlet, serif; font-weight:700; font-size:11.5px; line-height:1; letter-spacing:-.02em;
-  box-shadow:0 2px 4px -1px rgba(0,0,0,.5), inset 0 -2px 4px rgba(0,0,0,.25), inset 0 1px 1px rgba(255,255,255,.3)}
+.oh-why{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:4px}
+.oh-why li{display:flex; gap:7px; align-items:flex-start; padding:6px 8px; border-radius:9px; background:rgba(255,255,255,.03); border:1px solid rgba(212,175,110,.14)}
+.wnum{flex:0 0 auto; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-family:Hahmlet, serif; font-weight:700; font-size:11px; line-height:1}
 .wnum.c-yellow{color:#3B2A00}
-.lot-why-list p{margin:0; padding-top:3px; font-size:11.5px; line-height:1.55; color:#BDB39F; letter-spacing:.005em; word-break:keep-all}
-.lot-why-list p b{color:#EFE2C6; font-weight:700}
-.lot-howto{padding:13px 13px 12px}
-.ht-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 1px}
-.ht-title{font-size:12px; font-weight:700; color:#E5C584; letter-spacing:.04em}
-.ht-hint{font-size:10.5px; color:#9A907C; letter-spacing:.01em}
-.oh-grid{display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:9px}
-.oh{display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 1px 7px; border-radius:10px; border:1px solid; line-height:1.15}
-.oh-name{font-size:11px; font-weight:600; letter-spacing:.005em}
-.oh-num{font-family:Hahmlet, serif; font-weight:700; font-size:15.5px; letter-spacing:0}
-.oh-water{color:#8BB8E4; background:rgba(127,176,222,.11); border-color:rgba(127,176,222,.36)}
-.oh-fire{color:#EE9A82; background:rgba(229,138,114,.11); border-color:rgba(229,138,114,.4)}
-.oh-wood{color:#84C99C; background:rgba(111,181,138,.11); border-color:rgba(111,181,138,.38)}
-.oh-metal{color:#D3CFC4; background:rgba(201,197,186,.09); border-color:rgba(201,197,186,.3)}
-.oh-earth{color:#DDBB72; background:rgba(212,179,106,.11); border-color:rgba(212,179,106,.36)}
-.lot-steps{display:flex; flex-direction:column; gap:7px; margin-top:11px}
-.lot-step{display:flex; gap:10px; padding:10px 11px 10px 10px; border-radius:12px; background:rgba(255,255,255,.028); border:1px solid rgba(212,175,110,.16)}
-.lot-step .snum{flex:0 0 auto; width:21px; height:21px; margin-top:1px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-  font-family:Hahmlet, serif; font-weight:700; font-size:12px; line-height:1; color:#231A08;
-  background:linear-gradient(180deg,#F0D28F,#CFA657); box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
-.lot-step .stxt{min-width:0}
-.lot-step .stxt b{display:block; font-size:13px; font-weight:700; color:#F0E5CE; letter-spacing:-.005em; line-height:1.4; word-break:keep-all}
-.lot-step .stxt p{margin:3px 0 0; font-size:12px; line-height:1.62; color:#B7AD99; word-break:keep-all}
-/* 🔮 내 사주 자세히 보기 — 눈에 잘 띄는 금색 버튼 (누르면 사주 풀이 탭으로 생년월일시를 그대로 옮긴다) */
-button.lot-goto{
-  width:100%; margin-top:12px; appearance:none; cursor:pointer; font-family:Hahmlet, serif; font-weight:700; font-size:15px; letter-spacing:.005em;
-  display:flex; align-items:center; justify-content:center; gap:7px;
-  color:#1A1306; background:linear-gradient(180deg,#F5D891 0%, #E0BA6C 48%, #C69C4D 100%);
-  border:1px solid #F2D492; border-radius:14px; padding:15px 12px;
-  text-shadow:0 1px 0 rgba(255,255,255,.3);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 10px 22px -10px rgba(223,185,107,.55);
-}
-button.lot-goto:active{transform:translateY(1px); filter:brightness(.97)}
+.oh-why p{margin:0; padding-top:1px; font-size:11px; line-height:1.5; color:var(--ink-soft); word-break:keep-all}
+.oh-why p b{color:#F0E2C4; font-weight:700}
+.oh-note{margin:8px 0 0; text-align:center; font-size:10.5px; color:#F0D493; padding:6px 8px; border-radius:8px; background:rgba(223,185,107,.1); border:1px solid rgba(223,185,107,.3)}
+.cal-note{margin:10px 2px 0; font-size:10px; line-height:1.55; color:var(--ink-soft); word-break:keep-all}
+
+/* ===== ✦ 평생 대운 흐름 — 곡선(한지 차트) + 삼재 연도 띠 + 다음 삼재 ===== */
+.lf-card{margin-top:10px}
+.lf-k{font-size:10px; letter-spacing:.3em; color:#B08B4A; font-weight:600}
+.lf-h{margin:3px 0 0; font-family:Hahmlet, serif; font-weight:600; font-size:18px; color:var(--ink); line-height:1.35}
+.lf-h span{display:block; font-family:Pretendard, sans-serif; font-weight:400; font-size:11.5px; color:var(--ink-soft); margin-top:2px}
+.lf-leg{display:flex; flex-wrap:wrap; gap:4px 10px; margin:9px 0 8px}
+.lfl{display:inline-flex; align-items:center; gap:4px; font-size:10.5px; color:var(--ink-mid); white-space:nowrap}
+.lfsw{display:inline-block; width:11px; height:11px; border-radius:3px; border:1px solid rgba(160,130,80,.35)}
+.lfsw.gold{background:linear-gradient(180deg,#F8E5B4,#EBC97F)}
+.lfsw.jade{background:linear-gradient(180deg,#DDEEE2,#C3DFD0)}
+.lfsw.plum{background:linear-gradient(180deg,#E3DAEF,#E2D3DF)}
+.lfsw.sj{background:#8B66C4; border:1px dashed #5E3F97}
+.lfsw.sjn{background:#7A3FA0; border:1.5px solid #B22C3E}
+.lf-svg{display:block; width:100%; height:auto; border-radius:12px; box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.lf-sjline{margin:8px 0 0; font-size:11px; line-height:1.6; color:var(--ink-mid); word-break:keep-all}
+.lf-sjline b{color:#CBB3F0}
+.lf-sjline em{font-style:normal; color:#FF9A8C; font-weight:700}
+.lf-cards{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+.lfc{border-radius:12px; border:1px solid var(--line); background:var(--card-2); padding:10px 11px 11px; position:relative; overflow:hidden}
+.lfc::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px}
+.lfc.gold::before{background:linear-gradient(180deg,#E4C17A,#C99A3C)}
+.lfc.red::before{background:linear-gradient(180deg,#D98A7E,#A8342A)}
+.lfc.jade::before{background:linear-gradient(180deg,#8DBBA5,#34725A)}
+.lfc-top{display:flex; align-items:center; justify-content:space-between}
+.lfc-ico{width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-family:Hahmlet, serif; font-weight:600}
+.lfc.gold .lfc-ico{background:rgba(223,185,107,.25); color:#F3D48E}
+.lfc.red .lfc-ico{background:rgba(200,72,58,.28); color:#FFA79A}
+.lfc.jade .lfc-ico{background:rgba(111,181,138,.22); color:#93D2AF}
+.lfc-no{font-family:Hahmlet, serif; font-weight:600; font-size:11px; letter-spacing:.12em; color:rgba(223,185,107,.6)}
+.lfc-t{font-size:12.5px; font-weight:700; color:var(--ink); margin-top:4px}
+.lfc-big{font-family:Hahmlet, serif; font-weight:600; font-size:16.5px; color:var(--ink); margin-top:2px}
+.lfc-sub{font-size:10.5px; font-weight:600; margin-top:1px}
+.lfc.gold .lfc-sub{color:#F3D48E}
+.lfc.red .lfc-sub{color:#FF9A8C}
+.lfc.jade .lfc-sub{color:#93D2AF}
+.lfc-body{margin-top:6px; padding-top:6px; border-top:1px solid var(--line); font-size:11.5px; line-height:1.65; color:var(--ink-mid); word-break:keep-all}
+.lf-note{margin:9px 0 0; font-size:10px; color:var(--ink-soft); text-align:center; line-height:1.5}
+  .codegrid .fld[hidden]{display:none}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=2">
@@ -1304,7 +1368,7 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
     <button class="tab" role="tab" id="tab-saju" aria-selected="true" data-panel="saju">사주 풀이</button>
     <button class="tab" role="tab" id="tab-match" aria-selected="false" data-panel="match">궁합 보기</button>
     <button class="tab" role="tab" id="tab-daily" aria-selected="false" data-panel="daily">오늘의 운세</button>
-    <button class="tab" role="tab" id="tab-lotto" aria-selected="false" data-panel="lotto">🍀 사주 로또</button>
+    <button class="tab" role="tab" id="tab-cal" aria-selected="false" data-panel="cal">📅 일운 달력</button>
   </nav>
 
   <div class="topscope" id="scope-top" role="group" aria-label="주제별 조회 범위 (복수 선택 가능)">
@@ -1351,7 +1415,7 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
           <button class="primary" id="btn-saju" type="button">사주 보기</button>
         </div>
         <p class="muted" style="margin-top:9px">태어난 시각을 모르면 ‘시간 모름’으로 두세요. 세 기둥으로 봅니다.</p>
-        <p class="muted" id="allBonusNote" style="margin-top:4px">리포트 끝에 보너스 — 사주 행운 로또 5게임 + 풀이 설명서가 함께 들어갑니다.</p>
+        <p class="muted" id="allBonusNote" style="margin-top:4px">전체 사주 리포트에 이달의 일운 달력 + 평생 대운 흐름 곡선 그래프가 함께 들어갑니다.</p>
       </div>
       <div class="card saved-card" id="saved-card">
         <details class="saved" id="savedDetails">
@@ -1397,19 +1461,24 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
       <div id="out-daily"></div>
     </section>
 
-    <section id="panel-lotto" role="tabpanel" aria-labelledby="tab-lotto" hidden>
+    <section id="panel-cal" role="tabpanel" aria-labelledby="tab-cal" hidden>
       <div class="card">
-        <h2 class="sec">사주 로또 — 생년월일 넣기</h2>
-        <p class="muted">다가오는 토요일의 운세와, 그날 일진과 내 사주 오행으로 뽑은 로또 번호 6개를 봅니다.</p>
-        <div class="lot-target" id="lottoTarget">다가오는 토요일을 계산하는 중…</div>
-        <div class="person" id="form-lotto"></div>
-        <p class="msg" id="msg-lotto"></p>
-        <div style="margin-top:14px">
-          <button class="primary" id="btn-lotto" type="button">토요일 운세·로또 보기</button>
+        <h2 class="sec">일운 달력 — 생년월일·태어난 시각</h2>
+        <p class="muted">한 달 31일의 일진(간지)과 내 사주 용신·희신 부합 점수로 그날그날의 흐름을 봅니다. 날짜를 누르면 상세 풀이와 12시진(시간대별)이 열리고, 토요일에는 오행 숫자 6개가 함께 나옵니다.</p>
+        <div class="cal-monthbar" id="calMonthBar" role="group" aria-label="일운 달력 월 선택">
+          <button type="button" class="cal-mnav" id="calPrev" aria-label="이전 달">◀ 이전 달</button>
+          <span class="cal-mlabel" id="calMonthLabel">2026년 12월</span>
+          <button type="button" class="cal-mnav" id="calNext" aria-label="다음 달">다음 달 ▶</button>
+        </div>
+        <div class="person" id="form-cal"></div>
+        <p class="msg" id="msg-cal"></p>
+        <p class="price-line" id="calPriceLine">1회 일운 달력 (2026년 12월) · 5,000원</p>
+        <div style="margin-top:10px">
+          <button class="primary" id="btn-cal" type="button">일운 달력 보기</button>
         </div>
         <p class="muted" style="margin-top:9px">생년월일·성별·태어난 시각은 다른 탭에 넣은 값을 그대로 이어받습니다.</p>
       </div>
-      <div id="out-lotto"></div>
+      <div id="out-cal"></div>
     </section>
   </main>
 
@@ -1446,8 +1515,10 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
             <option value="topics">사주 풀이 (주제별)</option>
             <option value="all">전체 사주 종합 · 30,000원</option>
             <option value="match">궁합 보기 · 5,000원</option>
-            <option value="lotto">사주 로또 · 5,000원</option>
+            <option value="cal">일운 달력 · 5,000원</option>
           </select></label>
+        <label class="fld" id="codeCalWrap" hidden><span>일운 달력 — 월 선택</span>
+          <select id="codeCalMonth" aria-label="일운 달력 월 선택"></select></label>
       </div>
       <div id="codeTopics" class="codetopics" aria-label="사주 풀이 주제 선택"></div>
       <label class="fld codeamt"><span>금액 (원)</span>
@@ -4311,7 +4382,7 @@ function syncDailyFromSaju(){
 }
 
 /* 오늘/내일/토요일 날짜 (한국 시간 기준)
-   · "saturday": 오늘이 토요일이면 오늘, 아니면 다가오는 토요일 (사주 로또의 추첨 기준일) */
+   · "tomorrow" 는 내일, "today" 는 오늘 (한국 시간 기준) */
 var KWD = ["일","월","화","수","목","금","토"];
 function dailyDateInfo(mode){
   var t = kstNow();
@@ -4786,39 +4857,33 @@ function renderDaily(d, stem, info){
 
 
 /* =====================================================================
-   🍀 사주 로또 — 토요일 운세·로또 (사주 로또 탭 + 사주 풀이 결과 공용)
-   · 다가오는 토요일(오늘이 토요일이면 오늘, 아니면 다음 토요일)의 운세와
-     그날의 일진(간지·오행)으로 뽑은 로또 번호 6개(보너스 없음)를 보여 준다.
-   · 생년월일시(양/음력·시각)의 만세력 사주(일간·8자 오행·용신/희신)와
-     토요일 일진에서 나온 수를 결정론적 seed 로 조합한다 —
-     같은 사주 + 같은 토요일이면 1~5회차 번호는 언제나 같다.
-   · 용신·희신·부족 오행의 하도낙서 끝수(수 1·6, 화 2·7, 목 3·8, 금 4·9, 토 5·0) 우선.
-   · 다시 뽑기는 사주+토요일 기준 총 5회 제한(localStorage 에 회차를 저장).
+   📅 일운 달력 — 한 달 일진·용신 부합 점수 · 12시진 · 토요일 오행 숫자 6개
+   · scratch/jion_graph/build_graphs4_bar.py 확정 디자인·계산 로직을 JS로 옮겼다.
+   · 일진 = 60갑자 순환(dayGanjiOfSolar) — 2026-12-26 甲戌 대조 일치
+   · 점수 = 용신 +2 · 희신 +1 · 기신 −2 (천간·지지 각각) + 일주 乙卯 합(육합·반합) +1 / 충 −1  (−4 ~ +4)
+   · 등급 = gradeOf(total): 최상·상·중·중하·하 / 막대 분류 good(≥+2) · mid · warn(≤−2)
+   · 토요일 상세 풀이 안에 오행 숫자 6개 + 나온 이유를 결정론적으로(같은 사주·같은 날 = 같은 숫자) 수록한다.
+     별도 메뉴·추첨·다시 뽑기 버튼은 두지 않는다.
    ===================================================================== */
-var LOT_DIGIT_EL = {1:"수", 6:"수", 2:"화", 7:"화", 3:"목", 8:"목", 4:"금", 9:"금", 5:"토", 0:"토"};
-var LOT_EL_DIGITS = {"수":[1,6], "화":[2,7], "목":[3,8], "금":[4,9], "토":[5,0]};
-var LOT_EL_HZ = {"목":"木", "화":"火", "토":"土", "금":"金", "수":"水"};
-var LOT_MAX_ROUNDS = 5;
-var LOT_THEMES = [
-  {name:"용신·희신 중심",     w:{useful:10, favored:8,  weak:6, sat:3, dm:2, source:3, other:1}},
-  {name:"희신·부족 오행 중심", w:{useful:6,  favored:10, weak:8, sat:3, dm:2, source:3, other:1}},
-  {name:"토요일 일진 중심",    w:{useful:6,  favored:5,  weak:4, sat:9, dm:2, source:4, other:1}},
-  {name:"일간·생년월일 중심",  w:{useful:7,  favored:5,  weak:4, sat:4, dm:8, source:4, other:1}},
-  {name:"전체 균형",          w:{useful:6,  favored:5,  weak:5, sat:5, dm:5, source:4, other:2}}
-];
-var LOTTO_BOXES = {};
-var lottoBoxSeq = 0;
-var rpLottoData = null, rpLottoCtx = null, rpLottoInfo = null, rpLottoStem = "";
-var lottoLastTouch = "";
+var CAL_WD = ["일","월","화","수","목","금","토"];
+var CAL_LVL_KO = {good:"길일", mid:"평일", warn:"주의"};
+var CAL_HOUR_NAME = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+var CAL_HOUR_LABEL = ["밤 23~새벽 1시","새벽 1~3시","새벽 3~5시","새벽 5~7시","오전 7~9시","오전 9~11시","오전 11~오후 1시","오후 1~3시","오후 3~5시","오후 5~7시","오후 7~9시","오후 9~11시"];
+var CAL_HOUR_RANGE = ["23~01","01~03","03~05","05~07","07~09","09~11","11~13","13~15","15~17","17~19","19~21","21~23"];
+var CAL_OH_DIGIT_EL = {1:"수",6:"수",2:"화",7:"화",3:"목",8:"목",4:"금",9:"금",5:"토",0:"토"};
+var CAL_OH_EL_DIGITS = {"수":[1,6], "화":[2,7], "목":[3,8], "금":[4,9], "토":[5,0]};
+var CAL_OH_EL_HZ = {"목":"木", "화":"火", "토":"土", "금":"金", "수":"水"};
+var CAL_HOSTS = {};            /* hostId → {saju, cm}  (달력 결과를 그린 칸마다 하나) */
+var calHostSeq = 0;
+var rpCalData = null;          /* 일운 달력 탭에서 연 사주 */
+var rpCalYear = 0, rpCalMonth = 0;
+var calLastTouch = "";
+var calViewYm = null;          /* 일운 달력 탭에서 고른 달 (YYYY-MM) */
 
-function lotPad2(n){ n = String(n); return n.length < 2 ? ("0" + n) : n; }
-function lotDigitSum(n){ var s = 0; n = Math.abs(parseInt(n, 10) || 0); while(n > 0){ s += n % 10; n = Math.floor(n / 10); } return s; }
-function lotElDigits(el){ return LOT_EL_DIGITS[el] || []; }
-function lotBallClass(n){ return n <= 10 ? "c-yellow" : (n <= 20 ? "c-blue" : (n <= 30 ? "c-red" : (n <= 40 ? "c-grey" : "c-green"))); }
-function lotTagClass(el){ return el === "화" ? "tag-hwa" : (el === "토" ? "tag-to" : (el === "금" ? "tag-geum" : (el === "수" ? "tag-su" : "tag-mok"))); }
+function lotDigitSum(n){ var s = 0; n = Math.abs(parseInt(n, 10) || 0); while (n > 0){ s += n % 10; n = Math.floor(n / 10); } return s; }
 function lotHash32(str){
   var h = 2166136261 >>> 0;
-  for(var i = 0; i < str.length; i++){ h ^= (str.charCodeAt(i) & 0xFF); h = Math.imul(h, 16777619) >>> 0; }
+  for (var i = 0; i < str.length; i++){ h ^= (str.charCodeAt(i) & 0xFF); h = Math.imul(h, 16777619) >>> 0; }
   return h >>> 0;
 }
 function lotRng(seed){
@@ -4831,100 +4896,136 @@ function lotRng(seed){
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
-/* ---------------- 사주 로또 탭 입력 사람 → 양력·시각·표시 문구 ---------------- */
-function lottoPersonOfInput(p){
-  if(!p || !p.year) return null;
-  var s = solarOfBirth(p);
-  if(!s) return null;
-  var when = (p.cal === "lunar")
-    ? "음력 " + p.year + "년 " + (p.leap ? "윤" : "") + p.month + "월 " + p.day + "일 (양력 " + s.year + "년 " + s.month + "월 " + s.day + "일)"
-    : p.year + "년 " + p.month + "월 " + p.day + "일";
-  return {solar: {year: s.year, month: s.month, day: s.day}, hour: (p.hour == null ? -1 : parseInt(p.hour, 10)), name: p.name || "", when: when};
+function calYm(y, m){ return y + "-" + calPad2(m); }
+function calPad2(n){ n = String(n); return n.length < 2 ? "0" + n : n; }
+function calParseYm(s){
+  var m = /^(\d{4})-(\d{1,2})$/.exec(String(s || ""));
+  if (!m) return null;
+  var y = parseInt(m[1], 10), mo = parseInt(m[2], 10);
+  if (!(y >= 1920 && y <= 2100) || !(mo >= 1 && mo <= 12)) return null;
+  return {year: y, month: mo};
 }
-function lottoPersonOfSaju(d){
-  var p = d && d.person;
-  if(!p || !p.year) return null;
-  var when;
-  if(p.cal === "lunar" && p.lunar){
-    when = "음력 " + p.lunar.year + "년 " + (p.lunar.leap ? "윤" : "") + p.lunar.month + "월 " + p.lunar.day + "일 (양력 " + p.year + "년 " + p.month + "월 " + p.day + "일)";
-  } else {
-    when = p.year + "년 " + p.month + "월 " + p.day + "일";
-  }
-  return {solar: {year: p.year, month: p.month, day: p.day}, hour: (p.hour == null ? -1 : parseInt(p.hour, 10)), name: p.name || "", when: when};
+function calMonthLabel(s){
+  var p = calParseYm(s);
+  return p ? (p.year + "년 " + p.month + "월") : "";
 }
+function calShiftYm(s, delta){
+  var p = calParseYm(s) || calParseYm(kstCalYm());
+  var idx = p.year * 12 + (p.month - 1) + delta;
+  return calYm(Math.floor(idx / 12), (idx % 12 + 12) % 12 + 1);
+}
+function calDaysInMonth(y, m){ return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+function calWeekdayOf(y, m, d){ return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
+function kstCalYm(){ var t = kstNow(); return calYm(t.year, t.month); }
+function calFmtScore(t){ return t > 0 ? ("+" + t) : (t === 0 ? "0" : "−" + Math.abs(t)); }
 
-/* ---------------- 토요일 로또 문맥 (사주 + 토요일 일진) ---------------- */
-function lottoPrepare(lp, saju, info){
-  if(!lp || !lp.solar || !saju) return null;
-  var s = lp.solar;
-  var hour = (lp.hour == null ? -1 : parseInt(lp.hour, 10));
-  if(isNaN(hour) || hour < 0 || hour > 23) hour = -1;
-  var elc = elCounts(saju);
+/* ---------------- 하루 점수 · 한 달 ---------------- */
+function calDayScore(saju, stem, branch){
   var ys = ysOf(saju);
-  var dm = saju.day_master || {};
-  var dmStem = String(dm.stem || "").substring(0, 1);
-  if(!dmStem) return null;
-  var pillars = realPillars(saju);
-  var pillarsText = pillars.map(function(x){
-    return (x.stem_hanja || STEM_HZ[x.stem] || "") + (x.branch_hanja || BRANCH_HZ[x.branch] || "");
-  }).join(" ");
-  var satG = dayGanjiOfSolar(info.year, info.month, info.day);
-  var ygz = ganjiOfYear(info.year);
-  var zero = EL_ORDER.filter(function(e){ return (elc[e] || 0) === 0; });
-  var weak;
-  if(zero.length) weak = zero.slice();
-  else {
-    var mn = 99;
-    EL_ORDER.forEach(function(e){ if((elc[e] || 0) < mn) mn = elc[e] || 0; });
-    weak = EL_ORDER.filter(function(e){ return (elc[e] || 0) === mn; });
-  }
-  var hb = (hour < 0) ? -1 : (Math.floor((hour + 1) / 2) % 12);
-  var ctx = {
-    personName: lp.name || "",
-    when: lp.when || "",
-    solar: {year: s.year, month: s.month, day: s.day},
-    hour: hour, hb: hb,
-    pillars: pillars, pillarsText: pillarsText,
-    elc: elc, zero: zero, weak: weak,
-    dm: dmStem, dmHz: STEM_HZ[dmStem] || "", dmEl: STEM_EL[dmStem] || "", dmNum: STEMS.indexOf(dmStem) + 1,
-    useful: ys.useful || "", favored: ys.favored || "", avoid: ys.avoid || "",
-    sat: {year: info.year, month: info.month, day: info.day, date: info.date, weekday: info.weekday,
-          stem: satG.stem, branch: satG.branch, si: STEMS.indexOf(satG.stem), bi: BRANCHES.indexOf(satG.branch),
-          stemEl: STEM_EL[satG.stem], branchEl: BRANCH_EL[satG.branch]},
-    ygz: {stem: ygz[0], branch: ygz[1], si: STEMS.indexOf(ygz[0]), bi: BRANCHES.indexOf(ygz[1])}
-  };
-  ctx.seedKey = [ctx.solar.year, ctx.solar.month, ctx.solar.day, ctx.hour, ctx.pillarsText,
-                 ctx.useful, ctx.favored, ctx.sat.date, ctx.sat.stem, ctx.sat.branch].join("|");
-  ctx.storageKey = "jd.lotto.draw." + lotHash32(ctx.seedKey).toString(36);
-  ctx.sources = lottoSources(ctx);
-  var n = 1;
-  try{ n = parseInt(lsGet(ctx.storageKey) || "1", 10); }catch(e){ n = 1; }
-  if(isNaN(n) || n < 1) n = 1;
-  if(n > LOT_MAX_ROUNDS) n = LOT_MAX_ROUNDS;
-  ctx.round = n;
-  return ctx;
+  var sc = scoreOf(stem, branch, ys);
+  var rels = against(saju, branch);
+  var bonus = 0;
+  if (rels.some(function(r){ return r.kind === "충" && r.pos === "일주"; })) bonus -= 1;
+  if (rels.some(function(r){ return (r.kind === "육합" || r.kind === "반합") && r.pos === "일주"; })) bonus += 1;
+  var total = sc.total + bonus;
+  var g = gradeOf(sc.total, bonus);
+  var lvl = total >= 2 ? "good" : (total <= -2 ? "warn" : "mid");
+  return {total: total, base: sc.total, bonus: bonus, notes: sc.notes, grade: g.key, stars: g.stars,
+          gradeLabel: g.label, rels: rels, lvl: lvl};
 }
 
-/* 번호마다 ‘어디서 나온 수인지’ — 사주(일간·생년월일시·8자·용신/희신 끝수)와 토요일 일진의 수 */
-function lottoSources(ctx){
+function buildCalMonth(saju, year, month){
+  var n = calDaysInMonth(year, month), days = [];
+  for (var d = 1; d <= n; d++){
+    var g = dayGanjiOfSolar(year, month, d);
+    var s = calDayScore(saju, g.stem, g.branch);
+    days.push({d: d, wd: calWeekdayOf(year, month, d), year: year, month: month,
+      stem: g.stem, branch: g.branch, hz: (STEM_HZ[g.stem] || "") + (BRANCH_HZ[g.branch] || ""),
+      stemEl: STEM_EL[g.stem] || "", branchEl: BRANCH_EL[g.branch] || "",
+      total: s.total, base: s.base, bonus: s.bonus, notes: s.notes, grade: s.grade, stars: s.stars,
+      gradeLabel: s.gradeLabel, rels: s.rels, lvl: s.lvl});
+  }
+  var t = kstNow();
+  var today = (t.year === year && t.month === month) ? t.day : 0;
+  return {year: year, month: month, days: days, today: today};
+}
+
+/* 12시진(시간대별) — 五鼠遁: 그날 일간에 따라 子時 천간이 정해진다 (甲己일 甲子시부터) */
+function calHoursOf(saju, dayStem){
+  var ys = ysOf(saju);
+  var start = ((STEMS.indexOf(dayStem) % 5) * 2) % 10;
+  var out = [];
+  for (var i = 0; i < 12; i++){
+    var st = STEMS[(start + i) % 10], br = BRANCHES[i];
+    var sc = scoreOf(st, br, ys);
+    var g = gradeOf(sc.total, 0);
+    out.push({i: i, stem: st, branch: br, hz: (STEM_HZ[st] || "") + (BRANCH_HZ[br] || ""),
+      name: CAL_HOUR_NAME[i], label: CAL_HOUR_LABEL[i], range: CAL_HOUR_RANGE[i],
+      total: sc.total, grade: g.key, stars: g.stars, lvl: sc.total >= 2 ? "good" : (sc.total <= -2 ? "warn" : "mid")});
+  }
+  return out;
+}
+
+/* ---------------- 하루 상세 풀이 글 ---------------- */
+function calRolePhrase(el, ys, pos){
+  var g = gradeEl(el, ys);
+  if (g === "용신") return pos + " " + el + "는 용신이라 +2점을 보탭니다";
+  if (g === "희신") return pos + " " + el + "는 희신이라 +1점을 보탭니다";
+  if (g === "기신") return pos + " " + el + "는 기신이라 −2점을 깎습니다";
+  return pos + " " + el + "는 용신·기신에 걸치지 않아 점수를 바꾸지 않습니다";
+}
+function calDayDetailParas(saju, day){
+  var ys = ysOf(saju), dm = dayStemOf(saju), L = [];
+  var gs = godOf(dm, day.stem), gb = godOf(dm, BRANCH_MAIN[day.branch] || "");
+  L.push(day.stem + day.branch + "日 — 천간 " + day.stem + "(" + day.stemEl + "), 지지 " + day.branch + "(" + day.branchEl + ")입니다. " +
+    calRolePhrase(day.stemEl, ys, "천간") + ". " + calRolePhrase(day.branchEl, ys, "지지") + ". " +
+    "일간 " + dm + "(" + (STEM_EL[dm] || "") + ")에게 천간 " + (gs || "–") + ", 지지 " + (gb || "–") + "이 들어옵니다.");
+  if (day.rels && day.rels.length){
+    var top = day.rels[0];
+    L.push("원국과는 " + day.rels.slice(0, 4).map(function(r){ return r.pos + " " + r.desc; }).join(", ") +
+      "의 작용이 있습니다. " + (REL_NOTE[top.kind] || "") +
+      (day.bonus > 0 ? " 일주(나·배우자 자리)가 합으로 묶여 +1점을 더했습니다." :
+       (day.bonus < 0 ? " 일주(나·배우자 자리)가 충을 받아 −1점을 뺐습니다." : "")));
+  } else {
+    L.push("원국 지지와 크게 부딪히거나 묶이는 자리는 없습니다. 담백하게 흐르는 날입니다.");
+  }
+  var why = "점수 = 기본 " + (day.base > 0 ? "+" : "") + day.base +
+    (day.bonus ? ((day.bonus > 0 ? " · 일주 합 +" : " · 일주 충 −") + Math.abs(day.bonus)) : "") +
+    " → " + calFmtScore(day.total) + " (" + day.grade + " · " + day.gradeLabel + ").";
+  L.push(why);
+  if (day.lvl === "good") L.push("활용: 미뤄 둔 연락·제안·계약·홍보를 꺼내고, 사람을 만나 이야기를 나누거나 바깥 일정을 잡기 좋은 날입니다.");
+  else if (day.lvl === "warn") L.push("주의: 큰 계약·투자·이사 같은 결정과 새 일의 시작은 다음 날로 미루고, 감정적인 말·밤샘·과음은 삼가세요.");
+  else L.push("활용: 새로 크게 벌이기보다 해 오던 일을 꾸준히 이어 가기 좋습니다. 약속과 서류를 차분히 챙기세요.");
+  return L;
+}
+function calHoursSummary(hours){
+  var best = hours[0], worst = hours[0];
+  hours.forEach(function(h){ if (h.total > best.total) best = h; if (h.total < worst.total) worst = h; });
+  var good = hours.filter(function(h){ return h.lvl === "good"; }).map(function(h){ return h.name + "시"; });
+  var warn = hours.filter(function(h){ return h.lvl === "warn"; }).map(function(h){ return h.name + "시"; });
+  return {best: best, worst: worst, good: good, warn: warn,
+    line: "가장 좋은 시간은 " + best.label + " " + best.hz + "時(" + calFmtScore(best.total) + ")" +
+      (good.length ? ", 좋은 시간대는 " + good.join("·") : "") +
+      "입니다. 주의할 시간은 " + worst.label + " " + worst.hz + "時(" + calFmtScore(worst.total) + ")" +
+      (warn.length ? " — " + warn.join("·") : "") + "에는 큰 결정과 먼 이동을 피하세요."};
+}
+
+/* ---------------- 토요일 오행 숫자 6개 (결정론적 · 추첨 버튼 없음) ---------------- */
+function calOhSources(ctx){
   var S = {};
   function add(n, desc){
     n = parseInt(n, 10);
-    if(!(n >= 1 && n <= 45) || !desc) return;
-    if(!S[n]) S[n] = [];
-    if(S[n].indexOf(desc) < 0) S[n].push(desc);
+    if (!(n >= 1 && n <= 45) || !desc) return;
+    if (!S[n]) S[n] = [];
+    if (S[n].indexOf(desc) < 0) S[n].push(desc);
   }
-  var b = ctx.solar, sat = ctx.sat, dm = ctx.dm, dmn = ctx.dmNum, h = ctx.hour, hb = ctx.hb;
-  var y = b.year, m = b.month, d = b.day;
-  var ss = sat.si + 1, sb = sat.bi + 1;
-  var SP = "일진 " + sat.stem + "(" + ss + ")";
-  var BP = "일진 " + sat.branch + "(" + sb + ")";
+  var y = ctx.by, m = ctx.bm, d = ctx.bd, cur = ctx.cur, dm = ctx.dm, dmn = ctx.dmNum, h = ctx.hour, hb = ctx.hb;
+  var ss = cur.si + 1, sb = cur.bi + 1;
+  var SP = "일진 " + cur.stem + "(" + ss + ")", BP = "일진 " + cur.branch + "(" + sb + ")";
   var ysum = lotDigitSum(y);
-  var satSum = sat.month + sat.day;
+  var daySum = cur.month + cur.day;
   var ygzSt = ctx.ygz.stem, ygzBr = ctx.ygz.branch, ygzSi = ctx.ygz.si + 1, ygzBi = ctx.ygz.bi + 1;
 
-  /* 1) 토요일 일진 + 사주 수 조합 */
   add(ss + sb, SP + " + " + BP + " = " + (ss + sb));
   add(ss + dmn, SP + " + 일간 " + dm + "(" + dmn + ") = " + (ss + dmn));
   add(sb + dmn, BP + " + 일간 " + dm + "(" + dmn + ") = " + (sb + dmn));
@@ -4932,31 +5033,30 @@ function lottoSources(ctx){
   add(sb + m, BP + " + 생월 " + m + " = " + (sb + m));
   add(ss + d, SP + " + 생일 " + d + " = " + (ss + d));
   add(sb + d, BP + " + 생일 " + d + " = " + (sb + d));
-  add(sat.day + dmn, "토요일 " + sat.day + "일 + 일간 " + dm + "(" + dmn + ") = " + (sat.day + dmn));
-  add(sat.day + ss, "토요일 " + sat.day + "일 + " + SP + " = " + (sat.day + ss));
-  add(sat.day + sb, "토요일 " + sat.day + "일 + " + BP + " = " + (sat.day + sb));
-  add(sat.day + d, "생일 " + d + " + 토요일 " + sat.day + "일 = " + (sat.day + d));
-  if(h >= 0) add(sat.day + h, "토요일 " + sat.day + "일 + 생시 " + h + " = " + (sat.day + h));
-  add(sat.day + m, "토요일 " + sat.day + "일 + 생월 " + m + " = " + (sat.day + m));
-  add(satSum + dmn, "토요일 " + sat.month + "." + sat.day + " 합 " + satSum + " + 일간 " + dm + "(" + dmn + ") = " + (satSum + dmn));
-  if(h >= 0){
-    add(satSum + hb + 1, "토요일 " + sat.month + "." + sat.day + " 합 " + satSum + " + 태어난 " + BRANCHES[hb] + "시(" + (hb + 1) + ") = " + (satSum + hb + 1));
-    add(satSum + h, "토요일 " + sat.month + "." + sat.day + " 합 " + satSum + " + 생시 " + h + " = " + (satSum + h));
+  add(cur.day + dmn, cur.month + "월 " + cur.day + "일 + 일간 " + dm + "(" + dmn + ") = " + (cur.day + dmn));
+  add(cur.day + ss, cur.month + "월 " + cur.day + "일 + " + SP + " = " + (cur.day + ss));
+  add(cur.day + sb, cur.month + "월 " + cur.day + "일 + " + BP + " = " + (cur.day + sb));
+  add(cur.day + d, "생일 " + d + " + " + cur.month + "월 " + cur.day + "일 = " + (cur.day + d));
+  if (h >= 0) add(cur.day + h, cur.month + "월 " + cur.day + "일 + 생시 " + h + " = " + (cur.day + h));
+  add(cur.day + m, cur.month + "월 " + cur.day + "일 + 생월 " + m + " = " + (cur.day + m));
+  add(daySum + dmn, "그날 " + cur.month + "." + cur.day + " 합 " + daySum + " + 일간 " + dm + "(" + dmn + ") = " + (daySum + dmn));
+  if (h >= 0){
+    add(daySum + hb + 1, "그날 " + cur.month + "." + cur.day + " 합 " + daySum + " + 태어난 " + BRANCHES[hb] + "시(" + (hb + 1) + ") = " + (daySum + hb + 1));
+    add(daySum + h, "그날 " + cur.month + "." + cur.day + " 합 " + daySum + " + 생시 " + h + " = " + (daySum + h));
   }
-  add(satSum + ss, "토요일 " + sat.month + "." + sat.day + " 합 " + satSum + " + " + SP + " = " + (satSum + ss));
+  add(daySum + ss, "그날 " + cur.month + "." + cur.day + " 합 " + daySum + " + " + SP + " = " + (daySum + ss));
 
-  /* 2) 용신·희신·부족 오행의 하도낙서 끝수 조합 */
   var digs = [], seen = {};
   [ctx.useful, ctx.favored].concat(ctx.weak).forEach(function(e){
-    lotElDigits(e).forEach(function(dg){
+    (CAL_OH_EL_DIGITS[e] || []).forEach(function(dg){
       var k = e + ":" + dg;
-      if(!seen[k]){ seen[k] = 1; digs.push({el: e, dg: dg}); }
+      if (!seen[k]){ seen[k] = 1; digs.push({el: e, dg: dg}); }
     });
   });
   digs.forEach(function(x){
     var e = x.el, dg = x.dg;
     var role = (e === ctx.useful) ? "용신" : (e === ctx.favored ? "희신" : "부족");
-    add(dg, role + " " + e + "(" + LOT_EL_HZ[e] + ") 끝수 " + dg);
+    add(dg, role + " " + e + "(" + CAL_OH_EL_HZ[e] + ") 끝수 " + dg);
     add(dmn * 10 + dg, "일간 " + dm + "(" + STEM_HZ[dm] + ") " + dmn + "0 + " + role + " " + e + " 끝수 " + dg + " = " + (dmn * 10 + dg));
     add(dmn + dg, "일간 " + dm + "(" + dmn + ") + " + role + " " + e + " 끝수 " + dg + " = " + (dmn + dg));
     add(m + dg, "생월 " + m + " + " + role + " " + e + " 끝수 " + dg + " = " + (m + dg));
@@ -4964,15 +5064,14 @@ function lottoSources(ctx){
     add(ss + dg, SP + " + " + role + " " + e + " 끝수 " + dg + " = " + (ss + dg));
     add(sb + dg, BP + " + " + role + " " + e + " 끝수 " + dg + " = " + (sb + dg));
     add(ysum + dg, "생년 합수 " + ysum + " + " + role + " " + e + " 끝수 " + dg + " = " + (ysum + dg));
-    if(h >= 0) add(h + dg, "생시 " + h + " + " + role + " " + e + " 끝수 " + dg + " = " + (h + dg));
+    if (h >= 0) add(h + dg, "생시 " + h + " + " + role + " " + e + " 끝수 " + dg + " = " + (h + dg));
   });
 
-  /* 3) 생년월일시와 연간지 수 */
   add(m + d, "생월 " + m + " + 생일 " + d + " = " + (m + d));
   add(ysum, "생년 " + y + "의 합수 " + String(y).split("").join("+") + " = " + ysum);
   add(lotDigitSum(m), "생월 " + m + "의 합수 " + String(m).split("").join("+") + " = " + lotDigitSum(m));
   add(lotDigitSum(d), "생일 " + d + "의 합수 " + String(d).split("").join("+") + " = " + lotDigitSum(d));
-  if(h >= 0){
+  if (h >= 0){
     add(d + h, "생일 " + d + " + 생시 " + h + " = " + (d + h));
     add(m + h, "생월 " + m + " + 생시 " + h + " = " + (m + h));
     add(hb + 1, "태어난 " + BRANCHES[hb] + "시(" + BRANCH_HZ[BRANCHES[hb]] + "=" + (hb + 1) + ")");
@@ -4982,387 +5081,305 @@ function lottoSources(ctx){
   add(ysum + m, "생년 합수 " + ysum + " + 생월 " + m + " = " + (ysum + m));
   add(ysum + d, "생년 합수 " + ysum + " + 생일 " + d + " = " + (ysum + d));
   add(y % 45 || 45, "생년 " + y + "을 45로 나눈 나머지 " + (y % 45 || 45));
-  add(ygzSi + ygzBi, sat.year + "년 " + ygzSt + ygzBr + "년 " + ygzSi + "+" + ygzBi + " = " + (ygzSi + ygzBi));
-  add(ygzBi, sat.year + "년 " + ygzSt + ygzBr + "년의 " + ygzBr + "(" + BRANCH_HZ[ygzBr] + "=" + ygzBi + ")");
-  add(ygzSi, sat.year + "년 " + ygzSt + ygzBr + "년의 " + ygzSt + "(" + STEM_HZ[ygzSt] + "=" + ygzSi + ")");
+  add(ygzSi + ygzBi, cur.year + "년 " + ygzSt + ygzBr + "년 " + ygzSi + "+" + ygzBi + " = " + (ygzSi + ygzBi));
+  add(ygzBi, cur.year + "년 " + ygzSt + ygzBr + "년의 " + ygzBr + "(" + BRANCH_HZ[ygzBr] + "=" + ygzBi + ")");
+  add(ygzSi, cur.year + "년 " + ygzSt + ygzBr + "년의 " + ygzSt + "(" + STEM_HZ[ygzSt] + "=" + ygzSi + ")");
 
-  /* 4) 사주 8자 기둥별 천간·지지 수의 합 */
   ctx.pillars.forEach(function(p){
     var sn = STEMS.indexOf(p.stem) + 1, bn = BRANCHES.indexOf(p.branch) + 1;
-    if(sn > 0 && bn > 0) add(sn + bn, p.key + " " + p.stem + p.branch + " — 천간 " + sn + " + 지지 " + bn + " = " + (sn + bn));
+    if (sn > 0 && bn > 0) add(sn + bn, p.key + " " + p.stem + p.branch + " — 천간 " + sn + " + 지지 " + bn + " = " + (sn + bn));
   });
 
-  /* 5) 기본 수 (단독) */
   add(dmn, "일간 " + dm + "(" + STEM_HZ[dm] + ") = " + dmn + "번째 천간");
   add(m, "생월 " + m);
   add(d, "생일 " + d);
-  if(h >= 0) add(h, "생시 " + h + "시");
-  add(sat.day, "토요일 " + sat.day + "일");
-  add(sat.month, "토요일 " + sat.month + "월");
-  add(satSum, "토요일 " + sat.month + "." + sat.day + "의 " + sat.month + "+" + sat.day + " = " + satSum);
-  add(lotDigitSum(sat.month) + lotDigitSum(sat.day), "토요일 " + sat.month + "." + sat.day + " 합수 " + (String(sat.month) + String(sat.day)).split("").join("+") + " = " + (lotDigitSum(sat.month) + lotDigitSum(sat.day)));
+  if (h >= 0) add(h, "생시 " + h + "시");
+  add(cur.day, cur.month + "월 " + cur.day + "일");
+  add(cur.month, cur.month + "월");
+  add(daySum, cur.month + "." + cur.day + "의 " + cur.month + "+" + cur.day + " = " + daySum);
+  add(lotDigitSum(cur.month) + lotDigitSum(cur.day), cur.month + "." + cur.day + " 합수 = " + (lotDigitSum(cur.month) + lotDigitSum(cur.day)));
   add(ss, SP);
   add(sb, BP);
   return S;
 }
-
-function lottoRoleOf(n, ctx){
-  var el = LOT_DIGIT_EL[n % 10];
-  if(el === ctx.useful) return {key:"useful", el:el};
-  if(el === ctx.favored) return {key:"favored", el:el};
-  if(ctx.weak.indexOf(el) >= 0) return {key:"weak", el:el};
-  if(el === ctx.sat.stemEl || el === ctx.sat.branchEl) return {key:"sat", el:el};
-  if(el === ctx.dmEl) return {key:"dm", el:el};
-  return {key:"other", el:el};
+function calOhRoleOf(n, ctx){
+  var el = CAL_OH_DIGIT_EL[n % 10];
+  if (el === ctx.useful) return {key: "useful", el: el};
+  if (el === ctx.favored) return {key: "favored", el: el};
+  if (ctx.weak.indexOf(el) >= 0) return {key: "weak", el: el};
+  if (el === ctx.cur.stemEl || el === ctx.cur.branchEl) return {key: "day", el: el};
+  if (el === ctx.dmEl) return {key: "dm", el: el};
+  return {key: "other", el: el};
 }
-function lottoRoleText(n, ctx){
-  var r = lottoRoleOf(n, ctx), el = r.el, hz = LOT_EL_HZ[el] || "", dgs = lotElDigits(el).join("·");
-  if(r.key === "useful") return "용신 " + el + "(" + dgs + ") 끝수";
-  if(r.key === "favored") return "희신 " + el + "(" + dgs + ") 끝수";
-  if(r.key === "weak") return "부족한 " + el + "(" + dgs + ") 보충";
-  if(r.key === "sat") return "토요일 일진 " + el + "(" + dgs + ")";
-  if(r.key === "dm") return "일간 " + ctx.dm + el + "(" + ctx.dmHz + hz + ")";
-  return "오행 균형 " + el + "(" + hz + ", " + dgs + ")";
+function calOhRoleText(n, ctx){
+  var r = calOhRoleOf(n, ctx), el = r.el, dgs = (CAL_OH_EL_DIGITS[el] || []).join("·");
+  if (r.key === "useful") return "용신 " + el + "(" + dgs + ") 끝수";
+  if (r.key === "favored") return "희신 " + el + "(" + dgs + ") 끝수";
+  if (r.key === "weak") return "부족한 " + el + "(" + dgs + ") 보충";
+  if (r.key === "day") return "그날 일진 " + el + "(" + dgs + ")";
+  if (r.key === "dm") return "일간 " + ctx.dm + el + "(" + ctx.dmHz + CAL_OH_EL_HZ[el] + ")";
+  return "오행 균형 " + el + "(" + CAL_OH_EL_HZ[el] + ", " + dgs + ")";
 }
-
-/* 회차 하나의 번호 6개 — 같은 사주+같은 토요일이면 회차별로 늘 같은 결과 */
-function lottoRound(ctx, roundNo){
-  var r = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(roundNo, 10) || 1));
-  var theme = LOT_THEMES[(r - 1) % LOT_THEMES.length];
-  var w = theme.w;
-  var rng = lotRng(lotHash32(ctx.seedKey + "#" + r));
-  var pool = [];
-  for(var n = 1; n <= 45; n++){ if(ctx.sources[n] && ctx.sources[n].length) pool.push(n); }
-  var weights = {};
-  pool.forEach(function(num){
-    var role = lottoRoleOf(num, ctx);
-    var wt = w.other;
-    if(role.el === ctx.useful) wt += w.useful;
-    if(role.el === ctx.favored) wt += w.favored;
-    if(ctx.weak.indexOf(role.el) >= 0) wt += w.weak;
-    if(role.el === ctx.sat.stemEl || role.el === ctx.sat.branchEl) wt += w.sat;
-    if(role.el === ctx.dmEl) wt += w.dm;
-    wt += w.source;
-    wt += rng() * 0.8;
-    weights[num] = wt;
-  });
-  var picked = [], remain = pool.slice();
-  for(var k = 0; k < 6 && remain.length; k++){
-    var tot = 0;
-    remain.forEach(function(num){ tot += weights[num]; });
-    var x = rng() * tot, acc = 0, idx = remain.length - 1;
-    for(var i = 0; i < remain.length; i++){
-      acc += weights[remain[i]];
-      if(x <= acc){ idx = i; break; }
+function calOhNumbers(saju, day){
+  try{
+    if (!saju || !day) return null;
+    var p = saju.person || {};
+    var by = parseInt(p.year, 10), bm = parseInt(p.month, 10), bd = parseInt(p.day, 10);
+    if (!by || !bm || !bd) return null;
+    var hour = (p.hour == null ? -1 : parseInt(p.hour, 10));
+    if (isNaN(hour) || hour < 0 || hour > 23) hour = -1;
+    var elc = elCounts(saju), ys = ysOf(saju), dm = dayStemOf(saju);
+    if (!dm) return null;
+    var pillars = realPillars(saju);
+    var pillarsText = pillars.map(function(x){
+      return (x.stem_hanja || STEM_HZ[x.stem] || "") + (x.branch_hanja || BRANCH_HZ[x.branch] || "");
+    }).join(" ");
+    var zero = EL_ORDER.filter(function(e){ return (elc[e] || 0) === 0; });
+    var weak;
+    if (zero.length) weak = zero.slice();
+    else {
+      var mn = 99;
+      EL_ORDER.forEach(function(e){ if ((elc[e] || 0) < mn) mn = elc[e] || 0; });
+      weak = EL_ORDER.filter(function(e){ return (elc[e] || 0) === mn; });
     }
-    picked.push(remain[idx]);
-    remain.splice(idx, 1);
-  }
-  picked.sort(function(a, b){ return a - b; });
-  var whys = picked.map(function(num){
-    var srcs = ctx.sources[num] || [];
-    return srcs.length ? srcs[0] : "사주·일진의 수에서 골랐어요";
-  });
-  return {round: r, theme: theme, numbers: picked, why: whys};
+    var hb = (hour < 0) ? -1 : (Math.floor((hour + 1) / 2) % 12);
+    var yg = ganjiOfYear(day.year);
+    var ctx = {
+      by: by, bm: bm, bd: bd, hour: hour, hb: hb,
+      pillars: pillars, pillarsText: pillarsText, elc: elc, zero: zero, weak: weak,
+      dm: dm, dmHz: STEM_HZ[dm] || "", dmEl: STEM_EL[dm] || "", dmNum: STEMS.indexOf(dm) + 1,
+      useful: ys.useful || "", favored: ys.favored || "", avoid: ys.avoid || "",
+      cur: {year: day.year, month: day.month, day: day.d, wd: day.wd, stem: day.stem, branch: day.branch,
+            si: STEMS.indexOf(day.stem), bi: BRANCHES.indexOf(day.branch), stemEl: day.stemEl, branchEl: day.branchEl},
+      ygz: {stem: yg[0], branch: yg[1], si: STEMS.indexOf(yg[0]), bi: BRANCHES.indexOf(yg[1])}
+    };
+    ctx.seedKey = [by, bm, bd, hour, pillarsText, ctx.useful, ctx.favored, day.year, day.month, day.d, day.stem, day.branch].join("|");
+    ctx.sources = calOhSources(ctx);
+    var w = {useful: 10, favored: 8, weak: 6, sat: 3, dm: 2, source: 3, other: 1};
+    var rng = lotRng(lotHash32(ctx.seedKey + "#oh"));
+    var pool = [];
+    for (var n = 1; n <= 45; n++) if (ctx.sources[n] && ctx.sources[n].length) pool.push(n);
+    var weights = {};
+    pool.forEach(function(num){
+      var role = calOhRoleOf(num, ctx);
+      var wt = w.other;
+      if (role.el === ctx.useful) wt += w.useful;
+      if (role.el === ctx.favored) wt += w.favored;
+      if (ctx.weak.indexOf(role.el) >= 0) wt += w.weak;
+      if (role.el === ctx.cur.stemEl || role.el === ctx.cur.branchEl) wt += w.sat;
+      if (role.el === ctx.dmEl) wt += w.dm;
+      wt += w.source;
+      wt += rng() * 0.8;
+      weights[num] = wt;
+    });
+    var picked = [], remain = pool.slice();
+    for (var k = 0; k < 6 && remain.length; k++){
+      var tot = 0;
+      remain.forEach(function(num){ tot += weights[num]; });
+      var x = rng() * tot, acc = 0, idx = remain.length - 1;
+      for (var i = 0; i < remain.length; i++){
+        acc += weights[remain[i]];
+        if (x <= acc){ idx = i; break; }
+      }
+      picked.push(remain[idx]);
+      remain.splice(idx, 1);
+    }
+    picked.sort(function(a, b){ return a - b; });
+    var whys = picked.map(function(num){
+      var srcs = ctx.sources[num] || [];
+      return srcs.length ? srcs[0] : "사주·일진의 수에서 골랐어요";
+    });
+    return {numbers: picked, why: whys, ctx: ctx,
+      roles: picked.map(function(num){ return calOhRoleText(num, ctx); }),
+      els: picked.map(function(num){ return CAL_OH_DIGIT_EL[num % 10]; })};
+  }catch(e){ return null; }
 }
+function calOhBallCls(n){ return n <= 10 ? "c-yellow" : (n <= 20 ? "c-blue" : (n <= 30 ? "c-red" : (n <= 40 ? "c-grey" : "c-green"))); }
+function calOhTagCls(el){ return el === "화" ? "tag-hwa" : (el === "토" ? "tag-to" : (el === "금" ? "tag-geum" : (el === "수" ? "tag-su" : "tag-mok"))); }
 
-function lottoBallsHtml(r){
-  var h = "";
-  for(var i = 0; i < r.numbers.length; i++){
-    var n = r.numbers[i], el = LOT_DIGIT_EL[n % 10];
-    h += '<div class="bcol"><div class="lball ' + lotBallClass(n) + '">' + lotPad2(n) + '</div>' +
-         '<span class="ltag ' + lotTagClass(el) + '">' + el + '</span></div>';
-  }
-  return h;
-}
-function lottoWhyListHtml(ctx, r){
-  var h = "";
-  for(var i = 0; i < r.numbers.length; i++){
-    var n = r.numbers[i];
-    h += '<li><span class="wnum ' + lotBallClass(n) + '">' + lotPad2(n) + '</span>' +
-         '<p><b>' + esc(lottoRoleText(n, ctx)) + '</b> · ' + esc(r.why[i]) + '</p></li>';
-  }
-  return h;
-}
-function lottoReadingHtml(ctx, r){
-  var fav = [];
-  if(ctx.useful) fav.push("용신 " + ctx.useful + "(" + lotElDigits(ctx.useful).join("·") + ")");
-  if(ctx.favored) fav.push("희신 " + ctx.favored + "(" + lotElDigits(ctx.favored).join("·") + ")");
-  var dmTxt = ctx.dm + "(" + ctx.dmHz + ")" + ctx.dmEl;
-  var lack = ctx.zero.length
-    ? " · " + ctx.zero.map(function(e){ return e + "(" + LOT_EL_HZ[e] + ")"; }).join("·") + "가 0개로 부족해 "
-    : " · 오행의 균형을 맞추는 ";
-  var satTxt = "토요일 " + ctx.sat.stem + ctx.sat.branch + "(" + STEM_HZ[ctx.sat.stem] + BRANCH_HZ[ctx.sat.branch] + ")";
-  var satEls = [];
-  [ctx.sat.stemEl, ctx.sat.branchEl].forEach(function(v){ if(v && satEls.indexOf(v) < 0) satEls.push(v); });
-  var h = "<p><b>" + esc(dmTxt) + "</b> 사주" + lack;
-  if(fav.length) h += "<b>" + esc(fav.join("·")) + "</b> 기운을 우선 담고, ";
-  else h += "사주 오행에 ";
-  h += esc(satTxt) + " 일진의 <b>" + esc(satEls.join("·")) + "</b> 기운과 생년월일시의 수를 합쳐 <b>" + r.round + "회차</b> 번호 6개를 골랐어요.</p>";
-  return h;
-}
-function lottoBaseHtml(ctx){
-  var elLine = EL_ORDER.map(function(e){ return e + (ctx.elc[e] || 0); }).join(" · ");
-  var weakTxt = ctx.zero.length
-    ? "부족한 <em>" + ctx.zero.map(function(e){ return e + "(" + LOT_EL_HZ[e] + ")"; }).join("·") + "</em>"
-    : "가장 적은 <em>" + ctx.weak.join("·") + "</em>";
-  var ysTxt = [];
-  if(ctx.useful) ysTxt.push("용신 " + ctx.useful + "(" + LOT_EL_HZ[ctx.useful] + ")");
-  if(ctx.favored) ysTxt.push("희신 " + ctx.favored + "(" + LOT_EL_HZ[ctx.favored] + ")");
-  return '<div class="lot-base">' +
-    '<div class="lb-row"><span class="lb-k">사주</span><span class="lb-v">' + esc(ctx.pillarsText) + ' · 일간 <b>' + esc(ctx.dm + "(" + ctx.dmHz + ")" + ctx.dmEl) + '</b></span></div>' +
-    '<div class="lb-row"><span class="lb-k">오행</span><span class="lb-v">' + esc(elLine) + '<br>→ ' + weakTxt + (ysTxt.length ? '를 채우는 <b>' + esc(ysTxt.join("·")) + '</b>' : '의 균형을 맞추는 번호') + '</span></div>' +
-    '<div class="lb-row"><span class="lb-k">일진</span><span class="lb-v">' + ctx.sat.year + '.' + lotPad2(ctx.sat.month) + '.' + lotPad2(ctx.sat.day) + ' (토) · <b>' + esc(ctx.sat.stem + ctx.sat.branch) + ' (' + STEM_HZ[ctx.sat.stem] + BRANCH_HZ[ctx.sat.branch] + ')</b> · ' + esc(ctx.sat.stemEl + '·' + ctx.sat.branchEl) + '</span></div>' +
+function calOhBlockHtml(saju, day){
+  var oh = calOhNumbers(saju, day);
+  if (!oh) return "";
+  var h = '<div class="cal-oh" data-cal-oh>' +
+    '<h3 class="cal-subttl"><span aria-hidden="true">✦</span> 토요일 오행 숫자 6개 <small>' + day.hz + ' · ' + calFmtScore(day.total) + ' (' + CAL_LVL_KO[day.lvl] + ')</small></h3>' +
+    '<p class="oh-lead">그날 일진 <b>' + esc(day.stem + day.branch) + '(' + day.hz + ')</b>의 수와 내 사주(일간 ' + esc(oh.ctx.dm + '(' + oh.ctx.dmHz + ')' + oh.ctx.dmEl) +
+    ' · 용신 ' + esc(oh.ctx.useful || "–") + ' · 희신 ' + esc(oh.ctx.favored || "–") + ')의 오행 끝수(수 1·6, 화 2·7, 목 3·8, 금 4·9, 토 5·0)를 합쳐 고른 <b>결정론적 숫자 6개</b>입니다. 같은 사주·같은 날이면 언제나 같은 숫자가 나옵니다.</p>' +
+    '<div class="oh-balls">' + oh.numbers.map(function(n, i){
+      return '<div class="obcol"><div class="lball ' + calOhBallCls(n) + '">' + calPad2(n) + '</div>' +
+        '<span class="ltag ' + calOhTagCls(oh.els[i]) + '">' + oh.els[i] + '</span></div>';
+    }).join("") + '</div>' +
+    '<ul class="oh-why">' + oh.numbers.map(function(n, i){
+      return '<li><span class="wnum ' + calOhBallCls(n) + '">' + calPad2(n) + '</span>' +
+        '<p><b>' + esc(oh.roles[i]) + '</b><br>' + esc(oh.why[i]) + '</p></li>';
+    }).join("") + '</ul>' +
+    '<p class="oh-note">※ 이 숫자는 재미로만 봐 주세요. 날짜와 사주 오행으로 계산한 참고용 숫자입니다.</p>' +
   '</div>';
-}
-function lottoGuideHtml(ctx){
-  var fav = [];
-  if(ctx.useful) fav.push("용신 " + ctx.useful + " " + lotElDigits(ctx.useful).join("·"));
-  if(ctx.favored) fav.push("희신 " + ctx.favored + " " + lotElDigits(ctx.favored).join("·"));
-  var ex1 = fav.length ? fav.join(", ") : "부족한 오행의 끝수";
-  var satHz = ctx.sat.stem + ctx.sat.branch + "(" + STEM_HZ[ctx.sat.stem] + BRANCH_HZ[ctx.sat.branch] + ")";
-  var satEls = [];
-  [ctx.sat.stemEl, ctx.sat.branchEl].forEach(function(v){ if(v && satEls.indexOf(v) < 0) satEls.push(v); });
-  return '<h2 class="sec lot-h2"><span class="lot-emoji" aria-hidden="true">📖</span>사주 로또 번호는 어떻게 뽑나요?</h2>' +
-    '<div class="card lot-howto">' +
-      '<div class="ht-head"><span class="ht-title">하도낙서 오행 끝수</span><span class="ht-hint">숫자 끝자리 기준</span></div>' +
-      '<div class="oh-grid">' +
-        '<div class="oh oh-water"><span class="oh-name">수(물)</span><span class="oh-num">1·6</span></div>' +
-        '<div class="oh oh-fire"><span class="oh-name">화(불)</span><span class="oh-num">2·7</span></div>' +
-        '<div class="oh oh-wood"><span class="oh-name">목(나무)</span><span class="oh-num">3·8</span></div>' +
-        '<div class="oh oh-metal"><span class="oh-name">금(쇠)</span><span class="oh-num">4·9</span></div>' +
-        '<div class="oh oh-earth"><span class="oh-name">토(흙)</span><span class="oh-num">5·0</span></div>' +
-      '</div>' +
-      '<div class="lot-steps">' +
-        '<div class="lot-step"><span class="snum">1</span><div class="stxt"><b>내 사주 용신·부족한 오행 우선 배정</b>' +
-          '<p>사주 8자에서 부족하거나 나를 도와주는 용신·희신 오행을 먼저 찾아, 그 오행의 끝수(' + esc(ex1) + ')를 번호에 우선 담아요.</p></div></div>' +
-        '<div class="lot-step"><span class="snum">2</span><div class="stxt"><b>생년월일시와 토요일 일진 오행 결합</b>' +
-          '<p>태어난 연·월·일·시에서 나온 수에 토요일 일진 ' + esc(satHz) + '의 ' + esc(satEls.join("·")) + ' 오행을 겹쳐 6개 번호를 골라요. 같은 사주·같은 토요일이면 1~5회차 번호는 언제나 같아요.</p></div></div>' +
-      '</div>' +
-    '</div>';
-}
-
-function lottoRoundsHtml(ctx){
-  var last = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(ctx.round, 10) || 1));
-  var h = "";
-  for(var rr = 1; rr <= last; rr++){
-    var r = lottoRound(ctx, rr);
-    h += '<div class="lot-rset" data-lot-set="' + rr + '">' +
-         '<div class="lot-rhead"><b>' + rr + '회차</b><span> · ' + esc(r.theme.name) + '</span>' +
-         (rr === last ? '<span class="lot-cur">최신</span>' : '') + '</div>' +
-         '<div class="lot-balls" data-lot-balls="' + rr + '">' + lottoBallsHtml(r) + '</div>' +
-         '</div>';
-  }
   return h;
 }
 
-function lottoRedrawLabel(round){
-  if(round >= LOT_MAX_ROUNDS) return "5회 추천 완료";
-  return "🎲 다시 뽑기 (남은 " + (LOT_MAX_ROUNDS - round) + "회)";
-}
-function registerLottoBox(ctx){
-  var id = "lot" + (++lottoBoxSeq);
-  ctx.boxId = id;
-  LOTTO_BOXES[id] = ctx;
-  return id;
+/* ---------------- 화면 그리기 ---------------- */
+function calBarsHtml(cm){
+  var maxAbs = 4;
+  var ng = 0, nm = 0, nw = 0, best = null, worst = null;
+  cm.days.forEach(function(d){
+    if (d.lvl === "good") ng++; else if (d.lvl === "warn") nw++; else nm++;
+    if (!best || d.total > best.total) best = d;
+    if (!worst || d.total < worst.total) worst = d;
+  });
+  var cols = cm.days.map(function(d){
+    var up = d.total > 0 ? Math.round(d.total / maxAbs * 100) : 0;
+    var dn = d.total < 0 ? Math.round(-d.total / maxAbs * 100) : 0;
+    var cls = "calbar " + d.lvl + (d.d === cm.today ? " today" : "");
+    var barUp = d.total > 0 ? '<i class="' + cls + '" style="height:' + Math.max(6, up) + '%"></i>' :
+      (d.total === 0 ? '<i class="calbar zero" style="height:4px"></i>' : '');
+    var barDn = d.total < 0 ? '<i class="' + cls + '" style="height:' + Math.max(6, dn) + '%"></i>' : '';
+    return '<button type="button" class="calcol' + (d.d === cm.today ? " today" : "") + '" data-calday="' + d.d + '" aria-label="' + cm.month + '월 ' + d.d + '일 ' + d.stem + d.branch + ' ' + CAL_LVL_KO[d.lvl] + ' ' + calFmtScore(d.total) + '">' +
+      '<span class="calcol-up">' + barUp + '</span>' +
+      '<span class="calcol-dn">' + barDn + '</span>' +
+      '<span class="caldaynum">' + d.d + '</span>' +
+    '</button>';
+  }).join("");
+  return '<div class="callegend">' +
+      '<span class="clg"><i class="cdot good"></i>길일 ' + ng + '일 (+2~+4)</span>' +
+      '<span class="clg"><i class="cdot mid"></i>평일 ' + nm + '일 (−1~+1)</span>' +
+      '<span class="clg"><i class="cdot warn"></i>주의 ' + nw + '일 (−2~−4)</span>' +
+      (cm.today ? '<span class="clg"><i class="cdot now"></i>오늘 ' + cm.month + '/' + cm.today + '</span>' : "") +
+    '</div>' +
+    '<div class="calbars" role="img" aria-label="' + cm.year + '년 ' + cm.month + '월 일운 막대 그래프">' +
+      '<span class="calzero" aria-hidden="true"></span>' + cols +
+    '</div>' +
+    '<p class="cal-best">이달 최고의 날 <b>' + cm.month + '월 ' + best.d + '일 (' + CAL_WD[best.wd] + ') ' + best.stem + best.branch + ' ' + calFmtScore(best.total) + ' ' + CAL_LVL_KO[best.lvl] + '</b> · 조심할 날 <b>' +
+      cm.month + '월 ' + worst.d + '일 (' + CAL_WD[worst.wd] + ') ' + worst.stem + worst.branch + ' ' + calFmtScore(worst.total) + ' ' + CAL_LVL_KO[worst.lvl] + '</b></p>' +
+    '<p class="cal-foot">세로축은 용신·희신 부합 점수(−4 ~ +4)입니다. 막대를 누르면 그날의 상세 풀이가 열립니다.</p>';
 }
 
-/* 토요일 로또 섹션 (사주 로또 탭=전체, 사주 풀이 결과=compact inline) */
-function saturdayLottoSectionHtml(ctx, opt){
+function calCellHtml(c, cm){
+  if (!c) return '<div class="calcell empty" aria-hidden="true"></div>';
+  if (c.blank) return '<div class="calcell empty"><span class="cdn">' + c.num + '</span></div>';
+  var cls = "calcell " + c.lvl + (c.wd === 0 ? " sun" : (c.wd === 6 ? " sat" : "")) + (c.d === cm.today ? " today" : "");
+  var numHtml = c.d === cm.today
+    ? '<span class="cdn circ">' + c.d + '</span>'
+    : '<span class="cdn">' + c.d + '</span>';
+  var starHtml = c.d === cm.today
+    ? '<span class="cstars todaymark">오늘</span>'
+    : '<span class="cstars ' + c.lvl + '">' + c.stars + '</span>';
+  return '<button type="button" class="' + cls + '" data-calday="' + c.d + '" aria-label="' + cm.month + '월 ' + c.d + '일 ' + c.stem + c.branch + ' ' + CAL_LVL_KO[c.lvl] + '">' +
+    '<span class="cdt">' + numHtml + '<span class="cgp ' + c.lvl + '">' + CAL_LVL_KO[c.lvl] + '</span></span>' +
+    '<span class="cgz"><span class="chz">' + c.hz + '</span><span class="cko">' + c.stem + c.branch + '</span></span>' +
+    starHtml + '<span class="cscore ' + c.lvl + '">' + calFmtScore(c.total) + '</span>' +
+  '</button>';
+}
+
+function calGridHtml(cm){
+  var firstWd = calWeekdayOf(cm.year, cm.month, 1);
+  var prevYm = calParseYm(calShiftYm(calYm(cm.year, cm.month), -1));
+  var prevDays = calDaysInMonth(prevYm.year, prevYm.month);
+  var cells = [];
+  for (var i = 0; i < firstWd; i++) cells.push({blank: true, num: prevDays - firstWd + 1 + i});
+  cm.days.forEach(function(d){ cells.push(d); });
+  var nxt = 1;
+  while (cells.length % 7 !== 0 || cells.length < 35){
+    cells.push({blank: true, num: nxt});
+    nxt++;
+  }
+  var wdHtml = CAL_WD.map(function(w, i){
+    return '<span class="calwd' + (i === 0 ? " sun" : (i === 6 ? " sat" : "")) + '">' + w + '</span>';
+  }).join("");
+  return '<div class="calwds">' + wdHtml + '</div>' +
+    '<div class="calgrid">' + cells.map(function(c){ return calCellHtml(c, cm); }).join("") + '</div>';
+}
+
+function calDetailInnerHtml(saju, cm, dnum){
+  dnum = parseInt(dnum, 10);
+  var day = null;
+  for (var i = 0; i < cm.days.length; i++) if (cm.days[i].d === dnum) day = cm.days[i];
+  if (!day) return "";
+  var paras = calDayDetailParas(saju, day);
+  var hours = calHoursOf(saju, day.stem);
+  var hs = calHoursSummary(hours);
+  var h = '<div class="cald-head">' +
+      '<div class="cald-date"><b>' + cm.year + '년 ' + cm.month + '월 ' + day.d + '일 (' + CAL_WD[day.wd] + ')</b>' +
+      '<span class="cald-gz">' + day.stem + day.branch + ' <em>' + day.hz + '</em></span>' +
+      '<span class="cald-badge ' + day.lvl + '">' + CAL_LVL_KO[day.lvl] + ' ' + calFmtScore(day.total) + ' · ' + day.grade + ' ' + day.stars + '</span></div>' +
+      '<p class="cald-grade">' + esc(day.gradeLabel) + ' — ' + esc(day.rels && day.rels.length ? day.rels.slice(0, 3).map(function(r){ return r.pos + ' ' + r.desc; }).join(" · ") : "원국과 크게 얽히지 않는 날") + '</p>' +
+    '</div>' +
+    '<div class="cald-paras">' + paras.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join("") + '</div>' +
+    '<h3 class="cal-subttl"><span aria-hidden="true">時</span> 12시진 — 시간대별 점수</h3>' +
+    '<div class="calhours" role="table" aria-label="12시진 시간대별 점수">' +
+      '<div class="ch-row ch-head" role="row"><span>시간대</span><span>시진</span><span>점수</span><span>등급</span></div>' +
+      hours.map(function(hh){
+        return '<div class="ch-row ' + hh.lvl + (hh.i === hs.best.i ? " best" : "") + (hh.i === hs.worst.i ? " worst" : "") + '" role="row">' +
+          '<span class="ch-t">' + esc(hh.label) + '</span>' +
+          '<span class="ch-g">' + hh.hz + ' <em>' + hh.stem + hh.branch + '</em></span>' +
+          '<span class="ch-s ' + hh.lvl + '">' + calFmtScore(hh.total) + '</span>' +
+          '<span class="ch-k ' + hh.lvl + '">' + esc(hh.grade) + '</span>' +
+        '</div>';
+      }).join("") +
+    '</div>' +
+    '<p class="calh-sum">' + esc(hs.line) + '</p>';
+  if (day.wd === 6) h += calOhBlockHtml(saju, day);
+  return h;
+}
+
+/* 달력 한 벌 HTML — tab(일운 달력 탭) · report(전체 사주 종합 자동 포함) 공용 */
+function calBlockHtml(saju, cm, opt){
   opt = opt || {};
-  var id = registerLottoBox(ctx);
-  var r = lottoRound(ctx, ctx.round);
-  var last = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(ctx.round, 10) || 1));
-  var h = '<section class="lot-sec' + (opt.inline ? ' lot-inline' : '') + '" data-lot-box="' + id + '" aria-label="토요일 로또 번호">';
-  h += '<h2 class="sec lot-h2"><span class="lot-emoji" aria-hidden="true">🎰</span>' + (opt.inline ? '이번 주 토요일 사주 맞춤 로또 번호' : '토요일 로또 번호') +
-       '<span class="hint">' + ctx.sat.month + '.' + lotPad2(ctx.sat.day) + ' (토) 추첨 · ' + ctx.sat.stem + ctx.sat.branch + '일</span></h2>';
-  h += '<div class="card lot-card">' +
-      '<div class="lot-head">' +
-        '<span class="lot-title"><i class="lot-spark" aria-hidden="true"></i>행운 번호 6개</span>' +
-        '<span class="lot-round"><b data-lot-round>' + last + ' / ' + LOT_MAX_ROUNDS + '회</b></span>' +
-      '</div>' +
-      /* 뽑은 회차(1~N회차, 최대 5회)를 모두 차곡차곡 보여 준다 */
-      '<div class="lot-rounds" data-lot-rounds aria-live="polite">' + lottoRoundsHtml(ctx) + '</div>' +
-      '<p class="lot-note">※ 이 번호는 재미로만 봐 주세요.</p>' +
-    '</div>';
-  h += '<div class="lot-reading" data-lot-reading>' + lottoReadingHtml(ctx, r) + '</div>';
-  h += '<div class="lot-acts">' +
-      '<button type="button" class="primary lot-redraw" data-lot-redraw' + (ctx.round >= LOT_MAX_ROUNDS ? ' disabled' : '') + '>' + lottoRedrawLabel(ctx.round) + '</button>' +
-      '<button type="button" class="lot-ghost" data-lot-copy><span class="lot-btn-emoji" aria-hidden="true">📋</span> 번호 복사</button>' +
-    '</div>';
-  h += '<h2 class="sec lot-h2"><span class="lot-emoji" aria-hidden="true">🧭</span>왜 이 번호가 나왔나요?<span class="hint" data-lot-why-round>' + last + '회차 기준</span></h2>';
-  h += '<div class="card lot-why">' + lottoBaseHtml(ctx) + '<ul class="lot-why-list" data-lot-why>' + lottoWhyListHtml(ctx, r) + '</ul></div>';
-  if(!opt.inline){
-    h += lottoGuideHtml(ctx);
-    h += '<button type="button" class="lot-goto" data-lot-goto-saju><span class="lot-btn-emoji" aria-hidden="true">🔮</span> 내 사주 자세히 보기</button>';
-  }
-  h += '</section>';
-  return h;
-}
-
-function lottoPaintBox(id){
-  var ctx = LOTTO_BOXES[id];
-  if(!ctx) return;
-  var box = document.querySelector('[data-lot-box="' + id + '"]');
-  if(!box) return;
-  var r = lottoRound(ctx, ctx.round);
-  var el = box.querySelector("[data-lot-rounds]"); if(el) el.innerHTML = lottoRoundsHtml(ctx);
-  el = box.querySelector("[data-lot-why]"); if(el) el.innerHTML = lottoWhyListHtml(ctx, r);
-  el = box.querySelector("[data-lot-reading]"); if(el) el.innerHTML = lottoReadingHtml(ctx, r);
-  el = box.querySelector("[data-lot-round]"); if(el) el.textContent = ctx.round + " / " + LOT_MAX_ROUNDS + "회";
-  el = box.querySelector("[data-lot-why-round]"); if(el) el.textContent = ctx.round + "회차 기준";
-  el = box.querySelector("[data-lot-theme]"); if(el) el.textContent = " · " + r.theme.name;
-  var btn = box.querySelector("[data-lot-redraw]");
-  if(btn){ btn.textContent = lottoRedrawLabel(ctx.round); btn.disabled = (ctx.round >= LOT_MAX_ROUNDS); }
-}
-function lottoRedraw(id){
-  var ctx = LOTTO_BOXES[id];
-  if(!ctx || ctx.round >= LOT_MAX_ROUNDS) return;
-  ctx.round = ctx.round + 1;
-  try{ lsSet(ctx.storageKey, String(ctx.round)); }catch(e){}
-  var ids = Object.keys(LOTTO_BOXES);
-  for(var i = 0; i < ids.length; i++){
-    var c2 = LOTTO_BOXES[ids[i]];
-    if(c2 && c2.storageKey === ctx.storageKey){
-      c2.round = ctx.round;
-      lottoPaintBox(ids[i]);
-    }
-  }
-  showToast("같은 기운으로 다시 뽑았어요 (" + ctx.round + " / " + LOT_MAX_ROUNDS + "회)");
-}
-function lottoNumbersText(ctx){
-  var last = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(ctx.round, 10) || 1));
-  var L = ["[지온사주] 토요일 로또 " + last + "/" + LOT_MAX_ROUNDS + "회 (" + ctx.sat.date + " 토요일 추첨)"];
-  for(var rr = 1; rr <= last; rr++){
-    var rg = lottoRound(ctx, rr);
-    L.push(rg.round + "회차 · " + rg.theme.name + " — " + rg.numbers.map(lotPad2).join(" "));
-  }
-  L.push("※ 이 번호는 재미로만 봐 주세요.");
-  return L.join("\n");
-}
-function lottoCopyNumbers(id){
-  var ctx = LOTTO_BOXES[id];
-  if(!ctx) return;
-  var text = lottoNumbersText(ctx);
-  copyText(text).then(function(ok){
-    if(ok) showToast("번호를 복사했어요");
-    else { openCopyBox(text); showToast("길게 눌러 복사해 주세요"); }
-  });
-}
-function bindLottoActions(host){
-  if(!host) return;
-  var boxes = host.querySelectorAll("[data-lot-box]");
-  for(var i = 0; i < boxes.length; i++){
-    (function(box){
-      var id = box.getAttribute("data-lot-box");
-      var rd = box.querySelector("[data-lot-redraw]");
-      if(rd) on(rd, "click", function(){ lottoRedraw(id); });
-      var cp = box.querySelector("[data-lot-copy]");
-      if(cp) on(cp, "click", function(){ lottoCopyNumbers(id); });
-      var go = box.querySelector("[data-lot-goto-saju]");
-      if(go) on(go, "click", function(){ lottoGotoSaju(); });
-    })(boxes[i]);
-  }
-}
-
-/* ---------------- 토요일 운세 카드 + 로또 결과 (사주 로또 탭) ---------------- */
-function lottoBirthLine(d, ctx){
-  var hourTxt = dailyHourText(ctx.hour);
-  var dm = String((d && d.day_master) || ctx.dm || "");
-  if(!dm) return "";
-  return (ctx.when ? ctx.when + " · " : "") + (hourTxt ? hourTxt + " · " : "") + "일간: " + dm + "(" + (STEM_HZ[dm] || "") + ")";
-}
-function renderLottoFortuneCard(d, stem, info, birthLine){
-  var s = Number(d.score) || 0;
-  var dp = d.day_pillar || {};
-  var adv = d.advice_label || "";
-  var dayWord = "토요일";
-  return '<div class="card">' +
-      '<h2 class="daily-title">' + esc(info.label) + '</h2>' +
-      '<div class="dailyhead">' +
-        ring(s) +
-        '<div class="txt">' +
-          '<div class="muted">' + esc(d.date || info.date) + '</div>' +
-          '<div class="adv">' + esc(d.day_master) + ' 일간의 ' + dayWord + '</div>' +
-          '<div class="dp">' + dayWord + '의 간지 <b>' + esc(dp.stem || "") + esc(dp.branch || "") + '</b> (' + esc(dp.hanja || "") + ')' +
-            ((d.day_master || stem) ? " · " + esc(d.day_master || stem) + " 일간" : "") + '</div>' +
-        '</div>' +
-      '</div>' +
-      (birthLine ? '<div class="daily-birth">' + esc(birthLine) + '</div>' : "") +
-      (adv ? '<div class="chips"><span class="chip gold">' + esc(adv) + '</span></div>' : "") +
-      '<p class="quote">' + esc(dailyText(s, dayWord)) + '</p>' +
-      (d.detail && d.detail.paras && d.detail.paras.length ?
-        '<div class="rd-inline">' + d.detail.paras.map(function(pp){ return "<p>" + esc(pp) + "</p>"; }).join("") + "</div>" : "") +
-      '<p class="muted" style="margin-top:10px">점수가 높을수록 토요일 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다.</p>' +
-    '</div>';
-}
-function lottoActsHtml(){
-  return '<div class="acts acts-lotto">' +
-    '<button type="button" class="act act-kakao" data-act="kakao">💬 카톡으로 보내기</button>' +
-    '<button type="button" class="act act-pdf" data-act="save">토요일 로또 PDF 저장</button>' +
-    '<button type="button" class="act act-copy" data-act="copy">카톡용 복사</button>' +
+  var id = "calh" + (++calHostSeq);
+  CAL_HOSTS[id] = {saju: saju, cm: cm};
+  var openD = opt.openDay != null ? opt.openDay : (cm.today || 0);
+  var detailHtml = openD ? calDetailInnerHtml(saju, cm, openD) : '<p class="cald-empty">날짜를 누르면 그날의 상세 풀이와 12시진(시간대별) 점수가 열립니다.</p>';
+  return '<div class="cal-back' + (opt.embed ? " embed" : "") + '" data-cal-host="' + id + '" data-cal-ym="' + calYm(cm.year, cm.month) + '">' +
+    '<div class="calhead">' +
+      '<div class="calhead-k">D A I L Y   F L O W</div>' +
+      '<h3 class="calhead-t">' + cm.year + '년 ' + cm.month + '월 일운 달력 <small>— 31일 막대 · 달력 · 12시진</small></h3>' +
+    '</div>' +
+    '<div class="cal-wave">' + calBarsHtml(cm) + '</div>' +
+    '<div class="cal-cal">' +
+      '<div class="calm-month"><span class="calm-line"></span><b>' + cm.year + '년 <em>' + cm.month + '월</em></b><span class="calm-line"></span></div>' +
+      calGridHtml(cm) +
+      '<div class="caldetail" data-cal-detail aria-live="polite">' + detailHtml + '</div>' +
+    '</div>' +
+    '<p class="cal-note">※ 일진 = 60갑자 순환 · 점수 = 용신(화·+2)·희신(토·+1), 기신(수·−2) (천간·지지) + 일주 합·충 ±1 (−4 ~ +4). 사주 오행·용신·일진의 상생상극을 바탕으로 정리한 전통 해석·흐름 참고용 지표입니다.</p>' +
   '</div>';
 }
-function renderLottoResult(d, ctx, info){
-  var acts = lottoActsHtml();
-  return acts +
-    renderLottoFortuneCard(d, "", info, lottoBirthLine(d, ctx)) +
-    saturdayLottoSectionHtml(ctx, {inline: false}) +
-    acts;
+
+function calOpenDay(hostEl, dnum){
+  if (!hostEl) return;
+  var id = hostEl.getAttribute("data-cal-host");
+  var rec = CAL_HOSTS[id];
+  if (!rec) return;
+  var box = hostEl.querySelector("[data-cal-detail]");
+  if (!box) return;
+  box.innerHTML = calDetailInnerHtml(rec.saju, rec.cm, dnum);
+  var cells = hostEl.querySelectorAll("[data-calday]");
+  for (var i = 0; i < cells.length; i++) cells[i].classList.toggle("sel", String(cells[i].getAttribute("data-calday")) === String(dnum));
+  try{ if (box.scrollIntoView) box.scrollIntoView({behavior: "smooth", block: "nearest"}); }catch(e){}
 }
-/* 사주 풀이 결과 화면 안에 함께 넣는 이번 주 토요일 사주 맞춤 로또 섹션 */
-function sajuLottoInlineHtml(d){
-  var lp = lottoPersonOfSaju(d);
-  if(!lp) return "";
-  var info = dailyDateInfo("saturday");
-  var ctx = null;
-  try{ ctx = lottoPrepare(lp, d, info); }catch(e){ ctx = null; }
-  if(!ctx) return "";
-  return saturdayLottoSectionHtml(ctx, {inline: true});
+function bindCalActions(host){
+  if (!host || host.__calBound) return;
+  host.__calBound = true;
+  on(host, "click", function(ev){
+    var t = ev && ev.target;
+    var btn = (t && t.closest) ? t.closest("[data-calday]") : null;
+    if (!btn) return;
+    var box = btn.closest("[data-cal-host]");
+    if (!box) return;
+    calOpenDay(box, btn.getAttribute("data-calday"));
+  });
 }
 
-/* ---------------- 사주 로또 탭 — 조회 ---------------- */
-function loadLotto(btn){
-  var host = byId("form-lotto");
-  var p = host ? readPerson(host) : null;
-  var bad = validPerson(p);
-  if(bad){ showMsg("msg-lotto", bad); return; }
-  var lp = lottoPersonOfInput(p);
-  if(!lp){ showMsg("msg-lotto", "생년월일을 다시 확인해 주세요."); return; }
-  var dg = dayGanjiOfSolar(lp.solar.year, lp.solar.month, lp.solar.day);
-  showMsg("msg-lotto", "");
-  if(!getHTML("out-lotto")) setHTML("out-lotto", skeletonHtml());
-  busy(btn, true, "보는 중…");
-  var info = dailyDateInfo("saturday");
-  var dailyP = fetchDaily(dg.stem, info.date, info.dayWord);
-  var sajuP = fetchLottoSaju(p).then(function(x){ return x; }, function(){ return null; });
-  Promise.all([dailyP, sajuP]).then(function(res){
-    var d = res[0], saju = res[1];
-    if(!saju) throw new Error("사주를 불러오지 못해 로또 번호를 만들지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
-    var ctx = lottoPrepare(lp, saju, info);
-    if(!ctx) throw new Error("로또 번호를 만들지 못했습니다. 생년월일을 다시 확인해 주세요.");
-    rpLottoData = d;
-    rpLottoCtx = ctx;
-    rpLottoInfo = info;
-    rpLottoStem = dg.stem;
-    setHTML("out-lotto", renderLottoResult(d, ctx, info));
-    var out = byId("out-lotto");
-    if(out){
-      out.setAttribute("data-date", info.date);
-      out.setAttribute("data-mode", "saturday");
-      bindSajuActions(out);
-      bindLottoActions(out);
-    }
-    try{ if(out && out.scrollIntoView) out.scrollIntoView({behavior: "smooth", block: "start"}); }catch(e){}
-  }).catch(function(e){
-    rpLottoData = null; rpLottoCtx = null; rpLottoInfo = null;
-    setHTML("out-lotto", "");
-    showMsg("msg-lotto", errText(e));
-  }).then(function(){ busy(btn, false); });
+/* ---------------- 일운 달력 탭 — 조회 ---------------- */
+function paintCalMonthBar(){
+  var lab = byId("calMonthLabel");
+  var ym = calViewYm || (calViewYm = kstCalYm());
+  if (lab) lab.textContent = calMonthLabel(ym);
+  var pl = byId("calPriceLine");
+  if (pl) pl.textContent = "1회 일운 달력 (" + calMonthLabel(ym) + ") · 5,000원";
 }
-
-/* 사주(만세력 원국) — 사주 풀이 탭·궁합 탭과 같은 캐시(interpret)를 함께 쓴다 */
-function fetchLottoSaju(p){
+function calMsgForEmpty(){
+  return "생년월일·성별·태어난 시각을 넣고 아래 버튼을 누르면 고른 달의 일운 달력(막대 그래프·달력·상세 풀이)을 봅니다.";
+}
+function fetchCalSaju(p){
   var src = {
     name: p.name || "", year: p.year, month: p.month, day: p.day,
     hour: (p.hour == null ? -1 : p.hour), gender: (p.gender || "M"),
@@ -5371,156 +5388,121 @@ function fetchLottoSaju(p){
   };
   return fetchSaju(src);
 }
-
-function lottoPlainText(d, ctx, info){
-  var dp = d.day_pillar || {};
-  var s = Number(d.score) || 0;
-  var L = [];
-  L.push("[지온사주] " + info.label);
-  var bl = lottoBirthLine(d, ctx);
-  if(bl) L.push(bl);
-  L.push("토요일의 간지 " + (dp.stem || "") + (dp.branch || "") + " (" + (dp.hanja || "") + ")");
-  L.push((d.day_master || ctx.dm || "") + " 일간 · " + s + "점" + (d.advice_label ? " · " + d.advice_label : ""));
-  L.push("────────────────────");
-  L.push(dailyText(s, "토요일"));
-  if(d.detail && d.detail.paras && d.detail.paras.length){
-    L.push("");
-    d.detail.paras.forEach(function(pp){ if(pp) L.push(pp); });
-  }
-  L.push("");
-  var last = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(ctx.round, 10) || 1));
-  L.push("🎰 토요일 로또 번호 (" + last + " / " + LOT_MAX_ROUNDS + "회)");
-  for(var rr = 1; rr <= last; rr++){
-    var rg = lottoRound(ctx, rr);
-    L.push(rg.round + "회차 · " + rg.theme.name + " — " + rg.numbers.map(lotPad2).join(" "));
-  }
-  L.push("※ 이 번호는 재미로만 봐 주세요.");
-  L.push("");
-  L.push("지온사주 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요.");
-  return L.join("\n");
+function calRenderInto(host, saju, year, month, opt){
+  opt = opt || {};
+  var cm = buildCalMonth(saju, year, month);
+  host.innerHTML = (opt.pre || "") + calBlockHtml(saju, cm, opt);
+  bindCalActions(host);
+  return cm;
 }
-function copyLottoText(){
-  if(!rpLottoData || !rpLottoCtx){ showToast("먼저 토요일 운세·로또를 봐 주세요"); return; }
-  var info = rpLottoInfo || dailyDateInfo("saturday");
-  var text = lottoPlainText(rpLottoData, rpLottoCtx, info);
-  copyText(text).then(function(ok){
-    if(ok){ showToast("복사되었습니다"); }
-    else { openCopyBox(text); showToast("길게 눌러 복사해 주세요"); }
-  });
+/* 일운 달력 탭 결과 — 위·아래 저장 줄(카톡으로 보내기 · PDF 저장 · 카톡용 복사)과 함께 */
+function calRenderResult(host, saju, year, month){
+  var cm = buildCalMonth(saju, year, month);
+  host.innerHTML = calActsHtml() + calBlockHtml(saju, cm, {}) + calActsHtml();
+  bindCalActions(host);
+  return cm;
 }
-function lottoReportFor(){
-  if(!rpLottoData || !rpLottoCtx) return null;
-  var ctx = rpLottoCtx, d = rpLottoData;
-  var rep = RP.dailyReport(d, rpLottoStem, kstNow(), "saturday");
-  var blocks = (rep.blocks || []).slice();
-  var tail = [];
-  while(blocks.length && (blocks[blocks.length - 1].t === "note" || blocks[blocks.length - 1].t === "divider")) tail.unshift(blocks.pop());
-  var r = lottoRound(ctx, ctx.round);
-  var lastR = Math.max(1, Math.min(LOT_MAX_ROUNDS, parseInt(ctx.round, 10) || 1));
-  var elLine = EL_ORDER.map(function(e){ return e + (ctx.elc[e] || 0); }).join(" · ");
-  var ysLine = [];
-  if(ctx.useful) ysLine.push("용신 " + ctx.useful + "(" + LOT_EL_HZ[ctx.useful] + ")");
-  if(ctx.favored) ysLine.push("희신 " + ctx.favored + "(" + LOT_EL_HZ[ctx.favored] + ")");
-  if(ctx.weak.length) ysLine.push("부족 " + ctx.weak.join("·"));
-  blocks.push({t:"h2", text:"토요일 로또 번호 (" + lastR + " / " + LOT_MAX_ROUNDS + "회)"});
-  /* 뽑은 1~N회차(최대 5회)를 모두 한 표에 — 회차별 번호 6개와 테마 */
-  var lotRows = [];
-  for(var rr = 1; rr <= lastR; rr++){
-    var rg = lottoRound(ctx, rr);
-    lotRows.push([rg.round + "회차", rg.numbers.map(lotPad2).join("  ") + " · " + rg.theme.name]);
-  }
-  blocks.push({t:"kv", kvTitle:"뽑은 번호", kvEn:"MY NUMBERS", rows: lotRows});
-  blocks.push({t:"kv", kvTitle:"오늘의 기준", kvEn:"KEY FACTS", rows:[
-    ["추첨일", ctx.sat.year + "년 " + ctx.sat.month + "월 " + ctx.sat.day + "일 토요일"],
-    ["토요일 일진", ctx.sat.stem + ctx.sat.branch + " (" + STEM_HZ[ctx.sat.stem] + BRANCH_HZ[ctx.sat.branch] + ") · " + ctx.sat.stemEl + "·" + ctx.sat.branchEl],
-    ["사주", ctx.pillarsText + " · 일간 " + ctx.dm + "(" + ctx.dmHz + ")" + ctx.dmEl],
-    ["오행", elLine],
-    ["용신·희신", ysLine.join(" · ")]
-  ]});
-  blocks.push({t:"h2", text:"왜 이 번호가 나왔나요? (" + lastR + "회차 기준)"});
-  r.numbers.forEach(function(n, i){
-    blocks.push({t:"p", text:lotPad2(n) + " — " + lottoRoleText(n, ctx) + " · " + r.why[i]});
-  });
-  blocks.push({t:"note", text:"※ 이 번호는 재미로만 봐 주세요."});
-  blocks = blocks.concat(tail);
-  rep.blocks = blocks;
-  rep.title = "지온사주 토요일 운세·로또";
-  rep.filename = "지온사주_토요일운세로또_" + ctx.dm + "_" + ctx.sat.year + lotPad2(ctx.sat.month) + lotPad2(ctx.sat.day) + ".pdf";
-  return rep;
+function loadCal(btn){
+  var host = byId("form-cal");
+  var p = host ? readPerson(host) : null;
+  var bad = validPerson(p);
+  if (bad){ showMsg("msg-cal", bad); return; }
+  var ym = calParseYm(calViewYm || kstCalYm());
+  showMsg("msg-cal", "");
+  var out = byId("out-cal");
+  if (!out) return;
+  if (!getHTML("out-cal")) setHTML("out-cal", skeletonHtml());
+  busy(btn, true, "보는 중…");
+  fetchCalSaju(p).then(function(saju){
+    var cm = calRenderResult(out, saju, ym.year, ym.month);
+    rpCalData = saju; rpCalYear = ym.year; rpCalMonth = ym.month;
+    out.setAttribute("data-ym", calYm(ym.year, ym.month));
+    if (getHTML("out-cal")) bindSajuActions(out);
+    try{ if (out.scrollIntoView) out.scrollIntoView({behavior: "smooth", block: "start"}); }catch(e){}
+  }).catch(function(e){
+    rpCalData = null;
+    setHTML("out-cal", "");
+    showMsg("msg-cal", errText(e));
+  }).then(function(){ busy(btn, false); });
 }
 
-/* ---------------- 입력값 이어받기 · 탭 이동 · 추첨 기준일 표시 ---------------- */
+/* 일운 달력 탭 결과 위/아래 저장 줄 */
+function calActsHtml(){
+  return '<div class="acts acts-cal">' +
+    '<button type="button" class="act act-kakao" data-act="kakao">💬 카톡으로 보내기</button>' +
+    '<button type="button" class="act act-pdf" data-act="save">일운 달력 PDF 저장</button>' +
+    '<button type="button" class="act act-copy" data-act="copy">카톡용 복사</button>' +
+  '</div>';
+}
+
+/* ---------------- 입력값 이어받기 · 탭 이동 ---------------- */
 function applyPersonToForm(host, src){
-  if(!host || !src) return;
+  if (!host || !src) return;
   function q(f){ return host.querySelector('[data-f="' + f + '"]'); }
-  var nEl = q("name"); if(nEl) nEl.value = src.name || "";
-  var yEl = q("year"); if(yEl) yEl.value = (src.year == null || isNaN(src.year)) ? "" : String(src.year);
-  var mEl = q("month"); if(mEl) mEl.value = (src.month == null || isNaN(src.month)) ? "" : String(src.month);
-  var dEl = q("day"); if(dEl) dEl.value = (src.day == null || isNaN(src.day)) ? "" : String(src.day);
+  var nEl = q("name"); if (nEl) nEl.value = src.name || "";
+  var yEl = q("year"); if (yEl) yEl.value = (src.year == null || isNaN(src.year)) ? "" : String(src.year);
+  var mEl = q("month"); if (mEl) mEl.value = (src.month == null || isNaN(src.month)) ? "" : String(src.month);
+  var dEl = q("day"); if (dEl) dEl.value = (src.day == null || isNaN(src.day)) ? "" : String(src.day);
   var hEl = q("hour");
-  if(hEl){
+  if (hEl){
     var hv = (src.hour == null ? -1 : parseInt(src.hour, 10));
     hEl.value = (isNaN(hv) || hv < 0) ? "" : String(hv);
   }
   var v = (src.cal === "lunar") ? "lunar" : "solar";
   var calseg = host.querySelector(".calseg");
-  if(calseg) calseg.setAttribute("data-cal", v);
+  if (calseg) calseg.setAttribute("data-cal", v);
   var btns = host.querySelectorAll(".calseg-btn");
-  for(var i = 0; i < btns.length; i++){
+  for (var i = 0; i < btns.length; i++){
     btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-cal-v") === v ? "true" : "false");
   }
   var box = host.querySelector(".leapbox");
   var cb = q("leap");
-  if(box) box.hidden = (v !== "lunar");
-  if(cb) cb.checked = !!(v === "lunar" && src.leap);
+  if (box) box.hidden = (v !== "lunar");
+  if (cb) cb.checked = !!(v === "lunar" && src.leap);
   var hint = host.querySelector("[data-calhint]");
-  if(hint) hint.textContent = calHintText(v === "lunar");
-  if(src.gender){
+  if (hint) hint.textContent = calHintText(v === "lunar");
+  if (src.gender){
     var seg = host.querySelector(".seg");
-    if(seg) seg.setAttribute("data-gender", src.gender);
+    if (seg) seg.setAttribute("data-gender", src.gender);
     var gbs = host.querySelectorAll(".seg-btn");
-    for(var k = 0; k < gbs.length; k++){
+    for (var k = 0; k < gbs.length; k++){
       gbs[k].setAttribute("aria-pressed", gbs[k].getAttribute("data-g") === src.gender ? "true" : "false");
     }
   }
 }
-function lottoPersonKeyOf(p){
-  if(!p || !p.year || isNaN(p.year)) return "";
+function calPersonKeyOf(p){
+  if (!p || !p.year || isNaN(p.year)) return "";
   return [p.name || "", p.cal || "solar", p.leap ? 1 : 0, p.year, p.month, p.day,
           (p.hour == null ? -1 : p.hour), p.gender || ""].join("|");
 }
-function bindLottoSync(){
-  function mark(which){
-    return function(){
-      lottoLastTouch = which;
-    };
-  }
+function bindCalSync(){
+  function mark(which){ return function(){ calLastTouch = which; }; }
   function markClick(which){
     return function(e){
       var t = e && e.target;
-      if(t && t.closest && t.closest(".seg-btn,.calseg-btn")) lottoLastTouch = which;
+      if (t && t.closest && t.closest(".seg-btn,.calseg-btn")) calLastTouch = which;
     };
   }
-  var fs = byId("form-saju"), fd = byId("form-daily"), fl = byId("form-lotto");
-  if(fs){ on(fs, "input", mark("saju")); on(fs, "change", mark("saju")); on(fs, "click", markClick("saju")); }
-  if(fd){ on(fd, "input", mark("daily")); on(fd, "change", mark("daily")); on(fd, "click", markClick("daily")); }
-  if(fl){ on(fl, "input", mark("lotto")); on(fl, "change", mark("lotto")); on(fl, "click", markClick("lotto")); }
+  var fs = byId("form-saju"), fd = byId("form-daily"), fc = byId("form-cal");
+  if (fs){ on(fs, "input", mark("saju")); on(fs, "change", mark("saju")); on(fs, "click", markClick("saju")); }
+  if (fd){ on(fd, "input", mark("daily")); on(fd, "change", mark("daily")); on(fd, "click", markClick("daily")); }
+  if (fc){ on(fc, "input", mark("cal")); on(fc, "change", mark("cal")); on(fc, "click", markClick("cal")); }
 }
-function syncLottoFromOthers(){
-  var fl = byId("form-lotto");
-  if(!fl) return;
-  if(lottoLastTouch === "lotto") return;
-  var cur = readPerson(fl);
-  var curKey = lottoPersonKeyOf(cur);
+function syncCalFromOthers(){
+  var fc = byId("form-cal");
+  if (!fc) return;
+  if (calLastTouch === "cal") return;
+  var cur = readPerson(fc);
+  var curKey = calPersonKeyOf(cur);
   var fromSaju = null, fromDaily = null;
   var fs = byId("form-saju"), fd = byId("form-daily");
-  if(fs){ var a = readPerson(fs); if(a && a.year && !isNaN(a.year) && !validBirthDate(a)) fromSaju = a; }
-  if(fd){ var b = readDailyPerson(fd); if(b && b.year && !isNaN(b.year) && !validBirthDate(b)) fromDaily = b; }
+  if (fs){ var a = readPerson(fs); if (a && a.year && !isNaN(a.year) && !validBirthDate(a)) fromSaju = a; }
+  if (fd){ var b = readDailyPerson(fd); if (b && b.year && !isNaN(b.year) && !validBirthDate(b)) fromDaily = b; }
   var src = null;
-  if(lottoLastTouch === "daily") src = fromDaily || fromSaju;
-  else if(lottoLastTouch === "saju") src = fromSaju || fromDaily;
+  if (calLastTouch === "daily") src = fromDaily || fromSaju;
+  else if (calLastTouch === "saju") src = fromSaju || fromDaily;
   else src = fromSaju || fromDaily;
-  if(!src) return;
+  if (!src) return;
   var next = {
     name: src.name || (cur && cur.name) || "",
     cal: (src.cal === "lunar") ? "lunar" : "solar",
@@ -5529,26 +5511,418 @@ function syncLottoFromOthers(){
     hour: (src.hour == null ? -1 : src.hour),
     gender: src.gender || (cur && cur.gender) || ""
   };
-  if(lottoPersonKeyOf(next) === curKey) return;
-  applyPersonToForm(fl, next);
+  if (calPersonKeyOf(next) === curKey) return;
+  applyPersonToForm(fc, next);
 }
-function lottoGotoSaju(){
-  var src = readPerson(byId("form-lotto"));
+function calGotoSaju(){
+  var src = readPerson(byId("form-cal"));
   var host = byId("form-saju");
-  if(host && src && src.year) applyPersonToForm(host, src);
+  if (host && src && src.year) applyPersonToForm(host, src);
   setTab("saju");
   showToast("생년월일시를 사주 풀이로 옮겼어요 — 사주 보기를 눌러 주세요");
 }
-function paintLottoTarget(){
-  var n = byId("lottoTarget");
-  if(!n) return;
-  var info = dailyDateInfo("saturday");
-  var g = dayGanjiOfSolar(info.year, info.month, info.day);
-  var hz = (STEM_HZ[g.stem] || "") + (BRANCH_HZ[g.branch] || "");
-  n.innerHTML = '추첨 기준일 <b>' + info.year + '년 ' + info.month + '월 ' + info.day + '일 (' + KWD[info.weekday] + ')</b> · 일진 <b>' + g.stem + g.branch + '(' + hz + ')</b>' +
-    '<span class="lt-sub">오늘이 토요일이면 오늘, 아니면 다가오는 토요일이 자동으로 기준이 됩니다.</span>';
+
+/* ---------------- 카톡용 복사 · PDF ---------------- */
+function calPlainText(saju, year, month){
+  var cm = buildCalMonth(saju, year, month);
+  var L = [];
+  L.push("[지온사주] " + year + "년 " + month + "월 일운 달력");
+  var p = saju.person || {};
+  L.push((p.name || "이름 없음") + " · " + (saju.birth_label || "") + " · 일간 " + (dayStemOf(saju) || ""));
+  L.push("────────────────────");
+  L.push("일진 / 점수(−4~+4) / 등급");
+  cm.days.forEach(function(d){
+    L.push(d.d + "일(" + CAL_WD[d.wd] + ") " + d.stem + d.branch + " " + d.hz + " " + calFmtScore(d.total) + " " + CAL_LVL_KO[d.lvl] + (d.d === cm.today ? " · 오늘" : ""));
+  });
+  var t = kstNow();
+  var todayIn = (t.year === year && t.month === month);
+  var focus = null;
+  for (var i = 0; i < cm.days.length; i++){
+    var d = cm.days[i];
+    if (todayIn && d.d === cm.today) focus = d;
+    if (d.wd === 6) { /* 토요일 상세 */ }
+  }
+  if (!focus){
+    for (var j = 0; j < cm.days.length; j++) if (cm.days[j].wd === 6) { focus = cm.days[j]; break; }
+  }
+  if (focus){
+    L.push("");
+    L.push("◆ " + month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") " + focus.stem + focus.branch + " " + calFmtScore(focus.total) + " " + CAL_LVL_KO[focus.lvl]);
+    calDayDetailParas(saju, focus).forEach(function(pp){ L.push(pp); });
+    var hrs = calHoursOf(saju, focus.stem);
+    L.push(calHoursSummary(hrs).line);
+    if (focus.wd === 6){
+      var oh = calOhNumbers(saju, focus);
+      if (oh){
+        L.push("");
+        L.push("✦ 오행 숫자 6개: " + oh.numbers.map(calPad2).join(" "));
+        oh.numbers.forEach(function(n, k){ L.push("· " + calPad2(n) + " — " + oh.roles[k] + " · " + oh.why[k]); });
+        L.push("※ 이 숫자는 재미로만 봐 주세요.");
+      }
+    }
+  }
+  L.push("");
+  L.push("지온사주 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요.");
+  return L.join("\n");
+}
+function copyCalText(){
+  if (!rpCalData){ showToast("먼저 일운 달력을 봐 주세요"); return; }
+  var text = calPlainText(rpCalData, rpCalYear, rpCalMonth);
+  copyText(text).then(function(ok){
+    if (ok) showToast("복사되었습니다");
+    else { openCopyBox(text); showToast("길게 눌러 복사해 주세요"); }
+  });
+}
+function calReportFor(){
+  if (!rpCalData) return null;
+  var saju = rpCalData, year = rpCalYear, month = rpCalMonth;
+  var cm = buildCalMonth(saju, year, month);
+  var p = saju.person || {};
+  var blocks = [];
+  blocks.push({t: "band", seal: "地溫", brand: "地 溫 · ZION", title: year + "년 " + month + "월 일운 달력",
+    sub: (p.name || "무명") + " · " + (saju.birth_label || "") + " · 일간 " + (dayStemOf(saju) || ""), meta: "작성일 " + (function(){ var q = kstNow(); return q.year + "년 " + q.month + "월 " + q.day + "일"; })()});
+  blocks.push({t: "h2", text: "일운 달력 — 한 달 31일 일진·점수"});
+  blocks.push({t: "kv", rows: cm.days.map(function(d){
+    return [d.d + "일 (" + CAL_WD[d.wd] + ")", d.stem + d.branch + " " + d.hz + " · " + calFmtScore(d.total) + " · " + CAL_LVL_KO[d.lvl] + (d.d === cm.today ? " · 오늘" : "")];
+  })});
+  var t = kstNow();
+  var focus = null;
+  for (var i = 0; i < cm.days.length; i++){ var d = cm.days[i]; if (t.year === year && t.month === month && d.d === cm.today) focus = d; }
+  if (!focus) for (var j = 0; j < cm.days.length; j++) if (cm.days[j].wd === 6){ focus = cm.days[j]; break; }
+  if (focus){
+    blocks.push({t: "h2", text: month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") 상세 풀이"});
+    blocks.push({t: "kv", rows: [["일진", focus.stem + focus.branch + " (" + focus.hz + ") · " + calFmtScore(focus.total) + " · " + CAL_LVL_KO[focus.lvl]], ["등급", focus.grade + " " + focus.stars + " · " + focus.gradeLabel]]});
+    calDayDetailParas(saju, focus).forEach(function(pp){ blocks.push({t: "p", text: pp}); });
+    blocks.push({t: "h2", text: "12시진 — 시간대별 점수"});
+    blocks.push({t: "kv", rows: calHoursOf(saju, focus.stem).map(function(h){ return [h.label + " " + h.hz, calFmtScore(h.total) + " · " + h.grade]; })});
+    blocks.push({t: "p", text: calHoursSummary(calHoursOf(saju, focus.stem)).line});
+    if (focus.wd === 6){
+      var oh = calOhNumbers(saju, focus);
+      if (oh){
+        blocks.push({t: "h2", text: "토요일 오행 숫자 6개"});
+        blocks.push({t: "p", text: oh.numbers.map(calPad2).join("  ")});
+        oh.numbers.forEach(function(n, k){ blocks.push({t: "p", text: calPad2(n) + " — " + oh.roles[k] + " · " + oh.why[k]}); });
+        blocks.push({t: "note", text: "※ 이 숫자는 재미로만 봐 주세요."});
+      }
+    }
+  }
+  blocks.push({t: "divider"});
+  blocks.push({t: "note", text: "지온사주 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
+  return {kind: "cal", title: "지온사주 일운 달력", subTitle: (p.name || "") + " · " + year + "년 " + month + "월",
+    filename: "지온사주_일운달력_" + String(p.name || "무명").replace(/[\\/:*?"<>|\s]+/g, "_").substring(0, 20) + "_" + year + calPad2(month) + ".pdf", blocks: blocks};
 }
 
+/* =====================================================================
+   ✦ 평생 대운 흐름 — 곡선 그래프 + 삼재 연도(하단 띠) + 다음 삼재 강조
+   · scratch/jion_graph/build_graph_samjae.py 확정본(곡선 + 차트 위 세로 삼재 띠 없음 +
+     하단 삼재 띠에 실제 연도 1974~76 … 2046~48 + 다음 삼재 강조)의 디자인·계산을 JS/SVG로 옮겼다.
+   · 원국 대운(manse.daeun — 용신·희신 부합 점수)의 중심점을 PCHIP 스플라인으로 잇는다.
+   · 삼재는 띠(년주 지지) 기준 寅·卯·辰년 3년 창 — 12년 주기.
+   ===================================================================== */
+var LF_AGE_MAX = 90;
+var LF_VW = 380, LF_PX0 = 44, LF_PX1 = 372, LF_YT = 26, LF_YB = 176;
+var LF_BX1 = 0.36, LF_BX2 = 0.68;
+
+function lfX(age){ return LF_PX0 + (age / LF_AGE_MAX) * (LF_PX1 - LF_PX0); }
+function lfFrac(score){
+  if (score >= 1.6) return Math.max(0, (3.4 - score) / (3.4 - 1.6) * LF_BX1);
+  if (score >= 0.4) return LF_BX1 + (1.6 - score) / (1.6 - 0.4) * (LF_BX2 - LF_BX1);
+  var f = LF_BX2 + (0.4 - score) / (0.4 + 3.2) * (1 - LF_BX2);
+  return Math.max(0, Math.min(1, f));
+}
+function lfY(score){ return LF_YT + lfFrac(score) * (LF_YB - LF_YT); }
+function lfPchipSlopes(xs, ys){
+  var n = xs.length, h = [], d = [], m = [], i;
+  for (i = 0; i < n - 1; i++){ h[i] = xs[i + 1] - xs[i]; d[i] = (ys[i + 1] - ys[i]) / h[i]; }
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (i = 1; i < n - 1; i++){
+    if (d[i - 1] * d[i] <= 0) m[i] = 0;
+    else {
+      var w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1];
+      m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+    }
+  }
+  return m;
+}
+function lfHermite(xs, ys, ms, x){
+  if (x <= xs[0]) return ys[0];
+  if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+  for (var i = 0; i < xs.length - 1; i++){
+    if (xs[i] <= x && x <= xs[i + 1]){
+      var h = xs[i + 1] - xs[i], t = (x - xs[i]) / h;
+      var h00 = 2 * t * t * t - 3 * t * t + 1, h10 = t * t * t - 2 * t * t + t;
+      var h01 = -2 * t * t * t + 3 * t * t, h11 = t * t * t - t * t;
+      return h00 * ys[i] + h10 * h * ms[i] + h01 * ys[i + 1] + h11 * h * ms[i + 1];
+    }
+  }
+  return ys[ys.length - 1];
+}
+function lfDYdS(s){ var e = 1e-3; return (lfY(s + e) - lfY(s - e)) / (2 * e); }
+function lfN1(v){ return (Math.round(v * 10) / 10).toFixed(1); }
+
+function lfSamjaeLabel(y0){ var e = (y0 + 2) % 100; return y0 + "~" + (e < 10 ? "0" + e : String(e)); }
+
+function lfData(d){
+  try{
+    var m = (d && d.manse) || {};
+    var items = (m.daeun || []).slice();
+    if (!items.length) return null;
+    var p = (d && d.person) || {};
+    var by = parseInt(p.year, 10) || (kstNow().year - 30);
+    var bm = parseInt(p.month, 10) || 1, bd = parseInt(p.day, 10) || 1;
+    var t = kstNow();
+    var ageNow = (Date.UTC(t.year, t.month - 1, t.day) - Date.UTC(by, bm - 1, bd)) / (365.25 * 86400000);
+    if (!(ageNow >= 0)) ageNow = 0;
+    if (ageNow > LF_AGE_MAX) ageNow = LF_AGE_MAX;
+    var anchors = [{age: 0, score: 1.0}, {age: 4, score: 1.0}];
+    items.forEach(function(it, i){
+      var s = Number(it.score); if (isNaN(s)) s = 0;
+      var a = (Number(it.start_age) + Number(it.end_age)) / 2;
+      if (!isNaN(a)) anchors.push({age: a, score: s, item: it, idx: i});
+    });
+    anchors.sort(function(a, b){ return a.age - b.age; });
+    var golden = null;
+    items.forEach(function(it){ if (it.grade === "최상" && !golden) golden = it; });
+    if (!golden) items.forEach(function(it){ if (!golden || (Number(it.score) || 0) > (Number(golden.score) || 0)) golden = it; });
+    var nowIdx = -1;
+    items.forEach(function(it, i){ if (it.now) nowIdx = i; });
+    if (nowIdx < 0) items.forEach(function(it, i){ if (nowIdx < 0 && ageNow >= Number(it.start_age) && ageNow <= Number(it.end_age)) nowIdx = i; });
+    if (nowIdx < 0) nowIdx = 0;
+    var cur = items[nowIdx] || {};
+    var curPos = (typeof cur.start_year === "number") ? (t.year - cur.start_year) : -1;
+    var nextIdx = -1;
+    items.forEach(function(it, i){ if (nextIdx < 0 && i > nowIdx && Number(it.start_age) > ageNow) nextIdx = i; });
+    if (nextIdx < 0 && nowIdx + 1 < items.length) nextIdx = nowIdx + 1;
+
+    var sb = -1, tti = "";
+    var ps = d.pillars || [];
+    for (var i0 = 0; i0 < ps.length; i0++){
+      if (ps[i0] && ps[i0].key === "년주" && ps[i0].branch) tti = ps[i0].branch;
+    }
+    var bi = BRANCHES.indexOf(tti);
+    if (bi >= 0) sb = ((2 - 3 * (bi % 4)) % 12 + 12) % 12;
+    var starts = [];
+    if (sb >= 0){
+      for (var y = by - 2; y <= by + 98; y++){
+        if (BRANCHES.indexOf(ganjiOfYear(y)[1]) === sb){
+          var a0 = y - by;
+          if (a0 >= 4 && a0 < LF_AGE_MAX) starts.push(y);
+        }
+      }
+    }
+    var nextSj = null;
+    for (var k = 0; k < starts.length; k++){ if (starts[k] >= t.year){ nextSj = starts[k]; break; } }
+    if (nextSj == null && starts.length) nextSj = starts[starts.length - 1];
+    return {items: items, by: by, ageNow: ageNow, anchors: anchors, golden: golden, nowIdx: nowIdx, nextIdx: nextIdx,
+      curPos: curPos, samjae: starts, nextSj: nextSj, tti: tti, year: t.year};
+  }catch(e){ return null; }
+}
+
+function lfSvgHtml(LD){
+  var ages = LD.anchors.map(function(a){ return a.age; });
+  var scores = LD.anchors.map(function(a){ return a.score; });
+  var ms = lfPchipSlopes(ages, scores);
+  var sx = (LF_PX1 - LF_PX0) / LF_AGE_MAX;
+  var px = ages.map(lfX), py = scores.map(lfY);
+  var dy = scores.map(function(s, k){ return lfDYdS(s) * ms[k] * sx; });
+  var path = "M " + lfN1(px[0]) + " " + lfN1(py[0]);
+  for (var i = 0; i < ages.length - 1; i++){
+    var hAge = ages[i + 1] - ages[i], hx = px[i + 1] - px[i];
+    var c1x = px[i] + hx / 3, c1y = py[i] + dy[i] * hAge / 3;
+    var c2x = px[i + 1] - hx / 3, c2y = py[i + 1] - dy[i + 1] * hAge / 3;
+    path += " C " + lfN1(c1x) + " " + lfN1(c1y) + " " + lfN1(c2x) + " " + lfN1(c2y) + " " + lfN1(px[i + 1]) + " " + lfN1(py[i + 1]);
+  }
+  var area = path + " L " + lfN1(LF_PX1) + " " + lfN1(LF_YB) + " L " + lfN1(LF_PX0) + " " + lfN1(LF_YB) + " Z";
+  var b1 = LF_YT + LF_BX1 * (LF_YB - LF_YT), b2 = LF_YT + LF_BX2 * (LF_YB - LF_YT);
+  var g = [];
+  g.push('<svg class="lf-svg" viewBox="0 0 ' + LF_VW + ' 262" role="img" aria-label="평생 대운 흐름 곡선 그래프">');
+  g.push('<rect x="0" y="0" width="' + LF_VW + '" height="262" rx="12" fill="#FBF6EC"/>');
+  g.push('<defs>' +
+    '<linearGradient id="lfBandGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF0CE"/><stop offset="1" stop-color="#F6E2B0"/></linearGradient>' +
+    '<linearGradient id="lfBandJade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF5EC"/><stop offset="1" stop-color="#D8EADF"/></linearGradient>' +
+    '<linearGradient id="lfBandPlum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE8F4"/><stop offset="1" stop-color="#E9E0EC"/></linearGradient>' +
+    '<linearGradient id="lfLine" gradientUnits="userSpaceOnUse" x1="' + LF_PX0 + '" y1="0" x2="' + LF_PX1 + '" y2="0">' +
+      '<stop offset="0" stop-color="#5F8F77"/><stop offset="0.34" stop-color="#98A066"/><stop offset="0.5" stop-color="#C09A48"/>' +
+      '<stop offset="0.594" stop-color="#D29A33"/><stop offset="0.68" stop-color="#BE9C50"/><stop offset="0.77" stop-color="#5D9483"/>' +
+      '<stop offset="0.88" stop-color="#8B79A8"/><stop offset="1" stop-color="#7E6D9C"/></linearGradient>' +
+    '<linearGradient id="lfArea" gradientUnits="userSpaceOnUse" x1="' + LF_PX0 + '" y1="0" x2="' + LF_PX1 + '" y2="0">' +
+      '<stop offset="0" stop-color="#A9C9B4" stop-opacity="0.55"/><stop offset="0.42" stop-color="#D5C68C" stop-opacity="0.55"/>' +
+      '<stop offset="0.594" stop-color="#F3CC73" stop-opacity="0.8"/><stop offset="0.76" stop-color="#9AC8B6" stop-opacity="0.55"/>' +
+      '<stop offset="1" stop-color="#B4A2D4" stop-opacity="0.6"/></linearGradient>' +
+    '<clipPath id="lfClip"><rect x="' + LF_PX0 + '" y="' + (LF_YT - 4) + '" width="' + (LF_PX1 - LF_PX0) + '" height="' + (LF_YB - LF_YT + 6) + '"/></clipPath>' +
+  '</defs>');
+  /* 등급 밴드 (상승기 · 안정기 · 다듬는 시기) */
+  g.push('<rect x="' + LF_PX0 + '" y="' + LF_YT + '" width="' + (LF_PX1 - LF_PX0) + '" height="' + lfN1(b1 - LF_YT) + '" rx="5" fill="url(#lfBandGold)"/>');
+  g.push('<rect x="' + LF_PX0 + '" y="' + lfN1(b1) + '" width="' + (LF_PX1 - LF_PX0) + '" height="' + lfN1(b2 - b1) + '" fill="url(#lfBandJade)"/>');
+  g.push('<rect x="' + LF_PX0 + '" y="' + lfN1(b2) + '" width="' + (LF_PX1 - LF_PX0) + '" height="' + lfN1(LF_YB - b2) + '" rx="5" fill="url(#lfBandPlum)"/>');
+  g.push('<line x1="' + LF_PX0 + '" y1="' + lfN1(b1) + '" x2="' + LF_PX1 + '" y2="' + lfN1(b1) + '" stroke="#C9B48A" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.7"/>');
+  g.push('<line x1="' + LF_PX0 + '" y1="' + lfN1(b2) + '" x2="' + LF_PX1 + '" y2="' + lfN1(b2) + '" stroke="#C9B48A" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.7"/>');
+  g.push('<rect x="' + LF_PX0 + '" y="' + LF_YT + '" width="' + (LF_PX1 - LF_PX0) + '" height="' + (LF_YB - LF_YT) + '" rx="5" fill="none" stroke="#D9C096" stroke-width="0.8" opacity="0.9"/>');
+  /* 구간 경계 세로 점선 (대운 시작) */
+  LD.items.forEach(function(it){
+    var bx = lfX(Number(it.start_age));
+    if (bx > LF_PX0 + 1 && bx < LF_PX1 - 1) g.push('<line x1="' + lfN1(bx) + '" y1="' + LF_YT + '" x2="' + lfN1(bx) + '" y2="' + LF_YB + '" stroke="#D6C49C" stroke-width="0.6" stroke-dasharray="1.5 3" opacity="0.6"/>');
+  });
+  /* 곡선 아래 영역 + 곡선 */
+  g.push('<g clip-path="url(#lfClip)">');
+  g.push('<path d="' + area + '" fill="url(#lfArea)"/>');
+  g.push('<path d="' + path + '" fill="none" stroke="url(#lfLine)" stroke-width="6" stroke-linecap="round" opacity="0.18"/>');
+  g.push('<path d="' + path + '" fill="none" stroke="url(#lfLine)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>');
+  g.push('</g>');
+  /* 대운 점 */
+  var peak = null;
+  LD.items.forEach(function(it){
+    var cx = lfX((Number(it.start_age) + Number(it.end_age) - 1) / 2), cy = lfY(Number(it.score) || 0);
+    if (cx > LF_PX1 + 1) return;
+    if (it === LD.golden){ peak = {x: cx, y: cy, it: it}; return; }
+    var low = (it.grade === "하" || it.grade === "중하");
+    g.push('<circle cx="' + lfN1(cx) + '" cy="' + lfN1(cy) + '" r="3" fill="#FFFDF7" stroke="' + (low ? "#8A72A8" : "#C9A45C") + '" stroke-width="1.3"/>');
+  });
+  g.push('<circle cx="' + lfN1(lfX(4)) + '" cy="' + lfN1(lfY(1)) + '" r="3" fill="#FFFDF7" stroke="#9BB5A2" stroke-width="1.3"/>');
+  /* 최고점 (해) */
+  if (peak && peak.x <= LF_PX1 + 1){
+    g.push('<circle cx="' + lfN1(peak.x) + '" cy="' + lfN1(peak.y) + '" r="9" fill="#F6D27A" opacity="0.35"/>');
+    for (var ang = 0; ang < 360; ang += 45){
+      var a = ang * Math.PI / 180, r1 = 5.5, r2 = (ang % 90 === 0) ? 8.6 : 7.2;
+      g.push('<line x1="' + lfN1(peak.x + r1 * Math.cos(a)) + '" y1="' + lfN1(peak.y + r1 * Math.sin(a)) + '" x2="' + lfN1(peak.x + r2 * Math.cos(a)) + '" y2="' + lfN1(peak.y + r2 * Math.sin(a)) + '" stroke="#C89432" stroke-width="' + (ang % 90 === 0 ? "1.2" : "0.9") + '" stroke-linecap="round"/>');
+    }
+    g.push('<circle cx="' + lfN1(peak.x) + '" cy="' + lfN1(peak.y) + '" r="4.2" fill="#D9A23A" stroke="#FFF9E8" stroke-width="1.4"/>');
+    g.push('<circle cx="' + lfN1(peak.x) + '" cy="' + lfN1(peak.y) + '" r="1.5" fill="#FFF6DA"/>');
+  }
+  /* 지금 (나이) */
+  var nowScore = lfHermite(ages, scores, ms, LD.ageNow);
+  var nx = lfX(LD.ageNow), ny = lfY(nowScore);
+  g.push('<line x1="' + lfN1(nx) + '" y1="' + lfN1(ny + 3) + '" x2="' + lfN1(nx) + '" y2="' + (LF_YB - 1) + '" stroke="#A8342A" stroke-width="1.1" stroke-dasharray="2.4 2" opacity="0.8"/>');
+  g.push('<circle cx="' + lfN1(nx) + '" cy="' + lfN1(ny) + '" r="8" fill="#C8483A" opacity="0.22"/>');
+  g.push('<circle cx="' + lfN1(nx) + '" cy="' + lfN1(ny) + '" r="4.4" fill="#A8342A" stroke="#FFF8EC" stroke-width="1.5"/>');
+  g.push('<circle cx="' + lfN1(nx) + '" cy="' + lfN1(ny) + '" r="1.5" fill="#FFE9C9"/>');
+  /* 밴드 이름 (왼쪽) */
+  g.push('<text x="' + (LF_PX0 - 4) + '" y="' + lfN1(LF_YT + (b1 - LF_YT) * 0.56) + '" text-anchor="end" font-size="7.6" font-weight="700" fill="#9A6C16">상승기</text>');
+  g.push('<text x="' + (LF_PX0 - 4) + '" y="' + lfN1(b1 + (b2 - b1) * 0.56) + '" text-anchor="end" font-size="7.6" font-weight="700" fill="#34725A">안정기</text>');
+  g.push('<text x="' + (LF_PX0 - 4) + '" y="' + lfN1(b2 + (LF_YB - b2) * 0.56) + '" text-anchor="end" font-size="7.6" font-weight="700" fill="#6E5A8E">다듬는</text>');
+  g.push('<text x="' + (LF_PX0 - 4) + '" y="' + lfN1(b2 + (LF_YB - b2) * 0.56 + 8) + '" text-anchor="end" font-size="7.6" font-weight="700" fill="#6E5A8E">시기</text>');
+  /* 위쪽 꼬리표 — 최고 흐름 · 다음 삼재 */
+  if (peak && peak.x <= LF_PX1 + 1){
+    g.push('<line x1="' + lfN1(peak.x) + '" y1="17" x2="' + lfN1(peak.x) + '" y2="' + lfN1(Math.max(LF_YT + 2, peak.y - 9)) + '" stroke="#C9A45C" stroke-width="0.8" stroke-dasharray="1.6 2"/>');
+    var pkTxt = "✦ 최고 흐름 · " + peak.it.hanja + " 대운 (" + peak.it.start_age + "~" + peak.it.end_age + "세)";
+    var pkW = pkTxt.length * 4.9 + 12;
+    var pkCx = Math.max(LF_PX0 + pkW / 2 - 4, Math.min(LF_PX1 - pkW / 2, peak.x));
+    g.push('<rect x="' + lfN1(pkCx - pkW / 2) + '" y="2" width="' + lfN1(pkW) + '" height="14" rx="7" fill="#FFF8E3" stroke="#D9B871" stroke-width="0.8"/>');
+    g.push('<text x="' + lfN1(pkCx) + '" y="11.8" text-anchor="middle" font-size="6.6" font-weight="700" fill="#7E5410">' + esc(pkTxt) + '</text>');
+  }
+  /* X축 */
+  g.push('<line x1="' + LF_PX0 + '" y1="' + LF_YB + '" x2="' + LF_PX1 + '" y2="' + LF_YB + '" stroke="#C9A45C" stroke-width="1"/>');
+  /* 삼재 띠 (하단) — 연도 1974~76 … + 다음 삼재 강조 */
+  var SJY = LF_YB + 4, SJH = 10;
+  g.push('<rect x="' + LF_PX0 + '" y="' + SJY + '" width="' + (LF_PX1 - LF_PX0) + '" height="' + SJH + '" rx="3" fill="#ECE2CF" opacity="0.6"/>');
+  LD.samjae.forEach(function(y0){
+    var a0 = y0 - LD.by, x0 = lfX(a0), x1 = lfX(Math.min(a0 + 3, LF_AGE_MAX));
+    if (x1 - x0 < 2) return;
+    var isNext = (y0 === LD.nextSj);
+    g.push('<rect x="' + lfN1(x0 + 0.4) + '" y="' + SJY + '" width="' + lfN1(x1 - x0 - 0.8) + '" height="' + SJH + '" rx="2.5" fill="' + (isNext ? "#A46B7D" : "#9E87BF") + '" fill-opacity="' + (isNext ? "0.85" : "0.72") + '"' + (isNext ? ' stroke="#B22C3E" stroke-width="0.9"' : "") + '/>');
+    var cx = (x0 + x1) / 2;
+    g.push('<text x="' + lfN1(cx) + '" y="' + (SJY + SJH + 8.6) + '" text-anchor="middle" font-size="' + (isNext ? "6.8" : "6.4") + '" font-weight="700" fill="' + (isNext ? "#B22C3E" : "#3B1E73") + '">' + lfSamjaeLabel(y0) + '</text>');
+  });
+  g.push('<text x="' + (LF_PX0 - 4) + '" y="' + (SJY + 7.6) + '" text-anchor="end" font-size="6.6" font-weight="700" fill="#4B2C85">삼재 띠</text>');
+  /* 다음 삼재 꼬리표 (띠 바로 위) */
+  if (LD.nextSj != null){
+    var na = LD.nextSj - LD.by;
+    var ncx = lfX(na + 1.5);
+    var nTxt = "다음 삼재 · " + lfSamjaeLabel(LD.nextSj);
+    var nW = nTxt.length * 4.7 + 10;
+    var nCx2 = Math.max(LF_PX0 + nW / 2, Math.min(LF_PX1 - nW / 2, ncx));
+    g.push('<rect x="' + lfN1(nCx2 - nW / 2) + '" y="' + (SJY - 15) + '" width="' + lfN1(nW) + '" height="12.5" rx="6" fill="#FBEFF0" stroke="#B22C3E" stroke-width="0.8"/>');
+    g.push('<text x="' + lfN1(nCx2) + '" y="' + (SJY - 6.2) + '" text-anchor="middle" font-size="6.2" font-weight="700" fill="#A3243A">' + esc(nTxt) + '</text>');
+  }
+  /* 대운 라벨 (한자 · 나이 · 연도) */
+  var LB = SJY + SJH + 18;
+  g.push('<text x="' + lfN1(lfX(4)) + '" y="' + (LB + 1) + '" text-anchor="middle" font-size="6.2" font-weight="700" fill="#7B8F80">0~8세</text>');
+  g.push('<text x="' + lfN1(lfX(4)) + '" y="' + (LB + 10) + '" text-anchor="middle" font-size="7.4" font-weight="700" fill="#7B8F80">유년</text>');
+  g.push('<text x="' + lfN1(lfX(4)) + '" y="' + (LB + 18.4) + '" text-anchor="middle" font-size="5.2" fill="#9AA595">' + LD.by + '–' + (LD.by + 8) + '</text>');
+  LD.items.forEach(function(it){
+    var cxa = lfX((Number(it.start_age) + Number(it.end_age) - 1) / 2);
+    if (cxa > LF_PX1) return;                       /* 90세 밖 구간은 축 라벨을 달지 않는다 (겹침 방지) */
+    var cxd = cxa; if (cxd > LF_PX1 - 13) cxd = LF_PX1 - 13;
+    var col = (it === LD.golden) ? "#8A5E14" : ((it.grade === "하" || it.grade === "중하") ? "#6E5A8E" : "#2E271F");
+    g.push('<text x="' + lfN1(cxd) + '" y="' + (LB + 1) + '" text-anchor="middle" font-size="6.2" font-weight="700" fill="' + col + '">' + it.start_age + '~' + it.end_age + '세</text>');
+    g.push('<text x="' + lfN1(cxd) + '" y="' + (LB + 10.4) + '" text-anchor="middle" font-size="8.4" font-weight="700" fill="' + col + '">' + esc(it.hanja || it.ganji || "") + '</text>');
+    g.push('<text x="' + lfN1(cxd) + '" y="' + (LB + 18.6) + '" text-anchor="middle" font-size="5.2" fill="#8F8471">' + it.start_year + '–' + (Number(it.start_year) + 9) + '</text>');
+  });
+  /* 지금 꼬리표 (축 아래 왼쪽) */
+  g.push('<text x="' + (LF_PX0 + 2) + '" y="' + (LF_YB - 3) + '" font-size="6.4" font-weight="700" fill="#A8342A">★ 지금 · ' + LD.year + '년 · 만 ' + Math.floor(LD.ageNow) + '세</text>');
+  g.push('</svg>');
+  return g.join("");
+}
+
+/* 대운 한 장 요약 카드 글 — 자동 생성 문단에서 짧게 고른다 */
+function lfBody(it, n){
+  if (!it) return "";
+  var ps = (it.paras || []).slice(1).filter(function(x){ return !!x; });
+  if (!ps.length) return "";
+  var s = ps.slice(0, 2).join(" ");
+  s = s.replace(/\s+/g, " ").trim();
+  if (s.length > 130) s = s.slice(0, 128) + "…";
+  return s;
+}
+function lifeFlowCardHtml(d){
+  var LD = lfData(d);
+  if (!LD) return "";
+  var p = (d.person && d.person.name) || "이름 없음";
+  var gIt = LD.golden, nIt = LD.items[LD.nowIdx] || {}, xIt = LD.items[LD.nextIdx] || null;
+  var t = kstNow(), ygz = ganjiOfYear(t.year);
+  var curPosTxt = (LD.curPos === 0) ? "첫 해" : (LD.curPos >= 9 ? "마지막 해" : "가운데 해");
+  var cards = "";
+  if (gIt){
+    cards += '<div class="lfc gold"><div class="lfc-top"><span class="lfc-ico">✦</span><span class="lfc-no">01</span></div>' +
+      '<div class="lfc-t">인생의 황금기</div>' +
+      '<div class="lfc-big">' + esc(gIt.hanja || gIt.ganji) + ' 대운 · ' + gIt.start_age + '~' + gIt.end_age + '세</div>' +
+      '<div class="lfc-sub">' + gIt.start_year + '–' + (Number(gIt.start_year) + 9) + ' · 용신 부합 ' + esc(gIt.grade || "") + ' ' + esc(gIt.stars || "") + '</div>' +
+      '<div class="lfc-body">' + esc(lfBody(gIt)) + '</div></div>';
+  }
+  if (nIt){
+    cards += '<div class="lfc red"><div class="lfc-top"><span class="lfc-ico">★</span><span class="lfc-no">02</span></div>' +
+      '<div class="lfc-t">지금 지나시는 대운</div>' +
+      '<div class="lfc-big">' + esc(nIt.hanja || nIt.ganji) + ' 대운 · 만 ' + Math.floor(LD.ageNow) + '세</div>' +
+      '<div class="lfc-sub">' + (LD.curPos >= 0 ? '10년 구간의 ' + curPosTxt + ' (' : '') + t.year + ' ' + ygz[0] + ygz[1] + '년' + (LD.curPos >= 0 ? ')' : '') + '</div>' +
+      '<div class="lfc-body">' + esc(lfBody(nIt)) + '</div></div>';
+  }
+  if (xIt){
+    cards += '<div class="lfc jade"><div class="lfc-top"><span class="lfc-ico">❖</span><span class="lfc-no">03</span></div>' +
+      '<div class="lfc-t">앞으로 주목할 전환점</div>' +
+      '<div class="lfc-big">' + xIt.start_year + '년 · ' + xIt.start_age + '세 ' + esc(xIt.hanja || xIt.ganji) + ' 대운</div>' +
+      '<div class="lfc-sub">천간 ' + esc(xIt.god_stem || "–") + ' · 지지 ' + esc(xIt.god_branch || "–") + ' · 용신 부합 ' + esc(xIt.grade || "") + ' ' + esc(xIt.stars || "") + '</div>' +
+      '<div class="lfc-body">' + esc(lfBody(xIt)) + '</div></div>';
+  }
+  var sjTxt = LD.samjae.map(function(y){ return lfSamjaeLabel(y); }).join(" · ");
+  return '<div class="lf-card card" id="lifeFlowCard">' +
+    '<div class="lf-k">L I F E T I M E   D A E U N   F L O W</div>' +
+    '<h2 class="lf-h">평생 대운 흐름 <span>— ' + esc(p) + ' 님 · 0세~90세 · 10년 주기 큰 흐름</span></h2>' +
+    '<div class="lf-leg">' +
+      '<span class="lfl"><i class="lfsw gold"></i>상승기</span>' +
+      '<span class="lfl"><i class="lfsw jade"></i>안정기</span>' +
+      '<span class="lfl"><i class="lfsw plum"></i>다듬는 시기</span>' +
+      '<span class="lfl"><i class="lfsw sj"></i>삼재 띠</span>' +
+      '<span class="lfl"><i class="lfsw sjn"></i>다음 삼재</span>' +
+    '</div>' +
+    lfSvgHtml(LD) +
+    '<div class="lf-sjline"><b>삼재 띠</b> ' + (LD.tti ? (esc(LD.tti) + ' 띠 · 12년 주기 — ') : '') + esc(sjTxt) +
+      (LD.nextSj != null ? ' · <em>다음 삼재 ' + lfSamjaeLabel(LD.nextSj) + '</em>' : '') + '</div>' +
+    '<div class="lf-cards">' + cards + '</div>' +
+    '<p class="lf-note">※ 본 그래프는 사주 오행·용신·대운의 상생상극을 바탕으로 정리한 전통 해석·흐름 참고용 지표입니다.</p>' +
+  '</div>';
+}
+
+/* 전체 사주 종합 — 이달의 일운 달력(막대·달력·상세 풀이) + 평생 대운 흐름 곡선을 자동으로 함께 싣는다.
+   (다른 달의 일운 달력은 📅 일운 달력 탭에서 1달 5,000원으로 따로 봅니다) */
+function allExtrasHtml(d){
+  var t = kstNow();
+  var cm = buildCalMonth(d, t.year, t.month);
+  return '<div id="allExtras" class="all-extras">' +
+    '<div class="card all-graph-card">' + lifeFlowCardHtml(d) + '</div>' +
+    '<div id="allCalBox" class="cal-back card all-cal-card"><div class="all-cal-kicker">이달의 일운 달력 — 전체 사주 종합에 자동 포함</div>' +
+      calBlockHtml(d, cm, {embed: true, openDay: t.day}) + '</div>' +
+  '</div>';
+}
 
 /* =====================================================================
    선택 주제별 내용 — 화면과 PDF 가 같은 '부품 목록(topicPartsFor)'을 쓴다.
@@ -6524,18 +6898,18 @@ function renderSaju(d){
   var topics = selectedTopics();
   if(topics.length){
     /* 개별 주제 모드 — 기본 사주 명식 4기둥 + 고른 주제 섹션만 */
-    host.innerHTML = sajuTopicsHtml(d, topics) + sajuLottoInlineHtml(d);
+    host.innerHTML = sajuTopicsHtml(d, topics);
     bindSajuActions(host);
     bindTopicBar(host);
-    bindLottoActions(host);
     return;
   }
-  host.innerHTML = sajuPanelsHtml(d, state.sub, state.daeunSel, state.wolunYear) + sajuLottoInlineHtml(d);
+  /* 전체 사주 — 이달의 일운 달력(막대·달력·상세 풀이) + 평생 대운 흐름 곡선을 함께 싣는다 */
+  host.innerHTML = sajuPanelsHtml(d, state.sub, state.daeunSel, state.wolunYear) + allExtrasHtml(d);
   bindSubnav(host);
   bindJump(host);
   bindTime(host);
   bindSajuActions(host);
-  bindLottoActions(host);
+  bindCalActions(host);
   setSub(state.sub);
 }
 
@@ -6602,7 +6976,7 @@ function setDailyActive(mode){
 function setTab(name){
   state.tab = name;
   ssSet(SS_TAB, name);
-  ["saju","match","daily","lotto"].forEach(function(k){
+  ["saju","match","daily","cal"].forEach(function(k){
     show("panel-" + k, k === name);
     var t = byId("tab-" + k);
     if(t) t.setAttribute("aria-selected", k === name ? "true" : "false");
@@ -6613,11 +6987,11 @@ function setTab(name){
     var dn = byId("dailyStemNote");
     if(!getHTML("out-daily") && (!dn || dn.hidden)) showMsg("msg-daily", "생년월일을 넣고 ‘오늘 운세 보기’ 또는 ‘내일 운세 보기’를 누르면 운세를 봅니다.");
   }
-  if(name === "lotto"){
-    syncLottoFromOthers();
-    paintLottoTarget();
-    if(getHTML("out-lotto")){ showMsg("msg-lotto", ""); }
-    else showMsg("msg-lotto", "생년월일·성별·태어난 시각을 넣고 아래 버튼을 누르면 다가오는 토요일 운세와 로또 번호 6개를 봅니다.");
+  if(name === "cal"){
+    syncCalFromOthers();
+    paintCalMonthBar();
+    if(getHTML("out-cal")){ showMsg("msg-cal", ""); }
+    else showMsg("msg-cal", calMsgForEmpty());
   }
   var sTop = byId("scope-top");
   if(sTop) sTop.hidden = (name !== "saju");
@@ -6710,8 +7084,8 @@ function lockNow(){
   setHTML("out-match", "");
   setHTML("out-daily", "");
   rpDailyData = null; rpDailyMode = "today"; rpDailyInfo = null;
-  setHTML("out-lotto", "");
-  rpLottoData = null; rpLottoCtx = null; rpLottoInfo = null;
+  setHTML("out-cal", "");
+  rpCalData = null; rpCalYear = 0; rpCalMonth = 0;
   state.last = null;
   state.topics = [];
   try{ syncScopeUI(); }catch(e){}
@@ -6757,17 +7131,18 @@ function startApp(){
   setDailyActive(null);          /* 다시 열면 두 버튼 모두 남색·금테(클릭 전 상태) */
   dailySyncKey = "";
 
-  /* 🍀 사주 로또 탭 입력칸 — 생년월일(양/음력)·성별·태어난 시각. 다른 탭 값을 이어받는다. */
-  var fl = byId("form-lotto");
+  /* 📅 일운 달력 탭 입력칸 — 생년월일(양/음력)·성별·태어난 시각. 다른 탭 값을 이어받는다. */
+  var fl = byId("form-cal");
   if(fl){ fl.innerHTML = personFormHtml(EMPTY_PERSON, {namePh: "이름 (선택)"}); bindPersonForm(fl); }
-  var ml = byId("msg-lotto"); if(ml) showMsg("msg-lotto", "");
-  var ol = byId("out-lotto"); if(ol) setHTML("out-lotto", "");
-  rpLottoData = null; rpLottoCtx = null; rpLottoInfo = null; rpLottoStem = "";
-  lottoLastTouch = "";
-  paintLottoTarget();
+  var ml = byId("msg-cal"); if(ml) showMsg("msg-cal", "");
+  var ol = byId("out-cal"); if(ol) setHTML("out-cal", "");
+  rpCalData = null; rpCalYear = 0; rpCalMonth = 0;
+  calLastTouch = "";
+  calViewYm = kstCalYm();
+  paintCalMonthBar();
 
   var lastTab = ssGet(SS_TAB);
-  state.tab = (lastTab === "match" || lastTab === "daily" || lastTab === "lotto") ? lastTab : "saju";
+  state.tab = (lastTab === "match" || lastTab === "daily" || lastTab === "cal") ? lastTab : "saju";
   var lastSub = ssGet(SS_SUB);
   if(lastSub === "read" || lastSub === "time" || lastSub === "chart") state.sub = lastSub;
 
@@ -6787,7 +7162,7 @@ function bindShell(){
   on(byId("tab-saju"), "click", function(){ setTab("saju"); });
   on(byId("tab-match"), "click", function(){ setTab("match"); });
   on(byId("tab-daily"), "click", function(){ setTab("daily"); });
-  on(byId("tab-lotto"), "click", function(){ setTab("lotto"); });
+  on(byId("tab-cal"), "click", function(){ setTab("cal"); });
 
   on(byId("btn-saju"), "click", function(){
     var host = byId("form-saju");
@@ -6799,7 +7174,9 @@ function bindShell(){
   on(byId("btn-match"), "click", function(){ runMatch(this); });
   on(byId("btn-daily"), "click", function(){ loadDaily("today", this); });
   on(byId("btn-daily-tomorrow"), "click", function(){ loadDaily("tomorrow", this); });
-  on(byId("btn-lotto"), "click", function(){ loadLotto(this); });
+  on(byId("btn-cal"), "click", function(){ loadCal(this); });
+  on(byId("calPrev"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), -1); paintCalMonthBar(); showMsg("msg-cal", ""); });
+  on(byId("calNext"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), 1); paintCalMonthBar(); showMsg("msg-cal", ""); });
   on(byId("btn-lock"), "click", function(){ lockNow(); });
 
   on(byId("copyClose"), "click", function(){ closeCopyBox(); });
@@ -6814,7 +7191,7 @@ function bindShell(){
   });
 
   bindScope();
-  bindLottoSync();
+  bindCalSync();
   bindCodeGen();
 }
 
@@ -7398,13 +7775,13 @@ function reportKindOf(host){
   var id = host && host.id;
   if(id === "out-match") return "match";
   if(id === "out-daily") return "daily";
-  if(id === "out-lotto") return "lotto";
+  if(id === "out-cal") return "cal";
   return "saju";
 }
 function reportFor(kind){
-  if(kind === "lotto"){
-    if(!rpLottoData || !rpLottoCtx){ showToast("먼저 토요일 운세·로또를 봐 주세요"); return null; }
-    return lottoReportFor();
+  if(kind === "cal"){
+    if(!rpCalData){ showToast("먼저 일운 달력을 봐 주세요"); return null; }
+    return calReportFor();
   }
   if(kind === "match"){
     if(!rpMatchData){ showToast("먼저 궁합을 봐 주세요"); return null; }
@@ -7473,7 +7850,7 @@ var KAKAO_SHARE_URL = "https://wjdgh40200.github.io/jiondang-saju/pay.html";
 function kakaoShareSpec(kind){
   if(kind === "daily") return {title:"지온사주 — 오늘의 운세 (무료)", desc:"오늘의 운세와 내일의 운세를 무료로 보실 수 있습니다", btn:"오늘의 운세 보기"};
   if(kind === "match") return {title:"지온사주 — 궁합 보기", desc:"두 사람의 궁합을 만세력으로 봅니다", btn:"궁합 보기"};
-  if(kind === "lotto") return {title:"지온사주 — 토요일 운세·사주 로또", desc:"다가오는 토요일의 운세와 사주 맞춤 로또 번호 6개를 봅니다", btn:"사주 로또 보기"};
+  if(kind === "cal") return {title:"지온사주 — 일운 달력", desc:"한 달 31일의 일운 달력과 12시진·토요일 오행 숫자 6개를 봅니다", btn:"일운 달력 보기"};
   return {title:"지온사주 — 사주 풀이", desc:"만세력으로 보는 사주 풀이·궁합·오늘의 운세", btn:"사주 보기"};
 }
 function kakaoSdkReady(){
@@ -7525,7 +7902,7 @@ function bindSajuActions(host){
     (function(b){
       on(b, "click", function(){
         var act = b.getAttribute("data-act");
-        if(act === "copy"){ if(kind === "daily") copyDailyText(); else if(kind === "lotto") copyLottoText(); else copySajuText(); }
+        if(act === "copy"){ if(kind === "daily") copyDailyText(); else if(kind === "cal") copyCalText(); else copySajuText(); }
         else if(act === "save") saveSajuFile(kind);
         else if(act === "share") shareSajuFile(kind);
         else if(act === "kakao") sendKakaoShare(kind);
@@ -10206,155 +10583,373 @@ function paintClosingPage(g, meta, an){
 }
 
 
-/* ---------- 보너스 쪽 — 🍀 내 사주 행운 로또 5게임 + 풀이 설명서 ---------- */
-var RP_BALL_COL = {
-  yellow: {a: C("F7CC57"), b: C("D79D1E"), hi: C("FFF2C0"), txt: C("3B2A00")},
-  blue:   {a: C("5A9FEC"), b: C("2566C0"), hi: C("BFDCFF"), txt: T.white},
-  red:    {a: C("EE695D"), b: C("C5352E"), hi: C("FFC6BD"), txt: T.white},
-  grey:   {a: C("9DA5AB"), b: C("676F77"), hi: C("DEE3E7"), txt: T.white},
-  green:  {a: C("58B77A"), b: C("27804B"), hi: C("BCEFCC"), txt: T.white}
-};
-function rpBallStyle(n){ return n <= 10 ? "yellow" : (n <= 20 ? "blue" : (n <= 30 ? "red" : (n <= 40 ? "grey" : "green"))); }
-function rpDrawLottoBall(doc, n, cx, cy, d){
-  var st = RP_BALL_COL[rpBallStyle(n)];
-  doc.circle(cx, cy + d * 0.08, d, over(st.b, T.paper, 0.80));
-  doc.circle(cx, cy, d, st.b);
-  doc.circle(cx, cy, d - 2.4, st.a);
-  doc.circle(cx - d * 0.16, cy - d * 0.18, d * 0.24, over(st.hi, st.a, 0.60));
-  tc(doc, pad2(n), cx, cy + 0.3, d * 0.40, {font: "B", color: st.txt, align: "center"});
-}
-function rpLottoNumsByDigits(digits){
-  var out = [];
-  for (var n = 1; n <= 45; n++) if (digits.indexOf(n % 10) >= 0) out.push(pad2(n));
-  return out.join("·");
-}
-function paintLottoPage(g, data, meta, an){
+/* ---------- 전체 사주 종합 09 — 평생 대운 흐름 (곡선 + 하단 삼재 연도 띠 + 다음 삼재 강조) ---------- */
+function calPdfScore(t){ return t > 0 ? ("+" + t) : (t === 0 ? "0" : ("-" + Math.abs(t))); }
+function paintLifePage(g, d, meta, an){
   var doc = g.doc, x = g.x, y = g.y, w = g.w;
-  if (!data) return 0;
+  if (typeof lfData !== "function") return 0;
+  var LD = lfData(d);
+  if (!LD) return 0;
   var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
-  var ctx = data.ctx || {}, info = data.info || {}, games = data.games || [];
-  var ED = ctx.elDigits || {}, HZ = ctx.elHz || {};
-  var dateTxt = info.year + "년 " + info.month + "월 " + info.day + "일 (토)";
-  drawBodyHead(doc, x, 26, w, {no: "09", title: "보너스 · 사주 행운 로또 5게임",
-    en: "행운 로또 · LUCKY LOTTO 5 GAMES", meta: dateTxt + " 추첨 기준"}, pageNo);
+  drawBodyHead(doc, x, 26, w, {no: "09", title: "평생 대운 흐름 — 0세~90세 대운 곡선",
+    en: "LIFETIME DAEUN FLOW · 10-YEAR CYCLES", meta: (meta && meta.sub) || ""}, pageNo);
   var cy = y;
 
-  /* 한 줄 소개 */
-  var intro = "내 사주(" + (ctx.pillarsText || "") + " · " + (ctx.dm || "") + " 일간)와 다가오는 " + info.month + "월 " + info.day + "일 토요일 일진으로 뽑은 행운 번호 5게임입니다.";
-  var ils = wrapPlain(doc, intro, 8.9, w - 14, "S");
-  doc.circle(x + 3.4, cy + 7.4, 3.4, T.gold);
-  for (var i = 0; i < ils.length; i++) doc.text(ils[i], x + 13, cy + i * 14.4, 14.4, 8.9, {font: "S", color: C("3A3025")});
-  cy += ils.length * 14.4 + 1.2;
-  doc.text("‘사주 로또’ 탭과 같은 오행·용신 끝수 로직이라, 같은 사주·같은 토요일이면 언제 봐도 같은 번호입니다.", x + 13, cy, 12.4, 7.8, {font: "R", color: T.muted});
-  cy += 12.4 + 7;
-
-  /* 5게임 카드 */
-  var padX = 12, headH = 21, rowH = 59;
-  var cardH = headH + games.length * rowH + 5;
-  doc.rrect(x, cy, w, cardH, 9, C("FCF9F2"), T.cardEdge, 0.7);
-  doc.clipRR(x, cy, w, cardH, 9);
-  doc.rect(x, cy, w, headH, C("F4ECDA"));
-  doc.popClip();
-  doc.line(x, cy + headH, x + w, cy + headH, C("E6D8BC"), 0.6);
-  var gt = "내 사주 행운 로또";
-  doc.text(gt, x + padX, cy + 4.4, 13.5, 10.6, {font: "S", color: C("3B2F22")});
-  doc.text("MY LUCKY LOTTO · 5 GAMES", x + padX + tw(doc, gt, 10.6, "S") + 6, cy + 7.4, 9, 6.5, {font: "B", color: T.goldSoft, sp: 1.4});
-  doc.text(dateTxt + " 추첨", x + w - padX, cy + 6.2, 11, 7.4, {font: "B", color: T.muted, align: "right"});
-  var ry = cy + headH + 3;
-  var ballD = 31, ballGap = 7, bx0 = x + padX + 92;
-  for (var gi = 0; gi < games.length; gi++){
-    var gm = games[gi], nums = gm.numbers || [];
-    if (gi > 0) doc.line(x + padX, ry, x + w - padX, ry, C("EADFC7"), 0.5, [2.4, 2.2]);
-    var midY = ry + rowH / 2;
-    doc.text(gm.round + "게임", x + padX, midY - 14.6, 15, 11.8, {font: "S", color: T.gold});
-    doc.text(gm.theme || "", x + padX, midY + 1.8, 11, 7.5, {font: "B", color: C("6A5B48")});
-    for (var bi = 0; bi < nums.length; bi++){
-      var n = nums[bi], cx0 = bx0 + bi * (ballD + ballGap) + ballD / 2;
-      rpDrawLottoBall(doc, n, cx0, midY - 4.4, ballD);
-      var el = (gm.els || [])[bi] || "";
-      doc.text(el, cx0, midY + ballD / 2 - 1.6, 9.4, 7.6, {font: "B", color: RP_EL_COL[el] || T.muted, align: "center"});
-    }
-    /* 오른쪽: 이 게임에 담긴 기운 */
-    var cts = gm.counts || {}, bits = [];
-    if (cts.useful) bits.push("용신 " + ctx.useful + " " + cts.useful);
-    if (cts.favored) bits.push("희신 " + ctx.favored + " " + cts.favored);
-    if (cts.weak) bits.push("부족 " + (ctx.weak || []).join("·") + " " + cts.weak);
-    if (cts.other) bits.push("그 밖 " + cts.other);
-    var rtx = bx0 + 6 * ballD + 5 * ballGap + 14;
-    var rtw = (x + w - padX) - rtx;
-    doc.text("이 게임의 기운", rtx, midY - 12.4, 10, 6.8, {font: "B", color: T.goldSoft, sp: 0.4});
-    var bl = wrapPlain(doc, bits.join(" · "), 7.4, rtw, "R");
-    for (var li = 0; li < bl.length && li < 2; li++) doc.text(bl[li], rtx, midY - 2.6 + li * 10.4, 10.4, 7.4, {font: "R", color: C("5D5140")});
-    ry += rowH;
+  /* 범례 */
+  var lx = x, ly = cy + 3;
+  var legs = [["gold", "상승기"], ["jade", "안정기"], ["plum", "다듬는 시기"], ["sj", "삼재 띠"], ["sjn", "다음 삼재"]];
+  for (var li = 0; li < legs.length; li++){
+    var sw = {gold: C("EFD596"), jade: C("CDE6D8"), plum: C("DCD0EA"), sj: C("9E87BF"), sjn: C("7A3FA0")}[legs[li][0]];
+    doc.rrect(lx, ly, 8.5, 8.5, 2, sw, C("C9B48A"), 0.5);
+    doc.text(legs[li][1], lx + 11, ly - 0.4, 9.4, 7.4, {font: "B", color: C("5E5142")});
+    lx += 11 + tw(doc, legs[li][1], 7.4, "B") + 10;
   }
-  cy += cardH + 8;
+  doc.text("세로축 — 운의 흐름 강도 (용신·희신 부합도)", x + w, ly - 0.2, 9, 6.6, {font: "R", color: T.muted, align: "right"});
+  cy += 16;
 
-  /* 1) 오행 끝수 — 숫자와 다섯 기운 */
-  cy += paintDSub({doc: doc, x: x, y: cy, w: w}, "1 · 오행 끝수 — 숫자와 다섯 기운", {});
-  var bws = (w - 4 * 6) / 5, bh = 41;
-  var elo = ["수", "화", "목", "금", "토"];
-  for (var ei = 0; ei < elo.length; ei++){
-    var e = elo[ei], ex = x + ei * (bws + 6), ey = cy;
-    var role = (e === ctx.useful) ? "용신" : (e === ctx.favored ? "희신" : ((ctx.weak || []).indexOf(e) >= 0 ? "부족" : ""));
-    var bg = role === "용신" ? T.nowBg : (role === "희신" ? C("EDF4E6") : (role === "부족" ? C("F6EFE2") : C("FBF7EC")));
-    var bd = role === "용신" ? T.nowBd : (role === "희신" ? C("BDD3A9") : T.cardEdge);
-    doc.rrect(ex, ey, bws, bh, 7, bg, bd, role ? 1.0 : 0.7);
-    tc(doc, e + "(" + (HZ[e] || "") + ")", ex + bws / 2, ey + 12.0, 8.8, {font: "B", color: RP_EL_COL[e] || T.ink, align: "center"});
-    tc(doc, (ED[e] || []).join(" · "), ex + bws / 2, ey + 27.8, 12.6, {font: "S", color: C("2F2820"), align: "center"});
-    if (role){
-      doc.rrect(ex + bws - 29, ey - 5, 29, 12, 3.5, role === "용신" ? T.gold : (role === "희신" ? C("5C8A4A") : C("9A8A6A")));
-      doc.text(role, ex + bws - 14.5, ey - 5 + 2.4, 9, 6.4, {font: "B", color: T.white, align: "center"});
+  /* 차트 좌표 */
+  var PX0 = x + 44, PX1 = x + w, PY0 = cy + 16, PH = 232, PY1 = PY0 + PH;
+  var H = PY1 - PY0, B1 = PY0 + 0.36 * H, B2 = PY0 + 0.68 * H;
+  function fx(age){ return PX0 + (age / LF_AGE_MAX) * (PX1 - PX0); }
+  function fy(score){ return PY0 + lfFrac(score) * H; }
+
+  /* 고정 요소(최고점 · 지금) 표시 자리도 비워 두려고 뒤에 그린다 */
+
+  /* 등급 밴드 */
+  doc.rect(PX0, PY0, PX1 - PX0, B1 - PY0, C("FBF0CE"));
+  doc.rect(PX0, B1, PX1 - PX0, B2 - B1, C("EDF5EC"));
+  doc.rect(PX0, B2, PX1 - PX0, PY1 - B2, C("F0EBF6"));
+  doc.line(PX0, B1, PX1, B1, C("C9B48A"), 0.5, [2, 3]);
+  doc.line(PX0, B2, PX1, B2, C("C9B48A"), 0.5, [2, 3]);
+  doc.rrect(PX0, PY0, PX1 - PX0, H, 6, null, C("D9C096"), 0.8);
+  /* 밴드 이름 */
+  doc.text("상승기", PX0 - 5, PY0 + (B1 - PY0) / 2 - 6, 12, 8.2, {font: "S", color: C("9A6C16"), align: "right"});
+  doc.text("안정기", PX0 - 5, B1 + (B2 - B1) / 2 - 6, 12, 8.2, {font: "S", color: C("34725A"), align: "right"});
+  doc.text("다듬는 시기", PX0 - 5, B2 + (PY1 - B2) / 2 - 6, 12, 8.2, {font: "S", color: C("6E5A8E"), align: "right"});
+
+  /* 대운 시작 세로 점선 */
+  LD.items.forEach(function(it){
+    var bx = fx(Number(it.start_age));
+    if (bx > PX0 + 1 && bx < PX1 - 1) doc.line(bx, PY0, bx, PY1, C("D6C49C"), 0.45, [1.4, 3]);
+  });
+
+  /* 곡선 아래 영역 (색 그라데이션 열) */
+  var ages = LD.anchors.map(function(a){ return a.age; });
+  var scores = LD.anchors.map(function(a){ return a.score; });
+  var ms = lfPchipSlopes(ages, scores);
+  function scoreAt(age){ return lfHermite(ages, scores, ms, age); }
+  var aStops = [[0, C("A9C9B4")], [0.42, C("D5C68C")], [0.594, C("F3CC73")], [0.76, C("9AC8B6")], [1, C("B4A2D4")]];
+  var lStops = [[0, C("5F8F77")], [0.34, C("98A066")], [0.47, C("C09A48")], [0.594, C("D29A33")], [0.68, C("BE9C50")], [0.77, C("5D9483")], [0.9, C("8B79A8")], [1, C("7E6D9C")]];
+  var step = 2.2;
+  var prevX = null, prevY = null;
+  for (var px = PX0; px <= PX1 + 0.01; px += step){
+    var t = (px - PX0) / (PX1 - PX0);
+    var age = t * LF_AGE_MAX;
+    var yy = fy(scoreAt(age));
+    var acol = over(stopColor(aStops, t), C("FBF6EC"), 0.5);
+    doc.rect(px, yy, Math.min(step + 0.25, PX1 - px), PY1 - yy, acol);
+    if (prevX !== null){
+      var lcol = stopColor(lStops, t);
+      doc.line(prevX, prevY, px, yy, lcol, 1.7);
+    }
+    prevX = px; prevY = yy;
+  }
+
+  /* 대운 점 */
+  var peak = null;
+  LD.items.forEach(function(it){
+    var cx = fx((Number(it.start_age) + Number(it.end_age) - 1) / 2), cyy = fy(Number(it.score) || 0);
+    if (cx > PX1 + 1) return;
+    if (it === LD.golden){ peak = {x: cx, y: cyy, it: it}; return; }
+    var low = (it.grade === "하" || it.grade === "중하");
+    doc.circle(cx, cyy, 5.4, C("FFFDF7"), low ? C("8A72A8") : C("C9A45C"), 1.0);
+  });
+  doc.circle(fx(4), fy(1), 5.4, C("FFFDF7"), C("9BB5A2"), 1.0);
+
+  /* 최고점 (해) */
+  if (peak && peak.x <= PX1 + 1){
+    doc.circle(peak.x, peak.y, 15, C("F6D27A"));
+    for (var ang = 0; ang < 360; ang += 45){
+      var ra = ang * Math.PI / 180, r1 = 6.4, r2 = (ang % 90 === 0) ? 10.4 : 8.8;
+      doc.line(peak.x + r1 * Math.cos(ra), peak.y + r1 * Math.sin(ra), peak.x + r2 * Math.cos(ra), peak.y + r2 * Math.sin(ra), C("C89432"), (ang % 90 === 0) ? 1.0 : 0.7);
+    }
+    doc.circle(peak.x, peak.y, 7.6, C("D9A23A"), C("FFF9E8"), 1.1);
+    doc.circle(peak.x, peak.y, 2.6, C("FFF6DA"));
+  }
+  /* 지금 (나이) */
+  var nowScore = scoreAt(LD.ageNow), nx = fx(LD.ageNow), ny = fy(nowScore);
+  doc.line(nx, ny + 4, nx, PY1 - 1, C("A8342A"), 1.0, [2.4, 2.2]);
+  doc.circle(nx, ny, 8.2, C("C8483A"), C("A8342A"), 1.0);
+  doc.circle(nx, ny, 4.4, C("A8342A"), C("FFF8EC"), 1.1);
+
+  /* 위쪽 꼬리표 — 최고 흐름 · 다음 삼재 */
+  if (peak && peak.x <= PX1 + 1){
+    var pkTxt = "★ 최고 흐름 · " + (peak.it.hanja || peak.it.ganji) + " 대운 (" + peak.it.start_age + "~" + peak.it.end_age + "세)";
+    var pkW = tw(doc, pkTxt, 7.2, "B") + 16;
+    var pkCx = Math.max(PX0 + pkW / 2, Math.min(PX1 - pkW / 2, peak.x));
+    doc.rrect(pkCx - pkW / 2, PY0 - 17, pkW, 13, 6.5, C("FFF8E3"), C("D9B871"), 0.7);
+    doc.text(pkTxt, pkCx, PY0 - 15.7, 11, 7.2, {font: "B", color: C("7E5410"), align: "center"});
+    doc.line(peak.x, PY0 - 4, peak.x, Math.max(PY0 + 2, peak.y - 9), C("C9A45C"), 0.7, [1.6, 2]);
+  }
+
+  /* X축 */
+  doc.line(PX0, PY1, PX1, PY1, C("C9A45C"), 1.0);
+  /* 삼재 띠 (하단) — 실제 연도 + 다음 삼재 강조 */
+  var SJY = PY1 + 5, SJH = 11;
+  doc.rect(PX0, SJY, PX1 - PX0, SJH, C("ECE2CF"));
+  LD.samjae.forEach(function(y0){
+    var a0 = y0 - LD.by, x0 = fx(a0), x1 = fx(Math.min(a0 + 3, LF_AGE_MAX));
+    if (x1 - x0 < 2) return;
+    var isNext = (y0 === LD.nextSj);
+    doc.rrect(x0 + 0.6, SJY, x1 - x0 - 1.2, SJH, 2.5, isNext ? C("A46B7D") : C("9E87BF"), isNext ? C("B22C3E") : C("7B62A6"), isNext ? 0.9 : 0.5);
+    var cx0 = (x0 + x1) / 2;
+    doc.text(lfSamjaeLabel(y0), cx0, SJY + SJH + 2.4, 9, isNext ? 7.0 : 6.6, {font: "B", color: isNext ? C("B22C3E") : C("3B1E73"), align: "center"});
+  });
+  doc.text("삼재 띠", PX0 - 5, SJY + 1.4, 9, 7.0, {font: "B", color: C("4B2C85"), align: "right"});
+  if (LD.nextSj != null){
+    var na = LD.nextSj - LD.by, ncx = fx(na + 1.5);
+    var nTxt = "다음 삼재 · " + lfSamjaeLabel(LD.nextSj);
+    var nW = tw(doc, nTxt, 7.0, "B") + 14;
+    var nCx = Math.max(PX0 + nW / 2, Math.min(PX1 - nW / 2, ncx));
+    doc.rrect(nCx - nW / 2, SJY - 16, nW, 12.4, 6, C("FBEFF0"), C("B22C3E"), 0.8);
+    doc.text(nTxt, nCx, SJY - 14.5, 10.5, 7.0, {font: "B", color: C("A3243A"), align: "center"});
+  }
+
+  /* 대운 라벨 (한자 · 나이 · 연도) */
+  var LB = SJY + SJH + 15;
+  doc.text("0~8세", fx(4), LB, 8, 6.6, {font: "B", color: C("7B8F80"), align: "center"});
+  doc.text("유년", fx(4), LB + 9, 10, 8.0, {font: "B", color: C("7B8F80"), align: "center"});
+  doc.text(LD.by + "–" + (LD.by + 8), fx(4), LB + 20, 8, 5.8, {font: "R", color: C("9AA595"), align: "center"});
+  LD.items.forEach(function(it){
+    var cxa = fx((Number(it.start_age) + Number(it.end_age) - 1) / 2);
+    if (cxa > PX1) return;                          /* 90세 밖 구간은 축 라벨을 달지 않는다 (겹침 방지) */
+    var cxd = cxa; if (cxd > PX1 - 15) cxd = PX1 - 15;
+    var col = (it === LD.golden) ? C("8A5E14") : ((it.grade === "하" || it.grade === "중하") ? C("6E5A8E") : C("2E271F"));
+    doc.text(it.start_age + "~" + it.end_age + "세", cxd, LB, 8, 6.6, {font: "B", color: col, align: "center"});
+    doc.text(it.hanja || it.ganji || "", cxd, LB + 9, 11, 9.2, {font: "B", color: col, align: "center"});
+    doc.text(it.start_year + "–" + (Number(it.start_year) + 9), cxd, LB + 21, 8, 5.8, {font: "R", color: C("8F8471"), align: "center"});
+  });
+  doc.text("★ 지금 · " + LD.year + "년 · 만 " + Math.floor(LD.ageNow) + "세", PX0 + 3, PY1 - 13, 10, 7.0, {font: "B", color: C("A8342A")});
+
+  /* 세 가지 흐름 카드 */
+  var cTop = LB + 34;
+  var gap = 8, cw = (w - gap * 2) / 3, ch = 168;
+  var gIt = LD.golden, nIt = LD.items[LD.nowIdx] || {}, xIt = LD.items[LD.nextIdx] || null;
+  var t = kstNow(), ygz = ganjiOfYear(t.year);
+  var curPosTxt = (LD.curPos === 0) ? "첫 해" : (LD.curPos >= 9 ? "마지막 해" : "가운데 해");
+  var cards = [];
+  if (gIt) cards.push({tone: "gold", ico: "★", no: "01", t: "인생의 황금기", big: (gIt.hanja || gIt.ganji) + " 대운 · " + gIt.start_age + "~" + gIt.end_age + "세",
+    sub: gIt.start_year + "–" + (Number(gIt.start_year) + 9) + " · 용신 부합 " + (gIt.grade || "") + " " + (gIt.stars || ""), body: lfBody(gIt)});
+  if (nIt) cards.push({tone: "red", ico: "★", no: "02", t: "지금 지나시는 대운", big: (nIt.hanja || nIt.ganji) + " 대운 · 만 " + Math.floor(LD.ageNow) + "세",
+    sub: (LD.curPos >= 0 ? ("10년 구간의 " + curPosTxt + " (") : "") + t.year + " " + ygz[0] + ygz[1] + "년" + (LD.curPos >= 0 ? ")" : ""), body: lfBody(nIt)});
+  if (xIt) cards.push({tone: "jade", ico: "★", no: "03", t: "앞으로 주목할 전환점", big: xIt.start_year + "년 · " + xIt.start_age + "세 " + (xIt.hanja || xIt.ganji) + " 대운",
+    sub: "천간 " + (xIt.god_stem || "–") + " · 지지 " + (xIt.god_branch || "–") + " · 용신 부합 " + (xIt.grade || "") + " " + (xIt.stars || ""), body: lfBody(xIt)});
+  var toneCol = {gold: C("C99A3C"), red: C("A8342A"), jade: C("34725A")};
+  var toneSub = {gold: C("9A6C16"), red: C("A8342A"), jade: C("34725A")};
+  for (var ci = 0; ci < cards.length && ci < 3; ci++){
+    var cd = cards[ci], cx1 = x + ci * (cw + gap);
+    doc.rrect(cx1, cTop, cw, ch, 8, C("FFFDF7"), C("E2CFA8"), 0.7);
+    doc.rect(cx1 + 8, cTop, cw - 16, 2.6, toneCol[cd.tone]);
+    doc.circle(cx1 + 17, cTop + 17, 13, over(toneCol[cd.tone], C("FFFFFF"), 0.25));
+    doc.text(cd.ico, cx1 + 17, cTop + 12.2, 10, 8.0, {font: "B", color: toneCol[cd.tone], align: "center"});
+    doc.text(cd.no, cx1 + cw - 9, cTop + 12.4, 10, 7.2, {font: "S", color: C("C2A46E"), align: "right"});
+    doc.text(cd.t, cx1 + 9, cTop + 26, 12, 8.6, {font: "B", color: C("2E271F")});
+    doc.text(cd.big, cx1 + 9, cTop + 40, 14, fitSize2(doc, cd.big, 10.4, cw - 18, "S", 0, 7.4), {font: "S", color: C("2E271F")});
+    doc.text(cd.sub, cx1 + 9, cTop + 55, 10, 6.8, {font: "B", color: toneSub[cd.tone]});
+    doc.line(cx1 + 9, cTop + 68, cx1 + cw - 9, cTop + 68, C("EADCC0"), 0.5);
+    var bl = wrapPlain(doc, cd.body || "", 6.9, cw - 18, "R");
+    for (var bi = 0; bi < bl.length && bi < 10; bi++) doc.text(bl[bi], cx1 + 9, cTop + 72 + bi * 9.4, 9.4, 6.9, {font: "R", color: C("4C3E2E")});
+  }
+  var fy2 = cTop + ch + 10;
+  doc.text("※ 본 그래프는 사주 오행·용신·대운의 상생상극을 바탕으로 정리한 전통 해석·흐름 참고용 지표입니다.", x + w / 2, fy2, 11, 7.0, {font: "R", color: T.muted, align: "center"});
+  return (fy2 + 14) - y;
+}
+
+/* ---------- 전체 사주 종합 10 — 📅 이달의 일운 달력 (막대 그래프 + 달력 그리드) ---------- */
+function paintCalPage1(g, d, year, month, meta, an){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
+  var cm = buildCalMonth(d, year, month);
+  drawBodyHead(doc, x, 26, w, {no: "10", title: "이달의 일운 달력 — " + year + "년 " + month + "월",
+    en: "DAILY FLOW · MONTHLY CALENDAR", meta: "일진 60갑자 · 용신 부합 점수(-4~+4)"}, pageNo);
+  var cy = y;
+
+  /* 막대 그래프 */
+  var ng = 0, nm = 0, nw = 0, best = null, worst = null;
+  cm.days.forEach(function(dd){
+    if (dd.lvl === "good") ng++; else if (dd.lvl === "warn") nw++; else nm++;
+    if (!best || dd.total > best.total) best = dd;
+    if (!worst || dd.total < worst.total) worst = dd;
+  });
+  var lg = [["good", "길일 " + ng + "일 (+2~+4)"], ["mid", "평일 " + nm + "일 (-1~+1)"], ["warn", "주의 " + nw + "일 (-2~-4)"]];
+  var lx = x;
+  var dotCol = {good: C("EBC97F"), mid: C("FFFDF7"), warn: C("CBB8E4")};
+  var dotBd = {good: C("C08F2E"), mid: C("3F8C77"), warn: C("8A72A8")};
+  for (var k = 0; k < lg.length; k++){
+    doc.circle(lx + 4, cy + 8, 8, dotCol[lg[k][0]], dotBd[lg[k][0]], 0.9);
+    doc.text(lg[k][1], lx + 11, cy + 3.4, 10, 7.2, {font: "B", color: C("5E5142")});
+    lx += 11 + tw(doc, lg[k][1], 7.2, "B") + 10;
+  }
+  doc.text("세로축 — 용신·희신 부합 점수", x + w, cy + 3.4, 10, 6.8, {font: "R", color: T.muted, align: "right"});
+  cy += 16;
+
+  var CH = 112, CY0 = cy, CYT = CY0 + 8, CYB = CY0 + CH - 16, mid = (CYT + CYB) / 2;
+  var colW = w / cm.days.length;
+  var yOf = function(sc){ return mid - sc / 4 * ((CYB - CYT) / 2); };
+  /* 등급 밴드 */
+  doc.rect(x, yOf(4), w, yOf(1.5) - yOf(4), C("FBF0CE"));
+  doc.rect(x, yOf(1.5), w, yOf(-1.5) - yOf(1.5), C("EDF5EC"));
+  doc.rect(x, yOf(-1.5), w, yOf(-4) - yOf(-1.5), C("F0EBF6"));
+  doc.line(x, mid, x + w, mid, C("B08B4A"), 0.8);
+  doc.rrect(x, yOf(4), w, yOf(-4) - yOf(4), 5, null, C("D9C096"), 0.7);
+  var barStyles = {good: [C("EDCA74"), C("B5852B")], mid: [C("9DC9B9"), C("3F8C77")], warn: [C("CBB8E4"), C("7E6D9C")]};
+  for (var i = 0; i < cm.days.length; i++){
+    var dd = cm.days[i], cx = x + colW * i + colW / 2;
+    if (dd.total === 0){
+      doc.rrect(cx - 4.5, mid - 1, 9, 2.2, 1, C("4F9A84"), C("3F8C77"), 0.5);
+    } else {
+      var yv = yOf(dd.total);
+      var top = Math.min(mid, yv), hh = Math.abs(yv - mid);
+      var isToday = (dd.d === cm.today);
+      doc.rrect(cx - 4.6, top, 9.2, hh, 1.6, barStyles[dd.lvl][0], isToday ? C("A8342A") : barStyles[dd.lvl][1], isToday ? 1.4 : 0.7);
+    }
+    var dc = (dd.d === cm.today) ? C("A8342A") : (dd.wd === 0 ? C("B5422E") : (dd.wd === 6 ? C("2E5C85") : C("5A4B3A")));
+    doc.text(String(dd.d), cx, CYB + 3.4, 9, 6.6, {font: isToday ? "B" : "R", color: dc, align: "center"});
+    doc.text(CAL_WD[dd.wd], cx, CYB + 12.4, 8, 5.2, {font: "R", color: C("A79B85"), align: "center"});
+  }
+  doc.text("+4", x - 4, yOf(4) - 3, 8, 5.8, {font: "B", color: C("A9813A"), align: "right"});
+  doc.text("0", x - 4, mid - 3, 8, 5.8, {font: "R", color: C("8F8471"), align: "right"});
+  doc.text("-4", x - 4, yOf(-4) - 3, 8, 5.8, {font: "B", color: C("7E6D9C"), align: "right"});
+  cy = CY0 + CH + 6;
+
+  doc.text("이달 최고의 날  " + month + "월 " + best.d + "일 (" + CAL_WD[best.wd] + ") " + best.stem + best.branch + " " + calPdfScore(best.total) + " " + CAL_LVL_KO[best.lvl] +
+    "   ·   조심할 날  " + month + "월 " + worst.d + "일 (" + CAL_WD[worst.wd] + ") " + worst.stem + worst.branch + " " + calPdfScore(worst.total) + " " + CAL_LVL_KO[worst.lvl],
+    x, cy, 11, 8.0, {font: "B", color: C("5E4B2E")});
+  cy += 15;
+
+  /* 달력 그리드 */
+  var gridH = 5 * 43 + 4 * 3 + 14;
+  var gx0 = x, gw = w, cellW = (gw - 6 * 3) / 7;
+  /* 요일 줄 */
+  for (var wd = 0; wd < 7; wd++){
+    doc.text(CAL_WD[wd], gx0 + wd * (cellW + 3) + cellW / 2, cy, 10, 7.2, {font: "B", color: wd === 0 ? C("B5422E") : (wd === 6 ? C("2E5C85") : C("6D5B45")), align: "center"});
+  }
+  cy += 12;
+  var cells = [];
+  var firstWd = calWeekdayOf(year, month, 1);
+  var prevYm = calParseYm(calShiftYm(calYm(year, month), -1)), prevDays = calDaysInMonth(prevYm.year, prevYm.month);
+  for (var b = 0; b < firstWd; b++) cells.push({blank: true, num: prevDays - firstWd + 1 + b});
+  cm.days.forEach(function(dd){ cells.push(dd); });
+  var nxt = 1;
+  while (cells.length % 7 !== 0 || cells.length < 35){ cells.push({blank: true, num: nxt}); nxt++; }
+  var cellBg = {good: [C("FFF9E6"), C("E3CB92")], mid: [C("FAFBF5"), C("CFDDCC")], warn: [C("F8F4FB"), C("CBBBDD")]};
+  for (var ci2 = 0; ci2 < cells.length; ci2++){
+    var c = cells[ci2], r = Math.floor(ci2 / 7), colI = ci2 % 7;
+    var cxp = gx0 + colI * (cellW + 3), cyp = cy + r * 46;
+    if (c.blank){
+      doc.rrect(cxp, cyp, cellW, 43, 5, C("FBF6EC"), C("E6D9BE"), 0.5, null, [2, 2]);
+      doc.text(String(c.num), cxp + 5, cyp + 3.2, 10, 7.4, {font: "R", color: C("CFC2A8")});
+      continue;
+    }
+    var today = (c.d === cm.today);
+    doc.rrect(cxp, cyp, cellW, 43, 5, cellBg[c.lvl][0], today ? C("A8342A") : cellBg[c.lvl][1], today ? 1.6 : 0.6);
+    var dcol = (c.wd === 0) ? C("B5422E") : (c.wd === 6 ? C("2E5C85") : C("2E271F"));
+    doc.text(String(c.d), cxp + 5, cyp + 2.6, 12, 9.4, {font: "B", color: today ? C("A8342A") : dcol});
+    var bcol = {good: C("8A6412"), mid: C("2F6B50"), warn: C("5E4A82")}[c.lvl];
+    doc.text(CAL_LVL_KO[c.lvl], cxp + cellW - 4, cyp + 3.6, 8, 5.8, {font: "B", color: bcol, align: "right"});
+    doc.text(c.hz, cxp + 5, cyp + 14.6, 12, 9.6, {font: "S", color: C("3B2F22")});
+    doc.text(c.stem + c.branch, cxp + 5 + tw(doc, c.hz, 9.6, "S") + 3, cyp + 17.4, 9, 5.8, {font: "R", color: C("8F8471")});
+    doc.text(c.stars, cxp + 5, cyp + 29.6, 8, 5.6, {font: "R", color: bcol});
+    doc.text(calPdfScore(c.total), cxp + cellW - 4, cyp + 27.4, 11, 8.6, {font: "S", color: bcol, align: "right"});
+  }
+  cy += gridH + 4;
+  doc.text("※ 일진 = 60갑자 순환 · 점수 = 용신(+2)·희신(+1)·기신(-2) (천간·지지) + 일주 합·충 ±1. 사주 오행·용신·일진의 상생상극을 바탕으로 정리한 전통 해석·흐름 참고용 지표입니다.",
+    x, cy, 10, 6.4, {font: "R", color: T.muted});
+  return (cy + 14) - y;
+}
+
+/* ---------- 전체 사주 종합 11 — 오늘(토요일) 상세 풀이 + 12시진 + 오행 숫자 6개 ---------- */
+function paintCalPage2(g, d, year, month, meta, an){
+  var doc = g.doc, x = g.x, y = g.y, w = g.w;
+  var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
+  var cm = buildCalMonth(d, year, month);
+  var t = kstNow();
+  var focus = null;
+  for (var i = 0; i < cm.days.length; i++) if (t.year === year && t.month === month && cm.days[i].d === cm.today) focus = cm.days[i];
+  if (!focus) for (var j = 0; j < cm.days.length; j++) if (cm.days[j].wd === 6){ focus = cm.days[j]; break; }
+  if (!focus) focus = cm.days[0];
+  drawBodyHead(doc, x, 26, w, {no: "11", title: month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") 상세 풀이 · 12시진",
+    en: "DAILY READING · 12 DOUBLE-HOURS" + (focus.wd === 6 ? " · FIVE-ELEMENT NUMBERS" : ""), meta: focus.stem + focus.branch + " · " + calPdfScore(focus.total) + " · " + CAL_LVL_KO[focus.lvl]}, pageNo);
+  var cy = y;
+  doc.rrect(x, cy, w, 30, 7, C("FBF6EC"), C("E3D1A8"), 0.7);
+  doc.text(year + "년 " + month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") · " + focus.stem + focus.branch + " (" + focus.hz + ") · " + focus.grade + " " + focus.stars + " · " + focus.gradeLabel,
+    x + 10, cy + 9.2, 12, 9.4, {font: "S", color: C("2E271F")});
+  cy += 38;
+
+  /* 상세 풀이 문단 */
+  var paras = calDayDetailParas(d, focus);
+  for (var p = 0; p < paras.length; p++){
+    var lns = wrapPlain(doc, paras[p], 8.4, w - 8, "R");
+    for (var l = 0; l < lns.length; l++){
+      doc.circle(x + 2.6, cy + 5.2, 2.4, C("D9A23A"));
+      doc.text(lns[l], x + 9, cy, 13.6, 8.4, {font: "R", color: C("3A3025")});
+      cy += 13.6;
+    }
+    cy += 3;
+  }
+  cy += 2;
+
+  /* 12시진 — 두 단 */
+  var hours = calHoursOf(d, focus.stem);
+  var hs = calHoursSummary(hours);
+  doc.text("12시진 — 시간대별 점수", x, cy, 13, 10.0, {font: "S", color: C("3A2E1E")});
+  cy += 16;
+  var colW2 = (w - 12) / 2, rowH = 14.2;
+  var lvlCol = {good: C("A9781E"), mid: C("2F6B50"), warn: C("6E5A8E")};
+  for (var hi = 0; hi < 12; hi++){
+    var h = hours[hi], col = Math.floor(hi / 6), row = hi % 6;
+    var hx = x + col * (colW2 + 12), hy = cy + row * rowH;
+    if (row % 2 === 0) doc.rect(hx, hy, colW2, rowH, C("FBF6EC"));
+    doc.text(h.label, hx + 4, hy + 2.2, 10, 7.0, {font: "B", color: h.i === hs.best.i ? C("9A6C16") : (h.i === hs.worst.i ? C("A8342A") : C("5A4B3A"))});
+    doc.text(h.hz + " " + h.stem + h.branch + "時", hx + 84, hy + 2.2, 10, 7.0, {font: "S", color: C("3B2F22")});
+    doc.text(calPdfScore(h.total), hx + colW2 - 32, hy + 2.2, 10, 7.6, {font: "B", color: lvlCol[h.lvl], align: "right"});
+    doc.text(h.grade, hx + colW2 - 4, hy + 2.4, 10, 6.6, {font: "R", color: lvlCol[h.lvl], align: "right"});
+  }
+  cy += 6 * rowH + 6;
+  var slns = wrapPlain(doc, hs.line, 8.0, w - 8, "R");
+  for (var sl = 0; sl < slns.length; sl++){ doc.text(slns[sl], x, cy, 12.6, 8.0, {font: "R", color: C("4C3E2E")}); cy += 12.6; }
+  cy += 4;
+
+  /* 토요일 — 오행 숫자 6개 + 이유 (결정론적 · 추첨 버튼 없음) */
+  if (focus.wd === 6){
+    var oh = calOhNumbers(d, focus);
+    if (oh){
+      doc.text("★ 토요일 오행 숫자 6개", x, cy, 14, 10.4, {font: "S", color: C("3A2E1E")});
+      doc.text("같은 사주·같은 날이면 언제나 같은 숫자 · 재미·참고용", x + w, cy + 3.4, 10, 6.8, {font: "R", color: T.muted, align: "right"});
+      cy += 17;
+      var ballD = 26, gap = 14, bx0 = x + (w - (6 * ballD + 5 * gap)) / 2 + ballD / 2;
+      var ballCols = {yellow: C("EDB93B"), blue: C("3F86D8"), red: C("D9574A"), grey: C("8A9298"), green: C("3E9C63")};
+      var clsName = function(n){ return n <= 10 ? "yellow" : (n <= 20 ? "blue" : (n <= 30 ? "red" : (n <= 40 ? "grey" : "green"))); };
+      for (var oi = 0; oi < oh.numbers.length; oi++){
+        var nn = oh.numbers[oi], bcx = bx0 + oi * (ballD + gap);
+        doc.circle(bcx, cy + ballD / 2, ballD, ballCols[clsName(nn)], C("FFFFFF"), 1.0);
+        doc.text(pad2(nn), bcx, cy + ballD / 2 - 5.4, 12, 10.6, {font: "B", color: C("FFFFFF"), align: "center"});
+        doc.text(oh.els[oi], bcx, cy + ballD + 2.2, 9, 6.6, {font: "B", color: T.muted, align: "center"});
+      }
+      cy += ballD + 16;
+      for (var wi = 0; wi < oh.numbers.length; wi++){
+        doc.text(pad2(oh.numbers[wi]), x + 4, cy, 10, 7.2, {font: "B", color: C("A9781E")});
+        doc.text(oh.roles[wi] + " · " + oh.why[wi], x + 24, cy, 10, 7.0, {font: "R", color: C("4C3E2E")});
+        cy += 10.4;
+      }
+      cy += 4;
+      doc.rrect(x + 40, cy, w - 80, 20, 6, T.keyBg, T.keyBd, 0.8);
+      doc.text("※ 이 숫자는 재미로만 봐 주세요.", x + w / 2, cy + 5.0, 11, 8.6, {font: "B", color: C("7A4A16"), align: "center"});
+      cy += 26;
     }
   }
-  cy += bh + 7;
-
-  /* 2) 용신·희신 기운이 담긴 번호대 */
-  cy += paintDSub({doc: doc, x: x, y: cy, w: w}, "2 · 용신·희신 기운이 담긴 번호대", {});
-  var elLine = ["목", "화", "토", "금", "수"].map(function(e2){ return e2 + " " + ((ctx.elc || {})[e2] || 0); }).join(" · ");
-  var zeroTxt = (ctx.zero || []).length ? (ctx.zero || []).map(function(e2){ return e2 + "(" + (HZ[e2] || "") + ")"; }).join("·") + "가 0자로 비어 " : "";
-  var tt = data.totals || {};
-  var p1 = "내 사주 오행은 " + elLine + " — " + zeroTxt + "용신 " + ctx.useful + "(" + (ED[ctx.useful] || []).join("·") + ") · 희신 " + ctx.favored + "(" + (ED[ctx.favored] || []).join("·") + ") 기운을 먼저 담았습니다.";
-  var p2 = "";
-  if (ctx.useful) p2 += "용신 " + ctx.useful + " 끝수는 " + rpLottoNumsByDigits(ED[ctx.useful] || []);
-  if (ctx.favored) p2 += (p2 ? ", 희신 " : "희신 ") + ctx.favored + " 끝수는 " + rpLottoNumsByDigits(ED[ctx.favored] || []);
-  p2 += " 번호대입니다. 이 5게임 30개 번호에 용신 " + ctx.useful + " " + (tt.useful || 0) + "개 · 희신 " + ctx.favored + " " + (tt.favored || 0) + "개, 토요일 일진 " + (ctx.satHz || "") + "(" + (ctx.satEls || "") + ") 기운이 함께 담겼습니다.";
-  var plist = [p1, p2];
-  for (var pi2 = 0; pi2 < plist.length; pi2++){
-    var lns = layoutText(doc, plist[pi2], 8.6, w - 14, {emph: true, font: "S"});
-    doc.circle(x + 3.4, cy + 7.0, 2.6, T.gold2);
-    for (var lj = 0; lj < lns.length; lj++){
-      drawLines2(doc, [lns[lj]], x + 12, cy, 14.2, 8.6, C("3A3025"), {kwColor: T.kw});
-      cy += 14.2;
-    }
-    cy += 2.2;
-  }
-  cy += 3;
-
-  /* 3) 활용 팁 */
-  cy += paintDSub({doc: doc, x: x, y: cy, w: w}, "3 · 행운 번호 활용 팁", {});
-  var tips = [
-    "마음에 드는 게임 한두 개만 골라 가볍게 즐겨 보세요. 토요일이 지나면 일진이 바뀌어 번호도 새로 뽑힙니다.",
-    "같은 사주·같은 토요일이면 번호는 언제나 같습니다. 앱의 사주 로또 탭에서 다음 주에 다시 확인해 보세요.",
-    "번호를 고르는 데 오래 고민하기보다, 그날 하루를 기분 좋게 보내는 데 마음을 쓰면 더 좋습니다."
-  ];
-  for (var ti = 0; ti < tips.length; ti++){
-    var tls = layoutText(doc, tips[ti], 8.5, w - 14, {emph: false, font: "R"});
-    doc.circle(x + 3.4, cy + 6.9, 2.6, T.gold);
-    for (var tj = 0; tj < tls.length; tj++){
-      drawLines2(doc, [tls[tj]], x + 12, cy, 13.8, 8.5, C("453A2C"), {kw: false});
-      cy += 13.8;
-    }
-    cy += 1.0;
-  }
-  cy += 5;
-
-  /* 재미로만 고지 — 눈에 띄게 (사용자 필수 규칙) */
-  var dTxt = "※ 이 번호는 재미로만 봐 주세요.";
-  var dh = 31;
-  doc.rrect(x + 52, cy, w - 104, dh, 8, T.keyBg, T.keyBd, 0.9);
-  tc(doc, dTxt, x + w / 2, cy + dh / 2 + 0.2, 11.6, {font: "B", color: C("7A4A16"), align: "center"});
-  cy += dh;
-  return cy - y + 4;
+  doc.text("지온사주 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", x + w / 2, cy + 2, 10, 6.8, {font: "R", color: T.muted, align: "center"});
+  return (cy + 16) - y;
 }
 
 /* ---------- 일반(궁합·오늘 운세) 부품 ---------- */
@@ -10654,6 +11249,7 @@ Flow.prototype.run = function(items){
       this.cur.noHeader = true; this.cur.head = null; this.cur.sec = "";
       if (it.closing) this.cur.closing = true;
       if (it.bonus) this.cur.bonus = true;
+      if (it.toc) this.cur.toc = it.toc;
     }
     var need = h;
     if (it.keep && h > 0 && this.y > this.top + 0.5 && h < 60){
@@ -10718,9 +11314,9 @@ Flow.prototype.decorate = function(){
     doc.text(ellipsis(doc, footL, 7.0, W - 70, "R"), X, fy + 5.4, 11, 7.0, {font: "R", color: C("8E816C")});
     if (rec.sec) doc.text(rec.sec, X + W - 44, fy + 5.2, 10, 6.8, {font: "B", color: C("8A7347"), align: "right"});
     doc.text(padNum(pageNo) + " / " + padNum(total), X + W, fy + 4.2, 12, 8.2, {font: "S", color: C("4D3F2C"), align: "right"});
-    var bonusPageNo = 0;
-    for (var qb = 0; qb < bodyCount; qb++) if (this.pages[qb] && this.pages[qb].bonus) bonusPageNo = this.pages[qb].idx + 1;
-    if (rec.closing || (rec.noHeader && i === bodyCount - 1 && !bonusPageNo)){
+    var bonusToc = [];
+    for (var qb = 0; qb < bodyCount; qb++) if (this.pages[qb] && this.pages[qb].bonus) bonusToc.push({page: this.pages[qb].idx + 1, title: this.pages[qb].toc || "보너스"});
+    if (rec.closing || (rec.noHeader && i === bodyCount - 1 && !bonusToc.length)){
       /* 닫힘 쪽 — 수록 안내 (섹션별 시작 쪽) */
       var toc = [], seenNo = {};
       for (var q = 0; q < bodyCount; q++){
@@ -10730,7 +11326,7 @@ Flow.prototype.decorate = function(){
           toc.push({no: rq.head.no, title: shortOfTitle(rq.head.title), page: rq.idx + 1});
         }
       }
-      if (bonusPageNo) toc.push({no: "09", title: "보너스 · 사주 행운 로또 5게임", page: bonusPageNo});
+      for (var q3 = 0; q3 < bonusToc.length; q3++) toc.push({no: (9 + q3 < 10 ? "0" : "") + (9 + q3), title: bonusToc[q3].title, page: bonusToc[q3].page});
       /* 상자(배경)를 먼저 그리고 그 위에 글자를 올린다 — 상자가 글자를 덮지 않게. 닫힘 안내 카드(끝 ~488) 아래에서 시작 */
       var bx = X + 20, bw = W - 40, by = 504, colW2 = (bw - 20) / 2;
       var cols2 = Math.ceil(toc.length / 2);
@@ -11089,17 +11685,28 @@ function buildSajuItems(blocks, flow){
   }
   if (wNote) items.push(itNote(wNote));
 
-  /* 보너스 — 내 사주 행운 로또 5게임 (전체 사주 종합 리포트에만 blocks 에 들어온다) */
-  var lottoBonus = null;
-  for (i = 0; i < s11.blocks.length; i++) if (s11.blocks[i] && s11.blocks[i].t === "lotto"){ lottoBonus = s11.blocks[i].lotto; break; }
+  /* 전체 사주 종합 — 평생 대운 흐름 곡선 + 이달의 일운 달력 (blocks 끝에 자동 포함) */
+  var lifeB = null, calB = null;
+  for (i = 0; i < s11.blocks.length; i++){
+    if (s11.blocks[i] && s11.blocks[i].t === "lifeGraph") lifeB = s11.blocks[i];
+    if (s11.blocks[i] && s11.blocks[i].t === "dailyCal") calB = s11.blocks[i];
+  }
 
   /* 닫힘 쪽 */
   items.push({forcePage: true, closing: true, fn: function(g){ return paintClosingPage(g, flow.meta, flow.an); }});
-  if (lottoBonus){
+  if (lifeB){
     (function(lb){
-      items.push({forcePage: true, bonus: true, sec: {short: "보너스"},
-        fn: function(g){ return paintLottoPage(g, lb, flow.meta, flow.an); }});
-    })(lottoBonus);
+      items.push({forcePage: true, bonus: true, toc: "평생 대운 흐름 — 0세~90세 대운 곡선",
+        fn: function(g){ return paintLifePage(g, lb.d, flow.meta, flow.an); }});
+    })(lifeB);
+  }
+  if (calB){
+    (function(cb2){
+      items.push({forcePage: true, bonus: true, toc: "이달의 일운 달력 — 막대 그래프·달력",
+        fn: function(g){ return paintCalPage1(g, cb2.d, cb2.year, cb2.month, flow.meta, flow.an); }});
+      items.push({forcePage: true, bonus: true, toc: "오늘 상세 풀이 · 12시진 · 오행 숫자",
+        fn: function(g){ return paintCalPage2(g, cb2.d, cb2.year, cb2.month, flow.meta, flow.an); }});
+    })(calB);
   }
   return items;
 }
@@ -11607,50 +12214,6 @@ function rpTopicReport(d, topics, now){
 }
 
 
-/* =====================================================================
-   보너스 — 내 사주 행운 로또 5게임 (전체 사주 종합 리포트 마지막 쪽)
-   · 사주 로또 탭과 같은 lottoPrepare / lottoRound 로직을 그대로 쓴다.
-   · 같은 사주 + 같은 토요일이면 1~5회차(5게임) 번호는 언제나 같다.
-   ===================================================================== */
-function rpBonusLotto(d){
-  try{
-    if (!d) return null;
-    if (typeof lottoPersonOfSaju !== "function" || typeof lottoPrepare !== "function" ||
-        typeof lottoRound !== "function" || typeof dailyDateInfo !== "function" ||
-        typeof lottoRoleOf !== "function") return null;
-    var lp = lottoPersonOfSaju(d);
-    if (!lp) return null;
-    var info = dailyDateInfo("saturday");
-    var ctx = lottoPrepare(lp, d, info);
-    if (!ctx) return null;
-    var ED = (typeof LOT_EL_DIGITS !== "undefined") ? LOT_EL_DIGITS : {"수":[1,6], "화":[2,7], "목":[3,8], "금":[4,9], "토":[5,0]};
-    var DE = (typeof LOT_DIGIT_EL !== "undefined") ? LOT_DIGIT_EL : {1:"수",6:"수",2:"화",7:"화",3:"목",8:"목",4:"금",9:"금",5:"토",0:"토"};
-    var EH = (typeof LOT_EL_HZ !== "undefined") ? LOT_EL_HZ : {"목":"木", "화":"火", "토":"土", "금":"金", "수":"水"};
-    var games = [], tot = {useful: 0, favored: 0, weak: 0, other: 0};
-    for (var r = 1; r <= 5; r++){
-      var g = lottoRound(ctx, r);
-      var ro = {useful: 0, favored: 0, weak: 0, other: 0};
-      var els = g.numbers.map(function(n){
-        var rd = lottoRoleOf(n, ctx);
-        var k2 = rd.key === "useful" ? "useful" : (rd.key === "favored" ? "favored" : (rd.key === "weak" ? "weak" : "other"));
-        ro[k2]++; tot[k2]++;
-        return DE[n % 10] || "";
-      });
-      games.push({round: r, theme: g.theme.name, numbers: g.numbers.slice(), els: els, counts: ro});
-    }
-    var sat = ctx.sat || {}, satEls = [];
-    [sat.stemEl, sat.branchEl].forEach(function(v){ if (v && satEls.indexOf(v) < 0) satEls.push(v); });
-    var satHz = "";
-    if (typeof STEM_HZ !== "undefined" && typeof BRANCH_HZ !== "undefined") satHz = (STEM_HZ[sat.stem] || "") + (BRANCH_HZ[sat.branch] || "");
-    return {games: games, info: info, totals: tot, ctx: {
-      dm: ctx.dm, dmHz: ctx.dmHz, dmEl: ctx.dmEl, pillarsText: ctx.pillarsText,
-      elc: ctx.elc, zero: ctx.zero, weak: ctx.weak, useful: ctx.useful, favored: ctx.favored,
-      sat: sat, satHz: satHz, satEls: satEls.join("·"),
-      elDigits: ED, elHz: EH
-    }};
-  }catch(e){ return null; }
-}
-
 function rpSajuReport(d, now, topics){
   var selTopics = (topics || []).filter(function(k){ return !!topicMeta(k); });
   if (selTopics.length) return rpTopicReport(d, selTopics, now);
@@ -11835,9 +12398,10 @@ function rpSajuReport(d, now, topics){
   blocks.push({t: "divider"});
   blocks.push({t: "note", text: "지온사주 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
 
-  /* 보너스 1쪽 — 내 사주 행운 로또 5게임 + 풀이 설명서 (전체 사주 종합에만) */
-  var bonusLotto = rpBonusLotto(d);
-  if (bonusLotto) blocks.push({t: "lotto", lotto: bonusLotto});
+  /* 전체 사주 종합 — 이달의 일운 달력(막대·달력·상세 풀이) + 평생 대운 흐름 곡선을 자동으로 함께 싣는다 */
+  var tCal = now || rpNow();
+  blocks.push({t: "lifeGraph", d: d});
+  blocks.push({t: "dailyCal", d: d, year: tCal.year, month: tCal.month});
 
   var t = now || rpNow();
   var ymd = t.year + pad2(t.month) + pad2(t.day);
@@ -11892,7 +12456,7 @@ function rpCompatReport(d, now){
 
 function rpDailyReport(d, stem, now, mode){
   var isTom = (mode === "tomorrow");
-  var isSat = (mode === "saturday");
+  var isSat = false;                         /* 일운 달력은 따로 — 오늘/내일 운세만 이 리포트를 쓴다 */
   var dayWord = isSat ? "토요일" : (isTom ? "내일" : "오늘");
   var dp = d.day_pillar || {};
   var score = Number(d.score) || 0;
@@ -11908,8 +12472,7 @@ function rpDailyReport(d, stem, now, mode){
   blocks.push({t: "score", value: score, unit: "점", grade: adv, desc: gradeText});
   var kvRows = [];
   var birthLine = "";
-  if(isSat && typeof rpLottoCtx !== "undefined" && rpLottoCtx) birthLine = lottoBirthLine(d, rpLottoCtx);
-  else if (typeof dailyBirthLine === "function") birthLine = dailyBirthLine(d, stem);
+  if (typeof dailyBirthLine === "function") birthLine = dailyBirthLine(d, stem);
   if(birthLine) kvRows.push(["태어난 날·시각", birthLine]);
   kvRows.push(["날짜", d.date || ""], ["일간", d.day_master || ""],
     [dayWord + "의 간지", (dp.stem || "") + (dp.branch || "") + " (" + (dp.hanja || "") + ")"],
@@ -12047,13 +12610,13 @@ function rpBlocksHtml(blocks){
         (b.text ? "<p>" + rpEsc(b.text) + "</p>" : "") + "</div>");
     } else if (t === "score"){
       out.push('<div class="rscore"><div class="rnum">' + rpEsc(String(b.value)) + rpEsc(b.unit || "점") + '</div><div class="rgrade">' + rpEsc(b.grade || "") + '</div><div class="rdesc">' + rpEsc(b.desc || "") + "</div></div>");
-    } else if (t === "lotto"){
-      var lt = (b.lotto || {}), lgs = lt.games || [];
-      out.push("<h2>보너스 · 사주 행운 로또 5게임</h2>");
-      lgs.forEach(function(lg){
-        out.push("<p><b>" + lg.round + "게임 · " + rpEsc(lg.theme) + "</b> — " + (lg.numbers || []).map(function(n){ return pad2(n); }).join("  ") + "</p>");
-      });
-      out.push('<p class="rnote">※ 이 번호는 재미로만 봐 주세요.</p>');
+    } else if (t === "lifeGraph"){
+      if (typeof lifeFlowCardHtml === "function") out.push(lifeFlowCardHtml(b.d));
+    } else if (t === "dailyCal"){
+      if (typeof buildCalMonth === "function" && typeof calBlockHtml === "function"){
+        out.push('<h2>' + b.year + '년 ' + b.month + '월 일운 달력</h2>');
+        out.push(calBlockHtml(b.d, buildCalMonth(b.d, b.year, b.month), {embed: true, openDay: 0}));
+      }
     } else if (t === "divider"){
       out.push("<hr>");
     }
@@ -12353,7 +12916,7 @@ return rpApi;
    pay.html 의 [6자리 확인 코드 입력] 과 똑같은 규칙으로 코드를 만든다.
      코드 = jdCode6(생년월일 YYYYMMDD, 항목키, 금액, 발급일 YYYYMMDD)
      · 이름은 넣지 않는다.
-     · 항목키: topics:<사주 풀이 주제키 정렬> / all / match / lotto
+     · 항목키: topics:<사주 풀이 주제키 정렬> / all / match / cal:<YYYY-MM> (일운 달력 — 그 달)
      · pay.html 의 주제 10개(PAY_TOPICS)를 쓴다 — index.html 의 옛 TOPIC_LIST(성격·개운법 등)와 다르다.
      ※ jdCodeHash / jdCode6 / kstYmd 는 pay.html 과 똑같은 구현이어야 한다(한쪽을 고치면 다른 쪽도 같이).
    ===================================================================== */
@@ -12407,13 +12970,40 @@ function codeKindVal(){ var k = byId("codeKind"); return (k && k.value) || "topi
 function codeAutoAmount(){
   var kind = codeKindVal();
   if(kind === "all") return 30000;
-  if(kind === "match" || kind === "lotto") return 5000;
+  if(kind === "match" || kind === "cal") return 5000;
   var n = codeSelectedTopicKeys().length;
   return Math.min(n * 5000, 30000);
+}
+/* 일운 달력 월 — 기본 이번 달(한국 시간). 월 선택 칸 옵션은 이번 달 앞뒤 12개월 */
+function codeCalYm(){
+  var sel = byId("codeCalMonth");
+  var v = sel ? sel.value : "";
+  return calParseYm(v) ? v : kstCalYm();
+}
+function paintCodeCalMonths(){
+  var sel = byId("codeCalMonth");
+  if(!sel) return;
+  var cur = kstCalYm();
+  if(!sel.options || !sel.options.length || sel.getAttribute("data-init") !== "1"){
+    var opts = "";
+    for(var d = -12; d <= 12; d++){
+      var ym = calShiftYm(cur, d);
+      opts += '<option value="' + ym + '">' + calMonthLabel(ym) + (d === 0 ? ' (이번 달)' : '') + '</option>';
+    }
+    sel.innerHTML = opts;
+    sel.setAttribute("data-init", "1");
+    sel.value = cur;                 /* 기본값 = 이번 달 */
+  }
+  if(!calParseYm(sel.value)) sel.value = cur;
+}
+function codeCalSummary(){
+  var ym = codeCalYm();
+  return "일운 달력 · " + calMonthLabel(ym) + " · 5,000원";
 }
 function codeItemKeyVal(){
   var kind = codeKindVal();
   if(kind === "topics") return "topics:" + codeSelectedTopicKeys().slice().sort().join(",");
+  if(kind === "cal") return "cal:" + codeCalYm();
   return kind;
 }
 function codeMsg(text){
@@ -12427,6 +13017,9 @@ function paintCodeTopics(){
   if(!host) return;
   var kind = codeKindVal();
   host.hidden = (kind !== "topics");
+  var cw = byId("codeCalWrap");
+  if(cw) cw.hidden = (kind !== "cal");
+  if(kind === "cal") paintCodeCalMonths();
   host.innerHTML = PAY_TOPICS.map(function(t){
     var onT = codeGenTopics.indexOf(t.key) >= 0;
     return '<button type="button" class="codetopic" data-code-topic="' + t.key + '" aria-pressed="' + (onT ? "true" : "false") + '">' +
@@ -12465,6 +13058,7 @@ function resetCodeGen(){
   var ta = byId("codePaste"); if(ta) ta.value = "";
   var b = byId("codeBirth"); if(b) b.value = "";
   var k = byId("codeKind"); if(k) k.value = "topics";
+  var cm = byId("codeCalMonth"); if(cm){ cm.value = kstCalYm(); }
   codeGenTopics = [];
   paintCodeTopics();
   var amt = byId("codeAmount");
@@ -12492,7 +13086,11 @@ function parsePayOrderText(text){
   var itemLine = mItem ? mItem[1] : t;
   if(/전체\s*사주\s*종합/.test(itemLine)) out.kind = "all";
   else if(/궁합/.test(itemLine)) out.kind = "match";
-  else if(/로또|토요\s*운세/.test(itemLine)) out.kind = "lotto";
+  else if(/일운\s*달력/.test(itemLine)){
+    out.kind = "cal";
+    var mCal = /(\d{4})\s*년\s*(\d{1,2})\s*월/.exec(itemLine) || /(\d{4})[-.\/](\d{1,2})/.exec(itemLine);
+    if(mCal) out.ym = mCal[1] + pad2(mCal[2]);
+  }
   else if(/사주\s*풀이/.test(itemLine)){
     out.kind = "topics";
     PAY_TOPICS.forEach(function(pt){
@@ -12523,6 +13121,10 @@ function applyParsedOrder(parsed){
   if(b) b.value = parsed.birth || "";
   if(k) k.value = parsed.kind || "topics";
   codeGenTopics = parsed.topics ? parsed.topics.slice() : [];
+  paintCodeCalMonths();
+  if(parsed.kind === "cal" && calParseYm(parsed.ym)){
+    var cms = byId("codeCalMonth"); if(cms) cms.value = parsed.ym;
+  }
   paintCodeTopics();
   if(amt){
     if(parsed.amount){ amt.value = String(parsed.amount); amt.setAttribute("data-auto", "0"); }
@@ -12548,11 +13150,17 @@ function makeCodeGen(){
     codeMsg("생년월일 8자리를 넣어 주세요. (예: 19681211)"); return;
   }
   if(kind === "topics" && !chosen.length){ codeMsg("사주 풀이 주제를 하나 이상 골라 주세요."); return; }
+  if(kind === "cal" && !calParseYm(codeCalYm())){ codeMsg("일운 달력에서 월을 골라 주세요."); return; }
   var amtRaw = String((byId("codeAmount") || {}).value || "").replace(/[^0-9]/g, "");
   var amount = parseInt(amtRaw, 10);
   if(!amount || amount < 100){ codeMsg("금액을 넣어 주세요."); return; }
   var code = jdCode6(birth, codeItemKeyVal(), amount, kstYmd(0));
-  var reply = "입금 확인됐습니다! 확인 코드: " + code;
+  var what = "";
+  if(kind === "cal") what = codeCalSummary();
+  else if(kind === "all") what = "전체 사주 종합 · 30,000원";
+  else if(kind === "match") what = "궁합 보기 · 5,000원";
+  else what = "사주 풀이 · " + chosen.length + "개 주제 · " + String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+  var reply = "입금 확인됐습니다! 확인 코드: " + code + " (" + what + ")";
   codeMsg("");
   var res = byId("codeResult"); if(res) res.hidden = false;
   var big = byId("codeBig"); if(big) big.textContent = code;
@@ -12590,6 +13198,8 @@ function bindCodeGen(){
   if(ta) on(ta, "input", onCodePasteInput);
   var kd = byId("codeKind");
   if(kd) on(kd, "change", function(){ paintCodeTopics(); syncCodeAmount(true); codeMsg(""); });
+  var cms = byId("codeCalMonth");
+  if(cms) on(cms, "change", function(){ syncCodeAmount(true); codeMsg(""); clearCodeResult(); });
   var amt = byId("codeAmount");
   if(amt) on(amt, "input", function(){ amt.setAttribute("data-auto", "0"); });
   on(byId("codeBirth"), "input", function(){
@@ -12603,6 +13213,7 @@ function bindCodeGen(){
     if(!txt) return;
     copyText(txt).then(function(ok){ showToast(ok ? "답장 문구를 다시 복사했어요." : "길게 눌러 복사해 주세요."); });
   });
+  paintCodeCalMonths();
   paintCodeTopics();
   syncCodeAmount(true);
 }
