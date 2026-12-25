@@ -777,29 +777,18 @@
   .payamt span{font-size:12.5px; color:var(--ink-mid)}
   .payamt b{font-size:17px; color:var(--ink); font-variant-numeric:tabular-nums}
   .paylabel{margin:12px 0 6px; font-size:12px; color:var(--ink-soft); letter-spacing:.06em}
-  .paymethods{display:grid; gap:8px}
-  .pm-btn{
-    position:relative; display:flex; align-items:center; gap:10px; width:100%;
-    appearance:none; cursor:pointer; font:inherit; text-align:left;
-    border:1.5px solid var(--line-2); background:var(--card); color:var(--ink);
-    border-radius:12px; padding:9px 12px; transition:border-color .15s, box-shadow .15s, background .15s;
-  }
-  .pm-btn .pm-ico{
+  /* ── v30: 계좌이체 입금 안내 — 선택 버튼 없이 바로 펼쳐진 단일 박스 ──
+     헤더([입금] 계좌이체) + 입금 금액 + 입금 계좌 + [계좌 복사] */
+  .paybank .pg-head{display:flex; align-items:center; gap:10px}
+  .paybank .pm-ico{
     flex:0 0 auto; width:46px; height:30px; border-radius:7px;
     display:flex; align-items:center; justify-content:center;
-    font-weight:800; font-size:13px; letter-spacing:-.01em;
+    font-weight:800; font-size:12.5px; letter-spacing:.02em;
     font-family:Pretendard, -apple-system, sans-serif;
+    background:linear-gradient(180deg,#F0D28F,#CFA657); color:#231A08;
   }
-  .pm-bank .pm-ico{background:linear-gradient(180deg,#F0D28F,#CFA657); color:#231A08; font-size:12.5px; letter-spacing:.02em}
-  .pm-kakaopay .pm-ico{background:#fee500; color:#3c1e1e}
-  .pm-naverpay .pm-ico{background:#03c75a; color:#fff}
-  .pm-txt b{font-size:14.5px; font-weight:700}
-  .pm-chk{
-    margin-left:auto; flex:0 0 auto; width:22px; height:22px; border-radius:999px; border:1.5px solid var(--line-2);
-    display:flex; align-items:center; justify-content:center; font-size:12px; color:transparent;
-  }
-  .pm-btn[aria-pressed="true"]{border-color:var(--gold); box-shadow:inset 0 0 0 1px var(--gold-2); background:var(--tint)}
-  .pm-btn[aria-pressed="true"] .pm-chk{background:var(--gold); border-color:var(--gold); color:#fffaf0}
+  .paybank .pg-title{margin:0; font-size:14.5px; line-height:1.3}
+  .paybank .pg-amt{margin:8px 0 0}
   .payguide{
     margin:12px 0 0; padding:9px 12px; border-radius:12px;
     background:var(--tint); border:1px solid var(--gold-2);
@@ -817,11 +806,7 @@
   .paynote{margin:8px 0 0; font-size:11.5px; color:var(--ink-soft); line-height:1.6; word-break:keep-all}
   .paynote b{color:var(--ink-mid)}
 
-  /* ── v22: 계좌이체 / 카카오톡 / 이용 방법 3단계 / 6자리 확인 코드 ── */
-  .pm-txt{display:block; min-width:0}
-  .pm-txt b{display:block; line-height:1.3}
-  .pm-txt small{display:block; margin-top:1px; font-size:11px; font-weight:500; color:var(--ink-soft); line-height:1.35; word-break:keep-all}
-  .pm-kakaopay .pm-ico{font-size:12px; letter-spacing:.01em}
+  /* ── v22: 이용 방법 3단계 / 6자리 확인 코드 (v30: 선택 버튼·카카오톡 라디오 칸 제거) ── */
   .payguide .pg-name{margin:2px 0 0; color:var(--ink-mid)}
   .payguide .pg-sub{margin:5px 0 0; font-size:11.5px; color:var(--ink-soft)}
   .payguide .pg-link{display:inline-block; margin-left:2px; padding:4px 10px; font-size:11.5px; text-decoration:none; color:var(--ink); background:var(--card-2); border:1px solid var(--line-2); border-radius:999px}
@@ -1016,13 +1001,6 @@ button.primary[disabled]{
 .payamt{border-top-color:var(--line-2)}
 .payamt b{color:var(--gold)}
 .paylabel{color:var(--ink-soft)}
-.pm-btn{background:#1F2532; border-color:rgba(212,175,110,.34); color:var(--ink)}
-.pm-btn .pm-chk{border-color:rgba(212,175,110,.55)}
-.pm-btn[aria-pressed="true"]{
-  background:rgba(223,185,107,.14); border-color:var(--gold);
-  box-shadow:inset 0 0 0 1px rgba(223,185,107,.55);
-}
-.pm-btn[aria-pressed="true"] .pm-chk{background:var(--gold); border-color:var(--gold); color:#1A1306}
 .payguide{background:rgba(223,185,107,.10); border-color:rgba(223,185,107,.50); color:var(--ink-mid)}
 .payguide .pg-title{color:var(--gold)}
 .payguide .pg-amt b{color:var(--gold)}
@@ -1726,8 +1704,18 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
       <p class="payitems" id="payItems" hidden></p>
     </div>
     <p class="paylabel">결제 방법</p>
-    <div class="paymethods" id="payMethods"></div>
-    <div class="payguide" id="payGuide" hidden></div>
+    <div class="payguide paybank" id="payBank" aria-label="계좌이체 입금 안내">
+      <div class="pg-head">
+        <span class="pm-ico" aria-hidden="true">입금</span>
+        <b class="pg-title">계좌이체</b>
+      </div>
+      <p class="pg-amt">입금 금액 <b id="payBankAmount">5,000원</b><span id="payBankItem"></span></p>
+      <div class="pg-acct">
+        <span>입금 계좌</span><b id="payBankAccount">카카오뱅크 3333-07-9923303 이이경</b>
+        <button type="button" class="act" id="payBankCopy">계좌 복사</button>
+      </div>
+      <p class="pg-name">송금 시 입금자명에 본인 이름을 적어 주세요.</p>
+    </div>
     <div class="payguide pay-kakao" id="payKakao" aria-label="카카오톡 지온사주 1:1 안내">
       <div class="pg-title">카카오톡 · 지온사주 1:1 안내</div>
       <p class="pg-note">지온사주 1:1 오픈채팅 · 주문 내역 복사 후 방에 붙여넣어 전송해 주세요.</p>
@@ -1743,8 +1731,8 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
         <small>3단계 쉬운 설명</small>
       </div>
       <ol>
-        <li><span class="hn" aria-hidden="true">1</span><span><b>송금</b> — 위 <em>계좌이체</em> 칸에서 금액·계좌를 확인하고 송금해 주세요.</span></li>
-        <li><span class="hn" aria-hidden="true">2</span><span><b>카톡 전송</b> — 카카오톡 안내에서 <em>📋 주문 내역 복사</em> 후 <em>지온사주</em> 방에 붙여넣어 전송해 주세요.</span></li>
+        <li><span class="hn" aria-hidden="true">1</span><span><b>송금</b> — 위 <em>계좌이체</em> 안내에서 금액·계좌를 확인하고 송금해 주세요.</span></li>
+        <li><span class="hn" aria-hidden="true">2</span><span><b>카톡 전송</b> — 바로 아래 카카오톡 안내에서 <em>📋 주문 내역 복사</em> 후 <em>지온사주</em> 방에 붙여넣어 전송해 주세요.</span></li>
         <li><span class="hn" aria-hidden="true">3</span><span><b>코드 입력</b> — 입금 확인 후 받은 <em>6자리 확인 코드</em>를 아래에 입력하면 리포트·PDF가 바로 열려요!</span></li>
       </ol>
     </div>
@@ -1793,11 +1781,12 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
    유료 사이트(pay.html) 결제 설정 — 여기 값만 바꾸면 화면과 연결이 바로 바뀝니다.
    · 주제 1개당 5,000원 · 여러 개 골라도 30,000원 상한 (Math.min(선택개수 * 5000, 30000))
    · 궁합 보기 1회 5,000원 · 일운 달력 1달 5,000원 · 전체 사주 종합 1회 30,000원 · 오늘의 운세는 무료
-   · 결제는 [계좌이체] 와 [카카오톡 — 지온사주 1:1 오픈채팅] 두 칸입니다.
-     - 계좌이체 칸: 입금 금액·입금 계좌·[계좌 복사] 안내가 펼쳐집니다.
-     - 카카오톡 안내 박스(항상 표시): [📋 주문 내역 복사] 와 [💬 지온사주 방 열기] 두 버튼.
+   · 결제는 [계좌이체] 한 가지입니다(v30) — 선택 버튼 없이 결제 창을 열면 바로 펼쳐진 단일 안내 박스입니다.
+     - 계좌이체 안내 박스(#payBank · pay.html 마크업): [입금] 계좌이체 헤더 · 입금 금액 · 입금 계좌 · [계좌 복사].
+     - 그 바로 아래 카카오톡 안내 박스(항상 표시): [📋 주문 내역 복사] 와 [💬 지온사주 방 열기] 두 버튼.
        방 열기 버튼은 주문 내용을 클립보드에 복사하고 open.kakao.com/o/srB8i12i 방을 새 창으로 엽니다.
    · bankAccount 에 적힌 계좌가 계좌이체 안내·계좌 복사에 쓰입니다.
+   · kakaoRoom 에 적힌 주소가 [💬 지온사주 방 열기] 링크에 쓰입니다.
    · 하단 [6자리 확인 코드] 칸: 사장님이 입금 확인 후 카톡으로 보낸 코드를 넣으면 리포트가 열립니다.
      코드 = 결정적 6자리 해시(생년월일 YYYYMMDD + 항목키 + 금액 + 발급일 YYYYMMDD) — 오늘·어제 발급분 허용.
      index.html 의 [🔑 고객 확인 코드] 생성기와 같은 jdCode6() 함수를 씁니다(두 파일에서 같은 규칙 유지).
@@ -1841,18 +1830,6 @@ var PAY_CONFIG = {
     enabled: false,                 /* true 로 바꾸면 결제 완료 확인 때 서버 검증 호출(아직 미연결) */
     endpoint: "",                   /* 예) "https://api.jiondang.example/pay/verify" — paymentKey 1회 사용 확인 */
     paymentKeyParam: "paymentKey"   /* PG 결제 승인 후 받는 paymentKey 파라미터 이름 */
-  },
-  methods: {
-    bank: {
-      label: "계좌이체",
-      sub: "입금 금액·계좌 확인 · 계좌 복사",
-      link: ""              /* PG 결제창 링크를 받으면 여기에 */
-    },
-    kakaopay: {
-      label: "카카오톡",
-      sub: "지온사주 1:1 오픈채팅",
-      link: "https://open.kakao.com/o/srB8i12i"   /* 지온사주 1:1 오픈채팅 방 */
-    }
   }
 };
 
@@ -7123,7 +7100,7 @@ var state = {
   tab: "saju", sub: "chart", dailyStem: null, dailyHour: -1, dailyWhen: "",
   manse: null, daeunSel: 0, wolunYear: null, last: null,
   topics: [],                   /* 상단 주제 칩에서 고른 주제 키(결제할 주제) */
-  pendingPay: null, payMethod: "", paidKind: "",
+  pendingPay: null, paidKind: "",
   /* 1회용 결제권 — 메모리에만 둔다(새로고침하면 초기화).
      paid/paidKey: 결제를 마치고 아직 전송·저장을 하지 않은 결제권. voucherUsed: 한 번 소진된 뒤 표시용. */
   paid: false, paidKey: "", voucherUsed: false,
@@ -13366,8 +13343,8 @@ function consumeVoucher(reason){
 }
 
 /* ---------------- 결제 창 ---------------- */
-var PAY_KEYS = ["bank", "kakaopay"];
-var PAY_ICON = {bank: "입금", kakaopay: "TALK"};
+/* v30: 결제 창은 [계좌이체 입금 안내] 한 박스(#payBank, 항상 펼침)입니다 — 선택 버튼·카카오톡 라디오 칸 없음.
+   금액·계좌는 openPayModal() 에서 paintPayBank() 로 채웁니다. */
 function paintVoucherNote(){
   var ot = byId("oneTimeNote");
   if(!ot) return;
@@ -13386,15 +13363,6 @@ function paintPayTexts(){
   var al = byId("allPriceLine"); if(al) al.textContent = PAY_CONFIG.priceTexts.all;
   paintVoucherNote();
   paintScopePrice();
-}
-function payMethodHtml(key){
-  var m = PAY_CONFIG.methods[key] || {};
-  return '<button type="button" class="pm-btn pm-' + key + '" data-pm="' + key + '" aria-pressed="false">' +
-      '<span class="pm-ico" aria-hidden="true">' + esc(PAY_ICON[key] || "") + '</span>' +
-      '<span class="pm-txt"><b>' + esc(m.label || key) + '</b>' +
-        (m.sub ? '<small>' + esc(m.sub) + '</small>' : '') + '</span>' +
-      '<span class="pm-chk" aria-hidden="true">✓</span>' +
-    '</button>';
 }
 
 /* ── 확인 코드 공용 함수 — index.html [🔑 고객 확인 코드] 생성기와 똑같은 규칙 ──
@@ -13521,29 +13489,15 @@ function payCodeError(text){
   if(inp && inp.focus){ try{ inp.focus(); }catch(e){} }
 }
 
-function paintPayMethods(){
-  var host = byId("payMethods");
-  if(!host) return;
-  host.innerHTML = PAY_KEYS.map(payMethodHtml).join("");
-  var btns = host.querySelectorAll("[data-pm]");
-  for(var i=0;i<btns.length;i++){
-    (function(b){ on(b, "click", function(){ pickPayMethod(b.getAttribute("data-pm")); }); })(btns[i]);
-  }
+function paintPayBank(pd){
+  var amt = byId("payBankAmount"); if(amt) amt.textContent = won((pd && pd.amount) || 0);
+  var it = byId("payBankItem"); if(it) it.textContent = (pd && pd.itemLabel) ? (' · ' + pd.itemLabel) : '';
+  var ac = byId("payBankAccount"); if(ac) ac.textContent = payAccountText();
 }
-function pickPayMethod(key){
-  var m = PAY_CONFIG.methods[key];
-  if(!m) return;
-  state.payMethod = key;
-  var btns = document.querySelectorAll("#payMethods [data-pm]");
-  for(var i=0;i<btns.length;i++){
-    btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-pm") === key ? "true" : "false");
-  }
-  paintPayGuide(key);
-  if(key === "kakaopay"){
-    /* 카카오톡 안내 박스는 항상 표시 — 방 열기는 박스 안 [💬 지온사주 방 열기] 버튼으로 연다 */
-    var pk = byId("payKakao");
-    try{ if(pk && pk.scrollIntoView) pk.scrollIntoView({block:"nearest", behavior:"smooth"}); }catch(e){}
-  }
+function copyPayAccount(){
+  copyText(payAccountText()).then(function(ok){
+    showToast(ok ? "계좌 정보를 복사했습니다" : "길게 눌러 복사해 주세요");
+  });
 }
 var payOrderCopyTimer = null;
 function resetPayOrderCopy(){
@@ -13573,31 +13527,9 @@ function copyPayOrder(btn){
     }
   });
 }
-function paintPayGuide(key){
-  var g = byId("payGuide");
-  if(!g) return;
-  var pd = state.pendingPay || {};
-  if(key !== "bank"){ g.hidden = true; g.innerHTML = ""; return; }
-  var html = "";
-  html += '<div class="pg-title">계좌이체 안내</div>';
-  html += '<p class="pg-amt">입금 금액 <b>' + esc(won(pd.amount)) + '</b>' +
-    (pd.itemLabel ? ' · ' + esc(pd.itemLabel) : '') + '</p>';
-  html += '<div class="pg-acct"><span>입금 계좌</span><b>' + esc(payAccountText()) + '</b>' +
-    '<button type="button" class="act" data-copy-acct>계좌 복사</button></div>';
-  html += '<p class="pg-name">송금 시 입금자명에 본인 이름을 적어 주세요.</p>';
-  g.innerHTML = html;
-  g.hidden = false;
-  var cpy = g.querySelector("[data-copy-acct]");
-  if(cpy) on(cpy, "click", function(){
-    copyText(payAccountText()).then(function(ok){
-      showToast(ok ? "계좌 정보를 복사했습니다" : "길게 눌러 복사해 주세요");
-    });
-  });
-}
 function openPayModal(pd){
   state.pendingPay = pd;
-  state.payMethod = "";
-  paintPayMethods();
+  paintPayBank(pd);
   resetPayOrderCopy();
   var title = byId("payTitle"); if(title) title.textContent = pd.title || "결제";
   var subAmt = byId("paySubAmount"); if(subAmt) subAmt.textContent = won(pd.amount);
@@ -13631,7 +13563,6 @@ function openPayModal(pd){
       items.hidden = false;
     } else { items.hidden = true; items.textContent = ""; }
   }
-  var g = byId("payGuide"); if(g){ g.hidden = true; g.innerHTML = ""; }
   var ci = byId("payCodeInput"); if(ci) ci.value = "";
   clearPayCodeError();
   var box = byId("payModal");
@@ -13679,12 +13610,15 @@ function bindPay(){
   paintPayTexts();
   on(byId("payClose"), "click", closePayModal);
   on(byId("payOpen"), "click", submitPayCode);
+  /* 계좌이체 입금 안내 박스 — [계좌 복사] */
+  var bc = byId("payBankCopy");
+  if(bc) on(bc, "click", copyPayAccount);
   /* 카카오톡 안내 박스 — 📋 주문 내역 복사 / 💬 지온사주 방 열기(주문 내용 자동 복사 + 새 창) */
   var oc = byId("payOrderCopy");
   if(oc) on(oc, "click", function(){ copyPayOrder(oc); });
   var ko = byId("payKakaoOpen");
   if(ko){
-    var kurl = PAY_CONFIG.kakaoRoom || (PAY_CONFIG.methods.kakaopay && PAY_CONFIG.methods.kakaopay.link) || "";
+    var kurl = PAY_CONFIG.kakaoRoom || "";
     if(kurl && ko.setAttribute) ko.setAttribute("href", kurl);
     on(ko, "click", function(){ copyPayOrder(null); });
   }
