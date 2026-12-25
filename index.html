@@ -1282,6 +1282,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 
 /* ===== ✦ 평생 대운 흐름 — 곡선(한지 차트) + 삼재 연도 띠 + 다음 삼재 ===== */
 .lf-card{margin-top:10px}
+.lf-embed{margin:0 0 12px; padding:12px 12px 11px; border-radius:12px; background:var(--card-2); border:1px solid var(--line)}
 .lf-k{font-size:10px; letter-spacing:.3em; color:#B08B4A; font-weight:600}
 .lf-h{margin:3px 0 0; font-family:Hahmlet, serif; font-weight:600; font-size:18px; color:var(--ink); line-height:1.35}
 .lf-h span{display:block; font-family:Pretendard, sans-serif; font-weight:400; font-size:11.5px; color:var(--ink-soft); margin-top:2px}
@@ -4723,7 +4724,7 @@ function wolunBodyHtml(m, year){
   }).join("");
 }
 
-function timeHtml(m, daeunSel, wolunYear){
+function timeHtml(m, daeunSel, wolunYear, d){
   if(!m || !m.daeun) return '<div class="card"><p class="muted">시기별 운을 계산하지 못했습니다.</p></div>';
   var strip = (m.daeun || []).map(function(x, i){
     var sel = (i === daeunSel);
@@ -4740,8 +4741,11 @@ function timeHtml(m, daeunSel, wolunYear){
     return '<button type="button" data-yr="'+y+'" aria-pressed="'+(String(wolunYear) === String(y))+'">'+y+"년</button>";
   }).join("");
 
-  return '<div class="card">' +
+  /* ✦ 평생 대운 흐름 곡선 — 대운 섹션 제목 바로 밑(첫 화면) */
+  var lifeHtml = (d && typeof lifeFlowCardHtml === "function") ? lifeFlowCardHtml(d, true) : "";
+  return '<div class="card" id="daeunCard">' +
       '<h2 class="sec">대운 — 10년 주기 큰 흐름 <span class="hint">눌러서 펼치기</span></h2>' +
+      lifeHtml +
       '<div class="daeun" id="daeunStrip">'+strip+"</div>" +
       '<div id="daeunDetail">'+daeunDetailHtml(m, daeunSel)+"</div>" +
     "</div>" +
@@ -5864,7 +5868,7 @@ function lfBody(it, n){
   if (s.length > 130) s = s.slice(0, 128) + "…";
   return s;
 }
-function lifeFlowCardHtml(d){
+function lifeFlowCardHtml(d, embed){
   var LD = lfData(d);
   if (!LD) return "";
   var p = (d.person && d.person.name) || "이름 없음";
@@ -5894,7 +5898,7 @@ function lifeFlowCardHtml(d){
       '<div class="lfc-body">' + esc(lfBody(xIt)) + '</div></div>';
   }
   var sjTxt = LD.samjae.map(function(y){ return lfSamjaeLabel(y); }).join(" · ");
-  return '<div class="lf-card card" id="lifeFlowCard">' +
+  return '<div class="lf-card' + (embed ? ' lf-embed' : ' card') + '" id="lifeFlowCard">' +
     '<div class="lf-k">L I F E T I M E   D A E U N   F L O W</div>' +
     '<h2 class="lf-h">평생 대운 흐름 <span>— ' + esc(p) + ' 님 · 0세~90세 · 10년 주기 큰 흐름</span></h2>' +
     '<div class="lf-leg">' +
@@ -5912,13 +5916,12 @@ function lifeFlowCardHtml(d){
   '</div>';
 }
 
-/* 전체 사주 종합 — 이달의 일운 달력(막대·달력·상세 풀이) + 평생 대운 흐름 곡선을 자동으로 함께 싣는다.
+/* 전체 사주 종합 — 이달의 일운 달력(막대·달력·상세 풀이)을 자동으로 함께 싣는다. 평생 대운 흐름 곡선은 대운 섹션 제목 바로 밑에 들어간다.
    (다른 달의 일운 달력은 📅 일운 달력 탭에서 1달 5,000원으로 따로 봅니다) */
 function allExtrasHtml(d){
   var t = kstNow();
   var cm = buildCalMonth(d, t.year, t.month);
   return '<div id="allExtras" class="all-extras">' +
-    '<div class="card all-graph-card">' + lifeFlowCardHtml(d) + '</div>' +
     '<div id="allCalBox" class="cal-back card all-cal-card"><div class="all-cal-kicker">이달의 일운 달력 — 전체 사주 종합에 자동 포함</div>' +
       calBlockHtml(d, cm, {embed: true, openDay: t.day}) + '</div>' +
   '</div>';
@@ -6426,7 +6429,7 @@ function sajuPanelsHtml(d, sub, daeunSel, wolunYear){
     subnavHtml() +
     '<div id="sub-chart"'+((sub === "chart") ? "" : " hidden")+">" + chartHtml(d, m) + "</div>" +
     '<div id="sub-read"'+((sub === "read") ? "" : " hidden")+">" + readHtml(dt) + "</div>" +
-    '<div id="sub-time"'+((sub === "time") ? "" : " hidden")+">" + timeHtml(m, daeunSel, wolunYear) + "</div>" +
+    '<div id="sub-time"'+((sub === "time") ? "" : " hidden")+">" + timeHtml(m, daeunSel, wolunYear, d) + "</div>" +
     sajuActionsHtml();
 }
 
@@ -10590,10 +10593,10 @@ function paintLifePage(g, d, meta, an){
   if (typeof lfData !== "function") return 0;
   var LD = lfData(d);
   if (!LD) return 0;
-  var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
-  drawBodyHead(doc, x, 26, w, {no: "09", title: "평생 대운 흐름 — 0세~90세 대운 곡선",
-    en: "LIFETIME DAEUN FLOW · 10-YEAR CYCLES", meta: (meta && meta.sub) || ""}, pageNo);
-  var cy = y;
+  /* 06. 대운 섹션 첫 장(섹션 제목 바로 밑) — 섹션 머리글은 decorate() 가 그리므로 여기서는 소제목만 얹는다 */
+  doc.text("평생 대운 흐름 — 0세~90세 대운 곡선", x, y - 1, 21, 15.0, {font: "S", color: C("2A2019")});
+  doc.text("LIFETIME DAEUN FLOW · 10-YEAR CYCLES", x + w, y + 5.2, 10, 6.8, {font: "B", color: T.gold, sp: 1.3, align: "right"});
+  var cy = y + 21;
 
   /* 범례 */
   var lx = x, ly = cy + 3;
@@ -10770,7 +10773,7 @@ function paintCalPage1(g, d, year, month, meta, an){
   var doc = g.doc, x = g.x, y = g.y, w = g.w;
   var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
   var cm = buildCalMonth(d, year, month);
-  drawBodyHead(doc, x, 26, w, {no: "10", title: "이달의 일운 달력 — " + year + "년 " + month + "월",
+  drawBodyHead(doc, x, 26, w, {no: "09", title: "이달의 일운 달력 — " + year + "년 " + month + "월",
     en: "DAILY FLOW · MONTHLY CALENDAR", meta: "일진 60갑자 · 용신 부합 점수(-4~+4)"}, pageNo);
   var cy = y;
 
@@ -10878,7 +10881,7 @@ function paintCalPage2(g, d, year, month, meta, an){
   for (var i = 0; i < cm.days.length; i++) if (t.year === year && t.month === month && cm.days[i].d === cm.today) focus = cm.days[i];
   if (!focus) for (var j = 0; j < cm.days.length; j++) if (cm.days[j].wd === 6){ focus = cm.days[j]; break; }
   if (!focus) focus = cm.days[0];
-  drawBodyHead(doc, x, 26, w, {no: "11", title: month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") 상세 풀이 · 12시진",
+  drawBodyHead(doc, x, 26, w, {no: "10", title: month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") 상세 풀이 · 12시진",
     en: "DAILY READING · 12 DOUBLE-HOURS" + (focus.wd === 6 ? " · FIVE-ELEMENT NUMBERS" : ""), meta: focus.stem + focus.branch + " · " + calPdfScore(focus.total) + " · " + CAL_LVL_KO[focus.lvl]}, pageNo);
   var cy = y;
   doc.rrect(x, cy, w, 30, 7, C("FBF6EC"), C("E3D1A8"), 0.7);
@@ -11609,6 +11612,14 @@ function buildSajuItems(blocks, flow){
   var dParsed = dGroups.map(parseDaeunGroup);
   var nowYr = rpNow().year;
   items.push({head: sectionCtx("06", "대운 — 10년 주기 큰 흐름", "대운 大運 · 10-YEAR LUCK CYCLES", "10년 주기로 바뀌는 큰 흐름 — " + dParsed.length + "개 대운 전체 · 부합도와 12운성", "대운")});
+  /* ✦ 평생 대운 흐름 곡선 — 06 섹션 제목 바로 밑(첫 화면)에 온다 (기존 29쪽 끝 보너스에서 이동) */
+  var lifeB0 = null;
+  for (i = 0; i < blocks.length; i++){ if (blocks[i] && blocks[i].t === "lifeGraph"){ lifeB0 = blocks[i]; break; } }
+  if (lifeB0){
+    (function(lb0){
+      items.push(itFn(function(g){ return paintLifePage(g, lb0.d, flow.meta, flow.an); }, true));
+    })(lifeB0);
+  }
   if (dParsed.length){
     items.push(itFn(function(g){ return paintDaeunOverview(g, dParsed, null, nowYr, flow.an); }, true));
     var curD = null; for (i = 0; i < dParsed.length; i++) if (dParsed[i].now) curD = dParsed[i];
@@ -11685,21 +11696,14 @@ function buildSajuItems(blocks, flow){
   }
   if (wNote) items.push(itNote(wNote));
 
-  /* 전체 사주 종합 — 평생 대운 흐름 곡선 + 이달의 일운 달력 (blocks 끝에 자동 포함) */
-  var lifeB = null, calB = null;
+  /* 전체 사주 종합 — 이달의 일운 달력 (평생 대운 곡선은 06 섹션 첫 장으로 이동) */
+  var calB = null;
   for (i = 0; i < s11.blocks.length; i++){
-    if (s11.blocks[i] && s11.blocks[i].t === "lifeGraph") lifeB = s11.blocks[i];
     if (s11.blocks[i] && s11.blocks[i].t === "dailyCal") calB = s11.blocks[i];
   }
 
   /* 닫힘 쪽 */
   items.push({forcePage: true, closing: true, fn: function(g){ return paintClosingPage(g, flow.meta, flow.an); }});
-  if (lifeB){
-    (function(lb){
-      items.push({forcePage: true, bonus: true, toc: "평생 대운 흐름 — 0세~90세 대운 곡선",
-        fn: function(g){ return paintLifePage(g, lb.d, flow.meta, flow.an); }});
-    })(lifeB);
-  }
   if (calB){
     (function(cb2){
       items.push({forcePage: true, bonus: true, toc: "이달의 일운 달력 — 막대 그래프·달력",

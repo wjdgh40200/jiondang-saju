@@ -1338,6 +1338,16 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 .calcell.empty{border:1px dashed rgba(212,175,110,.2); background:transparent; cursor:default; opacity:.55}
 .calcell.today{border:1.8px solid #E0605A; box-shadow:0 0 0 2px rgba(224,96,90,.22)}
 .calcell.sel{outline:2px solid var(--gold); outline-offset:-2px}
+.calcell.locked{opacity:.96}
+.cstars.clock{font-size:10px; line-height:1; left:4px; bottom:1px; opacity:.95}
+.cgp.todaymark{background:rgba(200,72,58,.3); color:#FFB3A6}
+.cal-freebar{margin:8px 2px 0; padding:7px 10px; border-radius:10px; border:1px solid rgba(223,185,107,.32); background:rgba(223,185,107,.08); font-size:11px; line-height:1.55; color:var(--ink-mid); word-break:keep-all}
+.cal-freebar b{color:#F0D493}
+.cald-lock{text-align:center; padding:12px 4px 4px}
+.cald-lock-ico{font-size:26px; line-height:1.15}
+.cald-lock-t{display:block; margin:5px 0 0; font-family:Hahmlet, serif; font-weight:600; font-size:14px; color:var(--ink)}
+.cald-lock-p{margin:6px 2px 0; font-size:11.5px; line-height:1.62; color:var(--ink-soft); word-break:keep-all}
+.cald-lock-btn{margin-top:11px}
 .cdt{display:flex; align-items:center; height:16px}
 .cdn{font-family:Hahmlet, serif; font-weight:600; font-size:13px; line-height:17px; color:var(--ink)}
 .calcell.sun .cdn{color:#FF9A8C}
@@ -1419,6 +1429,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 
 /* ===== ✦ 평생 대운 흐름 — 곡선(한지 차트) + 삼재 연도 띠 + 다음 삼재 ===== */
 .lf-card{margin-top:10px}
+.lf-embed{margin:0 0 12px; padding:12px 12px 11px; border-radius:12px; background:var(--card-2); border:1px solid var(--line)}
 .lf-k{font-size:10px; letter-spacing:.3em; color:#B08B4A; font-weight:600}
 .lf-h{margin:3px 0 0; font-family:Hahmlet, serif; font-weight:600; font-size:18px; color:var(--ink); line-height:1.35}
 .lf-h span{display:block; font-family:Pretendard, sans-serif; font-weight:400; font-size:11.5px; color:var(--ink-soft); margin-top:2px}
@@ -1639,7 +1650,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
     <section id="panel-cal" role="tabpanel" aria-labelledby="tab-cal" hidden>
       <div class="card">
         <h2 class="sec">일운 달력 — 생년월일·태어난 시각</h2>
-        <p class="muted">한 달 31일의 일진(간지)과 내 사주 용신·희신 부합 점수로 그날그날의 흐름을 한눈에 봅니다. 날짜를 누르면 그날의 상세 풀이와 12시진(시간대별)이 열리고, 토요일에는 오행 숫자 6개가 함께 나옵니다.</p>
+        <p class="muted">한 달 31일의 일진(간지)과 내 사주 용신·희신 부합 점수로 그날그날의 흐름을 한눈에 봅니다. 날짜를 누르면 그날의 상세 풀이와 12시진(시간대별)이 열리고, 토요일에는 오행 숫자 6개가 함께 나옵니다. <b>어제까지의 날짜는 무료</b>로 열려 있고, <b>오늘부터는 🔒 잠금</b> — 결제 후 1일부터 말일까지 전부 열립니다.</p>
         <div class="cal-monthbar" id="calMonthBar" role="group" aria-label="일운 달력 월 선택">
           <button type="button" class="cal-mnav" id="calPrev" aria-label="이전 달">◀ 이전 달</button>
           <span class="cal-mlabel" id="calMonthLabel">2026년 12월</span>
@@ -5028,7 +5039,7 @@ function wolunBodyHtml(m, year){
   }).join("");
 }
 
-function timeHtml(m, daeunSel, wolunYear){
+function timeHtml(m, daeunSel, wolunYear, d){
   if(!m || !m.daeun) return '<div class="card"><p class="muted">시기별 운을 계산하지 못했습니다.</p></div>';
   var strip = (m.daeun || []).map(function(x, i){
     var sel = (i === daeunSel);
@@ -5045,8 +5056,11 @@ function timeHtml(m, daeunSel, wolunYear){
     return '<button type="button" data-yr="'+y+'" aria-pressed="'+(String(wolunYear) === String(y))+'">'+y+"년</button>";
   }).join("");
 
-  return '<div class="card">' +
+  /* ✦ 평생 대운 흐름 곡선 — 대운 섹션 제목 바로 밑(첫 화면) */
+  var lifeHtml = (d && typeof lifeFlowCardHtml === "function") ? lifeFlowCardHtml(d, true) : "";
+  return '<div class="card" id="daeunCard">' +
       '<h2 class="sec">대운 — 10년 주기 큰 흐름 <span class="hint">눌러서 펼치기</span></h2>' +
+      lifeHtml +
       '<div class="daeun" id="daeunStrip">'+strip+"</div>" +
       '<div id="daeunDetail">'+daeunDetailHtml(m, daeunSel)+"</div>" +
     "</div>" +
@@ -5564,24 +5578,31 @@ function calBarsHtml(cm){
     '<p class="cal-foot">세로축은 용신·희신 부합 점수(−4 ~ +4)입니다. 막대를 누르면 그날의 상세 풀이가 열립니다.</p>';
 }
 
-function calCellHtml(c, cm){
+function calCellHtml(c, cm, lockFrom, openD){
   if (!c) return '<div class="calcell empty" aria-hidden="true"></div>';
   if (c.blank) return '<div class="calcell empty"><span class="cdn">' + c.num + '</span></div>';
-  var cls = "calcell " + c.lvl + (c.wd === 0 ? " sun" : (c.wd === 6 ? " sat" : "")) + (c.d === cm.today ? " today" : "");
-  var numHtml = c.d === cm.today
+  var isToday = (c.d === cm.today);
+  var locked = !!(lockFrom && c.d >= lockFrom);      /* 미결제 맛보기 — 오늘(당일)부터 🔒 잠금 */
+  var cls = "calcell " + c.lvl + (c.wd === 0 ? " sun" : (c.wd === 6 ? " sat" : "")) + (isToday ? " today" : "") + (locked ? " locked" : "") + (openD && c.d === openD ? " sel" : "");
+  var numHtml = isToday
     ? '<span class="cdn circ">' + c.d + '</span>'
     : '<span class="cdn">' + c.d + '</span>';
-  var starHtml = c.d === cm.today
-    ? '<span class="cstars todaymark">오늘</span>'
-    : '<span class="cstars ' + c.lvl + '">' + c.stars + '</span>';
-  return '<button type="button" class="' + cls + '" data-calday="' + c.d + '" aria-label="' + cm.month + '월 ' + c.d + '일 ' + c.stem + c.branch + ' ' + CAL_LVL_KO[c.lvl] + '">' +
-    '<span class="cdt">' + numHtml + '<span class="cgp ' + c.lvl + '">' + CAL_LVL_KO[c.lvl] + '</span></span>' +
+  var badgeHtml = (locked && isToday)
+    ? '<span class="cgp todaymark">오늘</span>'
+    : '<span class="cgp ' + c.lvl + '">' + CAL_LVL_KO[c.lvl] + '</span>';
+  var starHtml = locked
+    ? '<span class="cstars clock" aria-hidden="true">🔒</span>'
+    : (isToday
+      ? '<span class="cstars todaymark">오늘</span>'
+      : '<span class="cstars ' + c.lvl + '">' + c.stars + '</span>');
+  return '<button type="button" class="' + cls + '" data-calday="' + c.d + '"' + (locked ? ' data-locked="1"' : '') + ' aria-label="' + cm.month + '월 ' + c.d + '일 ' + c.stem + c.branch + ' ' + CAL_LVL_KO[c.lvl] + (locked ? ' — 잠김, 결제 후 열람' : '') + '">' +
+    '<span class="cdt">' + numHtml + badgeHtml + '</span>' +
     '<span class="cgz"><span class="chz">' + c.hz + '</span><span class="cko">' + c.stem + c.branch + '</span></span>' +
     starHtml + '<span class="cscore ' + c.lvl + '">' + calFmtScore(c.total) + '</span>' +
   '</button>';
 }
 
-function calGridHtml(cm){
+function calGridHtml(cm, lockFrom, openD){
   var firstWd = calWeekdayOf(cm.year, cm.month, 1);
   var prevYm = calParseYm(calShiftYm(calYm(cm.year, cm.month), -1));
   var prevDays = calDaysInMonth(prevYm.year, prevYm.month);
@@ -5597,7 +5618,7 @@ function calGridHtml(cm){
     return '<span class="calwd' + (i === 0 ? " sun" : (i === 6 ? " sat" : "")) + '">' + w + '</span>';
   }).join("");
   return '<div class="calwds">' + wdHtml + '</div>' +
-    '<div class="calgrid">' + cells.map(function(c){ return calCellHtml(c, cm); }).join("") + '</div>';
+    '<div class="calgrid">' + cells.map(function(c){ return calCellHtml(c, cm, lockFrom, openD); }).join("") + '</div>';
 }
 
 function calDetailInnerHtml(saju, cm, dnum){
@@ -5632,13 +5653,88 @@ function calDetailInnerHtml(saju, cm, dnum){
   return h;
 }
 
-/* 달력 한 벌 HTML — tab(일운 달력 탭) · report(전체 사주 종합 자동 포함) 공용 */
+/* ---------------- 일운 달력 무료 맛보기(부분 공개) 규칙 ----------------
+   · 결제 전: 막대 그래프·달력 그리드·어제까지의 상세 풀이(12시진·토요일 오행 숫자 6개)는 무료.
+   · 오늘(당일)부터 이후 날짜(미래 날짜·다음 달 전체)는 달력 셀에 🔒 — 누르면 잠금 안내 + 결제 버튼.
+   · 확인 코드(cal:YYYY-MM 또는 전체 사주 종합)로 그 달이 열리면 1일~말일 전부 열리고 오늘 자동 오픈.
+   · 열쇠는 state.calPaid[calPayKey(사람, 달)] — 메모리에만 둔다(새로고침하면 무료 맛보기로 돌아간다). */
+function calUnlockedYm(p, ym){
+  return !!(p && state.calPaid && ym && state.calPaid[calPayKey(p, ym)]);
+}
+function calLockFromOf(year, month){
+  var ym = calYm(year, month), t = kstNow(), cur = calYm(t.year, t.month);
+  if (ym < cur) return 0;          /* 지난달은 전부 무료 */
+  if (ym === cur) return t.day;    /* 이번 달은 오늘(당일)부터 잠금 */
+  return 1;                        /* 다음 달 이후는 1일부터 전부 잠금 */
+}
+function calFreeHintHtml(cm, ym){
+  var t = kstNow(), cur = calYm(t.year, t.month);
+  var h;
+  if (ym === cur){
+    h = (t.day > 1)
+      ? '🔓 <b>무료 맛보기</b> — 어제(' + cm.month + '월 ' + (t.day - 1) + '일)까지의 상세 풀이·12시진·토요일 오행 숫자 6개는 무료로 열려 있고, 오늘(' + cm.month + '월 ' + t.day + '일)부터는 🔒 잠겨 있습니다.'
+      : '🔓 <b>무료 맛보기</b> — 오늘(' + cm.month + '월 ' + t.day + '일)부터는 🔒 잠겨 있습니다. 결제 후 1일부터 말일까지 전부 열립니다.';
+  } else if (ym > cur){
+    h = '🔒 <b>' + cm.year + '년 ' + cm.month + '월</b>은 아직 잠겨 있습니다 — 결제 후 1일부터 말일까지 전부 열립니다.';
+  } else {
+    h = '🔓 <b>지난달</b>(' + cm.year + '년 ' + cm.month + '월)은 전부 무료로 열려 있습니다.';
+  }
+  return '<div class="cal-freebar">' + h + '</div>';
+}
+function calLockInnerHtml(cm, dnum){
+  dnum = parseInt(dnum, 10) || 0;
+  var day = null;
+  for (var i = 0; i < cm.days.length; i++) if (cm.days[i].d === dnum) day = cm.days[i];
+  var ym = calYm(cm.year, cm.month), cur = kstCalYm();
+  var h = "";
+  if (day){
+    h += '<div class="cald-head"><div class="cald-date">' +
+      '<b>' + cm.year + '년 ' + cm.month + '월 ' + day.d + '일 (' + CAL_WD[day.wd] + ')</b>' +
+      '<span class="cald-gz">' + day.stem + day.branch + ' <em>' + day.hz + '</em></span>' +
+      '<span class="cald-badge ' + day.lvl + '">' + CAL_LVL_KO[day.lvl] + ' ' + calFmtScore(day.total) + ' · ' + day.grade + ' ' + day.stars + '</span>' +
+    '</div></div>';
+  }
+  var title, body;
+  if (day){
+    title = (day.d === cm.today) ? ('오늘 (' + cm.month + '월 ' + day.d + '일) 상세 풀이는 잠겨 있습니다')
+      : (cm.month + '월 ' + day.d + '일 (' + CAL_WD[day.wd] + ') 상세 풀이는 잠겨 있습니다');
+    body = (ym === cur)
+      ? '어제까지의 날짜는 무료로 열려 있습니다. 오늘부터의 상세 풀이·12시진·토요일 오행 숫자 6개는 이달의 일운 달력을 열면 1일부터 말일까지 전부 볼 수 있습니다.'
+      : '이 달은 아직 잠겨 있습니다. 결제 후 1일부터 말일까지 상세 풀이·12시진·토요일 오행 숫자 6개가 모두 열립니다.';
+  } else {
+    title = cm.year + '년 ' + cm.month + '월 일운 달력은 잠겨 있습니다';
+    body = (ym === cur)
+      ? '오늘부터의 상세 풀이·12시진·토요일 오행 숫자 6개는 이달의 일운 달력을 열면 1일부터 말일까지 전부 볼 수 있습니다. 어제까지의 날짜는 무료로 열려 있습니다.'
+      : '결제 후 이 달 1일부터 말일까지 상세 풀이·12시진·토요일 오행 숫자 6개가 모두 열립니다.';
+  }
+  var btnTxt = (ym === cur)
+    ? '이달의 일운 달력 열기 · 5,000원 결제'
+    : (cm.year + '년 ' + cm.month + '월 일운 달력 열기 · 5,000원 결제');
+  h += '<div class="cald-lock" data-cal-lock>' +
+    '<div class="cald-lock-ico" aria-hidden="true">🔒</div>' +
+    '<b class="cald-lock-t">' + title + '</b>' +
+    '<p class="cald-lock-p">' + body + '</p>' +
+    '<button type="button" class="primary cald-lock-btn" data-cal-pay>' + btnTxt + '</button>' +
+  '</div>';
+  return h;
+}
+
+/* 달력 한 벌 HTML — tab(일운 달력 탭) · report(전체 사주 종합 자동 포함) 공용
+   opt.lockFrom 가 있으면 그 날부터 🔒 잠금(무료 맛보기). 리포트(결제 후)는 넘기지 않아 달 전체가 열린다. */
 function calBlockHtml(saju, cm, opt){
   opt = opt || {};
   var id = "calh" + (++calHostSeq);
-  CAL_HOSTS[id] = {saju: saju, cm: cm};
-  var openD = opt.openDay != null ? opt.openDay : (cm.today || 0);
-  var detailHtml = openD ? calDetailInnerHtml(saju, cm, openD) : '<p class="cald-empty">날짜를 누르면 그날의 상세 풀이와 12시진(시간대별) 점수가 열립니다.</p>';
+  var lockFrom = opt.lockFrom || 0;
+  CAL_HOSTS[id] = {saju: saju, cm: cm, lockFrom: lockFrom};
+  /* 기본으로 펼치는 날: 결제 후엔 오늘, 무료 맛보기엔 가장 최근 지난 날짜(어제) — 없으면 잠금 안내
+     (지난달은 말일, 결제한 다음 달은 1일) */
+  var openD = opt.openDay != null ? opt.openDay
+    : (lockFrom ? Math.min(cm.days.length, lockFrom - 1)
+                : (cm.today || (calYm(cm.year, cm.month) < kstCalYm() ? cm.days.length : 1)));
+  var detailHtml;
+  if (openD) detailHtml = calDetailInnerHtml(saju, cm, openD);
+  else if (lockFrom) detailHtml = calLockInnerHtml(cm, 0);
+  else detailHtml = '<p class="cald-empty">날짜를 누르면 그날의 상세 풀이와 12시진(시간대별) 점수가 열립니다.</p>';
   return '<div class="cal-back' + (opt.embed ? " embed" : "") + '" data-cal-host="' + id + '" data-cal-ym="' + calYm(cm.year, cm.month) + '">' +
     '<div class="calhead">' +
       '<div class="calhead-k">D A I L Y   F L O W</div>' +
@@ -5647,7 +5743,7 @@ function calBlockHtml(saju, cm, opt){
     '<div class="cal-wave">' + calBarsHtml(cm) + '</div>' +
     '<div class="cal-cal">' +
       '<div class="calm-month"><span class="calm-line"></span><b>' + cm.year + '년 <em>' + cm.month + '월</em></b><span class="calm-line"></span></div>' +
-      calGridHtml(cm) +
+      calGridHtml(cm, lockFrom, openD) +
       '<div class="caldetail" data-cal-detail aria-live="polite">' + detailHtml + '</div>' +
     '</div>' +
     '<p class="cal-note">※ 일진 = 60갑자 순환 · 점수 = 용신(화·+2)·희신(토·+1), 기신(수·−2) (천간·지지) + 일주 합·충 ±1 (−4 ~ +4). 사주 오행·용신·일진의 상생상극을 바탕으로 정리한 전통 해석·흐름 참고용 지표입니다.</p>' +
@@ -5661,7 +5757,10 @@ function calOpenDay(hostEl, dnum){
   if (!rec) return;
   var box = hostEl.querySelector("[data-cal-detail]");
   if (!box) return;
-  box.innerHTML = calDetailInnerHtml(rec.saju, rec.cm, dnum);
+  var dn = parseInt(dnum, 10) || 0;
+  /* 미결제 맛보기 — 오늘부터의 날짜는 상세 대신 잠금 안내 + 결제 버튼 */
+  if (rec.lockFrom && dn >= rec.lockFrom) box.innerHTML = calLockInnerHtml(rec.cm, dn);
+  else box.innerHTML = calDetailInnerHtml(rec.saju, rec.cm, dn);
   var cells = hostEl.querySelectorAll("[data-calday]");
   for (var i = 0; i < cells.length; i++) cells[i].classList.toggle("sel", String(cells[i].getAttribute("data-calday")) === String(dnum));
   try{ if (box.scrollIntoView) box.scrollIntoView({behavior: "smooth", block: "nearest"}); }catch(e){}
@@ -5671,6 +5770,8 @@ function bindCalActions(host){
   host.__calBound = true;
   on(host, "click", function(ev){
     var t = ev && ev.target;
+    var payBtn = (t && t.closest) ? t.closest("[data-cal-pay]") : null;
+    if (payBtn){ startCalOrder(); return; }          /* 잠금 안내의 [이달의 일운 달력 열기 · 5,000원 결제] */
     var btn = (t && t.closest) ? t.closest("[data-calday]") : null;
     if (!btn) return;
     var box = btn.closest("[data-cal-host]");
@@ -5685,7 +5786,11 @@ function paintCalMonthBar(){
   var ym = calViewYm || (calViewYm = kstCalYm());
   if (lab) lab.textContent = calMonthLabel(ym);
   var pl = byId("calPriceLine");
-  if (pl) pl.textContent = "1회 일운 달력 (" + calMonthLabel(ym) + ") · 5,000원";
+  var btn = byId("btn-cal");
+  var ok = false;
+  try{ var fh = byId("form-cal"); var pp = fh ? readPerson(fh) : null; ok = !!(pp && pp.year && !validBirthDate(pp) && calUnlockedYm(pp, ym)); }catch(e){ ok = false; }
+  if (pl) pl.textContent = ok ? ("결제 완료 — " + calMonthLabel(ym) + " 일운 달력 전체 열람") : ("1회 일운 달력 (" + calMonthLabel(ym) + ") · 5,000원");
+  if (btn) btn.textContent = ok ? "일운 달력 다시 보기" : "일운 달력 보기 · 5,000원 결제";
 }
 function calMsgForEmpty(){
   return "생년월일·성별·태어난 시각을 넣고 아래 버튼을 누르면 고른 달의 일운 달력(막대 그래프·달력·상세 풀이)을 봅니다.";
@@ -5707,13 +5812,23 @@ function calRenderInto(host, saju, year, month, opt){
   return cm;
 }
 /* 일운 달력 탭 결과 — 위·아래 저장 줄(카톡으로 보내기 · PDF 저장 · 카톡용 복사)과 함께 */
-function calRenderResult(host, saju, year, month){
+function calRenderResult(host, saju, year, month, p){
   var cm = buildCalMonth(saju, year, month);
-  host.innerHTML = calActsHtml() + calBlockHtml(saju, cm, {}) + calActsHtml();
+  var pp = p || saju.person || {};
+  var ym = calYm(year, month);
+  var unlocked = calUnlockedYm(pp, ym);
+  var lockFrom = unlocked ? 0 : calLockFromOf(year, month);
+  var block = calBlockHtml(saju, cm, {lockFrom: lockFrom});
+  /* 결제(확인 코드) 전 — 무료 맛보기: 어제까지의 상세만 열리고 내보내기 줄(카톡·PDF·복사)은 내보이지 않는다 */
+  host.innerHTML = unlocked ? (calActsHtml() + block + calActsHtml())
+                            : (calFreeHintHtml(cm, ym) + block);
   bindCalActions(host);
   return cm;
 }
-function loadCal(btn){
+function calOutKey(p, ym){
+  return calPersonKeyOf(p) + "|" + calYm(ym.year, ym.month) + "|" + (calUnlockedYm(p, calYm(ym.year, ym.month)) ? "paid" : "free");
+}
+function loadCal(btn, noScroll){
   var host = byId("form-cal");
   var p = host ? readPerson(host) : null;
   var bad = validPerson(p);
@@ -5725,16 +5840,28 @@ function loadCal(btn){
   if (!getHTML("out-cal")) setHTML("out-cal", skeletonHtml());
   busy(btn, true, "보는 중…");
   fetchCalSaju(p).then(function(saju){
-    var cm = calRenderResult(out, saju, ym.year, ym.month);
+    var cm = calRenderResult(out, saju, ym.year, ym.month, p);
     rpCalData = saju; rpCalYear = ym.year; rpCalMonth = ym.month;
     out.setAttribute("data-ym", calYm(ym.year, ym.month));
+    out.setAttribute("data-cal-key", calOutKey(p, ym));
     if (getHTML("out-cal")) bindSajuActions(out);
-    try{ if (out.scrollIntoView) out.scrollIntoView({behavior: "smooth", block: "start"}); }catch(e){}
+    try{ if (!noScroll && out.scrollIntoView) out.scrollIntoView({behavior: "smooth", block: "start"}); }catch(e){}
   }).catch(function(e){
     rpCalData = null;
     setHTML("out-cal", "");
     showMsg("msg-cal", errText(e));
   }).then(function(){ busy(btn, false); });
+}
+/* 일운 달력 탭에 들어오면(또는 달·생년월일시를 바꾸면) 무료 맛보기를 자동으로 그린다 —
+   결제한 달이면 그 달 전체(오늘 자동 오픈). 같은 조건이면 다시 그리지 않는다. */
+function calAutoLoad(){
+  var host = byId("form-cal"), out = byId("out-cal");
+  if (!host || !out || state.tab !== "cal") return;
+  var p = readPerson(host);
+  if (validPerson(p)) return;
+  var ym = calParseYm(calViewYm || kstCalYm());
+  if (getHTML("out-cal") && out.getAttribute("data-cal-key") === calOutKey(p, ym)) return;
+  loadCal(null, true);
 }
 
 /* 일운 달력 탭 결과 위/아래 저장 줄 */
@@ -6175,7 +6302,7 @@ function lfBody(it, n){
   if (s.length > 130) s = s.slice(0, 128) + "…";
   return s;
 }
-function lifeFlowCardHtml(d){
+function lifeFlowCardHtml(d, embed){
   var LD = lfData(d);
   if (!LD) return "";
   var p = (d.person && d.person.name) || "이름 없음";
@@ -6205,7 +6332,7 @@ function lifeFlowCardHtml(d){
       '<div class="lfc-body">' + esc(lfBody(xIt)) + '</div></div>';
   }
   var sjTxt = LD.samjae.map(function(y){ return lfSamjaeLabel(y); }).join(" · ");
-  return '<div class="lf-card card" id="lifeFlowCard">' +
+  return '<div class="lf-card' + (embed ? ' lf-embed' : ' card') + '" id="lifeFlowCard">' +
     '<div class="lf-k">L I F E T I M E   D A E U N   F L O W</div>' +
     '<h2 class="lf-h">평생 대운 흐름 <span>— ' + esc(p) + ' 님 · 0세~90세 · 10년 주기 큰 흐름</span></h2>' +
     '<div class="lf-leg">' +
@@ -6223,13 +6350,12 @@ function lifeFlowCardHtml(d){
   '</div>';
 }
 
-/* 전체 사주 종합 — 이달의 일운 달력(막대·달력·상세 풀이) + 평생 대운 흐름 곡선을 자동으로 함께 싣는다.
+/* 전체 사주 종합 — 이달의 일운 달력(막대·달력·상세 풀이)을 자동으로 함께 싣는다. 평생 대운 흐름 곡선은 대운 섹션 제목 바로 밑에 들어간다.
    (다른 달의 일운 달력은 📅 일운 달력 탭에서 1달 5,000원으로 따로 봅니다) */
 function allExtrasHtml(d){
   var t = kstNow();
   var cm = buildCalMonth(d, t.year, t.month);
   return '<div id="allExtras" class="all-extras">' +
-    '<div class="card all-graph-card">' + lifeFlowCardHtml(d) + '</div>' +
     '<div id="allCalBox" class="cal-back card all-cal-card"><div class="all-cal-kicker">이달의 일운 달력 — 전체 사주 종합에 자동 포함</div>' +
       calBlockHtml(d, cm, {embed: true, openDay: t.day}) + '</div>' +
   '</div>';
@@ -6742,7 +6868,7 @@ function sajuPanelsHtml(d, sub, daeunSel, wolunYear){
     subnavHtml() +
     '<div id="sub-chart"'+((sub === "chart") ? "" : " hidden")+">" + chartHtml(d, m) + "</div>" +
     '<div id="sub-read"'+((sub === "read") ? "" : " hidden")+">" + readHtml(dt) + "</div>" +
-    '<div id="sub-time"'+((sub === "time") ? "" : " hidden")+">" + timeHtml(m, daeunSel, wolunYear) + "</div>" +
+    '<div id="sub-time"'+((sub === "time") ? "" : " hidden")+">" + timeHtml(m, daeunSel, wolunYear, d) + "</div>" +
     sajuActionsHtml();
 }
 
@@ -7001,6 +7127,8 @@ var state = {
   /* 1회용 결제권 — 메모리에만 둔다(새로고침하면 초기화).
      paid/paidKey: 결제를 마치고 아직 전송·저장을 하지 않은 결제권. voucherUsed: 한 번 소진된 뒤 표시용. */
   paid: false, paidKey: "", voucherUsed: false,
+  /* 일운 달력 — 확인 코드(cal:YYYY-MM · 전체 사주 종합)로 잠금이 풀린 달의 열쇠(calPayKey). 메모리에만 둔다(새로고침하면 무료 맛보기로 돌아간다). */
+  calPaid: {},
   /* 지금 화면에 열어 둔(결제한) 범위 — "topics"(고른 주제만) 또는 "all"(전체 사주 종합) */
   viewMode: null, viewTopics: []
 };
@@ -7328,6 +7456,7 @@ function setTab(name){
   if(name === "cal"){
     syncCalFromOthers();
     paintCalMonthBar();
+    calAutoLoad();              /* 무료 맛보기(어제까지) 또는 결제한 달 전체를 자동으로 그린다 */
     if(getHTML("out-cal")){ showMsg("msg-cal", ""); }
     else showMsg("msg-cal", calMsgForEmpty());
   }
@@ -7452,8 +7581,17 @@ function bindShell(){
   on(byId("btn-daily"), "click", function(){ loadDaily("today", this); });
   on(byId("btn-daily-tomorrow"), "click", function(){ loadDaily("tomorrow", this); });
   on(byId("btn-cal"), "click", function(){ startCalOrder(); });
-  on(byId("calPrev"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), -1); paintCalMonthBar(); showMsg("msg-cal", ""); });
-  on(byId("calNext"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), 1); paintCalMonthBar(); showMsg("msg-cal", ""); });
+  on(byId("calPrev"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), -1); paintCalMonthBar(); showMsg("msg-cal", ""); calAutoLoad(); });
+  on(byId("calNext"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), 1); paintCalMonthBar(); showMsg("msg-cal", ""); calAutoLoad(); });
+  /* 일운 달력 탭 — 생년월일시·성별·양력/음력을 바꾸면 무료 맛보기를 다시 그린다 */
+  var fcalHost = byId("form-cal");
+  if(fcalHost){
+    on(fcalHost, "change", function(){ calAutoLoad(); });
+    on(fcalHost, "click", function(ev){
+      var ct = ev && ev.target;
+      if(ct && ct.closest && ct.closest(".seg-btn,.calseg-btn")) calAutoLoad();
+    });
+  }
 
   on(byId("copyClose"), "click", function(){ closeCopyBox(); });
 
@@ -10859,10 +10997,10 @@ function paintLifePage(g, d, meta, an){
   if (typeof lfData !== "function") return 0;
   var LD = lfData(d);
   if (!LD) return 0;
-  var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
-  drawBodyHead(doc, x, 26, w, {no: "09", title: "평생 대운 흐름 — 0세~90세 대운 곡선",
-    en: "LIFETIME DAEUN FLOW · 10-YEAR CYCLES", meta: (meta && meta.sub) || ""}, pageNo);
-  var cy = y;
+  /* 06. 대운 섹션 첫 장(섹션 제목 바로 밑) — 섹션 머리글은 decorate() 가 그리므로 여기서는 소제목만 얹는다 */
+  doc.text("평생 대운 흐름 — 0세~90세 대운 곡선", x, y - 1, 21, 15.0, {font: "S", color: C("2A2019")});
+  doc.text("LIFETIME DAEUN FLOW · 10-YEAR CYCLES", x + w, y + 5.2, 10, 6.8, {font: "B", color: T.gold, sp: 1.3, align: "right"});
+  var cy = y + 21;
 
   /* 범례 */
   var lx = x, ly = cy + 3;
@@ -11039,7 +11177,7 @@ function paintCalPage1(g, d, year, month, meta, an){
   var doc = g.doc, x = g.x, y = g.y, w = g.w;
   var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
   var cm = buildCalMonth(d, year, month);
-  drawBodyHead(doc, x, 26, w, {no: "10", title: "이달의 일운 달력 — " + year + "년 " + month + "월",
+  drawBodyHead(doc, x, 26, w, {no: "09", title: "이달의 일운 달력 — " + year + "년 " + month + "월",
     en: "DAILY FLOW · MONTHLY CALENDAR", meta: "일진 60갑자 · 용신 부합 점수(-4~+4)"}, pageNo);
   var cy = y;
 
@@ -11147,7 +11285,7 @@ function paintCalPage2(g, d, year, month, meta, an){
   for (var i = 0; i < cm.days.length; i++) if (t.year === year && t.month === month && cm.days[i].d === cm.today) focus = cm.days[i];
   if (!focus) for (var j = 0; j < cm.days.length; j++) if (cm.days[j].wd === 6){ focus = cm.days[j]; break; }
   if (!focus) focus = cm.days[0];
-  drawBodyHead(doc, x, 26, w, {no: "11", title: month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") 상세 풀이 · 12시진",
+  drawBodyHead(doc, x, 26, w, {no: "10", title: month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") 상세 풀이 · 12시진",
     en: "DAILY READING · 12 DOUBLE-HOURS" + (focus.wd === 6 ? " · FIVE-ELEMENT NUMBERS" : ""), meta: focus.stem + focus.branch + " · " + calPdfScore(focus.total) + " · " + CAL_LVL_KO[focus.lvl]}, pageNo);
   var cy = y;
   doc.rrect(x, cy, w, 30, 7, C("FBF6EC"), C("E3D1A8"), 0.7);
@@ -11878,6 +12016,14 @@ function buildSajuItems(blocks, flow){
   var dParsed = dGroups.map(parseDaeunGroup);
   var nowYr = rpNow().year;
   items.push({head: sectionCtx("06", "대운 — 10년 주기 큰 흐름", "대운 大運 · 10-YEAR LUCK CYCLES", "10년 주기로 바뀌는 큰 흐름 — " + dParsed.length + "개 대운 전체 · 부합도와 12운성", "대운")});
+  /* ✦ 평생 대운 흐름 곡선 — 06 섹션 제목 바로 밑(첫 화면)에 온다 (기존 29쪽 끝 보너스에서 이동) */
+  var lifeB0 = null;
+  for (i = 0; i < blocks.length; i++){ if (blocks[i] && blocks[i].t === "lifeGraph"){ lifeB0 = blocks[i]; break; } }
+  if (lifeB0){
+    (function(lb0){
+      items.push(itFn(function(g){ return paintLifePage(g, lb0.d, flow.meta, flow.an); }, true));
+    })(lifeB0);
+  }
   if (dParsed.length){
     items.push(itFn(function(g){ return paintDaeunOverview(g, dParsed, null, nowYr, flow.an); }, true));
     var curD = null; for (i = 0; i < dParsed.length; i++) if (dParsed[i].now) curD = dParsed[i];
@@ -11954,21 +12100,14 @@ function buildSajuItems(blocks, flow){
   }
   if (wNote) items.push(itNote(wNote));
 
-  /* 전체 사주 종합 — 평생 대운 흐름 곡선 + 이달의 일운 달력 (blocks 끝에 자동 포함) */
-  var lifeB = null, calB = null;
+  /* 전체 사주 종합 — 이달의 일운 달력 (평생 대운 곡선은 06 섹션 첫 장으로 이동) */
+  var calB = null;
   for (i = 0; i < s11.blocks.length; i++){
-    if (s11.blocks[i] && s11.blocks[i].t === "lifeGraph") lifeB = s11.blocks[i];
     if (s11.blocks[i] && s11.blocks[i].t === "dailyCal") calB = s11.blocks[i];
   }
 
   /* 닫힘 쪽 */
   items.push({forcePage: true, closing: true, fn: function(g){ return paintClosingPage(g, flow.meta, flow.an); }});
-  if (lifeB){
-    (function(lb){
-      items.push({forcePage: true, bonus: true, toc: "평생 대운 흐름 — 0세~90세 대운 곡선",
-        fn: function(g){ return paintLifePage(g, lb.d, flow.meta, flow.an); }});
-    })(lifeB);
-  }
   if (calB){
     (function(cb2){
       items.push({forcePage: true, bonus: true, toc: "이달의 일운 달력 — 막대 그래프·달력",
@@ -13527,6 +13666,9 @@ function confirmPay(){
   state.paidKey = pd.key;
   state.paidKind = pd.kind;
   state.voucherUsed = false;
+  /* 일운 달력 자물쇠 해제 — cal:YYYY-MM 이면 그 달, 전체 사주 종합이면 이번 달(자동 포함분) */
+  if (pd.kind === "cal") state.calPaid[pd.key] = 1;
+  else if (pd.kind === "all") state.calPaid[calPayKey(pd.person || {}, kstCalYm())] = 1;
   paintVoucherNote();
   closePayModal();
   state.pendingPay = null;
@@ -13645,6 +13787,7 @@ function startCalOrder(){
   showMsg("msg-cal", "");
   var key = calPayKey(p, ym);
   if(state.paid && state.paidKey === key){ loadCal(byId("btn-cal")); return; }
+  if(calUnlockedYm(p, ym)){ loadCal(byId("btn-cal")); return; }     /* 이미 확인 코드로 열린 달 — 결제 없이 다시 보기 */
   if(state.paid) consumeVoucher("other");
   openPayModal({
     kind: "cal", key: key, person: p, ym: ym,
