@@ -710,6 +710,16 @@
   .codesub{margin:3px 0 0; font-size:12.5px; color:var(--ink-soft); word-break:keep-all}
   .codesub b{color:var(--ink-mid); font-weight:700}
   .codelabel{margin:12px 0 6px; font-size:12px; color:var(--ink-soft); letter-spacing:.04em}
+  /* v27 · 🔄 전체 초기화 버튼 (방법 A 라벨 오른쪽) */
+  .codelabelrow{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 0 6px}
+  .codelabelrow .codelabel{margin:0; flex:1 1 auto; min-width:0}
+  .codereset{
+    flex:0 0 auto; appearance:none; cursor:pointer; font:inherit; font-size:11px; font-weight:700;
+    white-space:nowrap; line-height:1; color:#F0B3A3; background:rgba(184,59,53,.16);
+    border:1px solid rgba(196,72,65,.58); border-radius:999px; padding:6px 10px 6px 9px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .codereset:active{background:rgba(184,59,53,.30)}
   .codepaste{
     width:100%; min-height:84px; resize:vertical; font:inherit; font-size:13px; line-height:1.55;
     color:var(--ink); background-color:#121620; border:1px solid rgba(212,175,110,.30);
@@ -1421,7 +1431,10 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
         </div>
       </div>
 
-      <p class="codelabel">방법 A — 카톡 주문 문구 붙여넣기 (초간편)</p>
+      <div class="codelabelrow">
+        <p class="codelabel">방법 A — 카톡 주문 문구 붙여넣기 (초간편)</p>
+        <button class="codereset" id="codeReset" type="button" aria-label="고객 확인 코드 입력 내용 전체 초기화">🔄 전체 초기화</button>
+      </div>
       <textarea id="codePaste" class="codepaste" rows="4" placeholder="카톡으로 받은 주문 문구를 그대로 붙여넣으세요. (붙여넣으면 아래가 자동으로 채워집니다)"></textarea>
 
       <p class="codelabel">방법 B — 직접 넣기</p>
@@ -12437,9 +12450,28 @@ function syncCodeAmount(force){
   var amt = byId("codeAmount");
   if(!amt) return;
   if(force || !amt.value || amt.getAttribute("data-auto") === "1"){
-    amt.value = String(codeAutoAmount());
+    var a = codeAutoAmount();
+    amt.value = a > 0 ? String(a) : "";   /* v27 · 자동 금액이 0이면 빈칸으로 둔다 */
     amt.setAttribute("data-auto", "1");
   }
+}
+function clearCodeResult(){
+  var res = byId("codeResult"); if(res) res.hidden = true;
+  var big = byId("codeBig"); if(big) big.textContent = "";
+  var rep = byId("codeReply"); if(rep) rep.textContent = "";
+}
+/* v27 · 🔄 전체 초기화 — 모든 입력칸·칩·결과를 처음 상태로 되돌린다 */
+function resetCodeGen(){
+  var ta = byId("codePaste"); if(ta) ta.value = "";
+  var b = byId("codeBirth"); if(b) b.value = "";
+  var k = byId("codeKind"); if(k) k.value = "topics";
+  codeGenTopics = [];
+  paintCodeTopics();
+  var amt = byId("codeAmount");
+  if(amt){ amt.value = ""; amt.setAttribute("data-auto", "1"); }
+  codeMsg("");
+  clearCodeResult();
+  showToast("입력 내용을 모두 초기화했어요!");
 }
 /* 방법 A — 카톡 주문 문구 해석 (pay.html 의 payOrderText() 형식 + 느슨한 문구 모두) */
 function parsePayOrderText(text){
@@ -12475,19 +12507,26 @@ function parsePayOrderText(text){
   return out;
 }
 function applyParsedOrder(parsed){
-  if(!parsed || !parsed.hasText) return;
+  /* v27 · 새 문구를 붙여넣으면 이전 파싱 결과·선택 칩·생성 코드를 깨끗이 덮어쓴다 */
   var b = byId("codeBirth");
-  if(b && parsed.birth) b.value = parsed.birth;
-  if(parsed.kind){
-    var k = byId("codeKind");
-    if(k) k.value = parsed.kind;
-    codeGenTopics = parsed.topics.slice();
-  }
-  paintCodeTopics();
+  var k = byId("codeKind");
   var amt = byId("codeAmount");
+  clearCodeResult();
+  if(!parsed || !parsed.hasText){
+    if(b) b.value = "";
+    if(k) k.value = "topics";
+    codeGenTopics = [];
+    paintCodeTopics();
+    if(amt){ amt.value = ""; amt.setAttribute("data-auto", "1"); }
+    return;
+  }
+  if(b) b.value = parsed.birth || "";
+  if(k) k.value = parsed.kind || "topics";
+  codeGenTopics = parsed.topics ? parsed.topics.slice() : [];
+  paintCodeTopics();
   if(amt){
     if(parsed.amount){ amt.value = String(parsed.amount); amt.setAttribute("data-auto", "0"); }
-    else { syncCodeAmount(true); }
+    else { amt.setAttribute("data-auto", "1"); syncCodeAmount(true); }
   }
 }
 function onCodePasteInput(){
@@ -12540,6 +12579,7 @@ function closeCodeGen(){
 function bindCodeGen(){
   on(byId("btn-codegen"), "click", openCodeGen);
   on(byId("codeClose"), "click", closeCodeGen);
+  on(byId("codeReset"), "click", resetCodeGen);
   var box = byId("codeModal");
   if(box) on(box, "click", function(ev){ if(ev && ev.target === box) closeCodeGen(); });
   on(document, "keydown", function(ev){
