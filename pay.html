@@ -1720,8 +1720,7 @@ button.lot-goto:active{transform:translateY(1px); filter:brightness(.97)}
      - 계좌이체 칸: 입금 금액·입금 계좌·[계좌 복사] 안내가 펼쳐집니다.
      - 카카오톡 안내 박스(항상 표시): [📋 주문 내역 복사] 와 [💬 지온 사주방망이 방 열기] 두 버튼.
        방 열기 버튼은 주문 내용을 클립보드에 복사하고 open.kakao.com/o/smwCXm2i 방을 새 창으로 엽니다.
-   · bankAccount 에 계좌를 넣으면 그 계좌가 안내·복사에 쓰입니다.
-     비어 있으면 [등록 예정 · 은행 / 계좌번호 / 예금주] 안내가 보입니다(가짜 계좌 금지).
+   · bankAccount 에 적힌 계좌가 계좌이체 안내·계좌 복사에 쓰입니다.
    · 하단 [6자리 확인 코드] 칸: 사장님이 입금 확인 후 카톡으로 보낸 코드를 넣으면 리포트가 열립니다.
      코드 = 결정적 6자리 해시(생년월일 YYYYMMDD + 항목키 + 금액 + 발급일 YYYYMMDD) — 오늘·어제 발급분 허용.
      index.html 의 [🔑 고객 확인 코드] 생성기와 같은 jdCode6() 함수를 씁니다(두 파일에서 같은 규칙 유지).
@@ -1743,8 +1742,7 @@ var PAY_CONFIG = {
     all: "1회 전체 사주 종합 리포트 · 30,000원"
   },
   oneTimeNote: "1회 결제에 1회 열람 — 결과지 저장·복사를 하면 결제권이 사용 완료됩니다. 저장 전까지는 다시 눌러도 결제 없이 열립니다.",
-  bankAccount: "",          /* 예) "카카오뱅크 3333-00-0000000 (예금주 지온사주)" — 비우면 [등록 예정 …] 안내가 보입니다 */
-  accountPlaceholder: "[등록 예정 · 은행 / 계좌번호 / 예금주]",
+  bankAccount: "카카오뱅크 3333-07-9923303 이이경",   /* 입금 계좌 — 은행 · 계좌번호 · 예금주 */
   kakaoRoom: "https://open.kakao.com/o/smwCXm2i",   /* 지온 사주방망이 1:1 오픈채팅 */
   /* ── 1회용 결제권 · 추후 서버 검증(PG paymentKey 1회 사용 처리) 연결 자리 ──
      · 지금은 이 화면의 메모리 상태(state.paid/paidKey/voucherUsed)만으로 판단합니다.
@@ -12767,7 +12765,7 @@ function payCalWord(raw, resolved){
 }
 function payAccountText(){
   var a = String(PAY_CONFIG.bankAccount || "").replace(/^\s+|\s+$/g, "");
-  return a || PAY_CONFIG.accountPlaceholder || "[등록 예정 · 은행 / 계좌번호 / 예금주]";
+  return a || "계좌 정보 준비 중";
 }
 function payOrderText(pd){
   if(!pd) return "";
