@@ -671,6 +671,82 @@
   .p4 .prel{font-size:8.5px;color:var(--ink-soft);line-height:1.4;margin-top:2px;word-break:keep-all}
   .pillars.p4 .pil.empty{opacity:1;align-items:stretch;justify-content:flex-start;min-height:0}
   .p4 .unkwrap{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:18px 2px;color:var(--ink-soft);font-size:9.5px;text-align:center;word-break:keep-all;line-height:1.4}
+
+  /* ── 🔑 고객 확인 코드 버튼 · 생성기 모달 (v22 · 사장님 전용) ── */
+  .adminbar{display:flex; justify-content:center; margin:8px 0 0}
+  .adminbtn{
+    appearance:none; cursor:pointer; font:inherit; font-size:12.5px; font-weight:700;
+    color:var(--gold); background:var(--card); border:1px solid var(--gold);
+    border-radius:999px; padding:7px 15px; -webkit-tap-highlight-color:transparent;
+    box-shadow:inset 0 0 0 1px rgba(223,185,107,.16);
+  }
+  .adminbtn:active{background:var(--tint)}
+  .codemodal{
+    position:fixed; inset:0; z-index:150; display:flex; align-items:flex-end; justify-content:center;
+    background:rgba(5,7,12,.74); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  }
+  .codemodal[hidden]{display:none}
+  @media (min-width:560px){ .codemodal{align-items:center; padding:18px} }
+  .codebox{
+    position:relative; width:100%; max-width:440px; max-height:92vh; overflow-y:auto;
+    background:var(--card); border:1px solid rgba(223,185,107,.42); border-radius:18px;
+    padding:14px 18px calc(18px + env(safe-area-inset-bottom));
+    box-shadow:0 -18px 50px -18px #000, inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .codex{
+    position:absolute; top:10px; right:10px; width:34px; height:34px; border-radius:999px;
+    appearance:none; cursor:pointer; border:1px solid rgba(212,175,110,.38); background:var(--card-2);
+    color:var(--ink-soft); font-size:20px; line-height:1; padding:0;
+  }
+  .codehead{display:flex; align-items:center; gap:11px; padding-right:36px}
+  .codehead .pseal{
+    flex:0 0 auto; background:var(--seal); color:var(--seal-ink);
+    font-family:HanjaSeal, Hahmlet, serif; font-size:12px; letter-spacing:.14em;
+    padding:8px 6px 7px; border-radius:5px; line-height:1.05;
+    writing-mode:vertical-rl; text-orientation:upright; white-space:nowrap;
+    box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.30);
+  }
+  .codehead h3{margin:0; font-family:Hahmlet, serif; font-size:19px; font-weight:600; line-height:1.3}
+  .codesub{margin:3px 0 0; font-size:12.5px; color:var(--ink-soft); word-break:keep-all}
+  .codesub b{color:var(--ink-mid); font-weight:700}
+  .codelabel{margin:12px 0 6px; font-size:12px; color:var(--ink-soft); letter-spacing:.04em}
+  .codepaste{
+    width:100%; min-height:84px; resize:vertical; font:inherit; font-size:13px; line-height:1.55;
+    color:var(--ink); background-color:#121620; border:1px solid rgba(212,175,110,.30);
+    border-radius:10px; padding:9px 11px;
+  }
+  .codepaste::placeholder{color:#7C7A78; opacity:1}
+  .codepaste:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(223,185,107,.22)}
+  .codegrid{display:grid; grid-template-columns:1fr 1.15fr; gap:8px; align-items:end}
+  .codegrid .fld, .codeamt{display:grid; gap:4px; min-width:0}
+  .codegrid .fld > span, .codeamt > span{font-size:11.5px; color:var(--ink-soft)}
+  .codegrid input, .codegrid select, .codeamt input{
+    width:100%; font:inherit; font-size:14px; color:var(--ink); background-color:#121620;
+    border:1px solid rgba(212,175,110,.30); border-radius:10px; padding:9px 10px;
+  }
+  .codegrid input:focus, .codegrid select:focus, .codeamt input:focus{
+    outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(223,185,107,.22);
+  }
+  .codetopics{display:flex; flex-wrap:wrap; gap:5px; margin:8px 0 0}
+  .codetopics[hidden]{display:none}
+  .codetopic{
+    appearance:none; cursor:pointer; font:inherit; font-size:11.5px; font-weight:600;
+    padding:6px 9px; border-radius:999px; color:var(--ink-mid); background:#121620;
+    border:1px solid rgba(212,175,110,.32); -webkit-tap-highlight-color:transparent;
+  }
+  .codetopic[aria-pressed="true"]{
+    color:#FFF6EA; background:linear-gradient(180deg,#C44841,#A2302B);
+    border-color:var(--gold); box-shadow:inset 0 0 0 1px rgba(255,220,170,.35);
+  }
+  .codeamt{margin:9px 0 0}
+  #codeMake{margin-top:12px; width:100%}
+  .coderesult{margin-top:11px; padding:11px 12px 12px; border-radius:12px; border:1px solid var(--gold); background:rgba(223,185,107,.10); text-align:center}
+  .coderesult[hidden]{display:none}
+  .coderesult .lbl{margin:0; font-size:11px; color:var(--ink-soft); letter-spacing:.05em}
+  .codebig{margin:2px 0 9px; font-family:Hahmlet, serif; font-size:36px; font-weight:700; letter-spacing:.22em; text-indent:.22em; color:#F5D78F; font-variant-numeric:tabular-nums}
+  .codereply{margin:3px 0 0; font-size:13.5px; font-weight:700; color:var(--ink); word-break:keep-all; cursor:pointer}
+  .codenote{margin:10px 0 0; font-size:11px; color:var(--ink-soft); line-height:1.6; word-break:keep-all}
+  .codenote b{color:var(--ink-mid)}
 </style>
 <style id="jd-dark-theme">
 /* pay.html 의 pay-dark-theme 과 같은 먹색·금색 다크 톤 (맨 뒤라 우선) */
@@ -1210,6 +1286,10 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
     </div>
   </header>
 
+  <div class="adminbar">
+    <button class="adminbtn" id="btn-codegen" type="button">🔑 고객 확인 코드</button>
+  </div>
+
   <nav class="tabs" role="tablist" aria-label="보기 선택">
     <button class="tab" role="tab" id="tab-saju" aria-selected="true" data-panel="saju">사주 풀이</button>
     <button class="tab" role="tab" id="tab-match" aria-selected="false" data-panel="match">궁합 보기</button>
@@ -1328,6 +1408,50 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
     <div>사주 풀이는 참고로만 받아들이세요. 오늘 하루의 방향을 잡는 데 쓰면 좋습니다.</div>
     <button class="lockbtn" id="btn-lock" type="button">잠그기</button>
   </footer>
+
+  <!-- 🔑 고객 확인 코드 생성기 (사장님 전용 · 비번 8899 로그인 후 보임) -->
+  <div id="codeModal" class="codemodal" hidden role="dialog" aria-modal="true" aria-labelledby="codeTitle">
+    <div class="codebox" role="document">
+      <button class="codex" id="codeClose" type="button" aria-label="고객 확인 코드 닫기">×</button>
+      <div class="codehead">
+        <div class="pseal" aria-hidden="true">地溫</div>
+        <div>
+          <h3 id="codeTitle">🔑 고객 확인 코드</h3>
+          <p class="codesub">입금 확인 후 <b>6자리 확인 코드</b>를 만들어 카톡으로 보내 주세요.</p>
+        </div>
+      </div>
+
+      <p class="codelabel">방법 A — 카톡 주문 문구 붙여넣기 (초간편)</p>
+      <textarea id="codePaste" class="codepaste" rows="4" placeholder="카톡으로 받은 주문 문구를 그대로 붙여넣으세요. (붙여넣으면 아래가 자동으로 채워집니다)"></textarea>
+
+      <p class="codelabel">방법 B — 직접 넣기</p>
+      <div class="codegrid">
+        <label class="fld"><span>생년월일 (양력 8자리)</span>
+          <input id="codeBirth" type="text" inputmode="numeric" maxlength="10" placeholder="예) 19681211" autocomplete="off"></label>
+        <label class="fld"><span>항목</span>
+          <select id="codeKind">
+            <option value="topics">사주 풀이 (주제별)</option>
+            <option value="all">전체 사주 종합 · 30,000원</option>
+            <option value="match">궁합 보기 · 5,000원</option>
+            <option value="lotto">사주 로또 · 5,000원</option>
+          </select></label>
+      </div>
+      <div id="codeTopics" class="codetopics" aria-label="사주 풀이 주제 선택"></div>
+      <label class="fld codeamt"><span>금액 (원)</span>
+        <input id="codeAmount" type="text" inputmode="numeric" placeholder="5000" autocomplete="off"></label>
+
+      <button class="primary" id="codeMake" type="button">6자리 코드 만들기</button>
+      <p class="msg" id="codeMsg" role="alert"></p>
+
+      <div id="codeResult" class="coderesult" hidden>
+        <p class="lbl">오늘 발급 코드</p>
+        <p class="codebig" id="codeBig">000000</p>
+        <p class="lbl">카톡 답장 문구 (복사됨 — 누르면 다시 복사)</p>
+        <p class="codereply" id="codeReply"></p>
+      </div>
+      <p class="codenote">· 코드는 <b>오늘·어제</b> 발급분만 열립니다. 손님이 <b>pay.html</b>의 ‘6자리 확인 코드 입력’에 넣으면 리포트가 바로 열려요.<br>· 궁합은 <b>첫 번째 사람</b> 생년월일 기준입니다.</p>
+    </div>
+  </div>
 </div>
 
 <!-- ③ 알림 띠 · 복사 칸 -->
@@ -6579,6 +6703,7 @@ function lockNow(){
   state.topics = [];
   try{ syncScopeUI(); }catch(e){}
   closeCopyBox();
+  try{ closeCodeGen(); }catch(e){}
   show("app", false);
   show("lock", true);
   showPinMsg("잠겼습니다. 비밀번호를 넣어 주세요.");
@@ -6677,6 +6802,7 @@ function bindShell(){
 
   bindScope();
   bindLottoSync();
+  bindCodeGen();
 }
 
 function boot(){
@@ -12208,6 +12334,238 @@ try { if (typeof reportFor === "function") rpApi._currentReport = reportFor; } c
 return rpApi;
 })();
 /* ===== end g_report_pdf.js ===== */
+
+/* =====================================================================
+   v22 · 🔑 고객 확인 코드 생성기 (사장님 전용 · 비번 8899 로그인 후 보임)
+   pay.html 의 [6자리 확인 코드 입력] 과 똑같은 규칙으로 코드를 만든다.
+     코드 = jdCode6(생년월일 YYYYMMDD, 항목키, 금액, 발급일 YYYYMMDD)
+     · 이름은 넣지 않는다.
+     · 항목키: topics:<사주 풀이 주제키 정렬> / all / match / lotto
+     · pay.html 의 주제 10개(PAY_TOPICS)를 쓴다 — index.html 의 옛 TOPIC_LIST(성격·개운법 등)와 다르다.
+     ※ jdCodeHash / jdCode6 / kstYmd 는 pay.html 과 똑같은 구현이어야 한다(한쪽을 고치면 다른 쪽도 같이).
+   ===================================================================== */
+var PAY_TOPICS = [
+  {key:"money",  emoji:"💰", label:"재물·사업운"},
+  {key:"work",   emoji:"💼", label:"직업·이직·시험"},
+  {key:"year",   emoji:"📅", label:"올해·내년 운세"},
+  {key:"health", emoji:"🩺", label:"건강·사고수"},
+  {key:"home",   emoji:"🏠", label:"이사·계약·문서"},
+  {key:"family", emoji:"👨‍👩‍👧‍👦", label:"자녀·가족운"},
+  {key:"life",   emoji:"⏳", label:"초년·중년·말년"},
+  {key:"people", emoji:"🤝", label:"대인·귀인운"},
+  {key:"samjae", emoji:"⚡", label:"삼재·주의할 시기"},
+  {key:"love",   emoji:"💕", label:"연애·결혼"}
+];
+function jdCodeHash(str){
+  var h = 2166136261 >>> 0;
+  for(var i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0;
+  h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0;
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+function jdCode6(birthYmd, itemKey, amount, issueYmd){
+  var base = String(birthYmd || "") + "|" + String(itemKey || "") + "|" +
+             String(parseInt(amount, 10) || 0) + "|" + String(issueYmd || "");
+  return ("000000" + (jdCodeHash(base) % 1000000)).slice(-6);
+}
+function kstYmd(offsetDays){
+  var t = kstNow();
+  var d = new Date(Date.UTC(t.year, t.month - 1, t.day + (offsetDays || 0)));
+  return String(d.getUTCFullYear()) + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate());
+}
+
+var codeGenTopics = [];          /* 방법 B에서 고른 주제 키들 */
+function codeSelectedTopicKeys(){
+  return PAY_TOPICS.map(function(t){ return t.key; }).filter(function(k){ return codeGenTopics.indexOf(k) >= 0; });
+}
+function codeNormBirth(s){
+  var raw = String(s || "");
+  var d = raw.replace(/[^0-9]/g, "");
+  if(d.length === 8) return d;
+  var m = raw.match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+  if(m) return m[1] + pad2(m[2]) + pad2(m[3]);
+  return d.slice(0, 8);
+}
+function codeKindVal(){ var k = byId("codeKind"); return (k && k.value) || "topics"; }
+function codeAutoAmount(){
+  var kind = codeKindVal();
+  if(kind === "all") return 30000;
+  if(kind === "match" || kind === "lotto") return 5000;
+  var n = codeSelectedTopicKeys().length;
+  return Math.min(n * 5000, 30000);
+}
+function codeItemKeyVal(){
+  var kind = codeKindVal();
+  if(kind === "topics") return "topics:" + codeSelectedTopicKeys().slice().sort().join(",");
+  return kind;
+}
+function codeMsg(text){
+  var n = byId("codeMsg");
+  if(!n) return;
+  n.textContent = text || "";
+  n.className = "msg" + (text ? " on" : "");
+}
+function paintCodeTopics(){
+  var host = byId("codeTopics");
+  if(!host) return;
+  var kind = codeKindVal();
+  host.hidden = (kind !== "topics");
+  host.innerHTML = PAY_TOPICS.map(function(t){
+    var onT = codeGenTopics.indexOf(t.key) >= 0;
+    return '<button type="button" class="codetopic" data-code-topic="' + t.key + '" aria-pressed="' + (onT ? "true" : "false") + '">' +
+      esc(t.emoji + " " + t.label) + '</button>';
+  }).join("");
+  var bs = host.querySelectorAll("[data-code-topic]");
+  for(var i=0;i<bs.length;i++){
+    (function(b){
+      on(b, "click", function(){
+        var k = b.getAttribute("data-code-topic");
+        var idx = codeGenTopics.indexOf(k);
+        if(idx >= 0) codeGenTopics.splice(idx, 1); else codeGenTopics.push(k);
+        paintCodeTopics();
+        syncCodeAmount(true);
+        codeMsg("");
+      });
+    })(bs[i]);
+  }
+}
+function syncCodeAmount(force){
+  var amt = byId("codeAmount");
+  if(!amt) return;
+  if(force || !amt.value || amt.getAttribute("data-auto") === "1"){
+    amt.value = String(codeAutoAmount());
+    amt.setAttribute("data-auto", "1");
+  }
+}
+/* 방법 A — 카톡 주문 문구 해석 (pay.html 의 payOrderText() 형식 + 느슨한 문구 모두) */
+function parsePayOrderText(text){
+  var t = String(text || "").replace(/\r/g, "");
+  var out = {name: "", birth: "", kind: "", topics: [], amount: 0, hasText: !!t.replace(/\s+/g, "")};
+  if(!out.hasText) return out;
+  var mName = t.match(/이름\s*[:：]\s*([^\n]+)/);
+  if(mName) out.name = mName[1].replace(/[\s]+$/g, "");
+  /* 양력 변환값(음력 주문이면 ‘양력 1990-05-20’)을 우선 찾는다 */
+  var mSolar = t.match(/양력[ \t]*(\d{4})[ \t]*[-.\/][ \t]*(\d{1,2})[ \t]*[-.\/][ \t]*(\d{1,2})/);
+  if(mSolar){
+    out.birth = mSolar[1] + pad2(mSolar[2]) + pad2(mSolar[3]);
+  } else {
+    var mB = t.match(/생년월일\s*[:：]?\s*(?:음력|양력)?\s*(\d{4})\s*[-.\/년]?\s*(\d{1,2})\s*[-.\/월]?\s*(\d{1,2})/);
+    if(mB) out.birth = mB[1] + pad2(mB[2]) + pad2(mB[3]);
+  }
+  var mItem = t.match(/선택\s*항목\s*[:：]\s*([^\n]+)/);
+  var itemLine = mItem ? mItem[1] : t;
+  if(/전체\s*사주\s*종합/.test(itemLine)) out.kind = "all";
+  else if(/궁합/.test(itemLine)) out.kind = "match";
+  else if(/로또|토요\s*운세/.test(itemLine)) out.kind = "lotto";
+  else if(/사주\s*풀이/.test(itemLine)){
+    out.kind = "topics";
+    PAY_TOPICS.forEach(function(pt){
+      if(itemLine.indexOf(pt.label) >= 0 && out.topics.indexOf(pt.key) < 0) out.topics.push(pt.key);
+    });
+  }
+  var mAmt = t.match(/금액\s*[:：]?\s*([0-9][0-9,]*)\s*원?/);
+  if(mAmt){
+    var digits = mAmt[1].replace(/[^0-9]/g, "");
+    if(digits) out.amount = parseInt(digits, 10);
+  }
+  return out;
+}
+function applyParsedOrder(parsed){
+  if(!parsed || !parsed.hasText) return;
+  var b = byId("codeBirth");
+  if(b && parsed.birth) b.value = parsed.birth;
+  if(parsed.kind){
+    var k = byId("codeKind");
+    if(k) k.value = parsed.kind;
+    codeGenTopics = parsed.topics.slice();
+  }
+  paintCodeTopics();
+  var amt = byId("codeAmount");
+  if(amt){
+    if(parsed.amount){ amt.value = String(parsed.amount); amt.setAttribute("data-auto", "0"); }
+    else { syncCodeAmount(true); }
+  }
+}
+function onCodePasteInput(){
+  var ta = byId("codePaste");
+  var text = ta ? ta.value : "";
+  var parsed = parsePayOrderText(text);
+  applyParsedOrder(parsed);
+  if(!parsed.hasText){ codeMsg(""); return; }
+  if(!parsed.birth){ codeMsg("문구에서 생년월일을 찾지 못했어요 — 아래 ‘생년월일’에 직접 넣어 주세요."); return; }
+  if(!parsed.kind){ codeMsg("문구에서 항목을 찾지 못했어요 — 아래 ‘항목’을 직접 골라 주세요."); return; }
+  if(parsed.kind === "topics" && !parsed.topics.length){ codeMsg("사주 풀이 주제를 찾지 못했어요 — 아래 주제 버튼에서 골라 주세요."); return; }
+  codeMsg("");
+}
+function makeCodeGen(){
+  var birth = codeNormBirth((byId("codeBirth") || {}).value);
+  var kind = codeKindVal();
+  var chosen = codeSelectedTopicKeys();
+  if(birth.length !== 8 || parseInt(birth.slice(0, 4), 10) < 1920 || parseInt(birth.slice(0, 4), 10) > 2050){
+    codeMsg("생년월일 8자리를 넣어 주세요. (예: 19681211)"); return;
+  }
+  if(kind === "topics" && !chosen.length){ codeMsg("사주 풀이 주제를 하나 이상 골라 주세요."); return; }
+  var amtRaw = String((byId("codeAmount") || {}).value || "").replace(/[^0-9]/g, "");
+  var amount = parseInt(amtRaw, 10);
+  if(!amount || amount < 100){ codeMsg("금액을 넣어 주세요."); return; }
+  var code = jdCode6(birth, codeItemKeyVal(), amount, kstYmd(0));
+  var reply = "입금 확인됐습니다! 확인 코드: " + code;
+  codeMsg("");
+  var res = byId("codeResult"); if(res) res.hidden = false;
+  var big = byId("codeBig"); if(big) big.textContent = code;
+  var rep = byId("codeReply"); if(rep) rep.textContent = reply;
+  copyText(reply).then(function(ok){
+    showToast(ok ? "확인 코드가 복사됐어요 — 카톡 방에 붙여넣어 보내 주세요."
+                 : "복사가 안 됐어요 — 아래 문구를 길게 눌러 복사해 주세요.");
+  });
+  try{ if(res && res.scrollIntoView) res.scrollIntoView({behavior:"smooth", block:"nearest"}); }catch(e){}
+}
+function openCodeGen(){
+  var box = byId("codeModal");
+  if(!box) return;
+  box.hidden = false;
+  try{ document.body.classList.add("modal-open"); }catch(e){}
+  paintCodeTopics();
+  try{ var c = byId("codeClose"); if(c && c.focus) c.focus(); }catch(e){}
+}
+function closeCodeGen(){
+  var box = byId("codeModal");
+  if(box) box.hidden = true;
+  try{ document.body.classList.remove("modal-open"); }catch(e){}
+}
+function bindCodeGen(){
+  on(byId("btn-codegen"), "click", openCodeGen);
+  on(byId("codeClose"), "click", closeCodeGen);
+  var box = byId("codeModal");
+  if(box) on(box, "click", function(ev){ if(ev && ev.target === box) closeCodeGen(); });
+  on(document, "keydown", function(ev){
+    var b = byId("codeModal");
+    if(ev && ev.key === "Escape" && b && !b.hidden) closeCodeGen();
+  });
+  var ta = byId("codePaste");
+  if(ta) on(ta, "input", onCodePasteInput);
+  var kd = byId("codeKind");
+  if(kd) on(kd, "change", function(){ paintCodeTopics(); syncCodeAmount(true); codeMsg(""); });
+  var amt = byId("codeAmount");
+  if(amt) on(amt, "input", function(){ amt.setAttribute("data-auto", "0"); });
+  on(byId("codeBirth"), "input", function(){
+    var b = byId("codeBirth");
+    if(b) b.value = String(b.value || "").replace(/[^0-9]/g, "").slice(0, 8);
+  });
+  on(byId("codeMake"), "click", makeCodeGen);
+  var rep = byId("codeReply");
+  if(rep) on(rep, "click", function(){
+    var txt = rep.textContent || "";
+    if(!txt) return;
+    copyText(txt).then(function(ok){ showToast(ok ? "답장 문구를 다시 복사했어요." : "길게 눌러 복사해 주세요."); });
+  });
+  paintCodeTopics();
+  syncCodeAmount(true);
+}
 
 })();
 </script>

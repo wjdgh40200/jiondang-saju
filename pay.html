@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0F1117">
 <meta name="color-scheme" content="light dark">
 <title>지온사주 사주 리포트 — 주제별 사주 풀이 · 궁합 · 오늘의 운세 (무료)</title>
-<meta name="description" content="지온사주 사주 리포트 — 주제를 골라 보는 사주 풀이(1개 5,000원 · 최대 30,000원), 궁합 보기 5,000원, 오늘의 운세 무료. 토스·카카오페이·네이버페이 결제.">
+<meta name="description" content="지온사주 사주 리포트 — 주제를 골라 보는 사주 풀이(1개 5,000원 · 최대 30,000원), 궁합 보기 5,000원, 오늘의 운세 무료. 토스 송금·계좌이체, 카카오톡 1:1 상담으로 결제.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -731,6 +731,10 @@
   footer .bizfoot details[open] summary::after{content:"\25B4"}
   footer .bizfoot .bizref-body{margin-top:2px; color:rgba(216,192,140,.40); font-size:9.5px; line-height:1.6}
   footer .bizfoot .bizref-body span{display:block}
+  footer .bizfoot .bizrefs{display:block; margin-top:2px}
+  footer .bizfoot .bizrefs details{margin:2px 8px 0 0; vertical-align:top}
+  footer .bizfoot .bizrefs details[open]{display:block; margin:5px 0 0; text-align:left}
+  footer .bizfoot .bizrefs details[open] .bizref-body{max-width:560px; margin:3px auto 0; padding:6px 9px; border:1px solid rgba(216,192,140,.12); border-radius:7px; background:rgba(216,192,140,.035)}
 
   body.modal-open{overflow:hidden}
   .paymodal{
@@ -812,6 +816,51 @@
   #payDone{margin-top:12px}
   .paynote{margin:8px 0 0; font-size:11.5px; color:var(--ink-soft); line-height:1.6; word-break:keep-all}
   .paynote b{color:var(--ink-mid)}
+
+  /* ── v22: 토스 송금·계좌이체 / 카카오톡 / 이용 방법 3단계 / 6자리 확인 코드 ── */
+  .pm-txt{display:block; min-width:0}
+  .pm-txt b{display:block; line-height:1.3}
+  .pm-txt small{display:block; margin-top:1px; font-size:11px; font-weight:500; color:var(--ink-soft); line-height:1.35; word-break:keep-all}
+  .pm-kakaopay .pm-ico{font-size:12px; letter-spacing:.01em}
+  .payguide .pg-name{margin:2px 0 0; color:var(--ink-mid)}
+  .payguide .pg-sub{margin:5px 0 0; font-size:11.5px; color:var(--ink-soft)}
+  .payguide .pg-link{display:inline-block; margin-left:2px; padding:4px 10px; font-size:11.5px; text-decoration:none; color:var(--ink); background:var(--card-2); border:1px solid var(--line-2); border-radius:999px}
+  .payhowto{
+    margin:8px 0 0; padding:10px 12px 11px; border-radius:12px;
+    border:1.5px solid var(--line-2); background:var(--card);
+  }
+  .payhowto-head{display:flex; align-items:center; gap:10px}
+  .payhowto-head .hw-ico{
+    flex:0 0 auto; width:46px; height:30px; border-radius:7px;
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg,#F0D28F,#CFA657); color:#231A08;
+    font-weight:800; font-size:14px; letter-spacing:0;
+  }
+  .payhowto-head b{font-size:14.5px; font-weight:700}
+  .payhowto-head small{margin-left:auto; font-size:11px; font-weight:600; color:var(--ink-soft); white-space:nowrap}
+  .payhowto ol{margin:9px 0 0; padding:0; list-style:none; display:grid; gap:7px}
+  .payhowto li{display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.55; color:var(--ink-mid); word-break:keep-all}
+  .payhowto li .hn{
+    flex:0 0 auto; width:19px; height:19px; margin-top:1px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:11px; font-weight:800; line-height:1; color:#231A08;
+    background:linear-gradient(180deg,#F0D28F,#CFA657);
+  }
+  .payhowto li b{color:var(--ink); font-weight:700}
+  .payhowto li em{font-style:normal; color:var(--gold); font-weight:600}
+  .paycode{margin:12px 0 0; padding:10px 12px 11px; border-radius:12px; border:1px solid var(--line); background:var(--card-2)}
+  .paycode .paylabel{margin:0 0 6px; color:var(--ink-mid); font-weight:600}
+  .paycode-row{display:flex; gap:7px}
+  .paycode-row input{
+    flex:1 1 auto; min-width:0; appearance:none; font:inherit; font-size:17px; font-weight:700;
+    letter-spacing:.28em; text-align:center; padding:10px 6px 10px 12px; border-radius:10px;
+    color:var(--ink); background:#121620; border:1px solid rgba(212,175,110,.38);
+    font-variant-numeric:tabular-nums;
+  }
+  .paycode-row input::placeholder{font-size:12px; font-weight:500; letter-spacing:.02em; color:#7C7A78}
+  .paycode-row input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(223,185,107,.22)}
+  .paycode-row button{flex:0 0 auto; width:auto; margin:0; padding:10px 16px; white-space:nowrap; font-size:14px}
+  .paycode .msg{margin:7px 0 0; font-size:12px; padding:1px 0 1px 9px}
 
   .sendbar{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin:0 0 10px}
   .sbtn{
@@ -1531,13 +1580,38 @@ button.lot-goto:active{transform:translateY(1px); filter:brightness(.97)}
     <div>사주 풀이는 참고로만 받아들이세요. 오늘 하루의 방향을 잡는 데 쓰면 좋습니다.</div>
     <div class="bizfoot" aria-label="사업자 정보">
       <span class="bizline">지온사주 <span class="bizsep">|</span> 대표 이이경 <span class="bizsep">|</span> 사업자등록 612-37-01453 <span class="bizsep">|</span> 통신판매업 제 2026-대구달서-1483 호 <span class="bizsep">|</span> 대구광역시 달서구 당산로41서길 4, 1층 (감삼동) <span class="bizsep">|</span> <a href="tel:01036352488">010-3635-2488</a> <span class="bizsep">|</span> <a href="mailto:wjdgh40200@gmail.com">wjdgh40200@gmail.com</a> <span class="bizsep">|</span> 개인정보관리책임자 이이경</span>
-      <details class="bizref"><summary>환불 기준</summary>
-        <div class="bizref-body">
-          <span>· 열람·생성 전 또는 시스템 오류 시 전액 환불</span>
-          <span>· 열람·PDF 저장 후 단순 변심 불가</span>
-          <span>· 문의 후 1~3영업일 내 처리</span>
-        </div>
-      </details>
+      <div class="bizrefs">
+        <details class="bizref"><summary>환불 기준</summary>
+          <div class="bizref-body">
+            <span>· 열람·생성 전 또는 시스템 오류 시 전액 환불</span>
+            <span>· 열람·PDF 저장 후 단순 변심 불가</span>
+            <span>· 문의 후 1~3영업일 내 처리</span>
+          </div>
+        </details>
+        <details class="bizref"><summary>이용약관</summary>
+          <div class="bizref-body">
+            <span>제1조(목적) 이 약관은 지온사주(이하 "회사")가 제공하는 사주 풀이·궁합 보기·오늘의 운세·사주 로또 등 디지털 콘텐츠 서비스의 이용 조건과 절차를 정합니다.</span>
+            <span>제2조(콘텐츠의 성격) 모든 풀이는 만세력에 근거한 참고·오락용 콘텐츠이며, 의료·법률·투자 등 전문적인 판단을 대신하지 않습니다.</span>
+            <span>제3조(요금 및 결제) 사주 풀이는 주제 1개당 5,000원(최대 30,000원), 전체 사주 종합은 30,000원, 궁합 보기·사주 로또는 각 5,000원이며 오늘의 운세는 무료입니다. 결제는 토스 송금·계좌이체 또는 카카오톡 1:1 상담으로 진행합니다.</span>
+            <span>제4조(1회 결제권) 1회 결제로 결과를 열람하며, 결과지 저장·복사(내보내기) 전까지 같은 조건으로 다시 볼 수 있습니다. 내보내기 후에는 결제권이 사용 완료됩니다.</span>
+            <span>제5조(환불) 열람·생성 전 또는 시스템 오류 시 전액 환불하고, 열람·PDF 저장 후 단순 변심은 환불하지 않습니다. 문의 후 1~3영업일 내 처리합니다.</span>
+            <span>제6조(저작권) 콘텐츠의 저작권은 회사에 있으며, 무단 복제·배포·재판매를 금합니다.</span>
+            <span>제7조(분쟁) 분쟁은 소비자분쟁해결기준 및 관계 법령에 따르며, 관할 법원은 회사 소재지의 법원으로 합니다.</span>
+            <span>시행일: 2026년 12월 25일</span>
+          </div>
+        </details>
+        <details class="bizref"><summary>개인정보처리방침</summary>
+          <div class="bizref-body">
+            <span>1. 수집 항목 — 생년월일·태어난 시각·성별·이름(선택), 결제·문의 시 연락처</span>
+            <span>2. 수집 목적 — 사주 풀이 결과 생성, 결제·환불·문의 응대</span>
+            <span>3. 보유 기간 — 서비스 제공 및 관계 법령에 따른 기간까지 (계약·결제 기록 5년, 소비자 불만 기록 3년)</span>
+            <span>4. 제3자 제공·처리 위탁 — 풀이 계산을 위한 만세력 API(saju-api.pages.dev)에 생년월일·시각·성별이 전송되며, 카카오톡 1:1 상담 이용 시 카카오㈜가 오픈채팅 서비스를 제공합니다.</span>
+            <span>5. 기기 저장 — 입력값과 최근 결과가 브라우저 저장소(localStorage)에 남을 수 있으며, 직접 삭제할 수 있습니다.</span>
+            <span>6. 이용자 권리 — 개인정보의 열람·정정·삭제를 요청할 수 있으며, 목적 달성 시 지체 없이 파기합니다.</span>
+            <span>7. 개인정보관리책임자 — 이이경 · 010-3635-2488 · wjdgh40200@gmail.com</span>
+          </div>
+        </details>
+      </div>
     </div>
   </footer>
 </div>
@@ -1558,11 +1632,30 @@ button.lot-goto:active{transform:translateY(1px); filter:brightness(.97)}
       <div class="payamt"><span id="payPriceText">1회 사주보기 리포트</span><b id="payAmount">5,000원</b></div>
       <p class="payitems" id="payItems" hidden></p>
     </div>
-    <p class="paylabel">결제 수단</p>
+    <p class="paylabel">결제 방법</p>
     <div class="paymethods" id="payMethods"></div>
     <div class="payguide" id="payGuide" hidden></div>
-    <button class="primary" id="payDone" type="button" disabled>결제 완료 확인(리포트 열기)</button>
-    <p class="paynote">결제를 마치면 <b>결제 완료 확인(리포트 열기)</b>를 눌러 주세요. 결제한 리포트가 바로 열리며, <b>1회 결제권은 결과지 저장·복사를 할 때 사용 완료</b>됩니다. 저장 전까지는 실수로 다시 눌러도 결제 없이 열립니다.</p>
+    <div class="payhowto" id="payHowto" aria-label="이용 방법 3단계 쉬운 설명">
+      <div class="payhowto-head">
+        <span class="hw-ico" aria-hidden="true">?</span>
+        <b>이용 방법</b>
+        <small>3단계 쉬운 설명</small>
+      </div>
+      <ol>
+        <li><span class="hn" aria-hidden="true">1</span><span><b>송금</b> — 위 <em>토스 송금 · 계좌이체</em> 칸에서 금액·계좌를 확인하고 송금해 주세요.</span></li>
+        <li><span class="hn" aria-hidden="true">2</span><span><b>카톡 전송</b> — <em>카카오톡</em> 칸을 눌러 <em>지온 사주방망이</em> 방에 복사된 주문 내용을 붙여넣고 전송해 주세요.</span></li>
+        <li><span class="hn" aria-hidden="true">3</span><span><b>코드 입력</b> — 입금 확인 후 받은 <em>6자리 확인 코드</em>를 아래에 입력하면 리포트·PDF가 바로 열려요!</span></li>
+      </ol>
+    </div>
+    <div class="paycode" id="payCodeBox">
+      <p class="paylabel"><label for="payCodeInput">6자리 확인 코드 입력</label></p>
+      <div class="paycode-row">
+        <input id="payCodeInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="6자리 확인 코드" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="6자리 확인 코드 입력">
+        <button class="primary" id="payOpen" type="button">리포트 열기</button>
+      </div>
+      <p class="msg" id="payCodeMsg" role="alert"></p>
+    </div>
+    <p class="paynote">입금 확인 후 카톡으로 받은 <b>6자리 확인 코드</b>를 넣고 <b>리포트 열기</b>를 누르면 결제한 리포트가 바로 열립니다. <b>1회 결제권은 결과지 저장·복사를 할 때 사용 완료</b>됩니다. 저장 전까지는 실수로 다시 눌러도 결제 없이 열립니다.</p>
   </div>
 </div>
 
@@ -1599,11 +1692,14 @@ button.lot-goto:active{transform:translateY(1px); filter:brightness(.97)}
    유료 사이트(pay.html) 결제 설정 — 여기 값만 바꾸면 화면과 연결이 바로 바뀝니다.
    · 주제 1개당 5,000원 · 여러 개 골라도 30,000원 상한 (Math.min(선택개수 * 5000, 30000))
    · 궁합 보기 1회 5,000원 · 전체 사주 종합 1회 30,000원 · 오늘의 운세는 무료
-   · methods.*.link 에 결제(송금) 링크를 넣으면 그 버튼을 눌렀을 때 새 탭으로 엽니다.
-     (토스페이먼츠 키를 받으면 toss.link 에 결제창 주소를 넣으면 됩니다)
-   · link 가 비어 있으면 "연결 자리 안내"만 보여 주고,
-     그래도 [결제 완료 확인(리포트 열기)] 로 결과를 열 수 있습니다(테스트·입금 확인용).
-   · bankAccount 에 계좌를 넣으면 결제 안내에 입금 계좌와 [계좌 복사] 버튼이 나옵니다.
+   · 결제는 [토스 송금 · 계좌이체] 와 [카카오톡 — 지온 사주방망이 1:1 오픈채팅] 두 칸입니다.
+     - 토스 칸: 입금 금액·입금 계좌·[계좌 복사] 안내가 펼쳐집니다.
+     - 카카오톡 칸: 주문 내용을 클립보드에 복사하고 open.kakao.com/o/smwCXm2i 방을 새 창으로 엽니다.
+   · bankAccount 에 계좌를 넣으면 그 계좌가 안내·복사에 쓰입니다.
+     비어 있으면 [등록 예정 · 은행 / 계좌번호 / 예금주] 안내가 보입니다(가짜 계좌 금지).
+   · 하단 [6자리 확인 코드] 칸: 사장님이 입금 확인 후 카톡으로 보낸 코드를 넣으면 리포트가 열립니다.
+     코드 = 결정적 6자리 해시(생년월일 YYYYMMDD + 항목키 + 금액 + 발급일 YYYYMMDD) — 오늘·어제 발급분 허용.
+     index.html 의 [🔑 고객 확인 코드] 생성기와 같은 jdCode6() 함수를 씁니다(두 파일에서 같은 규칙 유지).
    ====================================================================== */
 var PAY_CONFIG = {
   perTopic: 5000,            /* 주제 1개당 */
@@ -1622,7 +1718,9 @@ var PAY_CONFIG = {
     all: "1회 전체 사주 종합 리포트 · 30,000원"
   },
   oneTimeNote: "1회 결제에 1회 열람 — 결과지 저장·복사를 하면 결제권이 사용 완료됩니다. 저장 전까지는 다시 눌러도 결제 없이 열립니다.",
-  bankAccount: "",          /* 예) "카카오뱅크 3333-00-0000000 (예금주 지온사주)" — 비우면 안 보입니다 */
+  bankAccount: "",          /* 예) "카카오뱅크 3333-00-0000000 (예금주 지온사주)" — 비우면 [등록 예정 …] 안내가 보입니다 */
+  accountPlaceholder: "[등록 예정 · 은행 / 계좌번호 / 예금주]",
+  kakaoRoom: "https://open.kakao.com/o/smwCXm2i",   /* 지온 사주방망이 1:1 오픈채팅 */
   /* ── 1회용 결제권 · 추후 서버 검증(토스 paymentKey 1회 사용 처리) 연결 자리 ──
      · 지금은 이 화면의 메모리 상태(state.paid/paidKey/voucherUsed)만으로 판단합니다.
        결제를 마치면 그 결제(사람·범위)의 1회용 결제권(state.paid)이 생기고,
@@ -1646,19 +1744,14 @@ var PAY_CONFIG = {
   },
   methods: {
     toss: {
-      label: "토스",
-      link: "",             /* 토스페이먼츠 결제창·송금 링크를 받으면 여기에 */
-      note: "토스 결제 연결 자리입니다. 토스페이먼츠 키를 받아 결제 링크를 넣으면 이 버튼으로 결제창이 바로 열립니다."
+      label: "토스 송금 · 계좌이체",
+      sub: "입금 금액·계좌 확인 · 계좌 복사",
+      link: ""              /* 토스페이먼츠 결제창 링크를 받으면 여기에 */
     },
     kakaopay: {
-      label: "카카오페이",
-      link: "",             /* 카카오페이 송금·결제 링크 */
-      note: "카카오페이 결제 연결 자리입니다. 송금·결제 링크를 받으면 이 버튼으로 바로 연결됩니다."
-    },
-    naverpay: {
-      label: "네이버페이",
-      link: "",             /* 네이버페이 결제 링크 */
-      note: "네이버페이 결제 연결 자리입니다. 결제 링크를 받으면 이 버튼으로 바로 연결됩니다."
+      label: "카카오톡",
+      sub: "지온 사주방망이 1:1 오픈채팅",
+      link: "https://open.kakao.com/o/smwCXm2i"   /* 지온 사주방망이 1:1 오픈채팅 방 */
     }
   }
 };
@@ -12552,8 +12645,8 @@ function consumeVoucher(reason){
 }
 
 /* ---------------- 결제 창 ---------------- */
-var PAY_KEYS = ["toss", "kakaopay", "naverpay"];
-var PAY_ICON = {toss: "toss", kakaopay: "pay", naverpay: "N"};
+var PAY_KEYS = ["toss", "kakaopay"];
+var PAY_ICON = {toss: "toss", kakaopay: "TALK"};
 function paintVoucherNote(){
   var ot = byId("oneTimeNote");
   if(!ot) return;
@@ -12578,10 +12671,135 @@ function payMethodHtml(key){
   var m = PAY_CONFIG.methods[key] || {};
   return '<button type="button" class="pm-btn pm-' + key + '" data-pm="' + key + '" aria-pressed="false">' +
       '<span class="pm-ico" aria-hidden="true">' + esc(PAY_ICON[key] || "") + '</span>' +
-      '<span class="pm-txt"><b>' + esc(m.label || key) + '</b></span>' +
+      '<span class="pm-txt"><b>' + esc(m.label || key) + '</b>' +
+        (m.sub ? '<small>' + esc(m.sub) + '</small>' : '') + '</span>' +
       '<span class="pm-chk" aria-hidden="true">✓</span>' +
     '</button>';
 }
+
+/* ── 확인 코드 공용 함수 — index.html [🔑 고객 확인 코드] 생성기와 똑같은 규칙 ──
+   코드 = jdCode6(생년월일 YYYYMMDD, 항목키, 금액, 발급일 YYYYMMDD)
+   · 이름은 넣지 않는다.
+   · 항목키: topics:<주제키 정렬> / all / match / lotto
+   · 발급일은 오늘·어제(자정 경계 대비) 둘 다 허용한다.
+   ※ index.html 에도 같은 jdCode6() 가 들어 있으니 한쪽을 고치면 다른 쪽도 같이 고친다. */
+function jdCodeHash(str){
+  var h = 2166136261 >>> 0;
+  for(var i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0;
+  h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0;
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+function jdCode6(birthYmd, itemKey, amount, issueYmd){
+  var base = String(birthYmd || "") + "|" + String(itemKey || "") + "|" +
+             String(parseInt(amount, 10) || 0) + "|" + String(issueYmd || "");
+  return ("000000" + (jdCodeHash(base) % 1000000)).slice(-6);
+}
+function kstYmd(offsetDays){
+  var t = kstNow();
+  var d = new Date(Date.UTC(t.year, t.month - 1, t.day + (offsetDays || 0)));
+  return String(d.getUTCFullYear()) + pad2(d.getUTCMonth() + 1) + pad2(d.getUTCDate());
+}
+function ymdDash(y, m, d){ return y + "-" + pad2(m) + "-" + pad2(d); }
+function hourWord(h){ return (h == null || h < 0) ? "시간 모름" : (pad2(h) + "시"); }
+function payPersonOf(pd){ return (pd && pd.kind === "match") ? (pd.pa || {}) : ((pd && pd.person) || {}); }
+function paySolarPerson(pd){
+  var p = payPersonOf(pd) || {};
+  var q = p;
+  try{ q = resolvePerson(p); }catch(e){ q = p; }
+  return q || {};
+}
+function payBirthYmd(pd){
+  var q = paySolarPerson(pd);
+  if(!q || !q.year || !q.month || !q.day) return "";
+  return String(q.year) + pad2(q.month) + pad2(q.day);
+}
+function payItemKey(pd){
+  if(!pd) return "";
+  if(pd.kind === "match") return "match";
+  if(pd.kind === "lotto") return "lotto";
+  if(pd.kind === "all") return "all";
+  return "topics:" + (pd.topics || []).slice().sort().join(",");
+}
+function payItemLabel(pd){
+  if(!pd) return "";
+  if(pd.kind === "match") return "궁합 보기";
+  if(pd.kind === "lotto") return "사주 로또 · 토요일 운세";
+  if(pd.kind === "all") return "전체 사주 종합";
+  return "사주 풀이 · " + (pd.topics || []).map(function(k){
+    var t = topicMeta(k); return t ? (t.emoji + " " + t.label) : k;
+  }).join(", ");
+}
+function payCalWord(raw, resolved){
+  if(raw && raw.cal === "lunar"){
+    return "음력" + (raw.leap ? " 윤달" : "") + " (양력 " + ymdDash(resolved.year, resolved.month, resolved.day) + ")";
+  }
+  return "양력";
+}
+function payAccountText(){
+  var a = String(PAY_CONFIG.bankAccount || "").replace(/^\s+|\s+$/g, "");
+  return a || PAY_CONFIG.accountPlaceholder || "[등록 예정 · 은행 / 계좌번호 / 예금주]";
+}
+function payOrderText(pd){
+  if(!pd) return "";
+  var D = "· ";
+  var L = ["[지온사주 주문]"];
+  /* 양력이면 양력 날짜, 음력이면 손님이 넣은 음력 날짜를 적고 ‘양·음력’ 줄에 양력 변환값을 적는다. */
+  function birthDash(raw, resolved){
+    if(raw && raw.cal === "lunar") return ymdDash(raw.year, raw.month, raw.day);
+    return ymdDash(resolved.year, resolved.month, resolved.day);
+  }
+  if(pd.kind === "match"){
+    var pa = pd.pa || {}, pb = pd.pb || {};
+    var qa = pa, qb = pb;
+    try{ qa = resolvePerson(pa); }catch(e){}
+    try{ qb = resolvePerson(pb); }catch(e){}
+    L.push(D + "이름: " + ((pa.name || "첫 번째 사람") + " ♥ " + (pb.name || "두 번째 사람")));
+    L.push(D + "생년월일: " + birthDash(pa, qa));
+    L.push(D + "양·음력: " + payCalWord(pa, qa));
+    L.push(D + "성별: " + (GENDER_KR[pa.gender] || "남"));
+    L.push(D + "태어난 시각: " + hourWord(pa.hour));
+    L.push(D + "상대: " + (pb.name || "두 번째 사람") + " · " + birthDash(pb, qb) +
+           " · " + payCalWord(pb, qb) + " · " + (GENDER_KR[pb.gender] || "남") + " · " + hourWord(pb.hour));
+  } else {
+    var p = payPersonOf(pd) || {};
+    var q = paySolarPerson(pd);
+    L.push(D + "이름: " + (p.name || "이름 없음"));
+    L.push(D + "생년월일: " + birthDash(p, q));
+    L.push(D + "양·음력: " + payCalWord(p, q));
+    L.push(D + "성별: " + (GENDER_KR[p.gender] || "남"));
+    L.push(D + "태어난 시각: " + hourWord(p.hour));
+  }
+  L.push(D + "선택 항목: " + payItemLabel(pd));
+  L.push(D + "금액: " + won(Number(pd.amount) || 0));
+  L.push(D + "날짜: " + kstDateStr());
+  return L.join("\n");
+}
+function payCodeFor(pd, issueYmd){
+  return jdCode6(payBirthYmd(pd), payItemKey(pd), Number(pd && pd.amount) || 0, issueYmd);
+}
+function payCodeMatches(pd, code){
+  var c = String(code || "").replace(/[^0-9]/g, "");
+  if(c.length !== 6) return false;
+  if(c === payCodeFor(pd, kstYmd(0))) return true;
+  if(c === payCodeFor(pd, kstYmd(-1))) return true;
+  return false;
+}
+function clearPayCodeError(){
+  var msg = byId("payCodeMsg");
+  if(msg){ msg.textContent = ""; msg.className = "msg"; }
+}
+function payCodeError(text){
+  var msg = byId("payCodeMsg");
+  if(msg){ msg.textContent = text || ""; msg.className = "msg on"; }
+  var inp = byId("payCodeInput");
+  if(inp && inp.focus){ try{ inp.focus(); }catch(e){} }
+}
+
 function paintPayMethods(){
   var host = byId("payMethods");
   if(!host) return;
@@ -12600,35 +12818,48 @@ function pickPayMethod(key){
     btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-pm") === key ? "true" : "false");
   }
   paintPayGuide(key);
-  var done = byId("payDone");
-  if(done) done.disabled = false;
-  if(m.link){
-    try{ window.open(m.link, "_blank", "noopener"); }catch(e){}
+  if(key === "kakaopay"){
+    /* 1) 새 창/탭으로 지온 사주방망이 1:1 오픈채팅 방을 연다 (클릭 직후 동기 호출 — 팝업 차단 방지) */
+    var url = PAY_CONFIG.kakaoRoom || m.link || "";
+    if(url){ try{ window.open(url, "_blank", "noopener"); }catch(e){} }
+    /* 2) 주문 내용을 클립보드에 자동 복사 */
+    var text = payOrderText(state.pendingPay);
+    copyText(text).then(function(ok){
+      if(ok){ showToast("주문 내용이 복사됐어요! 방에 붙여넣고 보내 주세요."); }
+      else { openCopyBox(text); showToast("주문 내용을 길게 눌러 복사한 뒤 방에 붙여넣어 주세요."); }
+    });
+    return;
   }
+  if(m.link){ try{ window.open(m.link, "_blank", "noopener"); }catch(e){} }
 }
 function paintPayGuide(key){
   var g = byId("payGuide");
   if(!g) return;
   var m = PAY_CONFIG.methods[key] || {};
   var pd = state.pendingPay || {};
-  var html = '<div class="pg-title">' + esc(m.label || key) + ' 결제 안내</div>';
-  if(m.link){
-    html += '<p>결제 창을 새 탭으로 열었습니다. 결제를 마친 뒤 아래 <b>결제 완료 확인(리포트 열기)</b>를 눌러 주세요.</p>';
-  } else {
-    html += '<p>' + esc(m.note || "결제 연결 자리입니다. 결제 링크를 준비 중입니다.") + '</p>';
-  }
-  if(PAY_CONFIG.bankAccount){
-    html += '<div class="pg-acct"><span>입금 계좌</span><b>' + esc(PAY_CONFIG.bankAccount) + '</b>' +
+  var html = "";
+  if(key === "toss"){
+    html += '<div class="pg-title">토스 송금 · 계좌이체 안내</div>';
+    html += '<p class="pg-amt">입금 금액 <b>' + esc(won(pd.amount)) + '</b>' +
+      (pd.itemLabel ? ' · ' + esc(pd.itemLabel) : '') + '</p>';
+    html += '<div class="pg-acct"><span>입금 계좌</span><b>' + esc(payAccountText()) + '</b>' +
       '<button type="button" class="act" data-copy-acct>계좌 복사</button></div>';
+    html += '<p class="pg-name">송금 시 입금자명에 본인 이름을 적어 주세요.</p>';
+  } else if(key === "kakaopay"){
+    var url = PAY_CONFIG.kakaoRoom || m.link || "";
+    html += '<div class="pg-title">카카오톡 · 지온 사주방망이 1:1 안내</div>';
+    html += '<p>열린 방에 복사된 주문 내용을 <b>붙여넣기 → 전송</b>해 주세요.</p>';
+    if(url) html += '<p class="pg-sub">방이 열리지 않았으면 <a class="pg-link" href="' + esc(url) + '" target="_blank" rel="noopener">지온 사주방망이 방 열기</a></p>';
+  } else {
+    html += '<div class="pg-title">' + esc(m.label || key) + ' 안내</div>';
+    html += '<p>' + esc(m.note || "") + '</p>';
   }
-  html += '<p class="pg-amt">결제 금액 <b>' + esc(won(pd.amount)) + '</b>' +
-    (pd.itemLabel ? ' · ' + esc(pd.itemLabel) : '') + '</p>';
   g.innerHTML = html;
   g.hidden = false;
   var cpy = g.querySelector("[data-copy-acct]");
   if(cpy) on(cpy, "click", function(){
-    copyText(PAY_CONFIG.bankAccount).then(function(ok){
-      showToast(ok ? "계좌번호를 복사했습니다" : "길게 눌러 복사해 주세요");
+    copyText(payAccountText()).then(function(ok){
+      showToast(ok ? "계좌 정보를 복사했습니다" : "길게 눌러 복사해 주세요");
     });
   });
 }
@@ -12666,7 +12897,8 @@ function openPayModal(pd){
     } else { items.hidden = true; items.textContent = ""; }
   }
   var g = byId("payGuide"); if(g){ g.hidden = true; g.innerHTML = ""; }
-  var done = byId("payDone"); if(done) done.disabled = true;
+  var ci = byId("payCodeInput"); if(ci) ci.value = "";
+  clearPayCodeError();
   var box = byId("payModal");
   if(box) box.hidden = false;
   try{ document.body.classList.add("modal-open"); }catch(e){}
@@ -12677,9 +12909,22 @@ function closePayModal(){
   if(box) box.hidden = true;
   try{ document.body.classList.remove("modal-open"); }catch(e){}
 }
+function submitPayCode(){
+  var pd = state.pendingPay;
+  if(!pd) return;
+  var inp = byId("payCodeInput");
+  var code = String((inp && inp.value) || "").replace(/[^0-9]/g, "");
+  if(code.length !== 6){ payCodeError("6자리 확인 코드를 넣어 주세요."); return; }
+  if(!payCodeMatches(pd, code)){
+    payCodeError("확인 코드가 맞지 않습니다. 카톡으로 안내받은 6자리 코드를 다시 확인해 주세요.");
+    return;
+  }
+  clearPayCodeError();
+  confirmPay();
+}
 function confirmPay(){
   var pd = state.pendingPay;
-  if(!state.payMethod || !pd) return;
+  if(!pd) return;
   /* [추후 서버 검증 자리] PAY_CONFIG.serverVerify.enabled 이면 여기서 토스 paymentKey 를
      서버(serverVerify.endpoint)로 보내 1회 사용 여부를 확인한 뒤에만 결제권을 세운다. */
   state.paid = true;                 /* 1회용 결제권 — 전송·내보내기(consumeVoucher) 전까지 같은 조건은 다시 열 수 있다 */
@@ -12695,7 +12940,18 @@ function confirmPay(){
 function bindPay(){
   paintPayTexts();
   on(byId("payClose"), "click", closePayModal);
-  on(byId("payDone"), "click", confirmPay);
+  on(byId("payOpen"), "click", submitPayCode);
+  var ci = byId("payCodeInput");
+  if(ci){
+    on(ci, "input", function(ev){
+      var el = (ev && ev.target) ? ev.target : ci;
+      el.value = String(el.value || "").replace(/[^0-9]/g, "").slice(0, 6);
+      clearPayCodeError();
+    });
+    on(ci, "keydown", function(ev){
+      if(ev && (ev.key === "Enter" || ev.keyCode === 13)){ if(ev.preventDefault) ev.preventDefault(); submitPayCode(); }
+    });
+  }
   var box = byId("payModal");
   if(box) on(box, "click", function(ev){ if(ev && ev.target === box) closePayModal(); });
   on(document, "keydown", function(ev){
