@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0F1117">
 <meta name="color-scheme" content="light dark">
 <title>지온사주 사주 리포트 — 주제별 사주 풀이 · 궁합 · 오늘의 운세 (무료)</title>
-<meta name="description" content="지온사주 사주 리포트 — 주제를 골라 보는 사주 풀이(1개 5,000원 · 최대 30,000원), 궁합 보기 5,000원, 오늘의 운세 무료. 토스 송금·계좌이체, 카카오톡 1:1 상담으로 결제.">
+<meta name="description" content="지온사주 사주 리포트 — 주제를 골라 보는 사주 풀이(1개 5,000원 · 최대 30,000원), 궁합 보기 5,000원, 오늘의 운세 무료. 계좌이체, 카카오톡 1:1 상담으로 결제.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -790,7 +790,7 @@
     font-weight:800; font-size:13px; letter-spacing:-.01em;
     font-family:Pretendard, -apple-system, sans-serif;
   }
-  .pm-toss .pm-ico{background:#3182f6; color:#fff}
+  .pm-bank .pm-ico{background:linear-gradient(180deg,#F0D28F,#CFA657); color:#231A08; font-size:12.5px; letter-spacing:.02em}
   .pm-kakaopay .pm-ico{background:#fee500; color:#3c1e1e}
   .pm-naverpay .pm-ico{background:#03c75a; color:#fff}
   .pm-txt b{font-size:14.5px; font-weight:700}
@@ -817,7 +817,7 @@
   .paynote{margin:8px 0 0; font-size:11.5px; color:var(--ink-soft); line-height:1.6; word-break:keep-all}
   .paynote b{color:var(--ink-mid)}
 
-  /* ── v22: 토스 송금·계좌이체 / 카카오톡 / 이용 방법 3단계 / 6자리 확인 코드 ── */
+  /* ── v22: 계좌이체 / 카카오톡 / 이용 방법 3단계 / 6자리 확인 코드 ── */
   .pm-txt{display:block; min-width:0}
   .pm-txt b{display:block; line-height:1.3}
   .pm-txt small{display:block; margin-top:1px; font-size:11px; font-weight:500; color:var(--ink-soft); line-height:1.35; word-break:keep-all}
@@ -825,6 +825,22 @@
   .payguide .pg-name{margin:2px 0 0; color:var(--ink-mid)}
   .payguide .pg-sub{margin:5px 0 0; font-size:11.5px; color:var(--ink-soft)}
   .payguide .pg-link{display:inline-block; margin-left:2px; padding:4px 10px; font-size:11.5px; text-decoration:none; color:var(--ink); background:var(--card-2); border:1px solid var(--line-2); border-radius:999px}
+  /* ── v23: 카카오톡 안내 박스 — 📋 주문 내역 복사 · 💬 지온 사주방망이 방 열기 버튼(항상 표시) ── */
+  .pay-kakao{margin-top:8px}
+  .pay-kakao .pg-note{margin:2px 0 0; font-size:11.5px; color:var(--ink-soft); line-height:1.55}
+  .pk-acts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:9px 0 0}
+  .pk-btn{
+    appearance:none; cursor:pointer; text-decoration:none; font:inherit; font-weight:700;
+    display:flex; align-items:center; justify-content:center; gap:4px; text-align:center;
+    min-height:44px; padding:9px 6px; border-radius:10px; line-height:1.3;
+    font-size:12.5px; letter-spacing:-.01em; word-break:keep-all;
+    border:1px solid rgba(223,185,107,.55); background:var(--card-2); color:var(--ink);
+  }
+  .pk-btn:active{transform:translateY(1px)}
+  .pk-btn.copy{border-color:rgba(223,185,107,.72); background:rgba(223,185,107,.12)}
+  .pk-btn.copy.done{background:linear-gradient(180deg,#F0D28F,#CFA657); border-color:#CFA657; color:#231A08}
+  .pk-btn.room{background:#FEE500; border-color:#E3CC00; color:#3C1E1E}
+  .pk-btn.room:active{background:#F4DC00}
   .payhowto{
     margin:8px 0 0; padding:10px 12px 11px; border-radius:12px;
     border:1.5px solid var(--line-2); background:var(--card);
@@ -1592,7 +1608,7 @@ button.lot-goto:active{transform:translateY(1px); filter:brightness(.97)}
           <div class="bizref-body">
             <span>제1조(목적) 이 약관은 지온사주(이하 "회사")가 제공하는 사주 풀이·궁합 보기·오늘의 운세·사주 로또 등 디지털 콘텐츠 서비스의 이용 조건과 절차를 정합니다.</span>
             <span>제2조(콘텐츠의 성격) 모든 풀이는 만세력에 근거한 참고·오락용 콘텐츠이며, 의료·법률·투자 등 전문적인 판단을 대신하지 않습니다.</span>
-            <span>제3조(요금 및 결제) 사주 풀이는 주제 1개당 5,000원(최대 30,000원), 전체 사주 종합은 30,000원, 궁합 보기·사주 로또는 각 5,000원이며 오늘의 운세는 무료입니다. 결제는 토스 송금·계좌이체 또는 카카오톡 1:1 상담으로 진행합니다.</span>
+            <span>제3조(요금 및 결제) 사주 풀이는 주제 1개당 5,000원(최대 30,000원), 전체 사주 종합은 30,000원, 궁합 보기·사주 로또는 각 5,000원이며 오늘의 운세는 무료입니다. 결제는 계좌이체 또는 카카오톡 1:1 상담으로 진행합니다.</span>
             <span>제4조(1회 결제권) 1회 결제로 결과를 열람하며, 결과지 저장·복사(내보내기) 전까지 같은 조건으로 다시 볼 수 있습니다. 내보내기 후에는 결제권이 사용 완료됩니다.</span>
             <span>제5조(환불) 열람·생성 전 또는 시스템 오류 시 전액 환불하고, 열람·PDF 저장 후 단순 변심은 환불하지 않습니다. 문의 후 1~3영업일 내 처리합니다.</span>
             <span>제6조(저작권) 콘텐츠의 저작권은 회사에 있으며, 무단 복제·배포·재판매를 금합니다.</span>
@@ -1635,6 +1651,14 @@ button.lot-goto:active{transform:translateY(1px); filter:brightness(.97)}
     <p class="paylabel">결제 방법</p>
     <div class="paymethods" id="payMethods"></div>
     <div class="payguide" id="payGuide" hidden></div>
+    <div class="payguide pay-kakao" id="payKakao" aria-label="카카오톡 지온 사주방망이 1:1 안내">
+      <div class="pg-title">카카오톡 · 지온 사주방망이 1:1 안내</div>
+      <p class="pg-note">지온 사주방망이 1:1 오픈채팅 · 주문 내역 복사 후 방에 붙여넣어 전송해 주세요.</p>
+      <div class="pk-acts">
+        <button type="button" class="pk-btn copy" id="payOrderCopy">📋 주문 내역 복사</button>
+        <a class="pk-btn room" id="payKakaoOpen" href="https://open.kakao.com/o/smwCXm2i" target="_blank" rel="noopener">💬 지온 사주방망이 방 열기</a>
+      </div>
+    </div>
     <div class="payhowto" id="payHowto" aria-label="이용 방법 3단계 쉬운 설명">
       <div class="payhowto-head">
         <span class="hw-ico" aria-hidden="true">?</span>
@@ -1642,8 +1666,8 @@ button.lot-goto:active{transform:translateY(1px); filter:brightness(.97)}
         <small>3단계 쉬운 설명</small>
       </div>
       <ol>
-        <li><span class="hn" aria-hidden="true">1</span><span><b>송금</b> — 위 <em>토스 송금 · 계좌이체</em> 칸에서 금액·계좌를 확인하고 송금해 주세요.</span></li>
-        <li><span class="hn" aria-hidden="true">2</span><span><b>카톡 전송</b> — <em>카카오톡</em> 칸을 눌러 <em>지온 사주방망이</em> 방에 복사된 주문 내용을 붙여넣고 전송해 주세요.</span></li>
+        <li><span class="hn" aria-hidden="true">1</span><span><b>송금</b> — 위 <em>계좌이체</em> 칸에서 금액·계좌를 확인하고 송금해 주세요.</span></li>
+        <li><span class="hn" aria-hidden="true">2</span><span><b>카톡 전송</b> — 카카오톡 안내에서 <em>📋 주문 내역 복사</em> 후 <em>지온 사주방망이</em> 방에 붙여넣어 전송해 주세요.</span></li>
         <li><span class="hn" aria-hidden="true">3</span><span><b>코드 입력</b> — 입금 확인 후 받은 <em>6자리 확인 코드</em>를 아래에 입력하면 리포트·PDF가 바로 열려요!</span></li>
       </ol>
     </div>
@@ -1692,9 +1716,10 @@ button.lot-goto:active{transform:translateY(1px); filter:brightness(.97)}
    유료 사이트(pay.html) 결제 설정 — 여기 값만 바꾸면 화면과 연결이 바로 바뀝니다.
    · 주제 1개당 5,000원 · 여러 개 골라도 30,000원 상한 (Math.min(선택개수 * 5000, 30000))
    · 궁합 보기 1회 5,000원 · 전체 사주 종합 1회 30,000원 · 오늘의 운세는 무료
-   · 결제는 [토스 송금 · 계좌이체] 와 [카카오톡 — 지온 사주방망이 1:1 오픈채팅] 두 칸입니다.
-     - 토스 칸: 입금 금액·입금 계좌·[계좌 복사] 안내가 펼쳐집니다.
-     - 카카오톡 칸: 주문 내용을 클립보드에 복사하고 open.kakao.com/o/smwCXm2i 방을 새 창으로 엽니다.
+   · 결제는 [계좌이체] 와 [카카오톡 — 지온 사주방망이 1:1 오픈채팅] 두 칸입니다.
+     - 계좌이체 칸: 입금 금액·입금 계좌·[계좌 복사] 안내가 펼쳐집니다.
+     - 카카오톡 안내 박스(항상 표시): [📋 주문 내역 복사] 와 [💬 지온 사주방망이 방 열기] 두 버튼.
+       방 열기 버튼은 주문 내용을 클립보드에 복사하고 open.kakao.com/o/smwCXm2i 방을 새 창으로 엽니다.
    · bankAccount 에 계좌를 넣으면 그 계좌가 안내·복사에 쓰입니다.
      비어 있으면 [등록 예정 · 은행 / 계좌번호 / 예금주] 안내가 보입니다(가짜 계좌 금지).
    · 하단 [6자리 확인 코드] 칸: 사장님이 입금 확인 후 카톡으로 보낸 코드를 넣으면 리포트가 열립니다.
@@ -1721,7 +1746,7 @@ var PAY_CONFIG = {
   bankAccount: "",          /* 예) "카카오뱅크 3333-00-0000000 (예금주 지온사주)" — 비우면 [등록 예정 …] 안내가 보입니다 */
   accountPlaceholder: "[등록 예정 · 은행 / 계좌번호 / 예금주]",
   kakaoRoom: "https://open.kakao.com/o/smwCXm2i",   /* 지온 사주방망이 1:1 오픈채팅 */
-  /* ── 1회용 결제권 · 추후 서버 검증(토스 paymentKey 1회 사용 처리) 연결 자리 ──
+  /* ── 1회용 결제권 · 추후 서버 검증(PG paymentKey 1회 사용 처리) 연결 자리 ──
      · 지금은 이 화면의 메모리 상태(state.paid/paidKey/voucherUsed)만으로 판단합니다.
        결제를 마치면 그 결제(사람·범위)의 1회용 결제권(state.paid)이 생기고,
        - 같은 조건(같은 본인 사주·같은 주제 조합 / 같은 궁합 상대 / 같은 전체 종합)으로 다시 눌러도
@@ -1732,21 +1757,21 @@ var PAY_CONFIG = {
          (카톡으로 보내기 — 친구 목록 열기 — 는 0원이라 결제권을 소진하지 않는다)
        결제 상태는 저장하지 않으므로 새로고침하면 초기화됩니다.
      · 추후 서버를 붙일 때:
-       1) 토스페이먼츠 결제창에서 돌려받은 paymentKey 를 서버로 보냅니다(아래 paymentKeyParam).
-       2) 서버가 토스 결제 승인(/v1/payments/confirm)을 호출하고 paymentKey 를 1회만 승인·사용 처리합니다.
+       1) PG 결제창에서 돌려받은 paymentKey 를 서버로 보냅니다(아래 paymentKeyParam).
+       2) 서버가 PG 결제 승인(/v1/payments/confirm)을 호출하고 paymentKey 를 1회만 승인·사용 처리합니다.
        3) 서버가 "아직 쓰지 않은 결제"임을 확인해 주면(ok) 그때만 결제권을 세우고,
           전송·내보내기(consumeVoucher) 때 서버에도 사용 완료를 기록해 같은 paymentKey·같은 사람의 재사용을 막습니다.
        4) 연결 지점: confirmPay() 의 [추후 서버 검증 자리] 주석과 consumeVoucher(). */
   serverVerify: {
     enabled: false,                 /* true 로 바꾸면 결제 완료 확인 때 서버 검증 호출(아직 미연결) */
     endpoint: "",                   /* 예) "https://api.jiondang.example/pay/verify" — paymentKey 1회 사용 확인 */
-    paymentKeyParam: "paymentKey"   /* 토스 결제 승인 후 받는 paymentKey 파라미터 이름 */
+    paymentKeyParam: "paymentKey"   /* PG 결제 승인 후 받는 paymentKey 파라미터 이름 */
   },
   methods: {
-    toss: {
-      label: "토스 송금 · 계좌이체",
+    bank: {
+      label: "계좌이체",
       sub: "입금 금액·계좌 확인 · 계좌 복사",
-      link: ""              /* 토스페이먼츠 결제창 링크를 받으면 여기에 */
+      link: ""              /* PG 결제창 링크를 받으면 여기에 */
     },
     kakaopay: {
       label: "카카오톡",
@@ -12645,8 +12670,8 @@ function consumeVoucher(reason){
 }
 
 /* ---------------- 결제 창 ---------------- */
-var PAY_KEYS = ["toss", "kakaopay"];
-var PAY_ICON = {toss: "toss", kakaopay: "TALK"};
+var PAY_KEYS = ["bank", "kakaopay"];
+var PAY_ICON = {bank: "입금", kakaopay: "TALK"};
 function paintVoucherNote(){
   var ot = byId("oneTimeNote");
   if(!ot) return;
@@ -12819,41 +12844,51 @@ function pickPayMethod(key){
   }
   paintPayGuide(key);
   if(key === "kakaopay"){
-    /* 1) 새 창/탭으로 지온 사주방망이 1:1 오픈채팅 방을 연다 (클릭 직후 동기 호출 — 팝업 차단 방지) */
-    var url = PAY_CONFIG.kakaoRoom || m.link || "";
-    if(url){ try{ window.open(url, "_blank", "noopener"); }catch(e){} }
-    /* 2) 주문 내용을 클립보드에 자동 복사 */
-    var text = payOrderText(state.pendingPay);
-    copyText(text).then(function(ok){
-      if(ok){ showToast("주문 내용이 복사됐어요! 방에 붙여넣고 보내 주세요."); }
-      else { openCopyBox(text); showToast("주문 내용을 길게 눌러 복사한 뒤 방에 붙여넣어 주세요."); }
-    });
-    return;
+    /* 카카오톡 안내 박스는 항상 표시 — 방 열기는 박스 안 [💬 지온 사주방망이 방 열기] 버튼으로 연다 */
+    var pk = byId("payKakao");
+    try{ if(pk && pk.scrollIntoView) pk.scrollIntoView({block:"nearest", behavior:"smooth"}); }catch(e){}
   }
-  if(m.link){ try{ window.open(m.link, "_blank", "noopener"); }catch(e){} }
+}
+var payOrderCopyTimer = null;
+function resetPayOrderCopy(){
+  if(payOrderCopyTimer && typeof clearTimeout === "function") clearTimeout(payOrderCopyTimer);
+  payOrderCopyTimer = null;
+  var b = byId("payOrderCopy");
+  if(b){ b.textContent = "📋 주문 내역 복사"; b.className = "pk-btn copy"; }
+}
+function copyPayOrder(btn){
+  var text = payOrderText(state.pendingPay);
+  copyText(text).then(function(ok){
+    if(ok){
+      showToast("주문 내역이 복사됐어요!");
+      if(btn){
+        btn.textContent = "✓ 복사 완료!";
+        btn.className = "pk-btn copy done";
+        if(payOrderCopyTimer && typeof clearTimeout === "function") clearTimeout(payOrderCopyTimer);
+        payOrderCopyTimer = setTimeout(function(){
+          var b = byId("payOrderCopy");
+          if(b){ b.textContent = "📋 주문 내역 복사"; b.className = "pk-btn copy"; }
+          payOrderCopyTimer = null;
+        }, 1600);
+      }
+    } else {
+      openCopyBox(text);
+      showToast("주문 내용을 길게 눌러 복사한 뒤 방에 붙여넣어 주세요.");
+    }
+  });
 }
 function paintPayGuide(key){
   var g = byId("payGuide");
   if(!g) return;
-  var m = PAY_CONFIG.methods[key] || {};
   var pd = state.pendingPay || {};
+  if(key !== "bank"){ g.hidden = true; g.innerHTML = ""; return; }
   var html = "";
-  if(key === "toss"){
-    html += '<div class="pg-title">토스 송금 · 계좌이체 안내</div>';
-    html += '<p class="pg-amt">입금 금액 <b>' + esc(won(pd.amount)) + '</b>' +
-      (pd.itemLabel ? ' · ' + esc(pd.itemLabel) : '') + '</p>';
-    html += '<div class="pg-acct"><span>입금 계좌</span><b>' + esc(payAccountText()) + '</b>' +
-      '<button type="button" class="act" data-copy-acct>계좌 복사</button></div>';
-    html += '<p class="pg-name">송금 시 입금자명에 본인 이름을 적어 주세요.</p>';
-  } else if(key === "kakaopay"){
-    var url = PAY_CONFIG.kakaoRoom || m.link || "";
-    html += '<div class="pg-title">카카오톡 · 지온 사주방망이 1:1 안내</div>';
-    html += '<p>열린 방에 복사된 주문 내용을 <b>붙여넣기 → 전송</b>해 주세요.</p>';
-    if(url) html += '<p class="pg-sub">방이 열리지 않았으면 <a class="pg-link" href="' + esc(url) + '" target="_blank" rel="noopener">지온 사주방망이 방 열기</a></p>';
-  } else {
-    html += '<div class="pg-title">' + esc(m.label || key) + ' 안내</div>';
-    html += '<p>' + esc(m.note || "") + '</p>';
-  }
+  html += '<div class="pg-title">계좌이체 안내</div>';
+  html += '<p class="pg-amt">입금 금액 <b>' + esc(won(pd.amount)) + '</b>' +
+    (pd.itemLabel ? ' · ' + esc(pd.itemLabel) : '') + '</p>';
+  html += '<div class="pg-acct"><span>입금 계좌</span><b>' + esc(payAccountText()) + '</b>' +
+    '<button type="button" class="act" data-copy-acct>계좌 복사</button></div>';
+  html += '<p class="pg-name">송금 시 입금자명에 본인 이름을 적어 주세요.</p>';
   g.innerHTML = html;
   g.hidden = false;
   var cpy = g.querySelector("[data-copy-acct]");
@@ -12867,6 +12902,7 @@ function openPayModal(pd){
   state.pendingPay = pd;
   state.payMethod = "";
   paintPayMethods();
+  resetPayOrderCopy();
   var title = byId("payTitle"); if(title) title.textContent = pd.title || "결제";
   var subAmt = byId("paySubAmount"); if(subAmt) subAmt.textContent = won(pd.amount);
   var nm = byId("payName"), bt = byId("payBirth");
@@ -12925,7 +12961,7 @@ function submitPayCode(){
 function confirmPay(){
   var pd = state.pendingPay;
   if(!pd) return;
-  /* [추후 서버 검증 자리] PAY_CONFIG.serverVerify.enabled 이면 여기서 토스 paymentKey 를
+  /* [추후 서버 검증 자리] PAY_CONFIG.serverVerify.enabled 이면 여기서 PG paymentKey 를
      서버(serverVerify.endpoint)로 보내 1회 사용 여부를 확인한 뒤에만 결제권을 세운다. */
   state.paid = true;                 /* 1회용 결제권 — 전송·내보내기(consumeVoucher) 전까지 같은 조건은 다시 열 수 있다 */
   state.paidKey = pd.key;
@@ -12941,6 +12977,15 @@ function bindPay(){
   paintPayTexts();
   on(byId("payClose"), "click", closePayModal);
   on(byId("payOpen"), "click", submitPayCode);
+  /* 카카오톡 안내 박스 — 📋 주문 내역 복사 / 💬 지온 사주방망이 방 열기(주문 내용 자동 복사 + 새 창) */
+  var oc = byId("payOrderCopy");
+  if(oc) on(oc, "click", function(){ copyPayOrder(oc); });
+  var ko = byId("payKakaoOpen");
+  if(ko){
+    var kurl = PAY_CONFIG.kakaoRoom || (PAY_CONFIG.methods.kakaopay && PAY_CONFIG.methods.kakaopay.link) || "";
+    if(kurl && ko.setAttribute) ko.setAttribute("href", kurl);
+    on(ko, "click", function(){ copyPayOrder(null); });
+  }
   var ci = byId("payCodeInput");
   if(ci){
     on(ci, "input", function(ev){
