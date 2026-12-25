@@ -12,16 +12,19 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Message;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.View;
 import android.webkit.CookieManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ProgressBar;
+import android.widget.Toast;
 
 import org.json.JSONObject;
 
@@ -45,6 +48,8 @@ public class MainActivity extends Activity {
     private static final String HOME_URL = "https://wjdgh40200.github.io/jiondang-saju/";
     private static final String HOME_HOST = "wjdgh40200.github.io";
     private static final String HOME_PATH = "/jiondang-saju";
+    private static final String NO_APP_KAKAO = "카카오톡 또는 열 수 있는 앱이 없습니다.";
+    private static final String NO_APP_GENERIC = "열 수 있는 앱이 없습니다.";
 
     private WebView webView;
     private ProgressBar progressBar;
@@ -75,6 +80,10 @@ public class MainActivity extends Activity {
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         settings.setCacheMode(WebSettings.LOAD_DEFAULT);
         settings.setMediaPlaybackRequiresUserGesture(false);
+        // 카톡 공유(카카오 JS SDK) · 새 창 링크(target=_blank) · 오픈채팅 링크를 열기 위해
+        // 팝업 창(window.open)을 허용하고, 실제 창은 WebChromeClient.onCreateWindow 에서 가로채 외부로 보낸다.
+        settings.setSupportMultipleWindows(true);
+        settings.setJavaScriptCanOpenWindowsAutomatically(true);
 
         CookieManager.getInstance().setAcceptCookie(true);
 
@@ -119,6 +128,79 @@ public class MainActivity extends Activity {
         webView.setDownloadListener((url, userAgent, contentDisposition, mimeType, contentLength) ->
                 openOutside(Uri.parse(url)));
 
+        // window.open(...) · <a target="_blank"> · 카카오 JS SDK 팝업 → 새 WebView 창을 만들지 않고
+        // 주소를 가로채 카카오톡/외부 브라우저로 보낸다.
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onCreateWindow(WebView view, boolean isDialog, boolean isUserGesture, Message resultMsg) {
+                // 링크(<a target="_blank">)를 눌러 연 경우 HitTestResult 에 실제 주소가 들어 있다.
+                String hitUrl = null;
+                try {
+                    WebView.HitTestResult hit = view.getHitTestResult();
+                    if (hit != null && (hit.getType() == WebView.HitTestResult.SRC_ANCHOR_TYPE
+                            || hit.getType() == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE)) {
+                        hitUrl = hit.getExtra();
+                    }
+                } catch (Exception ignored) {
+                }
+                if (hitUrl != null && !hitUrl.isEmpty()) {
+                    routePopup(hitUrl);
+                    return false;
+                }
+                if (resultMsg == null || !(resultMsg.obj instanceof WebView.WebViewTransport)) {
+                    return false;
+                }
+                // 주소를 모르는 window.open("") 은 임시 WebView 로 첫 요청을 받아 가로챈다.
+                final WebView popup = new WebView(MainActivity.this);
+                popup.getSettings().setJavaScriptEnabled(true);
+                popup.getSettings().setDomStorageEnabled(true);
+                popup.setWebViewClient(new WebViewClient() {
+                    private boolean routed = false;
+
+                    private void route(String url) {
+                        if (routed) return;
+                        routed = true;
+                        routePopup(url);
+                        try { popup.stopLoading(); } catch (Exception ignored) { }
+                        try { popup.destroy(); } catch (Exception ignored) { }
+                    }
+
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
+                        if (request == null || request.getUrl() == null) return true;
+                        String u = request.getUrl().toString();
+                        if ("about:blank".equals(u)) return false;
+                        route(u);
+                        return true;
+                    }
+
+                    @Override
+                    @SuppressWarnings("deprecation")
+                    public boolean shouldOverrideUrlLoading(WebView v, String url) {
+                        if (url == null || "about:blank".equals(url)) return false;
+                        route(url);
+                        return true;
+                    }
+
+                    @Override
+                    public void onPageStarted(WebView v, String url, Bitmap favicon) {
+                        if (url != null && !"about:blank".equals(url)) {
+                            route(url);
+                        }
+                    }
+                });
+                try {
+                    WebView.WebViewTransport transport = (WebView.WebViewTransport) resultMsg.obj;
+                    transport.setWebView(popup);
+                    resultMsg.sendToTarget();
+                    return true;
+                } catch (Exception e) {
+                    try { popup.destroy(); } catch (Exception ignored) { }
+                    return false;
+                }
+            }
+        });
+
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
         } else {
@@ -126,30 +208,119 @@ public class MainActivity extends Activity {
         }
     }
 
-    /** 지온사주 페이지는 앱 안에서, 다른 사이트·전화·메일 링크는 밖으로 넘긴다. */
+    /** 지온사주 페이지(호스트 + /jiondang-saju 경로)인지 — 루트·index.html·pay.html·쿼리스트링 모두 포함. */
+    private boolean isHomeUri(Uri uri) {
+        if (uri == null) return false;
+        String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
+        if (!"https".equals(scheme) && !"http".equals(scheme)) return false;
+        String path = uri.getPath() == null ? "" : uri.getPath();
+        return HOME_HOST.equalsIgnoreCase(uri.getHost()) && path.startsWith(HOME_PATH);
+    }
+
+    /** 팝업(window.open / target=_blank)으로 열린 주소를 처리한다. 지온사주 페이지면 앱 안에서 연다. */
+    private void routePopup(String url) {
+        if (url == null || url.isEmpty()) return;
+        Uri uri;
+        try {
+            uri = Uri.parse(url);
+        } catch (Exception e) {
+            return;
+        }
+        if (isHomeUri(uri)) {
+            webView.loadUrl(url);
+            return;
+        }
+        handleUri(uri);
+    }
+
+    /** 지온사주 페이지는 앱 안에서, 다른 사이트·전화·메일·카카오 스킴 링크는 밖으로 넘긴다. */
     private boolean handleUri(Uri uri) {
         if (uri == null) {
             return false;
         }
         String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
         if ("http".equals(scheme) || "https".equals(scheme)) {
-            String path = uri.getPath() == null ? "" : uri.getPath();
-            if (HOME_HOST.equalsIgnoreCase(uri.getHost()) && path.startsWith(HOME_PATH)) {
+            if (isHomeUri(uri)) {
                 return false; // 앱 안 WebView에서 그대로 연다
             }
+            openOutside(uri);
+            return true;
         }
+        if ("intent".equals(scheme)) {
+            openIntentUri(uri);
+            return true;
+        }
+        if ("about".equals(scheme) || "javascript".equals(scheme) || "data".equals(scheme)
+                || "blob".equals(scheme)) {
+            return false;
+        }
+        // kakaotalk://, kakaolink://, kakaokompassauth://, storylink://, tel:, mailto:, sms: 등
         openOutside(uri);
         return true;
     }
 
+    private static boolean isKakaoScheme(String scheme) {
+        return "kakaotalk".equals(scheme) || "kakaolink".equals(scheme)
+                || "kakaokompassauth".equals(scheme) || "storylink".equals(scheme)
+                || "kakaoplus".equals(scheme);
+    }
+
     private void openOutside(Uri uri) {
+        if (uri == null) return;
+        String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW, uri);
             intent.addCategory(Intent.CATEGORY_BROWSABLE);
             startActivity(intent);
-        } catch (ActivityNotFoundException ignored) {
-            // 이 폰에 해당 앱이나 브라우저가 없으면 아무 것도 하지 않는다.
+        } catch (ActivityNotFoundException e) {
+            toast(isKakaoScheme(scheme) ? NO_APP_KAKAO : NO_APP_GENERIC);
+        } catch (Exception e) {
+            toast(isKakaoScheme(scheme) ? NO_APP_KAKAO : NO_APP_GENERIC);
         }
+    }
+
+    /** intent://... (카카오톡 등 앱 열기) — 파싱해 실행하고, 앱이 없으면 browser_fallback_url 로 대신 연다. */
+    private void openIntentUri(Uri uri) {
+        if (uri == null) return;
+        String fallback = null;
+        try {
+            Intent intent = Intent.parseUri(uri.toString(), Intent.URI_INTENT_SCHEME);
+            intent.addCategory(Intent.CATEGORY_BROWSABLE);
+            intent.setComponent(null);
+            intent.setSelector(null);
+            fallback = intent.getStringExtra("browser_fallback_url");
+            try {
+                startActivity(intent);
+                return;
+            } catch (ActivityNotFoundException e) {
+                // 아래에서 browser_fallback_url 로 폴백
+            }
+        } catch (Exception e) {
+            // 파싱 실패 → 아래 공통 안내
+        }
+        if (fallback != null && !fallback.isEmpty()) {
+            try {
+                Uri fb = Uri.parse(fallback);
+                String fs = fb.getScheme() == null ? "" : fb.getScheme().toLowerCase();
+                if ("https".equals(fs) || "http".equals(fs)) {
+                    Intent f = new Intent(Intent.ACTION_VIEW, fb);
+                    f.addCategory(Intent.CATEGORY_BROWSABLE);
+                    startActivity(f);
+                    return;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        toast(NO_APP_KAKAO);
+    }
+
+    private void toast(final String message) {
+        runOnUiThread(() -> {
+            try {
+                Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show();
+            } catch (Exception ignored) {
+            }
+        });
     }
 
     /* =====================================================================
@@ -170,8 +341,14 @@ public class MainActivity extends Activity {
             // @JavascriptInterface 메서드는 UI 스레드가 아닌 JavaBridge 스레드에서 불린다.
             // 여기서 webView.getUrl() 을 부르면 "Calling View methods on another thread" 예외가
             // 나므로, UI 스레드에서 갱신되는 currentUrl 만 읽는다.
+            // 루트/ · /index.html · /pay.html · 쿼리스트링(예: /?code=...) 모두 지온사주 페이지로 본다.
             String u = currentUrl;
-            return u != null && u.startsWith(HOME_URL);
+            if (u == null || u.isEmpty()) return false;
+            try {
+                return isHomeUri(Uri.parse(u));
+            } catch (Exception e) {
+                return false;
+            }
         }
 
         @JavascriptInterface
@@ -349,7 +526,10 @@ public class MainActivity extends Activity {
                 send.setClipData(ClipData.newUri(getContentResolver(), fileName, uri));
                 send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 Intent chooser = Intent.createChooser(send, "PDF 보내기");
+                // Android 11+ 에서는 선택 창(chooser)에도 권한 플래그와 같은 ClipData 를 실어 줘야
+                // 고른 앱(카카오톡 등)에 임시 읽기 권한이 확실히 전달된다.
                 chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                chooser.setClipData(ClipData.newUri(getContentResolver(), fileName, uri));
                 startActivity(chooser);
                 result[0] = "공유 창을 열었습니다 — 카톡을 골라 주세요";
             } catch (ActivityNotFoundException e) {
