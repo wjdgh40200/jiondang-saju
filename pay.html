@@ -10423,8 +10423,8 @@ function paintLottoPage(g, data, meta, an){
     var gm = games[gi], nums = gm.numbers || [];
     if (gi > 0) doc.line(x + padX, ry, x + w - padX, ry, C("EADFC7"), 0.5, [2.4, 2.2]);
     var midY = ry + rowH / 2;
-    doc.text(gm.round + "게임", x + padX, midY - 12.5, 15, 11.8, {font: "S", color: T.gold});
-    doc.text(gm.theme || "", x + padX, midY + 1.4, 11, 7.5, {font: "B", color: C("6A5B48")});
+    doc.text(gm.round + "게임", x + padX, midY - 14.6, 15, 11.8, {font: "S", color: T.gold});
+    doc.text(gm.theme || "", x + padX, midY + 1.8, 11, 7.5, {font: "B", color: C("6A5B48")});
     for (var bi = 0; bi < nums.length; bi++){
       var n = nums[bi], cx0 = bx0 + bi * (ballD + ballGap) + ballD / 2;
       rpDrawLottoBall(doc, n, cx0, midY - 4.4, ballD);
@@ -10457,7 +10457,7 @@ function paintLottoPage(g, data, meta, an){
     var bd = role === "용신" ? T.nowBd : (role === "희신" ? C("BDD3A9") : T.cardEdge);
     doc.rrect(ex, ey, bws, bh, 7, bg, bd, role ? 1.0 : 0.7);
     tc(doc, e + "(" + (HZ[e] || "") + ")", ex + bws / 2, ey + 12.0, 8.8, {font: "B", color: RP_EL_COL[e] || T.ink, align: "center"});
-    tc(doc, (ED[e] || []).join(" · "), ex + bws / 2, ey + 26.5, 12.6, {font: "S", color: C("2F2820"), align: "center"});
+    tc(doc, (ED[e] || []).join(" · "), ex + bws / 2, ey + 27.8, 12.6, {font: "S", color: C("2F2820"), align: "center"});
     if (role){
       doc.rrect(ex + bws - 29, ey - 5, 29, 12, 3.5, role === "용신" ? T.gold : (role === "희신" ? C("5C8A4A") : C("9A8A6A")));
       doc.text(role, ex + bws - 14.5, ey - 5 + 2.4, 9, 6.4, {font: "B", color: T.white, align: "center"});
