@@ -1140,8 +1140,16 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 /* ===== 상단 탭 4개 (사주 풀이 · 궁합 보기 · 오늘의 운세 · 📅 일운 달력) =====
    390px 폭에서도 한 줄로 가지런히 — 네 탭을 같은 폭(flex:1)으로 나눠 채운다. */
 @media (max-width: 480px){
-  .tabs{gap:5px; padding-left:12px; padding-right:12px; overflow:visible}
-  .tabs .tab{flex:1 1 0; min-width:0; padding:8px 2px; font-size:12.5px; letter-spacing:-.02em; text-align:center}
+  .tabs{gap:5px; padding-left:10px; padding-right:10px; overflow:visible}
+  .tabs .tab{flex:1 1 auto; min-width:0; display:inline-flex; align-items:center; justify-content:center;
+    padding:8px 5px; font-size:12px; letter-spacing:-.03em; text-align:center; white-space:nowrap}
+  .tabs #tab-cal{flex-grow:1.5}     /* 이모지+4글자로 가장 긴 탭에 여유를 더 준다 */
+  .tabs #tab-daily{flex-grow:1.1}
+  .tabs .tab-emo{display:inline-block; font-size:.86em; line-height:1; flex:0 0 auto; margin-right:3px}
+}
+@media (max-width: 374px){
+  .tabs{gap:4px; padding-left:8px; padding-right:8px}
+  .tabs .tab{padding:8px 4px}
 }
 
 /* ===== 📅 일운 달력 — 월 선택 · 막대 그래프 · 달력 그리드 · 상세 풀이 · 12시진 · 토요일 오행 숫자 ===== */
@@ -1237,20 +1245,39 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 .cald-paras p:last-child{margin-bottom:0}
 .cal-subttl{margin:12px 0 6px; font-family:Hahmlet, serif; font-weight:600; font-size:13.5px; color:#F0D493; display:flex; align-items:baseline; gap:5px; flex-wrap:wrap; line-height:1.4}
 .cal-subttl small{font-family:Pretendard, sans-serif; font-weight:500; font-size:10.5px; color:var(--ink-soft)}
-.calhours{display:flex; flex-direction:column; gap:3px}
-.ch-row{display:grid; grid-template-columns:1.5fr 1fr .5fr .55fr; align-items:center; gap:4px; padding:4px 6px; border-radius:7px; background:rgba(255,255,255,.03); font-size:11px; color:var(--ink-mid)}
-.ch-head{background:none; font-size:9.5px; color:var(--ink-soft); padding:0 6px 1px}
-.ch-t{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.ch-g{font-family:Hahmlet, serif; font-weight:600; color:var(--ink); white-space:nowrap}
-.ch-g em{font-style:normal; font-family:Pretendard, sans-serif; font-weight:400; font-size:9px; color:var(--ink-soft); margin-left:2px}
-.ch-s{font-family:Hahmlet, serif; font-weight:700; text-align:right; font-size:12px}
-.ch-s.good, .ch-k.good{color:#F3D48E}
-.ch-s.mid, .ch-k.mid{color:#93D2AF}
-.ch-s.warn, .ch-k.warn{color:#CBB3F0}
-.ch-k{font-size:10px; white-space:nowrap}
-.ch-row.best{background:rgba(223,185,107,.14); box-shadow:inset 2px 0 0 var(--gold)}
-.ch-row.worst{background:rgba(184,59,53,.16); box-shadow:inset 2px 0 0 #C8483A}
-.calh-sum{margin:8px 0 0; font-size:11.5px; line-height:1.6; color:var(--ink-mid); word-break:keep-all}
+/* ── v33: 時 12시진 바이오리듬 — 다크·골드 카드 (승인 샘플과 동일) ── */
+.bio-card{margin:8px -4px 0; padding:12px 7px 11px; border-radius:14px; border:1px solid rgba(230,194,110,.36);
+  background:radial-gradient(120% 44% at 50% 0%, rgba(230,194,110,.10), rgba(230,194,110,0) 70%),
+             radial-gradient(110% 40% at 50% 100%, rgba(184,115,196,.09), rgba(184,115,196,0) 70%), #14161d;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.02), 0 8px 22px -14px rgba(0,0,0,.8)}
+.bio-ttl{text-align:center; font-weight:700; font-size:16px; letter-spacing:-.01em; color:#f4f1e8; line-height:1.2}
+.bio-ttl .bio-shi{font-family:Hahmlet, serif; font-weight:600; color:#e6c26e; margin-right:2px}
+.bio-ttl .bio-gold{color:#f3d98f}
+.bio-sub{margin:4px 0 0; text-align:center; font-size:10px; color:#9aa1b2; letter-spacing:-.01em; word-break:keep-all}
+.bio-orn{display:flex; align-items:center; justify-content:center; margin:7px 0 2px; height:7px}
+.bio-orn i{display:block; height:1px; width:14px; background:linear-gradient(90deg, rgba(230,194,110,.06), rgba(230,194,110,.5))}
+.bio-orn i:nth-child(3), .bio-orn i:nth-child(5){width:9px}
+.bio-orn i:nth-child(n+5){background:linear-gradient(90deg, rgba(230,194,110,.5), rgba(230,194,110,.06))}
+.bio-orn b{display:block; width:5px; height:5px; margin:0 4px; background:#e6c26e; transform:rotate(45deg); border-radius:.5px}
+.bio-svg{display:block; width:100%; height:auto; overflow:visible}
+.bio-svg .bio-band{font-family:Hahmlet, serif; font-weight:600}
+.bio-sum{margin-top:7px; padding:7px 8px 8px; border-radius:11px; border:1px solid rgba(230,194,110,.26); background:rgba(36,40,52,.72)}
+.bio-sum.bad{border-color:rgba(239,151,168,.24); background:rgba(36,33,45,.72)}
+.bio-sumh{display:flex; align-items:center; gap:4px; font-size:11.5px; line-height:1.2; color:#f4eddb; font-weight:700}
+.bio-sum.bad .bio-sumh{color:#f7e4e7}
+.bio-ic{display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border-radius:50%; font-size:8px; line-height:1; color:#e6c26e; background:rgba(230,194,110,.16); flex:0 0 auto}
+.bio-sum.bad .bio-ic{color:#ef97a8; background:rgba(239,151,168,.15)}
+.bio-sumh em{font-style:normal; font-weight:500; font-size:10px; color:#b9a36d; margin-left:1px}
+.bio-sum.bad .bio-sumh em{color:#d08f9f}
+.bio-pills{display:flex; flex-wrap:wrap; gap:4px 5px; margin-top:6px}
+.bio-pill{display:inline-flex; align-items:baseline; max-width:100%; padding:3px 8px; border-radius:999px; border:1px solid rgba(230,194,110,.32); background:rgba(230,194,110,.09); font-size:10px; line-height:1.3; color:#eef0f5; white-space:nowrap}
+.bio-sum.bad .bio-pill{border-color:rgba(239,151,168,.34); background:rgba(201,107,126,.14); color:#f1e6ea}
+.bio-pill .bio-pb{font-family:Hahmlet, serif; font-weight:600; font-size:11px; color:#efcf80; margin-left:3px}
+.bio-sum.bad .bio-pill .bio-pb{color:#f0a2b1}
+.bio-none{font-size:10px; color:#9aa1b2}
+.bio-tip{display:flex; align-items:center; gap:8px; margin-top:7px; padding:8px 9px; border-radius:11px; border:1px solid rgba(255,255,255,.07); background:rgba(20,24,32,.72)}
+.bio-tipb{flex:0 0 auto; padding:3px 8px; border-radius:6px; background:#e6c26e; color:#1a1408; font-size:9.5px; font-weight:800; letter-spacing:.04em; line-height:1.3}
+.bio-tip p{margin:0; font-size:10px; line-height:1.55; color:#d6dae3; word-break:keep-all}
 .cal-oh{margin-top:12px; padding-top:2px}
 .oh-lead{margin:0 0 8px; font-size:11.5px; line-height:1.62; color:var(--ink-mid); word-break:keep-all}
 .oh-lead b{color:#F0D493}
@@ -1369,7 +1396,7 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js');
     <button class="tab" role="tab" id="tab-saju" aria-selected="true" data-panel="saju">사주 풀이</button>
     <button class="tab" role="tab" id="tab-match" aria-selected="false" data-panel="match">궁합 보기</button>
     <button class="tab" role="tab" id="tab-daily" aria-selected="false" data-panel="daily">오늘의 운세</button>
-    <button class="tab" role="tab" id="tab-cal" aria-selected="false" data-panel="cal">📅 일운 달력</button>
+    <button class="tab" role="tab" id="tab-cal" aria-selected="false" data-panel="cal"><span class="tab-emo" aria-hidden="true">📅</span>일운 달력</button>
   </nav>
 
   <div class="topscope" id="scope-top" role="group" aria-label="주제별 조회 범위 (복수 선택 가능)">
@@ -5015,6 +5042,211 @@ function calHoursSummary(hours){
       (warn.length ? " — " + warn.join("·") : "") + "에는 큰 결정과 먼 이동을 피하세요."};
 }
 
+/* =====================================================================
+   v33: 時 12시진 바이오리듬 — 웹(SVG)·PDF(캔버스) 공용 모델
+   · calHoursOf()가 계산한 그날의 실제 12시진 total(-4~+4)을 그대로 쓴다 (하드코딩 없음)
+   · 단조 3차(PCHIP) 보간 · 0 점선 기준선 · 0 위 금빛 / 0 아래 코랄·자주
+   ===================================================================== */
+var calBioSeq = 0;
+
+/* 점수 라벨은 ASCII '-' 만 쓴다 (유니코드 − 금지) */
+function calBioLabel(v){ return v > 0 ? ("+" + v) : String(v); }
+
+function calBioPchip(y){
+  var n = y.length, d = [], dl = [], i;
+  for (i = 0; i < n - 1; i++) dl[i] = y[i + 1] - y[i];
+  for (i = 1; i < n - 1; i++){
+    if (dl[i - 1] * dl[i] <= 0) d[i] = 0;
+    else d[i] = 6 / (3 / dl[i - 1] + 3 / dl[i]);
+  }
+  function end(d0, d1){
+    var dd = (3 * d0 - d1) / 2;
+    if (d0 === 0 || (dd > 0) !== (d0 > 0)) dd = 0;
+    else if ((d0 > 0) !== (d1 > 0) && Math.abs(dd) > 3 * Math.abs(d0)) dd = 3 * d0;
+    return dd;
+  }
+  d[0] = end(dl[0], dl[1]);
+  d[n - 1] = end(dl[n - 2], dl[n - 3]);
+  return d;
+}
+function calBioEval(y, d, x){
+  var n = y.length, i = Math.max(0, Math.min(n - 2, Math.floor(x))), t = x - i, t2 = t * t, t3 = t2 * t;
+  return (2 * t3 - 3 * t2 + 1) * y[i] + (t3 - 2 * t2 + t) * d[i] + (-2 * t3 + 3 * t2) * y[i + 1] + (t3 - t2) * d[i + 1];
+}
+
+/* 기하 모델 — geo 단위로 12점 곡선·마커·라벨 위치를 계산한다 (겹침 0) */
+function calBioModel(hours, geo){
+  var scores = [], i;
+  for (i = 0; i < 12; i++) scores.push(hours[i].total);
+  var maxV = 2, minV = -2;
+  for (i = 0; i < 12; i++){ if (scores[i] > maxV) maxV = scores[i]; if (scores[i] < minV) minV = scores[i]; }
+  var range = maxV - minV, U = geo.unit;
+  if (range * U > geo.maxPlot) U = geo.maxPlot / range;
+  var topY = geo.topPad, baseY = topY + maxV * U, bottom = baseY - minV * U;
+  var botY = bottom, timeY = bottom + geo.timeGap, bandY = timeY + geo.bandGap, H = bandY + geo.bottomPad;
+  var W = geo.W, SP = (geo.X1 - geo.X0) / 11;
+  var d = calBioPchip(scores), pts = [], cv = [];
+  for (i = 0; i < 12; i++) pts.push({x: geo.X0 + i * SP, y: baseY - scores[i] * U, v: scores[i]});
+  var sub = geo.sub || 10;
+  for (i = 0; i <= 11 * sub; i++){
+    var xi = i / sub, vv = calBioEval(scores, d, xi);
+    cv.push({x: geo.X0 + xi * SP, y: baseY - vv * U, v: vv});
+  }
+  function mr(v){ return Math.abs(v) >= 2 ? geo.rBig : geo.rSmall; }
+  var labBot = timeY - geo.timeFont * 0.95;
+  var labels = [], placed = [], order = [];
+  for (i = 0; i < 12; i++) order.push(i);
+  order.sort(function(a, b){ return (Math.abs(scores[b]) - Math.abs(scores[a])) || (a - b); });
+  function hitCurve(box){
+    for (var k = 0; k < cv.length; k++) if (cv[k].x > box[0] && cv[k].x < box[2] && cv[k].y > box[1] && cv[k].y < box[3]) return true;
+    return false;
+  }
+  function hitCircle(box, cx, cy, r){
+    var nx = Math.max(box[0], Math.min(cx, box[2])), ny = Math.max(box[1], Math.min(cy, box[3]));
+    return (nx - cx) * (nx - cx) + (ny - cy) * (ny - cy) < r * r;
+  }
+  function ovl(a, b){ return !(a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1]); }
+  for (var oi = 0; oi < 12; oi++){
+    i = order[oi];
+    var v = scores[i], txt = calBioLabel(v), big = Math.abs(v) >= 2;
+    var size = big ? geo.scoreBig : geo.score;
+    var w = (txt.length >= 2 ? 0.62 : 0.58) * txt.length * size, h = size * 0.84;
+    var rr = mr(v) + 2.6, uy = rr + h / 2 + 0.8, sy = rr + h / 2 + 0.8, sxx = w / 2 + rr + 1.2;
+    var cands;
+    if (v > 0) cands = [[0, -uy], [0, sy], [-sxx, -uy + 0.8], [sxx, -uy + 0.8], [-sxx, 0], [sxx, 0], [-sxx, sy - 0.8], [sxx, sy - 0.8]];
+    else if (v < 0) cands = [[0, sy], [0, -uy], [-sxx, sy - 0.8], [sxx, sy - 0.8], [-sxx, 0], [sxx, 0], [-sxx, -uy + 0.8], [sxx, -uy + 0.8]];
+    else cands = [[0, -uy], [0, sy], [sxx, -uy + 0.8], [-sxx, -uy + 0.8], [sxx, sy - 0.8], [-sxx, sy - 0.8], [sxx, 0], [-sxx, 0]];
+    var best = null, bestPen = 1e9;
+    for (var ci = 0; ci < cands.length; ci++){
+      var lx = pts[i].x + cands[ci][0], ly = pts[i].y + cands[ci][1];
+      var box = [lx - w / 2, ly - h / 2, lx + w / 2, ly + h / 2];
+      var pen = ci * 0.01;
+      if (box[0] < 1 || box[2] > W - 1 || box[1] < 0.5 || box[3] > labBot) pen += 500;
+      if (hitCurve([box[0] - 0.8, box[1] - 0.8, box[2] + 0.8, box[3] + 0.8])) pen += 45;
+      for (var mi = 0; mi < 12; mi++) if (hitCircle(box, pts[mi].x, pts[mi].y, mr(pts[mi].v) + 1.8)) pen += 120;
+      for (var pi = 0; pi < placed.length; pi++) if (ovl([box[0] - 1.6, box[1] - 1.6, box[2] + 1.6, box[3] + 1.6], placed[pi])) pen += 200;
+      if (pen < bestPen){ bestPen = pen; best = {x: lx, y: ly, box: box}; }
+      if (pen < 0.05) break;
+    }
+    placed.push(best.box);
+    labels.push({i: i, v: v, text: txt, size: size, big: big, x: best.x, y: best.y});
+  }
+  return {scores: scores, maxV: maxV, minV: minV, U: U, topY: topY, baseY: baseY, bottom: bottom, botY: botY,
+          timeY: timeY, bandY: bandY, H: H, W: W, SP: SP, pts: pts, cv: cv, labels: labels, d: d};
+}
+
+function calBioTimeOf(h){
+  return String(parseInt(String(h.range).split("~")[0], 10)) + "시";
+}
+
+/* ---------------- 웹: 다크·골드 SVG (승인 샘플 jion_12shijin_biorhythm_sample.png) ---------------- */
+function calBioSvg(hours, ariaLabel){
+  var geo = {W: 300, X0: 22, X1: 278, unit: 15, maxPlot: 112, topPad: 32, timeGap: 40, bandGap: 18, bottomPad: 10,
+             rBig: 8.4, rSmall: 4.4, score: 15.5, scoreBig: 17, timeFont: 11.5, bandFont: 12.5, zeroFont: 11, sub: 10};
+  var M = calBioModel(hours, geo), uid = "bio" + (++calBioSeq);
+  var W = geo.W, H = M.H, base = M.baseY, topY = M.topY, botY = M.botY, i;
+  function fx(n){ return Math.round(n * 100) / 100; }
+  function pathOf(arr){ var s = ""; for (var k = 0; k < arr.length; k++) s += (k ? " L" : "M") + fx(arr[k].x) + " " + fx(arr[k].y); return s; }
+  var curveD = pathOf(M.cv);
+  var areaD = "M" + fx(M.cv[0].x) + " " + fx(base) + " L" + curveD.slice(1) + " L" + fx(M.cv[M.cv.length - 1].x) + " " + fx(base) + " Z";
+  var t0 = (base - topY) / Math.max(0.001, botY - topY);
+  var s = '<svg class="bio-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(ariaLabel) + '">';
+  s += '<defs>';
+  s += '<linearGradient id="' + uid + 'pg" gradientUnits="userSpaceOnUse" x1="0" y1="' + fx(topY) + '" x2="0" y2="' + fx(base) + '"><stop offset="0" stop-color="#f2d58b" stop-opacity=".4"/><stop offset=".55" stop-color="#e6c26e" stop-opacity=".16"/><stop offset="1" stop-color="#d9ab5c" stop-opacity=".05"/></linearGradient>';
+  s += '<linearGradient id="' + uid + 'ng" gradientUnits="userSpaceOnUse" x1="0" y1="' + fx(base) + '" x2="0" y2="' + fx(botY) + '"><stop offset="0" stop-color="#c96b7e" stop-opacity=".08"/><stop offset="1" stop-color="#b873c4" stop-opacity=".38"/></linearGradient>';
+  s += '<linearGradient id="' + uid + 'sg" gradientUnits="userSpaceOnUse" x1="0" y1="' + fx(topY) + '" x2="0" y2="' + fx(botY) + '"><stop offset="0" stop-color="#f8e3a6"/><stop offset="' + fx(t0) + '" stop-color="#e6c26e"/><stop offset="' + fx(t0) + '" stop-color="#d9798f"/><stop offset="1" stop-color="#c48ad2"/></linearGradient>';
+  s += '<clipPath id="' + uid + 'pt"><rect x="0" y="0" width="' + W + '" height="' + fx(base) + '"/></clipPath>';
+  s += '<clipPath id="' + uid + 'nb"><rect x="0" y="' + fx(base) + '" width="' + W + '" height="' + fx(H - base) + '"/></clipPath>';
+  s += '<filter id="' + uid + 'gl" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>';
+  s += '<filter id="' + uid + 'mg" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="3"/></filter>';
+  s += '</defs>';
+  /* 가로 격자 (±1 이상) */
+  s += '<g stroke="#ffffff" stroke-opacity=".055" stroke-width=".7">';
+  for (var v = Math.ceil(M.minV); v <= Math.floor(M.maxV); v++){
+    if (v === 0) continue;
+    var gy = base - v * M.U;
+    s += '<line x1="' + (geo.X0 - 8) + '" x2="' + (geo.X1 + 8) + '" y1="' + fx(gy) + '" y2="' + fx(gy) + '"/>';
+  }
+  s += '</g>';
+  /* 면적 — 0 위 금빛 / 0 아래 코랄·자주 */
+  s += '<path d="' + areaD + '" fill="url(#' + uid + 'pg)" clip-path="url(#' + uid + 'pt)"/>';
+  s += '<path d="' + areaD + '" fill="url(#' + uid + 'ng)" clip-path="url(#' + uid + 'nb)"/>';
+  /* 0 점선 기준선 */
+  s += '<line x1="' + (geo.X0 - 6) + '" x2="' + (geo.X1 + 6) + '" y1="' + fx(base) + '" y2="' + fx(base) + '" stroke="#aab2c4" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="3.4 2.9"/>';
+  /* 곡선 — 번짐 + 본선 */
+  s += '<path d="' + curveD + '" fill="none" stroke="url(#' + uid + 'sg)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" opacity=".6" filter="url(#' + uid + 'gl)"/>';
+  s += '<path d="' + curveD + '" fill="none" stroke="url(#' + uid + 'sg)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>';
+  /* ±2 마커 번짐 */
+  s += '<g filter="url(#' + uid + 'mg)" opacity=".62">';
+  for (i = 0; i < 12; i++){
+    var p = M.pts[i];
+    if (Math.abs(p.v) >= 2) s += '<circle cx="' + fx(p.x) + '" cy="' + fx(p.y) + '" r="' + fx(p.v > 0 ? 13 : 11.5) + '" fill="' + (p.v > 0 ? "#f3d98f" : "#ef8f9f") + '"/>';
+  }
+  s += '</g>';
+  /* 마커 12개 */
+  for (i = 0; i < 12; i++){
+    p = M.pts[i]; var av = Math.abs(p.v);
+    if (av >= 2){
+      var mc = p.v > 0 ? "#f3d98f" : "#ef8f9f";
+      s += '<circle cx="' + fx(p.x) + '" cy="' + fx(p.y) + '" r="' + geo.rBig + '" fill="none" stroke="' + mc + '" stroke-opacity=".5" stroke-width="1.1"/>';
+      s += '<circle cx="' + fx(p.x) + '" cy="' + fx(p.y) + '" r="5.5" fill="' + mc + '"/>';
+      s += '<circle cx="' + fx(p.x) + '" cy="' + fx(p.y) + '" r="2.1" fill="#1a1d26"/>';
+    } else {
+      var mcol = p.v === 1 ? "#e6c26e" : (p.v === -1 ? "#d3889a" : "#98a0b3");
+      s += '<circle cx="' + fx(p.x) + '" cy="' + fx(p.y) + '" r="' + (av === 1 ? 4.2 : 3.8) + '" fill="#1a1d26" stroke="' + mcol + '" stroke-width="' + (av === 1 ? 1.65 : 1.45) + '"/>';
+    }
+  }
+  /* 점수 라벨 */
+  for (i = 0; i < M.labels.length; i++){
+    var L = M.labels[i];
+    var lc = L.v >= 2 ? "#f8e3a6" : (L.v === 1 ? "#eccd80" : (L.v === 0 ? "#a3abbe" : (L.v === -1 ? "#dc94a5" : "#f29aaa")));
+    s += '<text x="' + fx(L.x) + '" y="' + fx(L.y + L.size * 0.35) + '" text-anchor="middle" font-size="' + L.size + '" font-weight="800" fill="' + lc + '">' + L.text + '</text>';
+  }
+  /* 가로축 — 양끝 0 · 시간 · 띠 이름 */
+  s += '<text x="' + (geo.X0 - 11) + '" y="' + fx(base + 3.8) + '" text-anchor="end" font-size="' + geo.zeroFont + '" font-weight="700" fill="#8b93a6">0</text>';
+  s += '<text x="' + (geo.X1 + 11) + '" y="' + fx(base + 3.8) + '" text-anchor="start" font-size="' + geo.zeroFont + '" font-weight="700" fill="#8b93a6">0</text>';
+  for (i = 0; i < 12; i++){
+    var hh = hours[i], hx = fx(M.pts[i].x);
+    var tstr = esc(calBioTimeOf(hh));
+    var tlen = (tstr.length > 2) ? ' textLength="' + fx(M.SP - 2.2) + '" lengthAdjust="spacingAndGlyphs"' : '';
+    s += '<text x="' + hx + '" y="' + fx(M.timeY + geo.timeFont * 0.35) + '" text-anchor="middle" font-size="' + geo.timeFont + '" font-weight="500" fill="#c7cdd9"' + tlen + '>' + tstr + '</text>';
+    s += '<text class="bio-band" x="' + hx + '" y="' + fx(M.bandY + geo.bandFont * 0.36) + '" text-anchor="middle" font-size="' + geo.bandFont + '" fill="#b39a60">' + esc(hh.name) + '</text>';
+  }
+  s += '</svg>';
+  return s;
+}
+
+/* ---------------- 웹: 時 12시진 바이오리듬 카드 (제목·그래프·요약 2칸·TIP) ---------------- */
+function calHoursBioHtml(hours){
+  var good = [], bad = [], i;
+  for (i = 0; i < 12; i++){
+    if (hours[i].total >= 2) good.push(hours[i]);
+    else if (hours[i].total <= -2) bad.push(hours[i]);
+  }
+  function pills(arr, cls){
+    if (!arr.length) return '<span class="bio-none">' + (cls === "good" ? "+2 시간대 없음" : "-2 시간대 없음") + '</span>';
+    return arr.map(function(h){
+      return '<span class="bio-pill ' + cls + '"><span class="bio-pl">' + esc(h.label) + '</span><span class="bio-pb">' + esc(h.name) + '</span></span>';
+    }).join("");
+  }
+  var aria = "12시진 바이오리듬 — " + hours.map(function(h){ return h.name + "시 " + calBioLabel(h.total); }).join(", ");
+  return '<div class="bio-card">' +
+    '<div class="bio-ttl"><span class="bio-shi">時</span> 12시진 <span class="bio-gold">바이오리듬</span></div>' +
+    '<p class="bio-sub">오늘의 시간대별 기운 흐름 · 위=좋음 / 아래=주의</p>' +
+    '<div class="bio-orn" aria-hidden="true"><i></i><i></i><i></i><b></b><i></i><i></i><i></i></div>' +
+    calBioSvg(hours, aria) +
+    '<div class="bio-sum good">' +
+      '<div class="bio-sumh"><span class="bio-ic" aria-hidden="true">▲</span><b>좋은 시간대</b><em>(상)</em></div>' +
+      '<div class="bio-pills">' + pills(good, "good") + '</div>' +
+    '</div>' +
+    '<div class="bio-sum bad">' +
+      '<div class="bio-sumh"><span class="bio-ic" aria-hidden="true">▼</span><b>주의할 시간대</b><em>(하)</em></div>' +
+      '<div class="bio-pills">' + pills(bad, "bad") + '</div>' +
+    '</div>' +
+    '<div class="bio-tip"><span class="bio-tipb">TIP</span><p>큰 결정과 먼 이동은 금빛 위쪽 시간대에,<br>휴식·정리는 아래쪽 시간대에 두면 편안합니다.</p></div>' +
+  '</div>';
+}
+
 /* ---------------- 토요일 오행 숫자 6개 (결정론적 · 추첨 버튼 없음) ---------------- */
 function calOhSources(ctx){
   var S = {};
@@ -5309,19 +5541,7 @@ function calDetailInnerHtml(saju, cm, dnum){
       '<p class="cald-grade">' + esc(day.gradeLabel) + ' — ' + esc(day.rels && day.rels.length ? day.rels.slice(0, 3).map(function(r){ return r.pos + ' ' + r.desc; }).join(" · ") : "원국과 크게 얽히지 않는 날") + '</p>' +
     '</div>' +
     '<div class="cald-paras">' + paras.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join("") + '</div>' +
-    '<h3 class="cal-subttl"><span aria-hidden="true">時</span> 12시진 — 시간대별 점수</h3>' +
-    '<div class="calhours" role="table" aria-label="12시진 시간대별 점수">' +
-      '<div class="ch-row ch-head" role="row"><span>시간대</span><span>시진</span><span>점수</span><span>등급</span></div>' +
-      hours.map(function(hh){
-        return '<div class="ch-row ' + hh.lvl + (hh.i === hs.best.i ? " best" : "") + (hh.i === hs.worst.i ? " worst" : "") + '" role="row">' +
-          '<span class="ch-t">' + esc(hh.label) + '</span>' +
-          '<span class="ch-g">' + hh.hz + ' <em>' + hh.stem + hh.branch + '</em></span>' +
-          '<span class="ch-s ' + hh.lvl + '">' + calFmtScore(hh.total) + '</span>' +
-          '<span class="ch-k ' + hh.lvl + '">' + esc(hh.grade) + '</span>' +
-        '</div>';
-      }).join("") +
-    '</div>' +
-    '<p class="calh-sum">' + esc(hs.line) + '</p>';
+    calHoursBioHtml(hours);
   if (day.wd === 6) h += calOhBlockHtml(saju, day);
   return h;
 }
@@ -10897,6 +11117,206 @@ function paintCalPage1(g, d, year, month, meta, an, o){
   return (cy + 14) - y;
 }
 
+/* ---------- v33: 12시진 바이오리듬 — PDF용 캔버스 이미지 · 요약 카드 · 사전 렌더 ---------- */
+function calBioPdfGeo(){
+  return {W: 1024, X0: 62, X1: 962, unit: 36, maxPlot: 244, topPad: 40, timeGap: 56, bandGap: 26, bottomPad: 14,
+          rBig: 14, rSmall: 7.2, score: 19, scoreBig: 22, timeFont: 17, bandFont: 17, zeroFont: 16, sub: 10};
+}
+function calBioCanvasImage(hours){
+  try{
+    if (typeof document === "undefined" || !document.createElement) return null;
+    var cv = document.createElement("canvas");
+    var ctx = cv.getContext ? cv.getContext("2d") : null;
+    if (!ctx) return null;
+    var geo = calBioPdfGeo(), M = calBioModel(hours, geo);
+    var PW = 1600, SC = PW / geo.W, PH = Math.round(M.H * SC);
+    cv.width = PW; cv.height = PH;
+    ctx.setTransform(SC, 0, 0, SC, 0, 0);
+    var W = geo.W, H = M.H, base = M.baseY, topY = M.topY, botY = M.botY, i;
+    var SANS = '"Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif';
+    var SERIF = 'Hahmlet,"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif';
+    ctx.fillStyle = "#F5F1E8"; ctx.fillRect(0, 0, W, H);
+    /* 가로 격자 */
+    ctx.strokeStyle = "rgba(120,100,70,.13)"; ctx.lineWidth = 1.4;
+    for (var v = Math.ceil(M.minV); v <= Math.floor(M.maxV); v++){
+      if (v === 0) continue;
+      var gy = base - v * M.U;
+      ctx.beginPath(); ctx.moveTo(8, gy); ctx.lineTo(W - 8, gy); ctx.stroke();
+    }
+    function areaPath(){
+      ctx.beginPath(); ctx.moveTo(M.cv[0].x, base);
+      for (var k = 0; k < M.cv.length; k++) ctx.lineTo(M.cv[k].x, M.cv[k].y);
+      ctx.lineTo(M.cv[M.cv.length - 1].x, base); ctx.closePath();
+    }
+    /* 0 위 — 금빛 채우기 */
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, base); ctx.clip();
+    var gp = ctx.createLinearGradient(0, topY, 0, base);
+    gp.addColorStop(0, "rgba(212,160,66,.44)"); gp.addColorStop(.55, "rgba(222,182,96,.2)"); gp.addColorStop(1, "rgba(230,198,120,.06)");
+    areaPath(); ctx.fillStyle = gp; ctx.fill(); ctx.restore();
+    /* 0 아래 — 코랄·자주 채우기 */
+    ctx.save(); ctx.beginPath(); ctx.rect(0, base, W, botY - base + 2); ctx.clip();
+    var gn = ctx.createLinearGradient(0, base, 0, botY);
+    gn.addColorStop(0, "rgba(197,90,116,.09)"); gn.addColorStop(1, "rgba(124,98,170,.42)");
+    areaPath(); ctx.fillStyle = gn; ctx.fill(); ctx.restore();
+    /* 0 점선 기준선 */
+    ctx.save(); ctx.strokeStyle = "rgba(140,124,98,.72)"; ctx.lineWidth = 2; ctx.setLineDash([11, 8]);
+    ctx.beginPath(); ctx.moveTo(geo.X0 - 14, base); ctx.lineTo(geo.X1 + 14, base); ctx.stroke(); ctx.restore();
+    /* 곡선 그라데이션 */
+    var gs = ctx.createLinearGradient(0, topY, 0, botY);
+    var t0 = (base - topY) / Math.max(1, botY - topY);
+    gs.addColorStop(0, "#C9963A"); gs.addColorStop(Math.max(0, t0 - 0.002), "#B07C22");
+    gs.addColorStop(Math.min(1, t0 + 0.002), "#C0556B"); gs.addColorStop(1, "#7E66AC");
+    function strokeCurve(){
+      ctx.beginPath(); ctx.moveTo(M.cv[0].x, M.cv[0].y);
+      for (var k = 1; k < M.cv.length; k++) ctx.lineTo(M.cv[k].x, M.cv[k].y);
+      ctx.stroke();
+    }
+    ctx.save(); ctx.lineJoin = "round"; ctx.lineCap = "round";
+    ctx.save(); try { ctx.filter = "blur(5px)"; } catch(e){}
+    ctx.strokeStyle = gs; ctx.globalAlpha = .34; ctx.lineWidth = 12; strokeCurve(); ctx.restore();
+    ctx.strokeStyle = gs; ctx.lineWidth = 3.6; strokeCurve(); ctx.restore();
+    /* ±2 마커 번짐 */
+    for (i = 0; i < 12; i++){
+      var p = M.pts[i]; if (Math.abs(p.v) < 2) continue;
+      var rad = geo.rBig * 2.5;
+      var rg = ctx.createRadialGradient(p.x, p.y, geo.rBig * 0.5, p.x, p.y, rad);
+      rg.addColorStop(0, p.v > 0 ? "rgba(214,166,70,.55)" : "rgba(210,96,120,.55)");
+      rg.addColorStop(1, p.v > 0 ? "rgba(214,166,70,0)" : "rgba(210,96,120,0)");
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+    }
+    /* 마커 12개 */
+    for (i = 0; i < 12; i++){
+      p = M.pts[i]; var av = Math.abs(p.v);
+      if (av >= 2){
+        var mcol = p.v > 0 ? "#C9963A" : "#C2576E";
+        ctx.fillStyle = p.v > 0 ? "#D9A441" : "#D2647A";
+        ctx.beginPath(); ctx.arc(p.x, p.y, geo.rBig * 0.68, 0, Math.PI * 2); ctx.fill();
+        ctx.save(); ctx.strokeStyle = mcol; ctx.globalAlpha = .55; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, geo.rBig, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = "#FCF9F2"; ctx.beginPath(); ctx.arc(p.x, p.y, geo.rBig * 0.25, 0, Math.PI * 2); ctx.fill();
+      } else {
+        var scol = p.v === 1 ? "#B8862A" : (p.v === -1 ? "#C0556B" : "#8A8171");
+        var sr = av === 1 ? 7.2 : 6.6;
+        ctx.fillStyle = "#FCF9F2"; ctx.beginPath(); ctx.arc(p.x, p.y, sr, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = scol; ctx.lineWidth = av === 1 ? 2.8 : 2.4; ctx.beginPath(); ctx.arc(p.x, p.y, sr, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    /* 점수 라벨 (ASCII -) */
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (i = 0; i < M.labels.length; i++){
+      var L = M.labels[i];
+      var lc = L.v >= 2 ? "#946414" : (L.v === 1 ? "#A2741C" : (L.v === 0 ? "#857B6B" : (L.v === -1 ? "#B24E63" : "#A8342A")));
+      ctx.font = "800 " + L.size + "px " + SANS; ctx.fillStyle = lc; ctx.fillText(L.text, L.x, L.y);
+    }
+    /* 양끝 0 */
+    ctx.font = "700 " + geo.zeroFont + "px " + SANS; ctx.fillStyle = "#8F8471";
+    ctx.textAlign = "right"; ctx.fillText("0", geo.X0 - 18, base);
+    ctx.textAlign = "left"; ctx.fillText("0", geo.X1 + 18, base);
+    /* 시간 · 띠 이름 */
+    for (i = 0; i < 12; i++){
+      var hh = hours[i], hx = M.pts[i].x;
+      ctx.textAlign = "center";
+      ctx.font = "500 " + geo.timeFont + "px " + SANS; ctx.fillStyle = "#6A5E4D";
+      ctx.fillText(calBioTimeOf(hh), hx, M.timeY);
+      ctx.font = "600 " + geo.bandFont + "px " + SERIF; ctx.fillStyle = "#A9813A";
+      ctx.fillText(hh.name, hx, M.bandY);
+    }
+    var url = cv.toDataURL("image/jpeg", 0.93);
+    if (!url || url.length < 200) return null;
+    var b64 = url.slice(url.indexOf(",") + 1), bin = atob(b64), u8 = new Uint8Array(bin.length);
+    for (i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return {w: PW, h: PH, bytes: u8};
+  } catch(e){ return null; }
+}
+
+/* PDF — 좋은 시간대 / 주의할 시간대 요약 카드 2칸 + TIP 한 줄 */
+function calPdfBioCards(doc, x, y, w, hours){
+  var good = [], bad = [], i;
+  for (i = 0; i < 12; i++){ if (hours[i].total >= 2) good.push(hours[i]); else if (hours[i].total <= -2) bad.push(hours[i]); }
+  function card(cy, kind, arr){
+    var isG = kind === "good";
+    var pad = 10, pillH = 13.4, gapX = 5, rowGap = 4, pillPad = 7;
+    var maxW = w - pad * 2, k;
+    var items = [];
+    for (k = 0; k < arr.length; k++){
+      var mw = doc.measure(arr[k].label, 8.2, "R"), bw = doc.measure(arr[k].name, 9.2, "S");
+      items.push({h: arr[k], mw: mw, bw: bw, w: pillPad * 2 + mw + 2.4 + bw});
+    }
+    var rows = [], cur = [], curW = 0;
+    for (k = 0; k < items.length; k++){
+      var addW = (cur.length ? gapX : 0) + items[k].w;
+      if (cur.length && curW + addW > maxW){ rows.push({items: cur, w: curW}); cur = []; curW = 0; addW = items[k].w; }
+      cur.push(items[k]); curW += addW;
+    }
+    if (cur.length) rows.push({items: cur, w: curW});
+    var bodyH = rows.length ? (rows.length * pillH + (rows.length - 1) * rowGap) : 11;
+    var headTop = cy + 6, headH = 13;
+    var boxH = 6 + headH + 4 + bodyH + 6;
+    doc.rrect(x, cy, w, boxH, 7, isG ? C("FBF6EC") : C("FBF4F3"), isG ? C("DCC48C") : C("E2B3B8"), 0.7);
+    var icx = x + pad + 6.5, icy = headTop + 6.5;
+    doc.circle(icx, icy, 13, isG ? C("F3E3BC") : C("F5DDE0"));
+    doc.text(isG ? "▲" : "▼", icx, icy - 4.4, 8.8, 6.2, {font: "B", color: isG ? C("A9781E") : C("B24E63"), align: "center"});
+    var tx = x + pad + 17, tt = isG ? "좋은 시간대" : "주의할 시간대";
+    doc.text(tt, tx, headTop + 1.4, 12, 9.0, {font: "B", color: C("2E271F")});
+    tx += doc.measure(tt, 9.0, "B") + 3;
+    doc.text(isG ? "(상)" : "(하)", tx, headTop + 2.4, 11, 7.8, {font: "R", color: isG ? C("A38D67") : C("B98691")});
+    doc.text(isG ? "+2 이상" : "-2 이하", x + w - pad, headTop + 2.8, 11, 7.2, {font: "R", color: T.muted, align: "right"});
+    var py = headTop + headH + 4;
+    if (!rows.length){
+      doc.text(isG ? "이 날은 +2 시간대가 없습니다" : "이 날은 -2 시간대가 없습니다", x + pad, py, 11, 8.0, {font: "R", color: T.muted});
+    }
+    for (k = 0; k < rows.length; k++){
+      var row = rows[k], px = x + (w - row.w) / 2;
+      for (var j = 0; j < row.items.length; j++){
+        var it = row.items[j];
+        doc.rrect(px, py, it.w, pillH, pillH / 2, isG ? C("FAF1DC") : C("F8E6E8"), isG ? C("DCC48C") : C("E2B3B8"), 0.6);
+        doc.text(it.h.label, px + pillPad, py, pillH, 8.2, {font: "R", color: C("3A3025")});
+        doc.text(it.h.name, px + pillPad + it.mw + 2.4, py, pillH, 9.2, {font: "S", color: isG ? C("A9781E") : C("B24E63")});
+        px += it.w + gapX;
+      }
+      py += pillH + rowGap;
+    }
+    return cy + boxH;
+  }
+  var y1 = card(y, "good", good);
+  var y2 = card(y1 + 3.5, "bad", bad);
+  var ty = y2 + 3.5;
+  doc.rrect(x, ty, w, 18.5, 6, C("FBF6EC"), C("E5D5B2"), 0.6);
+  doc.rrect(x + 8, ty + 3.7, 24, 11, 3.4, C("E6C26E"));
+  doc.text("TIP", x + 20, ty + 3.6, 11.2, 6.8, {font: "B", color: C("3A2A0C"), align: "center"});
+  doc.text("큰 결정과 먼 이동은 금빛 위쪽 시간대에, 휴식·정리는 아래쪽 시간대에 두면 편안합니다.",
+    x + 39, ty + 2.2, 14.2, 7.8, {font: "R", color: C("4C3E2E")});
+  return ty + 18.5;
+}
+
+/* PDF 2쪽(단건 일운 달력 · 전체 사주 종합의 이달 일운 달력)이 고르는 '그날' — paintCalPage2 와 같은 규칙 */
+function calPdfFocusOf(d, year, month, focusDay){
+  var cm = buildCalMonth(d, year, month);
+  var t = kstNow(), focus = null, i;
+  if (focusDay){ for (i = 0; i < cm.days.length; i++) if (cm.days[i].d === focusDay) focus = cm.days[i]; }
+  for (i = 0; i < cm.days.length && !focus; i++) if (t.year === year && t.month === month && cm.days[i].d === cm.today) focus = cm.days[i];
+  if (!focus) for (i = 0; i < cm.days.length; i++) if (cm.days[i].wd === 6){ focus = cm.days[i]; break; }
+  if (!focus) focus = cm.days[0];
+  return focus;
+}
+/* 레이아웃 전에 바이오리듬 캔버스 이미지를 만들어 doc.imgs 에 넣어 둔다 (paintCalPage2 가 꺼내 쓴다) */
+function rpPrepareCalBio(imgs, blocks){
+  try{
+    if (!imgs || typeof document === "undefined") return;
+    for (var i = 0; i < blocks.length; i++){
+      var b = blocks[i];
+      if (!b || (b.t !== "calSingle" && b.t !== "dailyCal")) continue;
+      var focus = calPdfFocusOf(b.d, b.year, b.month, b.t === "calSingle" ? (b.focusDay || 0) : 0);
+      if (!focus) continue;
+      var hours = calHoursOf(b.d, focus.stem);
+      var sig = "bio_" + hours.map(function(h){ return h.total; }).join("_");
+      if (imgs[sig]) continue;
+      var im = calBioCanvasImage(hours);
+      if (im) imgs[sig] = {w: im.w, h: im.h, bytes: im.bytes, idx: ++rpIllustIndex, key: sig};
+    }
+  } catch(e){}
+}
+
 /* ---------- 전체 사주 종합 11 — 오늘(토요일) 상세 풀이 + 12시진 + 오행 숫자 6개 ---------- */
 function paintCalPage2(g, d, year, month, meta, an, o){
   o = o || {};
@@ -10905,12 +11325,8 @@ function paintCalPage2(g, d, year, month, meta, an, o){
   var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
   var cm = buildCalMonth(d, year, month);
   var t = kstNow();
-  var focus = null;
-  /* 단건 리포트 — 달력에서 사용자가 누른 날(또는 오늘)을 먼저 고른다 */
-  if (single && o.focusDay){ for (var f0 = 0; f0 < cm.days.length; f0++) if (cm.days[f0].d === o.focusDay) focus = cm.days[f0]; }
-  for (var i = 0; i < cm.days.length && !focus; i++) if (t.year === year && t.month === month && cm.days[i].d === cm.today) focus = cm.days[i];
-  if (!focus) for (var j = 0; j < cm.days.length; j++) if (cm.days[j].wd === 6){ focus = cm.days[j]; break; }
-  if (!focus) focus = cm.days[0];
+  /* 단건 리포트 — 달력에서 누른 날(또는 오늘) · 종합 리포트 — 오늘(없으면 토요일) */
+  var focus = calPdfFocusOf(d, year, month, single ? o.focusDay : 0);
   drawBodyHead(doc, x, 26, w, {no: single ? "02" : "10", title: month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") 상세 풀이 · 12시진",
     en: "DAILY READING · 12 DOUBLE-HOURS" + (focus.wd === 6 ? " · FIVE-ELEMENT NUMBERS" : ""), meta: focus.stem + focus.branch + " · " + calPdfScore(focus.total) + " · " + CAL_LVL_KO[focus.lvl]}, pageNo);
   var cy = y;
@@ -10932,26 +11348,40 @@ function paintCalPage2(g, d, year, month, meta, an, o){
   }
   cy += 2;
 
-  /* 12시진 — 두 단 */
+  /* 12시진 — 바이오리듬 파도 곡선 (v33 · 캔버스 이미지 + 요약 카드 2칸 + TIP) */
   var hours = calHoursOf(d, focus.stem);
   var hs = calHoursSummary(hours);
-  doc.text("12시진 — 시간대별 점수", x, cy, 13, 10.0, {font: "S", color: C("3A2E1E")});
-  cy += 16;
-  var colW2 = (w - 12) / 2, rowH = 14.2;
-  var lvlCol = {good: C("A9781E"), mid: C("2F6B50"), warn: C("6E5A8E")};
-  for (var hi = 0; hi < 12; hi++){
-    var h = hours[hi], col = Math.floor(hi / 6), row = hi % 6;
-    var hx = x + col * (colW2 + 12), hy = cy + row * rowH;
-    if (row % 2 === 0) doc.rect(hx, hy, colW2, rowH, C("FBF6EC"));
-    doc.text(h.label, hx + 4, hy + 2.2, 10, 7.0, {font: "B", color: h.i === hs.best.i ? C("9A6C16") : (h.i === hs.worst.i ? C("A8342A") : C("5A4B3A"))});
-    doc.text(h.hz + " " + h.stem + h.branch + "時", hx + 84, hy + 2.2, 10, 7.0, {font: "S", color: C("3B2F22")});
-    doc.text(calPdfScore(h.total), hx + colW2 - 32, hy + 2.2, 10, 7.6, {font: "B", color: lvlCol[h.lvl], align: "right"});
-    doc.text(h.grade, hx + colW2 - 4, hy + 2.4, 10, 6.6, {font: "R", color: lvlCol[h.lvl], align: "right"});
+  var bioKey = "bio_" + hours.map(function(hh){ return hh.total; }).join("_");
+  var bioIm = doc.imgs && doc.imgs[bioKey];
+  var bioGeo = calBioPdfGeo();
+  var bioM = calBioModel(hours, bioGeo);
+  var bioH = w * bioM.H / bioGeo.W;
+  doc.text("時 12시진 — 바이오리듬", x, cy, 14, 10.4, {font: "S", color: C("3A2E1E")});
+  doc.text("위 = 좋음 · 아래 = 주의 · 0 기준선", x + w, cy + 3.4, 10, 6.8, {font: "R", color: T.muted, align: "right"});
+  cy += 17;
+  if (bioIm){
+    doc.image(bioKey, x, cy, w, bioH, {round: 0});
+    cy += bioH + 2;
+  } else {
+    /* 캔버스를 못 쓰는 환경 — 예전 두 단 표로 대신한다 */
+    var colW2 = (w - 12) / 2, rowH = 14.2;
+    var lvlCol = {good: C("A9781E"), mid: C("2F6B50"), warn: C("6E5A8E")};
+    for (var hi = 0; hi < 12; hi++){
+      var h = hours[hi], col = Math.floor(hi / 6), row = hi % 6;
+      var hx = x + col * (colW2 + 12), hy = cy + row * rowH;
+      if (row % 2 === 0) doc.rect(hx, hy, colW2, rowH, C("FBF6EC"));
+      doc.text(h.label, hx + 4, hy + 2.2, 10, 7.0, {font: "B", color: h.i === hs.best.i ? C("9A6C16") : (h.i === hs.worst.i ? C("A8342A") : C("5A4B3A"))});
+      doc.text(h.hz + " " + h.stem + h.branch + "時", hx + 84, hy + 2.2, 10, 7.0, {font: "S", color: C("3B2F22")});
+      doc.text(calPdfScore(h.total), hx + colW2 - 32, hy + 2.2, 10, 7.6, {font: "B", color: lvlCol[h.lvl], align: "right"});
+      doc.text(h.grade, hx + colW2 - 4, hy + 2.4, 10, 6.6, {font: "R", color: lvlCol[h.lvl], align: "right"});
+    }
+    cy += 6 * rowH + 6;
   }
-  cy += 6 * rowH + 6;
-  var slns = wrapPlain(doc, hs.line, 8.0, w - 8, "R");
-  for (var sl = 0; sl < slns.length; sl++){ doc.text(slns[sl], x, cy, 12.6, 8.0, {font: "R", color: C("4C3E2E")}); cy += 12.6; }
-  cy += 4;
+  /* 시진 간지 한 줄 — 예전 표의 간지 정보를 그대로 남긴다 */
+  var gln = wrapPlain(doc, "시진 간지 · " + hours.map(function(hh){ return hh.name + "시 " + hh.hz; }).join(" · "), 7.0, w - 4, "R");
+  for (var gi = 0; gi < gln.length; gi++){ doc.text(gln[gi], x, cy, 10.2, 7.0, {font: "R", color: T.muted}); cy += 10.2; }
+  cy += 3;
+  cy = calPdfBioCards(doc, x, cy, w, hours) + 3;
 
   /* 토요일 — 오행 숫자 6개 + 이유 (결정론적 · 추첨 버튼 없음) */
   if (focus.wd === 6){
@@ -10984,8 +11414,8 @@ function paintCalPage2(g, d, year, month, meta, an, o){
   doc.text("지온사주 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", x + w / 2, cy + 2, 10, 6.8, {font: "R", color: T.muted, align: "center"});
   if (single){
     /* 하단 地溫 서명 — 단건 리포트는 2쪽 끝을 서명 카드로 닫는다 */
-    var sy = Math.max(cy + 30, 640);
-    if (sy + 66 < 780){
+    var sy = Math.max(cy + 16, 640);
+    if (sy + 66 < 786){
       doc.gradH(x, sy, w, 1.05, [[0, C("B08A3E")], [0.5, C("D9BE84")], [1, C("B08A3E")]]);
       doc.rect(x, sy + 3.4, w, 0.55, C("E3D5B5"));
       drawSeal(doc, x, sy + 16, 0.88);
@@ -12843,6 +13273,7 @@ function rpBuildPdf(blocks, meta){
   try { keys = illustKeysForBlocks(blocks); } catch(e){ keys = []; }
   return Promise.all([loadFonts(), loadIllusts(keys)]).then(function(arr){
     var fonts = arr[0], imgs = arr[1];
+    try { rpPrepareCalBio(imgs, blocks); } catch(e){}
     var doc = new Doc(fonts, imgs);
     meta._blocks = blocks;
     layoutReport(doc, blocks, meta);
