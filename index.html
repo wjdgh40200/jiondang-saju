@@ -5817,16 +5817,11 @@ function calReportFor(){
   var saju = rpCalData, year = rpCalYear, month = rpCalMonth;
   var cm = buildCalMonth(saju, year, month);
   var p = saju.person || {};
-  /* v32: 단건 일운 달력은 '전체 사주 종합' 09·10쪽과 같은 전용 2쪽 그래픽 렌더러(paintCalPage1·2)로 만든다.
-     구버전 일반 텍스트 빌더는 빈 표지·글자 겹침·□ 깨짐이 있어 쓰지 않는다. */
-  var focusDay = 0;
-  if (rpCalFocusDay){
-    for (var i = 0; i < cm.days.length; i++) if (cm.days[i].d === rpCalFocusDay) focusDay = rpCalFocusDay;
-  }
-  return {kind: "cal", title: "지온사주 일운 달력",
+  /* v36: 일운 달력 → 한 달 전체 다이어리 PDF (01 만화 표지 + 02 이달의 달력 + 03~끝 하루 1쪽 = 30일 32쪽 · 31일 33쪽 · 28일 30쪽) */
+  return {kind: "cal", title: "지온사주 일운 다이어리",
     subTitle: (p.name || "무명") + " · " + (saju.birth_label || ""),
-    filename: "지온사주_일운달력_" + String(p.name || "무명").replace(/[\\/:*?"<>|\s]+/g, "_").substring(0, 20) + "_" + year + calPad2(month) + ".pdf",
-    blocks: [{t: "calSingle", d: saju, year: year, month: month, focusDay: focusDay}]};
+    filename: "지온사주_일운다이어리_" + String(p.name || "무명").replace(/[\\/:*?"<>|\s]+/g, "_").substring(0, 20) + "_" + year + calPad2(month) + ".pdf",
+    blocks: [{t: "calDiary", d: saju, year: year, month: month}]};
 }
 
 /* =====================================================================
@@ -8362,6 +8357,7 @@ function loadFonts(){
 
 /* ---------------- 수채화 일러스트 불러오기 ---------------- */
 var ILLUST_BASE = "./assets/illust/";
+var COMIC_BASE = "./assets/comic/";   /* v36 — 만화 일간 캐릭터·안내자(수채화) */
 var rpIllustCache = {};       /* key -> {w,h,bytes,idx} */
 var rpIllustIndex = 0;
 function jpegSize(u8){
@@ -8387,7 +8383,9 @@ function loadIllusts(keys){
   });
   if (!want.length) return Promise.resolve(rpIllustCache);
   function fetchOne(k, attempt){
-    return fetch(ILLUST_BASE + k + ".jpg", {cache: "force-cache"}).then(function(r){
+    var isComic = k.indexOf("cm_") === 0;
+    var url = (isComic ? COMIC_BASE + k.substring(3) : ILLUST_BASE + k) + ".jpg";
+    return fetch(url, {cache: "force-cache"}).then(function(r){
       if (!r.ok) throw new Error("illust_" + r.status + "_" + k);
       return r.arrayBuffer();
     }).then(function(buf){
@@ -9138,6 +9136,10 @@ function analyzeBlocks(blocks){
     }
   }
   if (blocks[0] && blocks[0].t === "calSingle") out.kind = "calSingle";
+  else if (blocks[0] && blocks[0].t === "calDiary"){
+    out.kind = "calDiary";
+    try { var cds = dayStemOf(blocks[0].d); if (cds && DM_KEY[STEM_HZ[cds] || ""]) out.dmKey = DM_KEY[STEM_HZ[cds] || ""]; } catch(e){}
+  }
   else if (band0 && (band0.title || "").indexOf("궁합") >= 0) out.kind = "match";
   else if (band0 && (band0.title || "").indexOf("운세") >= 0) out.kind = "daily";
   else if (out.topics.length) out.kind = "topic";
@@ -9159,8 +9161,15 @@ function dmIllustOf(an){ return an.dmKey ? ("dm_" + an.dmKey) : "dm_gap"; }
 function seasonIllustOf(an){ return "season_" + (an.season || "spring"); }
 /* 이 리포트에 필요한 그림 키 전체 (미리 받기) */
 function illustKeysForBlocks(blocks){
+  var keys = illustKeysForBlocksBase(blocks);
   var an = analyzeBlocks(blocks);
-  if (an.kind === "calSingle") return [];
+  var ck = (typeof comicKeysFor === "function") ? comicKeysFor(blocks, an) : [];
+  for (var i = 0; i < ck.length; i++) if (keys.indexOf(ck[i]) < 0) keys.push(ck[i]);
+  return keys;
+}
+function illustKeysForBlocksBase(blocks){
+  var an = analyzeBlocks(blocks);
+  if (an.kind === "calSingle" || an.kind === "calDiary") return [];
   var keys = [seasonIllustOf(an), dmIllustOf(an)];
   function add(k){ if (k && keys.indexOf(k) < 0) keys.push(k); }
   if (an.kind === "match"){ add("pt_love"); return keys; }
@@ -11018,8 +11027,8 @@ function paintCalPage1(g, d, year, month, meta, an, o){
   var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
   var cm = buildCalMonth(d, year, month);
   drawBodyHead(doc, x, 26, w, single
-    ? {no: "01", title: year + "년 " + month + "월 일운 달력",
-       en: "DAILY FLOW · MONTHLY CALENDAR", meta: "일진 60갑자 · 용신 부합 점수(-4~+4)"}
+    ? {no: o.no || "01", title: o.title || (year + "년 " + month + "월 일운 달력"),
+       en: o.en || "DAILY FLOW · MONTHLY CALENDAR", meta: "일진 60갑자 · 용신 부합 점수(-4~+4)"}
     : {no: "09", title: "이달의 일운 달력 — " + year + "년 " + month + "월",
        en: "DAILY FLOW · MONTHLY CALENDAR", meta: "일진 60갑자 · 용신 부합 점수(-4~+4)"}, pageNo);
   var cy = y;
@@ -11143,14 +11152,14 @@ function calBioPdfGeo(){
   return {W: 1024, X0: 62, X1: 962, unit: 36, maxPlot: 244, topPad: 40, timeGap: 56, bandGap: 26, bottomPad: 14,
           rBig: 14, rSmall: 7.2, score: 19, scoreBig: 22, timeFont: 17, bandFont: 17, zeroFont: 16, sub: 10};
 }
-function calBioCanvasImage(hours){
+function calBioCanvasImage(hours, geoIn, pwIn){
   try{
     if (typeof document === "undefined" || !document.createElement) return null;
     var cv = document.createElement("canvas");
     var ctx = cv.getContext ? cv.getContext("2d") : null;
     if (!ctx) return null;
-    var geo = calBioPdfGeo(), M = calBioModel(hours, geo);
-    var PW = 1600, SC = PW / geo.W, PH = Math.round(M.H * SC);
+    var geo = geoIn || calBioPdfGeo(), M = calBioModel(hours, geo);
+    var PW = pwIn || 1600, SC = PW / geo.W, PH = Math.round(M.H * SC);
     cv.width = PW; cv.height = PH;
     ctx.setTransform(SC, 0, 0, SC, 0, 0);
     var W = geo.W, H = M.H, base = M.baseY, topY = M.topY, botY = M.botY, i;
@@ -11326,7 +11335,20 @@ function rpPrepareCalBio(imgs, blocks){
     if (!imgs || typeof document === "undefined") return;
     for (var i = 0; i < blocks.length; i++){
       var b = blocks[i];
-      if (!b || (b.t !== "calSingle" && b.t !== "dailyCal")) continue;
+      if (!b) continue;
+      if (b.t === "calDiary"){
+        /* v36 — 한 달 모든 날의 時 12시진 바이오리듬 그래프(다이어리 전용 기하) */
+        var cmD = buildCalMonth(b.d, b.year, b.month);
+        for (var di = 0; di < cmD.days.length; di++){
+          var hrsD = calHoursOf(b.d, cmD.days[di].stem);
+          var sigD = "biody_" + hrsD.map(function(h){ return h.total; }).join("_");
+          if (imgs[sigD]) continue;
+          var imD = calBioCanvasImage(hrsD, DIARY_BIO_GEO, 1200);
+          if (imD) imgs[sigD] = {w: imD.w, h: imD.h, bytes: imD.bytes, idx: ++rpIllustIndex, key: sigD};
+        }
+        continue;
+      }
+      if (b.t !== "calSingle" && b.t !== "dailyCal") continue;
       var focus = calPdfFocusOf(b.d, b.year, b.month, b.t === "calSingle" ? (b.focusDay || 0) : 0);
       if (!focus) continue;
       var hours = calHoursOf(b.d, focus.stem);
@@ -11674,6 +11696,8 @@ function Flow(doc, kind, meta){
   this.scratch = new Doc(doc.fonts, doc.imgs);
   this.scratch.missing = doc.missing;
   this.an = {dmKey: "", season: "spring", yongKey: "토", kind: "saju", info: {}, topics: []};
+  this.frontCount = 0;   /* v36 — 앞에 그린 만화 쪽 수 */
+  this.coverIdx = 0;     /* v36 — 정통 표지가 놓인 doc.pages 인덱스 */
 }
 Flow.prototype.newPage = function(noHeader){
   this.doc.newPage();
@@ -11687,14 +11711,16 @@ Flow.prototype.setHead = function(ctx, forceNew){
   if (this.cur) this.cur.head = ctx;
 };
 Flow.prototype.startSaju = function(blocks){
-  this.doc.page(0);
+  if (this.frontCount > 0){ this.coverIdx = this.doc.pages.length; this.doc.newPage(); } else this.coverIdx = 0;
+  this.doc.page(this.coverIdx);
   this.coverFoot = drawCoverSaju(this.doc, blocks, this.meta);
   this.coverPage = true;
   this.curHead = null;
   this.newPage();
 };
 Flow.prototype.startTopic = function(blocks){
-  this.doc.page(0);
+  if (this.frontCount > 0){ this.coverIdx = this.doc.pages.length; this.doc.newPage(); } else this.coverIdx = 0;
+  this.doc.page(this.coverIdx);
   this.coverFoot = drawCoverTopic(this.doc, blocks, this.meta);
   this.coverPage = true;
   this.curHead = null;
@@ -11702,14 +11728,21 @@ Flow.prototype.startTopic = function(blocks){
 };
 Flow.prototype.startGeneric = function(){
   this.coverPage = false;
-  var rec = {idx: 0, noHeader: true, head: null, reads: [], sec: ""};
+  if (this.frontCount > 0) this.doc.newPage();
+  var rec = {idx: this.doc.pages.length - 1, noHeader: true, head: null, reads: [], sec: ""};
   this.pages.push(rec); this.cur = rec; this.y = 40;
 };
 /* v32: 단건 일운 달력 — 표지 없이 1쪽(막대·달력)·2쪽(상세·12시진·오행 숫자) 그래픽으로 바로 시작 */
 Flow.prototype.startCalSingle = function(){
   this.coverPage = false;
-  var rec = {idx: 0, noHeader: true, head: null, reads: [], sec: ""};
+  var rec = {idx: this.doc.pages.length - 1, noHeader: true, head: null, reads: [], sec: ""};
   this.pages.push(rec); this.cur = rec; this.y = this.top;
+};
+/* v36: 일운 달력 → 한 달 전체 다이어리(표지·달력·하루 1쪽). 표지는 쪽 맨 위(30)에서 시작한다. */
+Flow.prototype.startCalDiary = function(){
+  this.coverPage = false;
+  var rec = {idx: this.doc.pages.length - 1, noHeader: true, head: null, reads: [], sec: ""};
+  this.pages.push(rec); this.cur = rec; this.y = 30;
 };
 Flow.prototype.g = function(sec, docOverride){
   return {doc: docOverride || this.doc, x: this.x0, y: this.y, w: this.cw, sec: sec, flow: this, an: this.an};
@@ -11785,11 +11818,12 @@ function paperOpsOf(doc, isCover, seed){
 Flow.prototype.decorate = function(){
   var doc = this.doc;
   var bodyCount = this.pages.length;
-  var total = bodyCount + (this.coverPage ? 1 : 0);
+  var total = doc.pages.length;   /* v36: 만화 앞면·표지까지 포함한 전체 쪽수 */
   var X = this.x0, W = this.cw;
   if (this.coverPage && this.coverFoot){
-    doc.ops = doc.pages[0];
-    doc.text("01 / " + padNum(total), this.coverFoot.footRightX, this.coverFoot.footRightY, 12, 8.2, {font: "S", color: C("4D3F2C"), align: "right"});
+    var cvi = this.coverIdx || 0;
+    doc.ops = doc.pages[cvi];
+    doc.text(padNum(cvi + 1) + " / " + padNum(total), this.coverFoot.footRightX, this.coverFoot.footRightY, 12, 8.2, {font: "S", color: C("4D3F2C"), align: "right"});
   }
   for (var i = 0; i < bodyCount; i++){
     var rec = this.pages[i];
@@ -11814,13 +11848,13 @@ Flow.prototype.decorate = function(){
     var fy = 792;
     doc.line(X, fy, X + W, fy, C("E2D4B8"), 0.55);
     var sub = String(this.meta.sub || "").trim();
-    var footL = "地溫 · " + (this.kind === "calSingle" ? "지온사주 일운 달력" : "지온사주 사주 리포트") + (sub ? " — " + sub : "") + " · 만세력으로 본 풀이(참고용)";
+    var footL = "地溫 · " + (this.kind === "calSingle" ? "지온사주 일운 달력" : (this.kind === "calDiary" ? "지온사주 일운 다이어리" : "지온사주 사주 리포트")) + (sub ? " — " + sub : "") + " · 만세력으로 본 풀이(참고용)";
     doc.text(ellipsis(doc, footL, 7.0, W - 70, "R"), X, fy + 5.4, 11, 7.0, {font: "R", color: C("8E816C")});
     if (rec.sec) doc.text(rec.sec, X + W - 44, fy + 5.2, 10, 6.8, {font: "B", color: C("8A7347"), align: "right"});
     doc.text(padNum(pageNo) + " / " + padNum(total), X + W, fy + 4.2, 12, 8.2, {font: "S", color: C("4D3F2C"), align: "right"});
     var bonusToc = [];
     for (var qb = 0; qb < bodyCount; qb++) if (this.pages[qb] && this.pages[qb].bonus) bonusToc.push({page: this.pages[qb].idx + 1, title: this.pages[qb].toc || "보너스"});
-    if (rec.closing || (rec.noHeader && i === bodyCount - 1 && !bonusToc.length)){
+    if (this.kind !== "calDiary" && (rec.closing || (rec.noHeader && i === bodyCount - 1 && !bonusToc.length))){
       /* 닫힘 쪽 — 수록 안내 (섹션별 시작 쪽) */
       var toc = [], seenNo = {};
       for (var q = 0; q < bodyCount; q++){
@@ -12396,6 +12430,1005 @@ function buildGenericItems(blocks, flow, isSajuLike){
 }
 
 /* ---------- 조판 ---------- */
+/* ======================================================================
+   v36 — 만화 해설 파트(앞면) · 일운 다이어리(한 달 33쪽)
+   · 손님의 실제 일간(甲木~癸水 10일간) 캐릭터(assets/comic/dm_*.jpg)와
+     실제 계산된 요약(성향·재물·직업·연애·건강·대운)으로 만화 해설 쪽을 그리고,
+     그 뒤에 정통 상세 풀이(기존 v34/v35)를 그대로 이어 붙인다.
+   · 글자는 전부 PDF 내장 한글 글꼴로 조판한다 — □ 깨짐 0건.
+   ====================================================================== */
+var COMIC = {x: 42.52, w: 510.24, top: 30, footY: 795};
+var COMIC_GUIDE_IMG = "cm_guide";
+function comicDmImg(key){ return "cm_dm_" + (key || "gap"); }
+function comicDmKeyByKo(ko){ var h = STEM_HZ[ko] || ko; return DM_KEY[h] || "gap"; }
+function comicDmKeyOfStem(stem){ return DM_KEY[STEM_HZ[stem] || stem] || "gap"; }
+
+function comicClip(s, max){
+  s = String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+  if (s.length <= max) return s;
+  var cut = s.slice(0, max);
+  var p = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("다. "), cut.lastIndexOf("요. "), cut.lastIndexOf(" · "));
+  if (p > max * 0.5) cut = cut.slice(0, p + 1);
+  return cut.replace(/[\s,·]+$/, "") + "…";
+}
+function comicFirstSentence(s, max){
+  s = String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+  if (!s) return "";
+  var m = /^(.+?(?:다\.|요\.|니다\.|습니다\.|입니다\.))/.exec(s);
+  var t = m ? m[1] : s;
+  if (max && t.length > max) t = comicClip(t, max);
+  return t;
+}
+function comicPoly(doc, pts, fill, stroke, lw){
+  var p = [];
+  for (var i = 0; i < pts.length; i++) p.push(pts[i][0].toFixed(2) + " " + (doc.H - pts[i][1]).toFixed(2) + (i ? " l" : " m"));
+  var op = "q ";
+  if (fill) op += f3(fill[0]) + " " + f3(fill[1]) + " " + f3(fill[2]) + " rg ";
+  if (stroke) op += f3(stroke[0]) + " " + f3(stroke[1]) + " " + f3(stroke[2]) + " RG " + (lw || 0.7) + " w ";
+  op += p.join(" ") + " h " + (fill && stroke ? "B" : (fill ? "f" : "S")) + " Q";
+  doc.ops.push(op);
+}
+function comicLines(doc, text, size, maxW, maxLines, font){
+  var lines = wrapPlain(doc, String(text == null ? "" : text), size, maxW, font || "R");
+  if (lines.length > maxLines){
+    lines = lines.slice(0, maxLines);
+    lines[maxLines - 1] = ellipsis(doc, lines[maxLines - 1] + "…", size, maxW, font || "R");
+  }
+  return lines;
+}
+/* 이 리포트에 함께 불러올 만화 이미지 키 */
+function comicKeysFor(blocks, an){
+  var keys = [];
+  if (!an || an.kind === "calSingle" || an.kind === "daily") return keys;
+  keys.push(COMIC_GUIDE_IMG);
+  function add(k){ var f = comicDmImg(k); if (keys.indexOf(f) < 0) keys.push(f); }
+  if (an.kind === "match"){
+    var b0 = blocks[0] || {};
+    add(b0.dmKeyA || comicDmKeyByKo(""));
+    add(b0.dmKeyB || comicDmKeyByKo(""));
+  } else if (an.kind === "calDiary" || an.kind === "saju" || an.kind === "topic"){
+    add(an.dmKey || "gap");
+  } else keys = [];
+  return keys;
+}
+
+/* ---------- 블록 읽기 도우미 ---------- */
+function comicReadBlocks(blocks){
+  var secs = [], cur = null, i, b;
+  for (i = 0; i < blocks.length; i++){
+    b = blocks[i]; if (!b) continue;
+    if (b.t === "h2"){ cur = {title: b.text, h3: [], paras: [], notes: [], chips: [], kv: [], bars: null, entries: 0, groups: []}; secs.push(cur); continue; }
+    if (!cur) continue;
+    if (b.t === "h3"){ cur.h3.push(b.text); cur.groups.push({h3: b.text, paras: [], notes: [], chips: [], kv: []}); }
+    else if (b.t === "p") cur.paras.push(b.text);
+    else if (b.t === "note") cur.notes.push(b.text);
+    else if (b.t === "chips") cur.chips = cur.chips.concat(b.items || []);
+    else if (b.t === "kv") cur.kv = cur.kv.concat(b.rows || []);
+    else if (b.t === "bars") cur.bars = b;
+    else if (b.t === "entry") cur.entries++;
+    if (cur.groups.length && b.t !== "h3"){
+      var g = cur.groups[cur.groups.length - 1];
+      if (b.t === "p") g.paras.push(b.text);
+      else if (b.t === "note") g.notes.push(b.text);
+      else if (b.t === "chips") g.chips = g.chips.concat(b.items || []);
+      else if (b.t === "kv") g.kv = g.kv.concat(b.rows || []);
+    }
+  }
+  return secs;
+}
+function comicReadingOf(blocks){
+  var out = [], inDet = false, cur = null, i, b;
+  for (i = 0; i < blocks.length; i++){
+    b = blocks[i]; if (!b) continue;
+    if (b.t === "h2"){ inDet = String(b.text || "").indexOf("상세 풀이") === 0; cur = null; continue; }
+    if (!inDet) continue;
+    if (b.t === "h3"){ cur = {h3: b.text, title: String(b.text || "").replace(/^[^·]*·\s*/, "").trim(), paras: []}; out.push(cur); }
+    else if (b.t === "p" && cur) cur.paras.push(b.text);
+  }
+  return out;
+}
+function comicFindSec(secs, kw){ for (var i = 0; i < secs.length; i++) if (String(secs[i].title || "").indexOf(kw) >= 0) return secs[i]; return null; }
+function comicFindRead(reads, kw){ for (var i = 0; i < reads.length; i++) if (String(reads[i].title || "").indexOf(kw) >= 0) return reads[i]; return null; }
+function comicPick(arr, tests, dflt){
+  if (!arr) return "";
+  for (var t = 0; t < tests.length; t++){
+    var kw = tests[t];
+    for (var i = 0; i < arr.length; i++) if (String(arr[i]).indexOf(kw) >= 0) return arr[i];
+  }
+  return dflt || "";
+}
+function comicDmOf(blocks, an){
+  var secs = comicReadBlocks(blocks);
+  var dmSec = comicFindSec(secs, "일간 —");
+  var dmH3 = (dmSec && dmSec.h3[0]) || "";
+  var m = /^(\S+?)\((\S)\)\s*·\s*(\S+)/.exec(dmH3);
+  var hanja = an.dmHanja || (m ? m[2] : "甲");
+  var stem = m ? m[1] : "";
+  if (stem.length !== 1 || STEMS.indexOf(stem) < 0){
+    stem = "";
+    for (var i = 0; i < STEMS.length; i++) if (STEM_HZ[STEMS[i]] === hanja) stem = STEMS[i];
+  }
+  if (!stem) stem = "갑";
+  var el = STEM_EL[stem] || elOfChar(hanja);
+  var key = an.dmKey || DM_KEY[hanja] || "gap";
+  var ko = (DM_KO[hanja] || stem) + el;
+  var elHz = (ELP[el] && ELP[el].hanja) || el;
+  return {stem: stem, hanja: hanja, el: el, key: key, ko: ko, polarity: STEM_YY[stem] || "",
+          label: hanja + elHz + "(" + ko + ")"};
+}
+
+/* ---------- 전체 사주 종합 — 만화 해설 6쪽 스펙 ---------- */
+var COMIC_WHY_TXT = {"식상": "표현하고 만들어 내는 일이 곧 돈이 됩니다", "재성": "현실의 숫자를 직접 다루는 일이 돈이 됩니다",
+  "관성": "자리와 책임을 얻는 것이 돈이 됩니다", "인성": "배운 것을 정리해 나누는 일이 돈이 됩니다", "비겁": "내 이름을 걸고 벌이는 일이 돈이 됩니다"};
+function comicSajuSpecs(blocks){
+  var an = analyzeBlocks(blocks), info = coverInfoOf(blocks);
+  var dm = comicDmOf(blocks, an);
+  var reads = comicReadingOf(blocks), secs = comicReadBlocks(blocks);
+  var band = blocks[0] || {};
+  var subParts = String(band.sub || "").split(" · ");
+  var name = subParts[0] || "손님";
+  var who = name + " 님 · " + dm.label;
+  var yong = info.yong || {};
+  var specs = [], i, t;
+
+  /* 01 성향 */
+  var rdNature = comicFindRead(reads, "타고난 기질"), nat = (rdNature && rdNature.paras) || [];
+  var profile = DAY_MASTER_PROFILE[dm.stem] || nat[0] || dm.label;
+  var pGangi = "", pStrength = "", pTop = "", pMiss = "";
+  for (i = 0; i < nat.length; i++){
+    t = String(nat[i]);
+    if (!pGangi && t.indexOf("일주로") >= 0) pGangi = t;
+    if (!pStrength && t.indexOf("일간의 힘이") === 0) pStrength = t;
+    if (!pTop && t.indexOf(" 가운데 ") >= 0) pTop = t;
+    if (!pMiss && t.indexOf("한 자도 없어") >= 0) pMiss = t;
+  }
+  var c1 = [];
+  c1.push({label: "일주", text: pGangi || (info.pillars && info.pillars.cols && info.pillars.cols[1] ? (info.pillars.cols[1].stem.ko + info.pillars.cols[1].branch.ko + " 일주") : "")});
+  c1.push({label: "기운의 세기", text: pStrength || (yong.strength ? ("일간 " + yong.strength + (yong.scoreK ? " (강 " + yong.scoreK + " : 약 " + yong.scoreY + ")" : "")) : "")});
+  c1.push({label: "가장 두터운 기운", text: pTop || ""});
+  c1.push({label: pMiss ? "비어 있는 기운" : "용신 · 희신", text: pMiss || ((yong.useful ? "용신 " + yong.useful : "") + (yong.favored ? " · 희신 " + yong.favored : "") + (yong.avoid ? " · 기신 " + yong.avoid : ""))});
+  specs.push({no: "01", title: "나는 어떤 사람? — 타고난 기질", sub: who, dmKey: dm.key, dmEl: dm.el,
+    bubble: profile, guide: "일간(나)을 세우는 기운부터 볼까요?",
+    captions: c1, summary: (info.lead2 && info.lead2.text) || "",
+    next: "뒤쪽 정통 풀이 — 사주 명식 · 격국과 조후 · 오행의 분포 · 일간의 힘"});
+
+  /* 02 재물 */
+  var rdWealth = comicFindRead(reads, "재물"), wp = (rdWealth && rdWealth.paras) || [];
+  var pJae = comicPick(wp, ["재성은", "원국에 재성이 없습니다"]);
+  var pTong = comicPick(wp, ["식상이", "식상(내가 낳는 기운)이"]);
+  var pYeol = comicPick(wp, ["용신은", "재물의 열쇠"]);
+  var pJari = comicPick(wp, ["어울리는 자리는"]);
+  var my = /용신은\s*(\S+?)\(([^)]+)\)이고\s*희신은\s*(\S+?)입니다\.?\s*(.*)$/.exec(pYeol || "");
+  var c2 = [];
+  c2.push({label: "재성의 자리", text: pJae || ""});
+  c2.push({label: "돈의 통로", text: pTong || ""});
+  c2.push({label: "재물의 열쇠", text: my ? ("용신 " + my[1] + "(" + my[2] + ") · 희신 " + my[3] + " — " + my[4]) : (pYeol || "")});
+  c2.push({label: "어울리는 자리", text: pJari || ""});
+  var bubble2 = pYeol ? (comicFirstSentence(pYeol, 46) + " " + comicClip(my ? my[4] : "", 44)) : (yong.useful ? ("용신 " + yong.useful + " 기운을 쓰는 일이 돈이 됩니다.") : "돈은 재주를 밖으로 꺼낼 때 따라옵니다.");
+  specs.push({no: "02", title: "재물 — 돈이 모이는 길", sub: who, dmKey: dm.key, dmEl: dm.el,
+    bubble: bubble2, guide: "돈의 열쇠는 어디에 있을까요?",
+    captions: c2, summary: comicClip(pJari || pTong || bubble2, 96),
+    next: "뒤쪽 정통 풀이 — 재물·직업·사업 적성 상세"});
+
+  /* 03 직업 */
+  var secGyeok = comicFindSec(secs, "격국 —");
+  var gH3 = (secGyeok && secGyeok.h3[0]) || "";
+  var gBasis = (secGyeok && secGyeok.paras[0]) || "";
+  var gJob = "";
+  if (secGyeok) for (i = 0; i < secGyeok.notes.length; i++) if (secGyeok.notes[i].indexOf("격에 맞는 일") === 0) gJob = secGyeok.notes[i].replace(/^격에 맞는 일\s*[—-]\s*/, "");
+  var pBiz = comicPick(wp, ["비겁이", "일간이 강해 스스로", "일간이 약한 편이라 처음부터"]);
+  var pDoc = comicPick(wp, ["재성의 오행은", "문서운을 보는 인성", "편재가 정재보다", "정재가 편재보다"]);
+  var c3 = [];
+  c3.push({label: "격국", text: gH3 ? (gH3 + (gBasis ? " — " + comicFirstSentence(gBasis, 50) : "")) : ""});
+  c3.push({label: "격에 맞는 일", text: gJob || ""});
+  c3.push({label: "혼자 vs 조직", text: pBiz || ""});
+  c3.push({label: "자산 · 문서", text: pDoc || ""});
+  var bubble3 = gJob ? ("격에 맞는 일은 " + gJob) : (gH3 || (info.gyeok && info.gyeok.name) || "");
+  specs.push({no: "03", title: "직업 — 성공을 부르는 무대", sub: who, dmKey: dm.key, dmEl: dm.el,
+    bubble: comicClip(bubble3, 84), guide: "내 이름을 걸 자리는 어디일까요?",
+    captions: c3, summary: comicClip(((info.gyeok && info.gyeok.name) || "") + ((info.gyeok && info.gyeok.key) ? " · " + info.gyeok.key : "") + (gJob ? " — " + gJob : ""), 96),
+    next: "뒤쪽 정통 풀이 — 격국과 조후 · 재물·직업·사업 적성 상세"});
+
+  /* 04 연애 */
+  var rdMar = comicFindRead(reads, "배우자"), rdRel = comicFindRead(reads, "대인관계");
+  var mp = (rdMar && rdMar.paras) || [], rp = (rdRel && rdRel.paras) || [];
+  var pSpouse = mp[0] || rp[0] || "";
+  var pSpouse2 = mp[1] || "";
+  var pImp = comicPick(rp, ["처음 만나는 사람에게"]);
+  var pCharm = comicPick(rp, ["도화살", "천을귀인", "역마살"]);
+  var pTip = comicPick(rp, ["조화의 요령"]);
+  var pHome = comicPick(mp, ["가정운은"]);
+  var c4 = [];
+  c4.push({label: "배우자 자리", text: pSpouse || ""});
+  c4.push({label: "인연이 드는 자리", text: pSpouse2 || ""});
+  c4.push({label: "첫인상", text: pImp || pHome || ""});
+  c4.push({label: "인복 · 매력", text: pCharm || pHome || pTip || ""});
+  specs.push({no: "04", title: "연애 — 마음을 나누는 자리", sub: who, dmKey: dm.key, dmEl: dm.el,
+    bubble: comicClip(comicFirstSentence(pSpouse, 66), 76), guide: "인연은 어느 문으로 들어올까요?",
+    captions: c4, summary: comicClip(pTip || pCharm || pHome || pSpouse, 96),
+    next: "뒤쪽 정통 풀이 — 배우자운·가정운 · 대인관계와 애정 상세"});
+
+  /* 05 건강 */
+  var rdHealth = comicFindRead(reads, "건강"), hp = (rdHealth && rdHealth.paras) || [];
+  var c5 = [];
+  c5.push({label: "오행 분포", text: hp[0] || ""});
+  c5.push({label: "약한 자리 · 넘치는 자리", text: hp[1] || ""});
+  c5.push({label: "계절 관리", text: hp[2] || ""});
+  c5.push({label: "꼭 기억하세요", text: hp[3] || ""});
+  specs.push({no: "05", title: "건강 — 계절별 몸 챙기기", sub: who, dmKey: dm.key, dmEl: dm.el,
+    bubble: comicClip(comicFirstSentence(hp[1] || hp[2] || "", 66), 76), guide: "몸이 먼저 신호를 보내는 자리예요.",
+    captions: c5, summary: comicClip(hp[2] || hp[1] || "", 96),
+    next: "뒤쪽 정통 풀이 — 건강과 컨디션 · 생활 속 개운법 상세"});
+
+  /* 06 대운 */
+  var dObj = null;
+  for (i = 0; i < blocks.length; i++) if (blocks[i] && blocks[i].t === "lifeGraph") dObj = blocks[i].d;
+  var manse = (dObj && dObj.manse) || {};
+  var daes = manse.daeun || [], curIdx = manse.daeun_now;
+  if (typeof curIdx !== "number" || curIdx < 0 || curIdx >= daes.length) curIdx = 0;
+  var curD = daes[curIdx] || {}, nxtD = daes[curIdx + 1] || null;
+  var rdDaeun = comicFindRead(reads, "지금 대운"), dp = (rdDaeun && rdDaeun.paras) || [];
+  var pNowD = dp[0] || "";
+  var pFlowD = comicPick(dp, ["용신이 대운으로", "희신이 들어와", "기신이 들어온", "용신도 기신도", "대운입니다", "10년입니다"]);
+  if (pFlowD === pNowD) pFlowD = "";
+  var pRelD = comicPick(dp, ["원국과는"]);
+  var pGradeD = comicPick(dp, ["부합도는"]);
+  var pNextD = comicPick(dp, ["다음은"]);
+  if (!pNextD && nxtD) pNextD = "다음은 " + nxtD.ganji + " 대운(" + nxtD.start_age + "~" + nxtD.end_age + "세, " + nxtD.start_year + "년부터)입니다. 평가는 " + (nxtD.grade || "-") + "(" + (nxtD.stars || "") + ").";
+  var c6 = [];
+  c6.push({label: "지금 대운", text: pNowD || ""});
+  c6.push({label: "이 대운의 기운", text: pFlowD || pGradeD || ""});
+  c6.push({label: "원국과의 작용", text: pRelD || pGradeD || ""});
+  c6.push({label: "다음 대운", text: pNextD || ""});
+  var bubble6 = curD.ganji ? ("지금은 " + curD.ganji + " 대운(" + curD.start_age + "~" + curD.end_age + "세 · " + curD.start_year + "~" + (Number(curD.start_year) + 9) + "년) — 용신·희신 부합도 " + (curD.grade || "-") + "(" + (curD.stars || "") + ")") : (pNowD || "대운의 흐름을 봅니다.");
+  specs.push({no: "06", title: "대운 — 10년 주기 큰 흐름", sub: who, dmKey: dm.key, dmEl: dm.el,
+    bubble: comicClip(bubble6, 92), guide: "지금은 어떤 10년을 지나고 있을까요?",
+    captions: c6, summary: comicClip(pNextD || pGradeD || pNowD, 96),
+    next: "뒤쪽 정통 풀이 — 대운 10개 전체 · 평생 대운 흐름 곡선 · 세운 · 월운"});
+
+  return specs;
+}
+
+/* ---------- 단건 주제 리포트 — 고른 주제별 만화 해설 1쪽 ---------- */
+function comicTopicSpecs(blocks, an){
+  var dm = comicDmOf(blocks, an);
+  var band = blocks[0] || {};
+  var name = String(band.sub || "").split(" · ")[0] || "손님";
+  var who = name + " 님 · " + dm.label;
+  var lead2 = null;
+  for (var i = 0; i < blocks.length && i < 4; i++) if (blocks[i] && blocks[i].t === "lead") lead2 = blocks[i];
+  var headline = (lead2 && lead2.text) || "";
+  var topics = (an.topics || []).slice();
+  var specs = [];
+  for (var ti = 0; ti < topics.length; ti++){
+    var key = topics[ti], tm = (typeof topicMeta === "function" ? topicMeta(key) : null) || {label: key};
+    var items = [], inT = false;
+    for (var j = 0; j < blocks.length; j++){
+      var b = blocks[j]; if (!b) continue;
+      if (b.t === "h2"){ inT = (String(b.text || "").indexOf(tm.label) === 0 && String(b.text || "").indexOf("선택 주제 풀이") >= 0); continue; }
+      if (!inT) continue;
+      if (b.t === "h3") items.push({label: "핵심", text: b.text, isH3: true});
+      else if (b.t === "p") items.push({label: "", text: b.text});
+      else if (b.t === "note") items.push({label: "참고", text: b.text});
+      else if (b.t === "kv" && b.rows) b.rows.forEach(function(r){ items.push({label: r[0], text: r[1]}); });
+      else if (b.t === "chips") items.push({label: "키워드", text: (b.items || []).join(" · ")});
+      else if (b.t === "bars" && b.rows) items.push({label: "오행", text: b.rows.map(function(r){ return r.label + " " + r.value; }).join(" · ")});
+    }
+    var caps = [], firstP = "";
+    for (var k = 0; k < items.length && caps.length < 4; k++){
+      var it = items[k];
+      if (!it.text || String(it.text).length < 4) continue;
+      if (it.isH3 && items.length > 5) continue;   /* 섹션 제목은 해설 카드로 쓰지 않는다 */
+      if (!it.label && !it.isH3 && !firstP) firstP = it.text;
+      caps.push({label: it.label || "해설", text: comicClip(it.text, 112)});
+    }
+    var bubbleTxt = comicClip(comicFirstSentence(firstP, 78), 86) || comicClip(headline || (tm.label + " 풀이"), 80);
+    specs.push({no: pad2(ti + 1),
+      eyebrow: "MANHWA SAJU · 고른 주제 " + (ti + 1) + " / " + topics.length + " — 만화로 쉽게 보는 나의 사주",
+      title: "만화로 보는 " + tm.label, sub: who, dmKey: dm.key, dmEl: dm.el,
+      bubble: bubbleTxt, guide: "고른 주제만 콕 집어서 볼까요?",
+      captions: caps, summary: headline ? comicClip(headline, 96) : (caps.length ? comicClip(caps[0].text, 96) : ""),
+      next: "뒤쪽 정통 풀이 — " + tm.label + " 상세 풀이"});
+  }
+  return specs;
+}
+
+/* ---------- 만화 해설 1쪽 (일간 캐릭터 + 말풍선 + 해설 카드 4장 + 핵심 한 줄) ---------- */
+function paintComicPage(doc, spec, pageIdx){
+  var x = COMIC.x, w = COMIC.w;
+  var elc = ELP[spec.dmEl] || ELP["토"];
+  var elC = elc.c;
+  /* 머리 */
+  doc.text(spec.eyebrow || "MANHWA SAJU · 만화로 쉽게 보는 나의 사주", x, COMIC.top, 10, 6.8, {font: "B", color: T.gold, sp: 1.25});
+  var title = (spec.no ? spec.no + ". " : "") + (spec.title || "");
+  var tsz = fitSize2(doc, title, 20.5, w - 60, "S", -0.1, 12);
+  doc.text(title, x, COMIC.top + 11, 26, tsz, {font: "S", color: T.ink, sp: -0.1});
+  doc.text(spec.sub || "", x, COMIC.top + 38, 13, 8.8, {font: "R", color: C("6A5E4D")});
+  var ly = COMIC.top + 55;
+  doc.gradH(x, ly, w, 1.15, [[0, C("B08A3E")], [0.5, C("D9BE84")], [1, C("B08A3E")]]);
+  doc.rect(x, ly + 3.4, w, 0.55, C("E6D8B9"));
+
+  /* 패널 A — 캐릭터 + 말풍선 */
+  var py = 96, ph = 214;
+  doc.rrect(x, py, w, ph, 14, over(elc.t, C("FBF6EA"), 0.55), C("DCC48C"), 0.85);
+  var imgX = x + 14, imgY = py + 14, imgS = 186;
+  doc.image(comicDmImg(spec.dmKey), imgX, imgY, imgS, imgS, {round: 14});
+  doc.rrect(imgX, imgY, imgS, imgS, 14, null, C("D9BE84"), 0.8);
+  var noTxt = String(spec.no || "01");
+  doc.circle(imgX + 16, imgY + 16, 22, elC, C("FFFDF8"), 1.0);
+  doc.text(noTxt, imgX + 16, imgY + 8.4, 13, 8.6, {font: "B", color: C("FFFFFF"), align: "center"});
+
+  var bx = x + 213, bw = w - 213 - 14, by = py + 14, bh = 132;
+  doc.rrect(bx, by, bw, bh, 12, C("FFFDF8"), C("C9A45C"), 0.9);
+  /* 생각 풍선 점 3개 — 캐릭터 쪽 */
+  doc.circle(bx - 5, by + 26, 9, C("FFFDF8"), C("C9A45C"), 0.8);
+  doc.circle(bx - 11, by + 38, 6, C("FFFDF8"), C("C9A45C"), 0.8);
+  doc.circle(bx - 15, by + 47, 3.8, C("FFFDF8"), C("C9A45C"), 0.8);
+  var btxt = String(spec.bubble || "");
+  var bsz = 12.4, blines = null;
+  for (var k = 0; k < 8; k++){
+    blines = wrapPlain(doc, btxt, bsz, bw - 26, "S");
+    if (blines.length * bsz * 1.36 <= bh - 20) break;
+    bsz -= 0.6;
+  }
+  var blh = bsz * 1.36;
+  var btop = by + (bh - blines.length * blh) / 2;
+  for (var bi = 0; bi < blines.length; bi++) doc.text(blines[bi], bx + 13, btop + bi * blh, blh, bsz, {font: "S", color: C("2A2019")});
+  /* 안내자 */
+  var gs = 52, gx = bx + bw - gs - 4, gy = by + bh + 6;
+  doc.image(COMIC_GUIDE_IMG, gx, gy, gs, gs, {circle: true});
+  doc.circle(gx + gs / 2, gy + gs / 2, gs + 2, null, C("C9A45C"), 0.8);
+  if (spec.guide){
+    var glines = comicLines(doc, spec.guide, 7.6, bw - gs - 14, 2, "R");
+    for (var g2 = 0; g2 < glines.length; g2++) doc.text(glines[g2], bx + 4, gy + 10 + g2 * 11.4, 11.4, 7.6, {font: "R", color: C("5A4B3A")});
+    doc.text("지온 안내자", bx + bw - gs - 10, gy + gs - 8, 9, 6.2, {font: "B", color: T.muted, align: "right"});
+  }
+
+  /* 해설 카드 2×2 */
+  var caps = spec.captions || [];
+  var cy0 = py + ph + 12;
+  var cw = (w - 8) / 2, chh = 80;
+  for (var ci = 0; ci < 4; ci++){
+    var cap = caps[ci] || {label: "", text: ""};
+    var cx0 = x + (ci % 2) * (cw + 8), cyy = cy0 + Math.floor(ci / 2) * (chh + 8);
+    doc.rrect(cx0, cyy, cw, chh, 8, C("FCF9F2"), C("E5D5B2"), 0.7);
+    doc.rect(cx0 + 1, cyy + 10, 2.6, chh - 20, elC);
+    doc.circle(cx0 + 19, cyy + 16, 16, T.gold, C("FFFDF8"), 0.8);
+    doc.text(String(ci + 1), cx0 + 19, cyy + 10.6, 12, 8.2, {font: "B", color: C("FFFFFF"), align: "center"});
+    doc.text(ellipsis(doc, cap.label || "해설", 7.6, cw - 44, "B"), cx0 + 33, cyy + 10.4, 11, 7.6, {font: "B", color: C("8A6412")});
+    var tlines = comicLines(doc, cap.text || "", 8.4, cw - 24, 4, "R");
+    for (var li = 0; li < tlines.length; li++) doc.text(tlines[li], cx0 + 12, cyy + 25 + li * 12.4, 12.4, 8.4, {font: "R", color: C("3A3025")});
+  }
+  var sy = cy0 + chh * 2 + 8 + 10;
+
+  /* 핵심 한 줄 요약 */
+  if (spec.summary){
+    var slines = comicLines(doc, spec.summary, 9.4, w - 24, 2, "S");
+    var sh = 12 + slines.length * 14.4 + 22;
+    doc.rrect(x, sy, w, sh, 8, T.nowBg, C("D9B86A"), 0.85);
+    doc.text("핵심 한 줄 요약", x + 12, sy + 5.4, 10, 7.4, {font: "B", color: C("7A5A28")});
+    for (var si = 0; si < slines.length; si++) doc.text(slines[si], x + 12, sy + 17 + si * 14.4, 14.4, 9.4, {font: "S", color: C("2A2019")});
+    sy += sh + 10;
+  }
+  /* 다음 안내 카드 */
+  if (spec.next){
+    var ny = Math.max(sy + 2, 610);
+    doc.rrect(x, ny, w, 46, 8, C("FBF7EC"), C("E5D5B2"), 0.7);
+    doc.rect(x + 12, ny + 10, 2.6, 12, T.gold);
+    doc.text("이어지는 정통 상세 풀이", x + 20, ny + 6.6, 12, 9.4, {font: "S", color: C("3A2E1E")});
+    var nlines = comicLines(doc, spec.next, 7.8, w - 40, 2, "R");
+    for (var ni = 0; ni < nlines.length; ni++) doc.text(nlines[ni], x + 12, ny + 23 + ni * 11.4, 11.4, 7.8, {font: "R", color: C("5A4B3A")});
+    doc.text("만화 해설은 끝, 같은 사주를 정통 풀이로 꼼꼼하게 이어서 봅니다.", x + 12, ny + 46 + 5, 10, 6.8, {font: "R", color: T.muted});
+  }
+  drawSeal(doc, x + w - 42, 732, 0.86);
+  doc.text("地溫 · 지온사주", x + w - 52, 760, 10, 6.8, {font: "B", color: T.gold, align: "right"});
+}
+
+/* ---------- 만화 표지 — 전체 사주 종합 ---------- */
+function paintComicSajuCover(doc, blocks, an){
+  var info = coverInfoOf(blocks), band = blocks[0] || {};
+  var dm = comicDmOf(blocks, an);
+  var x = COMIC.x, w = COMIC.w, cx = doc.W / 2, i;
+  var elc = ELP[dm.el] || ELP["토"];
+  doc.text(band.brand || "地 溫 · ZION", cx, 24, 12, 7.6, {font: "B", color: T.gold, sp: 3.0, align: "center"});
+  var title = "만화로 읽는 나의 사주 이야기";
+  var tsz = fitSize2(doc, title, 27, w, "S", 0.3, 18);
+  var twd = tw(doc, title, tsz, "S", 0.3);
+  doc.text(title, cx, 38, 36, tsz, {font: "S", color: C("241E17"), sp: 0.3, align: "center"});
+  drawPlumMotif(doc, cx - twd / 2 - 30, 56, 0.66, true);
+  drawPlumMotif(doc, cx + twd / 2 + 30, 56, 0.66, false);
+  doc.text(band.sub || "", cx, 74, 14, 9.2, {font: "R", color: C("6A5E4D"), align: "center"});
+  doc.text("작성일 " + String(band.meta || "").replace("작성일 ", ""), cx, 89, 11, 7.2, {font: "R", color: T.muted, align: "center"});
+  doc.gradH(x, 104, w, 1.1, [[0, C("B08A3E")], [0.5, C("D9BE84")], [1, C("B08A3E")]]);
+  doc.rect(x, 107.4, w, 0.55, C("E3D5B5"));
+
+  /* 주인공 일간 캐릭터 + 안내자 */
+  doc.circle(cx - 46, 218, 214, over(elc.t, C("FBF6EA"), 0.25));
+  doc.circle(cx - 46, 218, 214, null, C("E3D1A8"), 0.8, [3, 3]);
+  doc.image(comicDmImg(dm.key), cx - 142, 118, 200, 200, {round: 18});
+  doc.rrect(cx - 142, 118, 200, 200, 18, null, C("D9BE84"), 0.9);
+  doc.image(COMIC_GUIDE_IMG, cx + 46, 228, 88, 88, {circle: true});
+  doc.circle(cx + 90, 272, 90, null, C("C9A45C"), 0.9);
+  doc.text("지온 안내자", cx + 90, 324, 10, 6.8, {font: "B", color: T.muted, align: "center"});
+
+  /* 일간 이름판 */
+  var ny = 336;
+  doc.rrect(x, ny, w, 62, 10, T.card, T.cardEdge, 0.7);
+  doc.line(x + 128, ny + 8, x + 128, ny + 54, C("EEE4CF"), 0.6);
+  doc.text(dm.hanja + ((ELP[dm.el] && ELP[dm.el].hanja) || dm.el), x + 14, ny + 6, 26, 20, {font: "S", color: C("2A231A")});
+  doc.text(dm.ko + " · " + (dm.polarity || "") + dm.el, x + 14, ny + 38, 12, 8.0, {font: "B", color: C("6A5A42")});
+  var dmLine = "일간 " + dm.label + " — " + (STEM_IMAGE[dm.stem] || "");
+  doc.text(ellipsis(doc, dmLine, 9.8, w - 144, "B"), x + 138, ny + 8, 14, 9.8, {font: "B", color: C("7A5A28")});
+  var noteL = comicLines(doc, DAY_MASTER_NOTE[dm.stem] || "", 8.2, w - 148, 2, "R");
+  for (i = 0; i < noteL.length; i++) doc.text(noteL[i], x + 138, ny + 26 + i * 13, 13, 8.2, {font: "R", color: C("3A3025")});
+
+  /* 사주 4기둥 요약 */
+  var cy = ny + 62 + 12;
+  doc.text("사주 4기둥 — 시주 · 일주 · 월주 · 년주", x, cy, 10, 6.8, {font: "B", color: T.gold, sp: 1.2});
+  cy += 12;
+  var cols = (info.pillars && info.pillars.cols) || [];
+  var n = cols.length || 4, gap = 6, cwid = (w - gap * (n - 1)) / n, chh = 54;
+  for (i = 0; i < n; i++){
+    var col = cols[i] || {unknown: true, title: ""};
+    var px = x + i * (cwid + gap);
+    var isMe = col.me === true;
+    var stemEl = !col.unknown && col.stem ? elKeyOf(col.stem.el) : "토";
+    var tint = col.unknown ? T.cardWarm : ELP[stemEl].t;
+    doc.rrect(px, cy, cwid, chh, 8, tint, isMe ? C("C9A45C") : T.cardEdge, isMe ? 1.15 : 0.7);
+    doc.text(col.title || col.key || "", px + 6, cy + 2.4, 11, 7.4, {font: "B", color: C("6A5A42")});
+    if (isMe){
+      var lw0 = tw(doc, "나", 6.2, "B") + 8;
+      doc.rrect(px + cwid - 5 - lw0, cy + 2.6, lw0, 10, 5, C("8A6A2A"));
+      tc(doc, "나", px + cwid - 5 - lw0 / 2, cy + 7.7, 6.2, {font: "B", color: T.white, align: "center"});
+    }
+    if (col.unknown){
+      tc(doc, "時", px + cwid / 2, cy + 29, 15, {font: "S", color: C("B7AA92"), align: "center"});
+      tc(doc, "시간 모름", px + cwid / 2, cy + 44, 6.2, {font: "R", color: C("A99B84"), align: "center"});
+      continue;
+    }
+    var hzTxt = (col.stem.hanja || "") + " " + (col.branch.hanja || "");
+    doc.text(hzTxt, px + cwid / 2, cy + 14, 26, 15.5, {font: "S", color: C("2A231A"), align: "center"});
+    var koTxt = (col.stem.ko || "") + (col.stem.el || "") + " · " + (col.branch.ko || "") + (col.branch.el || "");
+    doc.text(ellipsis(doc, koTxt, 6.2, cwid - 8, "R"), px + cwid / 2, cy + 41, 10, 6.2, {font: "R", color: C("6F6350"), align: "center"});
+  }
+  cy += chh + 12;
+
+  /* 한눈에 보는 요약 */
+  var l1 = "", l2 = "";
+  if (info.lead2 && info.lead2.text){
+    var lt = String(info.lead2.text), di = lt.indexOf(" — ");
+    if (di >= 0){ l1 = lt.slice(0, di); l2 = lt.slice(di + 3); } else l2 = lt;
+  }
+  doc.text("한눈에 보는 요약 · AT A GLANCE", cx, cy, 10, 6.6, {font: "B", color: T.gold, sp: 2.0, align: "center"});
+  cy += 11;
+  if (l1){ tc(doc, l1, cx, cy + 6, fitSize2(doc, l1, 9.8, w - 40, "S", 0, 7), {font: "S", color: C("7A5A28"), align: "center"}); cy += 13; }
+  if (l2){ tc(doc, l2, cx, cy + 11, fitSize2(doc, l2, 18, w - 24, "S", -0.1, 11), {font: "S", color: C("241E17"), align: "center"}); cy += 24; }
+  var tagItems = ((info.lead2 && info.lead2.tags) || []).map(function(tg){ return {s: tg, fg: C("6B4E14"), bg: C("F3EAD5"), bd: C("E0CFA9"), fk: "B"}; });
+  if (tagItems.length) cy += chipFlowCentered(doc, tagItems, x + 10, cy + 2, w - 20, {size: 7.2, h: 14.6, padX: 6.5, r: 7.3, gap: 4}) + 2;
+
+  /* 이 책의 구성 */
+  cy += 8;
+  var boxH = 86;
+  doc.rrect(x, cy, w, boxH, 8, C("FBF7EC"), C("E5D5B2"), 0.7);
+  doc.rect(x + 12, cy + 9, 2.6, 12, T.gold);
+  doc.text("이 책의 구성 — 만화 해설 6쪽 + 정통 상세 풀이", x + 20, cy + 6.4, 13, 9.6, {font: "S", color: C("3A2E1E")});
+  var toc = ["01 나는 어떤 사람? — 타고난 기질", "02 재물 — 돈이 모이는 길", "03 직업 — 성공을 부르는 무대",
+             "04 연애 — 마음을 나누는 자리", "05 건강 — 계절별 몸 챙기기", "06 대운 — 10년 주기 큰 흐름"];
+  for (i = 0; i < toc.length; i++){
+    var tcol = i % 2, trow = Math.floor(i / 2);
+    doc.text(toc[i], x + 20 + tcol * (w / 2), cy + 23 + trow * 14.4, 12, 7.8, {font: "R", color: C("3A3025")});
+  }
+  doc.text("그 뒤에 정통 상세 풀이(사주 명식 · 격국 · 조후 · 오행 · 신살 · 상세 풀이 열두 갈래 · 대운 · 세운 · 월운)가 이어집니다.", x + 14, cy + boxH - 14.5, 10, 6.6, {font: "R", color: T.muted});
+
+  drawSeal(doc, x + w - 44, 736, 0.9);
+  doc.text("地溫 · 지온사주 — 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", x, 760, 11, 6.8, {font: "R", color: T.muted});
+}
+
+/* ---------- 궁합 만화 ---------- */
+function comicMatchInfo(blocks){
+  var band = blocks[0] || {};
+  var sub = String(band.sub || "").split(" · ");
+  var na = sub[0] || "첫 사람", nb = sub[1] || "둘째 사람";
+  var grid = null, scoreB = null, paras = [], bars = [], relLabel = "", i;
+  var inDetail = false, inBars = false;
+  for (i = 0; i < blocks.length; i++){
+    var b = blocks[i]; if (!b) continue;
+    if (b.t === "h2"){
+      inDetail = String(b.text || "").indexOf("두 사람의 결") >= 0;
+      inBars = String(b.text || "").indexOf("네 가지") >= 0;
+      continue;
+    }
+    if (b.t === "grid") grid = b;
+    else if (b.t === "score") scoreB = b;
+    else if (b.t === "p"){ if (inDetail) paras.push(b.text); }
+    else if (b.t === "note" && inDetail && String(b.text || "").indexOf("일간 관계") === 0) relLabel = String(b.text).replace(/^일간 관계\s*[—-]\s*/, "");
+    else if (b.t === "bars") bars = b.rows || [];
+  }
+  var cols = (grid && grid.cols) || [];
+  function parseDm(col){
+    var lines = (col && col.lines) || [];
+    for (var k = 0; k < lines.length; k++){
+      var m = /^일간\s+(\S)\s*·\s*(\S)/.exec(lines[k]);
+      if (m) return {dm: m[1], el: m[2]};
+    }
+    return {dm: "갑", el: "목"};
+  }
+  var a = parseDm(cols[0]), b2 = parseDm(cols[1]);
+  return {na: na, nb: nb, dmA: a.dm, elA: a.el, dmB: b2.dm, elB: b2.el,
+    keyA: band.dmKeyA || comicDmKeyByKo(a.dm), keyB: band.dmKeyB || comicDmKeyByKo(b2.dm),
+    score: scoreB ? scoreB.value : 0, grade: scoreB ? scoreB.grade : "", desc: scoreB ? scoreB.desc : "",
+    paras: paras, bars: bars, relLabel: relLabel};
+}
+function comicDmLabelOf(dm, el){
+  var hz = STEM_HZ[dm] || "";
+  var e = STEM_EL[dm] || el || "";
+  var ehz = (ELP[e] && ELP[e].hanja) || e;
+  return hz + ehz + "(" + dm + e + ")";
+}
+function paintComicMatchCover(doc, mi){
+  var x = COMIC.x, w = COMIC.w, cx = doc.W / 2;
+  doc.text("地 溫 · ZION", cx, 24, 12, 7.6, {font: "B", color: T.gold, sp: 3.0, align: "center"});
+  var title = "만화로 보는 우리 궁합";
+  var tsz = fitSize2(doc, title, 27, w, "S", 0.3, 18);
+  var twd = tw(doc, title, tsz, "S", 0.3);
+  doc.text(title, cx, 38, 36, tsz, {font: "S", color: C("241E17"), sp: 0.3, align: "center"});
+  drawPlumMotif(doc, cx - twd / 2 - 30, 56, 0.66, true);
+  drawPlumMotif(doc, cx + twd / 2 + 30, 56, 0.66, false);
+  doc.text(mi.na + " × " + mi.nb, cx, 74, 14, 9.2, {font: "R", color: C("6A5E4D"), align: "center"});
+  doc.text("일간 " + comicDmLabelOf(mi.dmA, mi.elA) + " × " + comicDmLabelOf(mi.dmB, mi.elB), cx, 89, 12, 8.4, {font: "B", color: C("7A5A28"), align: "center"});
+  doc.gradH(x, 104, w, 1.1, [[0, C("B08A3E")], [0.5, C("D9BE84")], [1, C("B08A3E")]]);
+  doc.rect(x, 107.4, w, 0.55, C("E3D5B5"));
+
+  var imgS = 168, ay = 124, ax = cx - 190, bx = cx + 22;
+  var elA = ELP[STEM_EL[mi.dmA] || mi.elA] || ELP["토"], elB = ELP[STEM_EL[mi.dmB] || mi.elB] || ELP["토"];
+  doc.circle(ax + imgS / 2, ay + imgS / 2, imgS + 14, over(elA.t, C("FBF6EA"), 0.3));
+  doc.circle(bx + imgS / 2, ay + imgS / 2, imgS + 14, over(elB.t, C("FBF6EA"), 0.3));
+  doc.image(comicDmImg(mi.keyA), ax, ay, imgS, imgS, {round: 16});
+  doc.rrect(ax, ay, imgS, imgS, 16, null, C("D9BE84"), 0.9);
+  doc.image(comicDmImg(mi.keyB), bx, ay, imgS, imgS, {round: 16});
+  doc.rrect(bx, ay, imgS, imgS, 16, null, C("D9BE84"), 0.9);
+  doc.circle(cx, ay + imgS / 2, 46, C("FFFDF8"), C("C9A45C"), 1.0);
+  doc.text("×", cx, ay + imgS / 2 - 12, 24, 20, {font: "S", color: C("A8342A"), align: "center"});
+
+  var ny = ay + imgS + 14;
+  doc.text(ellipsis(doc, mi.na, 11.5, 200, "B"), cx - 106, ny, 16, 11.5, {font: "B", color: C("2A2019"), align: "center"});
+  doc.text("일간 " + comicDmLabelOf(mi.dmA, mi.elA), cx - 106, ny + 17, 12, 8.0, {font: "R", color: C("6A5E4D"), align: "center"});
+  doc.text(ellipsis(doc, mi.nb, 11.5, 200, "B"), cx + 106, ny, 16, 11.5, {font: "B", color: C("2A2019"), align: "center"});
+  doc.text("일간 " + comicDmLabelOf(mi.dmB, mi.elB), cx + 106, ny + 17, 12, 8.0, {font: "R", color: C("6A5E4D"), align: "center"});
+
+  var sy = ny + 40;
+  doc.rrect(x, sy, w, 76, 10, T.card, T.cardEdge, 0.7);
+  doc.text(String(mi.score), x + 26, sy + 12, 50, 44, {font: "S", color: T.gold});
+  var sw = tw(doc, String(mi.score), 44, "S");
+  doc.text("점", x + 28 + sw, sy + 34, 16, 11, {font: "R", color: T.soft});
+  doc.text(mi.grade || "", x + 150, sy + 14, 22, 15.5, {font: "S", color: C("2A2019")});
+  var dlines = comicLines(doc, mi.desc || "", 8.4, w - 160, 2, "R");
+  for (var i = 0; i < dlines.length; i++) doc.text(dlines[i], x + 150, sy + 40 + i * 13, 13, 8.4, {font: "R", color: C("4C3E2E")});
+
+  var py = sy + 86;
+  doc.rrect(x, py, w, 60, 8, C("FBF7EC"), C("E5D5B2"), 0.7);
+  doc.rect(x + 12, py + 9, 2.6, 12, T.gold);
+  doc.text("이 만화 다음에는 — 5대 조화 요약과 정통 궁합 풀이", x + 20, py + 6.4, 13, 9.6, {font: "S", color: C("3A2E1E")});
+  doc.text("1쪽. 두 사람의 일간 캐릭터가 만나는 표지  ·  2쪽. 5대 조화 그래프 + 두 사람의 결 해설  ·  그 뒤에 정통 궁합 리포트가 이어집니다.", x + 14, py + 26, 12, 7.2, {font: "R", color: C("5A4B3A")});
+  drawSeal(doc, x + w - 44, 736, 0.9);
+  doc.text("地溫 · 지온사주 — 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", x, 760, 11, 6.8, {font: "R", color: T.muted});
+}
+function paintComicMatchPage(doc, mi){
+  var x = COMIC.x, w = COMIC.w, cx = doc.W / 2, i;
+  doc.text("MANHWA SAJU · 만화로 쉽게 보는 우리 궁합", x, COMIC.top, 10, 6.8, {font: "B", color: T.gold, sp: 1.25});
+  var title = "02. 우리 궁합 다섯 가지 — 5대 조화";
+  doc.text(title, x, COMIC.top + 11, 26, fitSize2(doc, title, 20.5, w - 40, "S", -0.1, 12), {font: "S", color: T.ink, sp: -0.1});
+  doc.text(mi.na + " 님 × " + mi.nb + " 님 · 일간 " + comicDmLabelOf(mi.dmA, mi.elA) + " × " + comicDmLabelOf(mi.dmB, mi.elB), x, COMIC.top + 38, 13, 8.8, {font: "R", color: C("6A5E4D")});
+  var ly = COMIC.top + 55;
+  doc.gradH(x, ly, w, 1.15, [[0, C("B08A3E")], [0.5, C("D9BE84")], [1, C("B08A3E")]]);
+  doc.rect(x, ly + 3.4, w, 0.55, C("E6D8B9"));
+
+  /* 패널 — 두 캐릭터 + 말풍선 */
+  var py = 96, ph = 116;
+  doc.rrect(x, py, w, ph, 14, C("FBF6EA"), C("DCC48C"), 0.85);
+  doc.image(comicDmImg(mi.keyA), x + 12, py + 10, 96, 96, {round: 12});
+  doc.rrect(x + 12, py + 10, 96, 96, 12, null, C("D9BE84"), 0.8);
+  doc.image(comicDmImg(mi.keyB), x + 114, py + 10, 96, 96, {round: 12});
+  doc.rrect(x + 114, py + 10, 96, 96, 12, null, C("D9BE84"), 0.8);
+  var bx = x + 224, bw = w - 224 - 12, by = py + 10, bh = 96;
+  doc.rrect(bx, by, bw, bh, 12, C("FFFDF8"), C("C9A45C"), 0.9);
+  doc.circle(bx - 5, by + 24, 8, C("FFFDF8"), C("C9A45C"), 0.8);
+  doc.circle(bx - 11, by + 34, 5.4, C("FFFDF8"), C("C9A45C"), 0.8);
+  var btxt = comicClip(mi.paras[0] || (mi.relLabel ? ("일간 관계 — " + mi.relLabel + "입니다.") : "두 사람의 결을 봅니다."), 100);
+  var bsz = 10.6, blines = null;
+  for (var k = 0; k < 8; k++){
+    blines = wrapPlain(doc, btxt, bsz, bw - 22, "S");
+    if (blines.length * bsz * 1.36 <= bh - 14) break;
+    bsz -= 0.5;
+  }
+  var blh = bsz * 1.36, btop = by + (bh - blines.length * blh) / 2;
+  for (var b = 0; b < blines.length; b++) doc.text(blines[b], bx + 11, btop + b * blh, blh, bsz, {font: "S", color: C("2A2019")});
+
+  /* 5대 조화 */
+  var cy = py + ph + 14;
+  doc.text("5대 조화 요약", x, cy, 14, 10.6, {font: "S", color: C("3A2E1E")});
+  doc.text("100점 만점 · 지지 충은 부딪히는 자리라 깎습니다", x + w, cy + 3.6, 10, 6.8, {font: "R", color: T.muted, align: "right"});
+  cy += 17;
+  var rows = [
+    {label: "오행 균형", value: numOr(mi.bars[0] && mi.bars[0].value)},
+    {label: "일간 관계", value: numOr(mi.bars[1] && mi.bars[1].value)},
+    {label: "지지 조화", value: numOr(mi.bars[2] && mi.bars[2].value)},
+    {label: "지지 충", value: numOr(mi.bars[3] && mi.bars[3].value)},
+    {label: "종합 궁합", value: numOr(mi.score)}
+  ];
+  for (i = 0; i < rows.length; i++){
+    var r = rows[i], ry = cy + i * 21;
+    var isClash = (i === 3), isTotal = (i === 4);
+    doc.text(r.label, x + 2, ry + 2.4, 14, 9.2, {font: "B", color: isTotal ? C("8A5410") : C("5A4B3A")});
+    var tx = x + 92, twd = w - 92 - 54;
+    doc.rrect(tx, ry + 1, twd, 10, 5, T.track);
+    if (isClash){
+      if (r.value !== 0){
+        var cw0 = Math.max(4, Math.min(twd, twd * Math.min(100, Math.abs(r.value)) / 100));
+        doc.rrect(tx, ry + 1, cw0, 10, 5, r.value > 0 ? C("D9574A") : C("8A72A8"));
+      }
+    } else {
+      var fw = Math.max(0, Math.min(twd, twd * Math.max(0, Math.min(100, r.value)) / 100));
+      if (fw > 0) doc.rrect(tx, ry + 1, fw, 10, 5, isTotal ? C("D9A23A") : C("C9A45C"));
+    }
+    doc.text(String(r.value), x + w - 2, ry + 1.6, 13, isTotal ? 11.0 : 9.4, {font: "B", color: isClash ? (r.value > 0 ? C("A8342A") : C("5E4A82")) : (isTotal ? C("8A5410") : C("3A3025")), align: "right"});
+  }
+  cy += rows.length * 21 + 8;
+
+  /* 두 사람의 결 — 해설 카드 (실제 상세 풀이 문단 + 부족한 칸은 실제 점수·관계로 채운다) */
+  var caps = [];
+  var ps = mi.paras || [];
+  for (var pi = 0; pi < ps.length && caps.length < 4; pi++){
+    caps.push({label: caps.length === 0 ? ("일간 관계 · " + (mi.relLabel || "결")) : "두 사람의 결", text: comicClip(ps[pi], 112)});
+  }
+  var bv = [];
+  for (i = 0; i < (mi.bars || []).length; i++) bv.push(numOr(mi.bars[i] && mi.bars[i].value));
+  if (caps.length < 4){
+    var harmony = bv[2] || 0, clash = bv[3] || 0, zTxt;
+    if (harmony >= 15) zTxt = "지지에서 합이 잡혀 자리가 자연스럽게 이어집니다. 함께 있는 시간이 길어질수록 정이 깊어집니다.";
+    else if (clash < 0) zTxt = "지지에 충이 있어 사소한 일로 판이 뒤집히기 쉬우니, 다툼은 그날 안에 정리하는 것이 좋습니다.";
+    else zTxt = "지지에 크게 합치거나 부딪히는 자리는 없습니다. 담백하게 오래 가는 결입니다.";
+    caps.push({label: "지지의 조화", text: zTxt});
+  }
+  if (caps.length < 4){
+    var tipTxt;
+    if (mi.relLabel === "상극") tipTxt = "서로 다른 기운이 부딪히는 만큼, 존중의 말 한마디와 충분한 대화가 관계의 온도를 좌우합니다.";
+    else if (mi.relLabel === "상생") tipTxt = "한쪽이 챙기고 밀어 주는 결입니다. 받는 쪽도 고마움을 말로 표현하면 오래 편안합니다.";
+    else if (mi.relLabel === "비화") tipTxt = "같은 결이라 말이 통하지만, 부딪히면 물러서는 사람이 없어 한쪽이 늘 양보하게 됩니다.";
+    else tipTxt = "서로의 속도를 존중하고, 다툼은 그날 안에 정리하는 규칙 하나면 충분합니다.";
+    caps.push({label: "오래 가는 팁", text: tipTxt});
+  }
+  while (caps.length < 4) caps.push({label: "", text: ""});
+  var cw = (w - 8) / 2, chh = 80;
+  for (i = 0; i < 4; i++){
+    var cap = caps[i] || {label: "", text: ""};
+    var cx0 = x + (i % 2) * (cw + 8), cyy = cy + Math.floor(i / 2) * (chh + 8);
+    doc.rrect(cx0, cyy, cw, chh, 8, C("FCF9F2"), C("E5D5B2"), 0.7);
+    doc.rect(cx0 + 1, cyy + 10, 2.6, chh - 20, T.gold);
+    doc.circle(cx0 + 19, cyy + 16, 16, T.gold, C("FFFDF8"), 0.8);
+    doc.text(String(i + 1), cx0 + 19, cyy + 10.6, 12, 8.2, {font: "B", color: C("FFFFFF"), align: "center"});
+    doc.text(ellipsis(doc, cap.label || "해설", 7.6, cw - 44, "B"), cx0 + 33, cyy + 10.4, 11, 7.6, {font: "B", color: C("8A6412")});
+    var tlines = comicLines(doc, cap.text || "", 8.4, cw - 24, 4, "R");
+    for (var li = 0; li < tlines.length; li++) doc.text(tlines[li], cx0 + 12, cyy + 25 + li * 12.4, 12.4, 8.4, {font: "R", color: C("3A3025")});
+  }
+  cy += chh * 2 + 8 + 10;
+  var slines = comicLines(doc, "이 궁합은 100점 만점에 " + mi.score + "점 — " + (mi.grade || "") + ". " + (mi.desc || ""), 9.4, w - 24, 2, "S");
+  var sh = 12 + slines.length * 14.4 + 22;
+  doc.rrect(x, cy, w, sh, 8, T.nowBg, C("D9B86A"), 0.85);
+  doc.text("핵심 한 줄 요약", x + 12, cy + 5.4, 10, 7.4, {font: "B", color: C("7A5A28")});
+  for (var si = 0; si < slines.length; si++) doc.text(slines[si], x + 12, cy + 17 + si * 14.4, 14.4, 9.4, {font: "S", color: C("2A2019")});
+  cy += sh + 10;
+  var ny2 = Math.max(cy + 2, 610);
+  doc.rrect(x, ny2, w, 46, 8, C("FBF7EC"), C("E5D5B2"), 0.7);
+  doc.rect(x + 12, ny2 + 10, 2.6, 12, T.gold);
+  doc.text("이어지는 정통 궁합 풀이", x + 20, ny2 + 6.6, 12, 9.4, {font: "S", color: C("3A2E1E")});
+  doc.text("두 사람의 결 상세 해설 · 네 가지로 본 궁합 막대 · 궁합 등급 — 뒤쪽에 그대로 이어집니다.", x + 12, ny2 + 24, 12, 7.8, {font: "R", color: C("5A4B3A")});
+  drawSeal(doc, x + w - 42, 732, 0.86);
+  doc.text("地溫 · 지온사주", x + w - 52, 760, 10, 6.8, {font: "B", color: T.gold, align: "right"});
+}
+function numOr(v){ var n = Number(v); return isNaN(n) ? 0 : n; }
+
+/* ---------- 앞면(만화) 페이지 그리기 + 쪽번호 ---------- */
+function drawComicFront(doc, blocks, meta, an, kind, flow){
+  var stamp = {count: 0, pages: []};
+  function begin(seed, foot){
+    if (stamp.count > 0) doc.newPage();
+    paintPaper(doc, true);
+    paintPaperFiber(doc, seed || 17);
+    stamp.pages.push({idx: doc.pages.length - 1, foot: foot || ""});
+    stamp.count++;
+    return doc.pages.length - 1;
+  }
+  var i;
+  if (kind === "match"){
+    var mi = comicMatchInfo(blocks);
+    var mfoot = "地溫 · 지온사주 궁합 리포트 — " + mi.na + " · " + mi.nb + " · 만세력으로 본 풀이(참고용)";
+    begin(31, mfoot); paintComicMatchCover(doc, mi);
+    begin(37, mfoot); paintComicMatchPage(doc, mi);
+    return stamp;
+  }
+  if (kind === "topic" || (kind === "saju" && an.topics && an.topics.length)){
+    var tspecs = comicTopicSpecs(blocks, an);
+    var dmt = comicDmOf(blocks, an);
+    var nmT = String((blocks[0] || {}).sub || "").split(" · ")[0] || "손님";
+    var tfoot = "地溫 · 지온사주 만화 리포트 — " + nmT + " 님 · " + dmt.label + " · 만세력으로 본 풀이(참고용)";
+    for (i = 0; i < tspecs.length; i++){ begin(17 + i * 5, tfoot); paintComicPage(doc, tspecs[i], i); }
+    return stamp;
+  }
+  if (kind === "saju"){
+    var nmS = String((blocks[0] || {}).sub || "").split(" · ")[0] || "손님";
+    var dms = comicDmOf(blocks, an);
+    var sfoot = "地溫 · 지온사주 만화 사주 — " + nmS + " 님 · " + dms.label + " · 만세력으로 본 풀이(참고용)";
+    begin(11, sfoot); paintComicSajuCover(doc, blocks, an);
+    var specs = comicSajuSpecs(blocks);
+    for (i = 0; i < specs.length; i++){ begin(17 + i * 5, sfoot); paintComicPage(doc, specs[i], i); }
+    return stamp;
+  }
+  return null;
+}
+function stampComicPageNumbers(doc, stamp, total){
+  if (!stamp || !stamp.pages) return;
+  for (var i = 0; i < stamp.pages.length; i++){
+    var pg = stamp.pages[i];
+    if (!doc.pages[pg.idx]) continue;
+    doc.ops = doc.pages[pg.idx];
+    doc.line(COMIC.x, COMIC.footY, COMIC.x + COMIC.w, COMIC.footY, C("E3D5B5"), 0.55);
+    doc.text(ellipsis(doc, pg.foot || "地溫 · 지온사주 만화 리포트 · 만세력으로 본 풀이(참고용)", 7.1, COMIC.w - 62, "R"), COMIC.x, COMIC.footY + 5.4, 11, 7.1, {font: "R", color: C("8E816C")});
+    doc.text(padNum(pg.idx + 1) + " / " + padNum(total), COMIC.x + COMIC.w, COMIC.footY + 4.2, 12, 8.2, {font: "S", color: C("4D3F2C"), align: "right"});
+  }
+  doc.ops = doc.pages[doc.pages.length - 1];
+}
+
+/* ======================================================================
+   v36 — 일운 달력 → 한 달 전체 다이어리 PDF (표지 + 달력 + 하루 1쪽)
+   30일 = 32쪽 · 31일 = 33쪽 · 28일 = 30쪽
+   ====================================================================== */
+var DIARY_BIO_GEO = {W: 1024, X0: 62, X1: 962, unit: 36, maxPlot: 188, topPad: 34, timeGap: 50, bandGap: 22, bottomPad: 12,
+                     rBig: 13, rSmall: 7.0, score: 18, scoreBig: 21, timeFont: 16.5, bandFont: 16.5, zeroFont: 15, sub: 10};
+
+function diaryCounts(cm){
+  var ng = 0, nm = 0, nw = 0, best = null, worst = null;
+  cm.days.forEach(function(dd){
+    if (dd.lvl === "good") ng++; else if (dd.lvl === "warn") nw++; else nm++;
+    if (!best || dd.total > best.total) best = dd;
+    if (!worst || dd.total < worst.total) worst = dd;
+  });
+  return {ng: ng, nm: nm, nw: nw, best: best, worst: worst};
+}
+
+function paintDiaryCover(g, d, year, month, cm, meta, an){
+  var doc = g.doc, x = g.x, w = g.w, cx = doc.W / 2, i;
+  var p = d.person || {};
+  var dmStem = dayStemOf(d) || "갑";
+  var dmHz = STEM_HZ[dmStem] || "甲";
+  var dmEl = STEM_EL[dmStem] || "목";
+  var dmKey = (an && an.dmKey) || DM_KEY[dmHz] || "gap";
+  var dmKo = (DM_KO[dmHz] || dmStem) + dmEl;
+  var elc = ELP[dmEl] || ELP["토"];
+  var cn = diaryCounts(cm);
+
+  doc.text("地 溫 · ZION", cx, 24, 12, 7.6, {font: "B", color: T.gold, sp: 3.0, align: "center"});
+  var title = "만화로 보는 " + year + "년 " + month + "월 일운 다이어리";
+  var tsz = fitSize2(doc, title, 25, w, "S", 0.2, 15);
+  var twd = tw(doc, title, tsz, "S", 0.2);
+  doc.text(title, cx, 38, 34, tsz, {font: "S", color: C("241E17"), sp: 0.2, align: "center"});
+  drawPlumMotif(doc, cx - twd / 2 - 26, 55, 0.62, true);
+  drawPlumMotif(doc, cx + twd / 2 + 26, 55, 0.62, false);
+  doc.text((p.name || "무명") + " 님 · " + (d.birth_label || "") + " · 일간 " + dmHz + ((ELP[dmEl] && ELP[dmEl].hanja) || dmEl) + "(" + dmKo + ")", cx, 72, 13, 8.8, {font: "R", color: C("6A5E4D"), align: "center"});
+  doc.text("한 달 " + cm.days.length + "일을 하루 한 쪽씩 — " + year + "년 " + month + "월 · " + cm.days.length + "쪽 + 표지·달력 = " + (cm.days.length + 2) + "쪽", cx, 86, 11, 7.2, {font: "R", color: T.muted, align: "center"});
+  doc.gradH(x, 100, w, 1.1, [[0, C("B08A3E")], [0.5, C("D9BE84")], [1, C("B08A3E")]]);
+  doc.rect(x, 103.4, w, 0.55, C("E3D5B5"));
+
+  doc.circle(cx - 44, 208, 196, over(elc.t, C("FBF6EA"), 0.25));
+  doc.image(comicDmImg(dmKey), cx - 136, 114, 186, 186, {round: 18});
+  doc.rrect(cx - 136, 114, 186, 186, 18, null, C("D9BE84"), 0.9);
+  doc.image(COMIC_GUIDE_IMG, cx + 44, 216, 84, 84, {circle: true});
+  doc.circle(cx + 86, 258, 86, null, C("C9A45C"), 0.9);
+  doc.text("지온 안내자", cx + 86, 308, 10, 6.8, {font: "B", color: T.muted, align: "center"});
+
+  /* 이 달 세 칸 요약 */
+  var cy = 322;
+  var sGap = 6, sW = (w - sGap * 2) / 3, sH = 44;
+  var bestV = month + "월 " + cn.best.d + "일 (" + CAL_WD[cn.best.wd] + ") " + cn.best.stem + cn.best.branch;
+  var worstV = month + "월 " + cn.worst.d + "일 (" + CAL_WD[cn.worst.wd] + ") " + cn.worst.stem + cn.worst.branch;
+  var cntV = "길일 " + cn.ng + "일 · 평일 " + cn.nm + "일 · 주의 " + cn.nw + "일";
+  var sumCards = [
+    {k: "★ 최고의 날", v: bestV, s: calPdfScore(cn.best.total) + " · " + CAL_LVL_KO[cn.best.lvl], c: C("8A6412"), bg: C("FFF9E6"), bd: C("E3CB92")},
+    {k: "조심할 날", v: worstV, s: calPdfScore(cn.worst.total) + " · " + CAL_LVL_KO[cn.worst.lvl], c: C("5E4A82"), bg: C("F8F4FB"), bd: C("CBBBDD")},
+    {k: "집계", v: cntV, s: year + "년 " + month + "월 · " + cm.days.length + "일", c: C("2F6B50"), bg: C("FAFBF5"), bd: C("CFDDCC")}
+  ];
+  for (i = 0; i < sumCards.length; i++){
+    var sx0 = x + i * (sW + sGap), sc = sumCards[i];
+    doc.rrect(sx0, cy, sW, sH, 6, sc.bg, sc.bd, 0.7);
+    doc.text(sc.k, sx0 + 9, cy + 5.0, 10, 7.0, {font: "B", color: sc.c});
+    doc.text(sc.v, sx0 + 9, cy + 16.4, 12, fitSize2(doc, sc.v, 9.4, sW - 18, "S", 0, 6.4), {font: "S", color: C("2E271F")});
+    doc.text(sc.s, sx0 + 9, cy + 29.4, 10, 7.2, {font: "B", color: sc.c});
+  }
+  cy += sH + 12;
+
+  /* 이렇게 구성했어요 */
+  doc.rrect(x, cy, w, 96, 8, C("FBF7EC"), C("E5D5B2"), 0.7);
+  doc.rect(x + 12, cy + 9, 2.6, 12, T.gold);
+  doc.text("한 달 " + cm.days.length + "일을 하루 한 쪽씩 — 이렇게 보여요", x + 20, cy + 6.4, 13, 9.6, {font: "S", color: C("3A2E1E")});
+  var rows = [
+    "02쪽 — 이달의 달력 : 31일 막대 그래프 + 7열 달력 (일진 · 점수 · 등급)",
+    "03~" + (cm.days.length + 2) + "쪽 — 하루 한 쪽 : 그날의 일운 풀이 4문단 + 時 12시진 바이오리듬",
+    "좋은 시간대(+2 이상) · 주의할 시간대(-2 이하) · TIP  ·  토요일은 오행 숫자 6개와 이유",
+    "맨 아래 오늘의 메모 한 줄 + 地溫 인장"
+  ];
+  for (i = 0; i < rows.length; i++){
+    doc.circle(x + 20, cy + 26 + i * 15 + 4, 2.4, C("D9A23A"));
+    doc.text(ellipsis(doc, rows[i], 8.0, w - 40, "R"), x + 28, cy + 26 + i * 15, 13, 8.0, {font: "R", color: C("3A3025")});
+  }
+  cy += 96 + 10;
+
+  if (cm.today){
+    doc.rrect(x, cy, w, 26, 6, T.nowBg, C("D9B86A"), 0.8);
+    doc.text("오늘은 " + month + "월 " + cm.today + "일 — " + (cm.today + 2) + "쪽을 펴 보세요. 그날의 일운과 12시진 바이오리듬이 기다립니다.", x + w / 2, cy + 5.4, 12, 8.2, {font: "B", color: C("7A5A16"), align: "center"});
+  } else {
+    doc.text("보고 싶은 날짜의 쪽을 펴 보세요 — 하루 한 쪽씩 일운과 12시진 바이오리듬이 담겨 있습니다.", x + w / 2, cy + 8, 12, 8.2, {font: "R", color: C("7A5A16"), align: "center"});
+  }
+  drawSeal(doc, x + w - 44, 736, 0.9);
+  doc.text("地溫 · 지온사주 일운 다이어리 — 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", x, 760, 11, 6.8, {font: "R", color: T.muted});
+}
+
+/* ---------- 하루 한 쪽 ---------- */
+function diaryStubDoc(doc){
+  return {measure: function(){ return doc.measure.apply(doc, arguments); },
+    text: function(){ return 0; }, rrect: function(){}, rect: function(){}, circle: function(){}, line: function(){}, image: function(){}};
+}
+function diaryDayPlan(doc, d, w, day, compact){
+  var size = compact ? 7.9 : 8.5, lh = compact ? 11.9 : 12.8, gap = compact ? 2.4 : 3.6;
+  var paras = calDayDetailParas(d, day);
+  var items = [], bodyW = w - 24, i;
+  for (i = 0; i < paras.length; i++){
+    var raw = String(paras[i] || "");
+    var mm = /^(활용|주의):\s*(.*)$/.exec(raw);
+    if (mm){
+      var lines = wrapPlain(doc, mm[2], size, bodyW - 16, "R");
+      items.push({hi: true, label: mm[1], lines: lines, h: lines.length * lh + 10});
+    } else {
+      var lines2 = wrapPlain(doc, raw, size, bodyW, "R");
+      items.push({hi: false, lines: lines2, h: lines2.length * lh});
+    }
+  }
+  var cardH = 18;
+  for (i = 0; i < items.length; i++) cardH += items[i].h + (i < items.length - 1 ? gap : 0);
+  var hours = calHoursOf(d, day.stem);
+  var M = calBioModel(hours, DIARY_BIO_GEO);
+  var wb = compact ? w - 76 : w - 12;
+  var bioH = wb * M.H / DIARY_BIO_GEO.W;
+  var stub = diaryStubDoc(doc);
+  var cardsH = calPdfBioCards(stub, 0, 0, wb, hours);
+  var gln = wrapPlain(doc, "시진 간지 · " + hours.map(function(h){ return h.name + "시 " + h.hz; }).join(" · "), 6.8, wb - 4, "R");
+  var glnH = gln.length * 9.8;
+  var oh = day.wd === 6 ? calOhNumbers(d, day) : null;
+  var ohH = oh ? (compact ? 130 : 136) : 0;
+  var total = 18 + cardH + 8 + 17 + bioH + 4 + glnH + 3 + cardsH + 5 + (oh ? 16 + ohH + 4 : 0) + 44;
+  return {size: size, lh: lh, gap: gap, items: items, cardH: cardH, hours: hours, M: M, wb: wb, bioH: bioH,
+          cardsH: cardsH, gln: gln, glnH: glnH, oh: oh, total: total};
+}
+function diaryDayHead(doc, x, w, day, year, month){
+  var title = month + "월 " + pad2(day.d) + "일 (" + CAL_WD[day.wd] + ")";
+  var twd = doc.text(title, x, 26, 25, 18.6, {font: "S", color: T.ink, sp: -0.15});
+  var chip = day.stem + day.branch + " " + day.hz;
+  var cw = tw(doc, chip, 7.6, "B") + 14;
+  var chx = x + twd + 10;
+  doc.rrect(chx, 30, cw, 15, 7.5, C("F4ECD9"), C("E2D2B0"), 0.6);
+  tc(doc, chip, chx + cw / 2, 37.6, 7.6, {font: "B", color: C("5A4630"), align: "center"});
+  var lvlCol = {good: [C("FFF9E6"), C("E3CB92"), C("8A6412")], mid: [C("FAFBF5"), C("CFDDCC"), C("2F6B50")], warn: [C("F8F4FB"), C("CBBBDD"), C("5E4A82")]}[day.lvl];
+  var btxt = calPdfScore(day.total) + " " + CAL_LVL_KO[day.lvl];
+  var bw = tw(doc, btxt, 9.6, "B") + 20;
+  doc.rrect(x + w - bw, 27, bw, 21, 10.5, lvlCol[0], lvlCol[1], 0.8);
+  tc(doc, btxt, x + w - bw / 2, 37.8, 9.6, {font: "B", color: lvlCol[2], align: "center"});
+  var ly = 51;
+  doc.gradH(x, ly, w, 1.15, [[0, C("B08A3E")], [0.5, C("D9BE84")], [1, C("B08A3E")]]);
+  doc.rect(x, ly + 3.4, w, 0.55, C("E6D8B9"));
+  var my = ly + 8.4;
+  doc.text("지온사주 · " + year + "년 " + month + "월 일운 다이어리", x, my, 10, 6.7, {font: "B", color: T.gold, sp: 1.25});
+  var meta = day.grade + " " + day.stars + " · " + day.gradeLabel;
+  doc.text(ellipsis(doc, meta, 6.8, w - 200, "R"), x + w, my + 0.2, 10, 6.8, {font: "R", color: T.muted, align: "right"});
+}
+function diaryOhCard(doc, x, cy, w, oh, compact){
+  var top = cy;
+  doc.text("★ 토요일 오행 숫자 6개", x, cy, 15.5, 12.0, {font: "S", color: C("3A2E1E")});
+  doc.text("같은 사주·같은 날이면 언제나 같은 숫자 · 재미·참고용", x + w, cy + 4.2, 10, 6.8, {font: "R", color: T.muted, align: "right"});
+  cy += 16;
+  var ballD = compact ? 21 : 23, gap = compact ? 10 : 13;
+  var bx0 = x + (w - (6 * ballD + 5 * gap)) / 2 + ballD / 2;
+  var ballCols = {yellow: C("EDB93B"), blue: C("3F86D8"), red: C("D9574A"), grey: C("8A9298"), green: C("3E9C63")};
+  var clsName = function(n){ return n <= 10 ? "yellow" : (n <= 20 ? "blue" : (n <= 30 ? "red" : (n <= 40 ? "grey" : "green"))); };
+  for (var i = 0; i < oh.numbers.length; i++){
+    var nn = oh.numbers[i], bcx = bx0 + i * (ballD + gap);
+    doc.circle(bcx, cy + ballD / 2, ballD, ballCols[clsName(nn)], C("FFFFFF"), 1.0);
+    doc.text(pad2(nn), bcx, cy + ballD / 2 - 5.2, 12, compact ? 9.2 : 9.8, {font: "B", color: C("FFFFFF"), align: "center"});
+    doc.text(oh.els[i], bcx, cy + ballD + 1.4, 9, 6.4, {font: "B", color: T.muted, align: "center"});
+  }
+  cy += ballD + 13;
+  var rlh = compact ? 9.6 : 10.2;
+  for (var wi = 0; wi < oh.numbers.length; wi++){
+    doc.text(pad2(oh.numbers[wi]), x + 4, cy, 10, 7.0, {font: "B", color: C("A9781E")});
+    doc.text(ellipsis(doc, oh.roles[wi] + " · " + oh.why[wi], 6.9, w - 30, "R"), x + 22, cy, 10, 6.9, {font: "R", color: C("4C3E2E")});
+    cy += rlh;
+  }
+  cy += 3;
+  doc.rrect(x + 46, cy, w - 92, 18, 6, T.keyBg, T.keyBd, 0.8);
+  doc.text("※ 이 숫자는 재미로만 봐 주세요.", x + w / 2, cy + 4.2, 10, 8.0, {font: "B", color: C("7A4A16"), align: "center"});
+  cy += 18;
+  return cy - top;
+}
+function paintDiaryDay(g, d, year, month, day, cm, flow){
+  var doc = g.doc, x = g.x, w = g.w;
+  var plan = diaryDayPlan(doc, d, w, day, false);
+  if (96 + plan.total > 786) plan = diaryDayPlan(doc, d, w, day, true);
+  diaryDayHead(doc, x, w, day, year, month);
+  var cy = 96, i, l;
+
+  /* 1) 그날의 일운 풀이 */
+  doc.text("그날의 일운 풀이", x, cy, 15.5, 12.0, {font: "S", color: C("3A2E1E")});
+  var rlab = (day.rels && day.rels.length) ? ("원국 반응 — " + day.rels.slice(0, 2).map(function(r){ return r.pos + " " + r.desc; }).join(", ")) : "원국 반응 — 없음";
+  doc.text(ellipsis(doc, rlab, 6.8, w * 0.56, "R"), x + w, cy + 4.2, 10, 6.8, {font: "R", color: T.muted, align: "right"});
+  cy += 17;
+  doc.rrect(x, cy, w, plan.cardH, 8, C("FCF9F2"), C("E4D8C0"), 0.7);
+  var ty = cy + 9;
+  for (i = 0; i < plan.items.length; i++){
+    var it = plan.items[i];
+    if (it.hi){
+      var good = it.label === "활용";
+      doc.rrect(x + 8, ty, w - 16, it.h, 6, good ? C("FBF3E0") : C("FBEDEC"), good ? C("DCC48A") : C("E2B3B8"), 0.65);
+      var lw2 = tw(doc, it.label, 7.0, "B") + 10;
+      doc.rrect(x + 14, ty + (it.h - 11.5) / 2, lw2, 11.5, 3, good ? C("E6C26E") : C("D9574A"));
+      tc(doc, it.label, x + 14 + lw2 / 2, ty + it.h / 2 + 0.2, 7.0, {font: "B", color: C("FFFFFF"), align: "center"});
+      for (l = 0; l < it.lines.length; l++) doc.text(it.lines[l], x + 14 + lw2 + 5, ty + 5 + l * plan.lh, plan.lh, plan.size, {font: "R", color: C("3A3025")});
+    } else {
+      for (l = 0; l < it.lines.length; l++){
+        if (l === 0) doc.circle(x + 14, ty + plan.lh / 2 + 0.4, 2.6, C("D9A23A"));
+        doc.text(it.lines[l], x + 21, ty + l * plan.lh, plan.lh, plan.size, {font: "R", color: C("3A3025")});
+      }
+    }
+    ty += it.h + plan.gap;
+  }
+  cy += plan.cardH + 8;
+
+  /* 2) 時 12시진 바이오리듬 */
+  doc.text("時 12시진 바이오리듬", x, cy, 15.5, 12.0, {font: "S", color: C("3A2E1E")});
+  doc.text("위 = 좋음 · 아래 = 주의 · 0 기준선", x + w, cy + 4.2, 10, 6.8, {font: "R", color: T.muted, align: "right"});
+  cy += 16;
+  var bioKey = "biody_" + plan.hours.map(function(h){ return h.total; }).join("_");
+  var bx = x + (w - plan.wb) / 2;
+  if (doc.imgs && doc.imgs[bioKey]) doc.image(bioKey, bx, cy, plan.wb, plan.bioH, {round: 0});
+  cy += plan.bioH + 4;
+  for (i = 0; i < plan.gln.length; i++){ doc.text(plan.gln[i], x, cy, 9.8, 6.8, {font: "R", color: T.muted}); cy += 9.8; }
+  cy += 3;
+  cy = calPdfBioCards(doc, bx, cy, plan.wb, plan.hours) + 4;
+
+  /* 3) 토요일 — 오행 숫자 6개 */
+  if (plan.oh) cy = diaryOhCard(doc, x, cy, w, plan.oh, plan.size < 8.2) + 2;
+
+  /* 4) 오늘의 메모 한 줄 + 地溫 인장 */
+  var my = Math.max(cy + 4, 742);
+  if (my > 750) my = Math.min(cy + 4, 750);
+  doc.text("오늘의 메모", x, my, 11, 7.6, {font: "B", color: C("6A5A42")});
+  doc.line(x + 46, my + 9.4, x + w - 48, my + 9.4, C("C9B48A"), 0.65);
+  drawSeal(doc, x + w - 38, my - 4, 0.8);
+  return (my + 34) - 96;
+}
+function buildCalDiaryItems(blocks, flow){
+  var cb = null;
+  for (var i = 0; i < blocks.length; i++) if (blocks[i] && blocks[i].t === "calDiary") cb = blocks[i];
+  if (!cb) return [];
+  var d = cb.d, year = cb.year, month = cb.month;
+  var cm = buildCalMonth(d, year, month);
+  var items = [];
+  items.push(itFn(function(g){ return paintDiaryCover(g, d, year, month, cm, flow.meta, flow.an); }, false));
+  items.push({forcePage: true,
+    fn: function(g){ return paintCalPage1(g, d, year, month, flow.meta, flow.an, {single: true, focusDay: 0, no: "02", title: year + "년 " + month + "월 이달의 달력"}); }});
+  cm.days.forEach(function(day){
+    items.push({forcePage: true, fn: function(g){ return paintDiaryDay(g, d, year, month, day, cm, flow); }});
+  });
+  return items;
+}
+
 function layoutReport(doc, blocks, meta){
   meta = meta || {};
   var an = analyzeBlocks(blocks);
@@ -12405,7 +13438,19 @@ function layoutReport(doc, blocks, meta){
   flow.meta._season = an.season;
   var hasPillars = false;
   for (var i = 0; i < blocks.length; i++) if (blocks[i] && blocks[i].t === "pillars"){ hasPillars = true; break; }
-  var items;
+  var items, front = null;
+  if (kind === "calDiary"){
+    flow.startCalDiary();
+    items = buildCalDiaryItems(blocks, flow);
+    flow.run(items);
+    var totalD = flow.decorate();
+    return {pages: totalD, flow: flow};
+  }
+  /* v36 — 만화 해설 앞면 (전체 사주 종합 · 단건 주제 · 궁합) */
+  if (kind === "saju" || kind === "topic" || kind === "match"){
+    front = drawComicFront(doc, blocks, meta, an, kind, flow);
+    flow.frontCount = front ? front.count : 0;
+  }
   if (kind === "calSingle"){
     flow.startCalSingle();
     items = buildCalSingleItems(blocks, flow);
@@ -12421,6 +13466,7 @@ function layoutReport(doc, blocks, meta){
   }
   flow.run(items);
   var total = flow.decorate();
+  if (front) stampComicPageNumbers(doc, front, total);
   return {pages: total, flow: flow};
 }
 /* ===== 06_reports.js — 리포트 내용(블록) 만들기 + 인쇄용 HTML ===== */
@@ -12948,7 +13994,8 @@ function rpCompatReport(d, now){
   var na = pa.name || "첫 사람", nb = pb.name || "둘째 사람";
   var title = "지온사주 궁합 리포트";
   blocks.push({t: "band", seal: "地溫", brand: "地 溫 · ZION",
-    title: "지온사주 궁합 리포트", sub: na + " · " + nb, meta: "작성일 " + rpDateLabel(now)});
+    title: "지온사주 궁합 리포트", sub: na + " · " + nb, meta: "작성일 " + rpDateLabel(now),
+    dmKeyA: comicDmKeyByKo(pa.day_master || ""), dmKeyB: comicDmKeyByKo(pb.day_master || "")});
   blocks.push({t: "score", value: score, unit: "점", grade: g[0], desc: g[1]});
   blocks.push({t: "grid", widths: [1, 1], cols: [
     {title: na, lines: [
@@ -13300,7 +14347,10 @@ function rpBuildPdf(blocks, meta){
     var doc = new Doc(fonts, imgs);
     meta._blocks = blocks;
     layoutReport(doc, blocks, meta);
-    return rpFinalizeDoc(doc, meta);
+    return rpFinalizeDoc(doc, meta).then(function(res){
+      try { rpApi._debug.lastBuild = {missing: res.missing, pages: res.pages, bytes: res.bytes.length}; } catch(e){}
+      return res;
+    });
   });
 }
 
