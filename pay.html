@@ -11594,9 +11594,13 @@ function paintLifePage(g, d, meta, an){
 
   /* 대운 라벨 (한자 · 나이 · 연도) */
   var LB = SJY + SJH + 15;
-  doc.text("0~8세", fx(4), LB, 8, 6.6, {font: "B", color: C("7B8F80"), align: "center"});
-  doc.text("유년", fx(4), LB + 9, 10, 8.0, {font: "B", color: C("7B8F80"), align: "center"});
-  doc.text(LD.by + "–" + (LD.by + 8), fx(4), LB + 20, 8, 5.8, {font: "R", color: C("9AA595"), align: "center"});
+  /* v37 — 첫 대운이 8세 이전에 시작하면 유년 라벨과 겹치니 유년 라벨을 생략한다 (겹침 0) */
+  var skipYoung = !!(LD.items.length && Number(LD.items[0].start_age) <= 8);
+  if (!skipYoung){
+    doc.text("0~8세", fx(4), LB, 8, 6.6, {font: "B", color: C("7B8F80"), align: "center"});
+    doc.text("유년", fx(4), LB + 9, 10, 8.0, {font: "B", color: C("7B8F80"), align: "center"});
+    doc.text(LD.by + "–" + (LD.by + 8), fx(4), LB + 20, 8, 5.8, {font: "R", color: C("9AA595"), align: "center"});
+  }
   LD.items.forEach(function(it){
     var cxa = fx((Number(it.start_age) + Number(it.end_age) - 1) / 2);
     if (cxa > PX1) return;                          /* 90세 밖 구간은 축 라벨을 달지 않는다 (겹침 방지) */
@@ -11764,7 +11768,8 @@ function paintCalPage1(g, d, year, month, meta, an, o){
     doc.text(c.stars, cxp + 5, cyp + 29.6, 8, 5.6, {font: "R", color: bcol});
     doc.text(calPdfScore(c.total), cxp + cellW - 4, cyp + 27.4, 11, 8.6, {font: "S", color: bcol, align: "right"});
   }
-  cy += gridH + 4;
+  var nRowsG = Math.ceil(cells.length / 7);
+  cy += (nRowsG - 1) * 46 + 43 + 4;   /* v37 — 6주짜리 달(2027년 1월 등)도 마지막 줄이 각주와 겹치지 않게 줄 수만큼 내린다 */
   doc.text("※ 일진 = 60갑자 순환 · 점수 = 용신(+2)·희신(+1)·기신(-2) (천간·지지) + 일주 합·충 ±1. 사주 오행·용신·일진의 상생상극을 바탕으로 정리한 전통 해석·흐름 참고용 지표입니다.",
     x, cy, 10, 6.4, {font: "R", color: T.muted});
   return (cy + 14) - y;
@@ -12346,6 +12351,13 @@ Flow.prototype.startTopic = function(blocks){
   this.doc.page(this.coverIdx);
   this.coverFoot = drawCoverTopic(this.doc, blocks, this.meta);
   this.coverPage = true;
+  this.curHead = null;
+  this.newPage();
+};
+/* v37 — 만화 앞면 뒤에 별도 정통 표지를 다시 그리지 않고 본문부터 바로 잇는다
+   (전체 사주 종합: 01 만화 표지 → 02~07 만화 해설 → 08~ 정통 본문 /
+    단건 주제: 01 주제 표지 → 02~ 만화 해설 → 그 뒤 정통 상세 풀이) */
+Flow.prototype.startBodyAfterFront = function(){
   this.curHead = null;
   this.newPage();
 };
@@ -13313,6 +13325,27 @@ function comicSajuSpecs(blocks){
 }
 
 /* ---------- 단건 주제 리포트 — 고른 주제별 만화 해설 1쪽 ---------- */
+/* v37 — 삼재 주제 말풍선: 삼재 표(kv)의 '지금'·'삼재 시기' 값을 그대로 문장으로 만든다
+   예) '지금'이 "삼재 아님 — 2034년부터"이면 → "지금은 삼재가 아니며, 2034년부터 들삼재가 시작돼요." */
+function comicSamjaeBubble(items){
+  var nowV = "", spanV = "";
+  for (var i = 0; i < items.length; i++){
+    var it = items[i];
+    if (!it || !it.label) continue;
+    if (it.label === "지금") nowV = String(it.text || "");
+    else if (it.label === "삼재 시기") spanV = String(it.text || "");
+  }
+  var startM = /(\d{4})년\s*(들삼재|눌삼재|날삼재)?/.exec(spanV);
+  var startTxt = startM ? (startM[1] + "년" + (startM[2] ? " " + startM[2] : "")) : "";
+  if (nowV){
+    var mNo = /^삼재 아님\s*[—\-]\s*(\d{4})년부터/.exec(nowV);
+    if (mNo) return "지금은 삼재가 아니며, " + mNo[1] + "년부터 들삼재가 시작돼요.";
+    var mNow = /^(\d{4})년\s*(들삼재|눌삼재|날삼재)/.exec(nowV);
+    if (mNow) return "지금은 " + mNow[1] + "년 " + mNow[2] + " — 삼재 3년 중 " + (mNow[2] === "들삼재" ? "첫 해" : (mNow[2] === "눌삼재" ? "가운데 해" : "마지막 해")) + "예요.";
+    if (nowV.indexOf("지나간") >= 0) return "삼재는 지나갔어요." + (startTxt ? " 다음 삼재는 " + startTxt + "부터예요." : "");
+  }
+  return "";
+}
 function comicTopicSpecs(blocks, an){
   var dm = comicDmOf(blocks, an);
   var band = blocks[0] || {};
@@ -13337,20 +13370,34 @@ function comicTopicSpecs(blocks, an){
       else if (b.t === "chips") items.push({label: "키워드", text: (b.items || []).join(" · ")});
       else if (b.t === "bars" && b.rows) items.push({label: "오행", text: b.rows.map(function(r){ return r.label + " " + r.value; }).join(" · ")});
     }
-    var caps = [], firstP = "";
-    for (var k = 0; k < items.length && caps.length < 4; k++){
+    var caps = [], firstP = "", firstAny = "";
+    for (var k = 0; k < items.length; k++){
       var it = items[k];
       if (!it.text || String(it.text).length < 4) continue;
       if (it.isH3 && items.length > 5) continue;   /* 섹션 제목은 해설 카드로 쓰지 않는다 */
       if (!it.label && !it.isH3 && !firstP) firstP = it.text;
-      caps.push({label: it.label || "해설", text: comicClip(it.text, 112)});
+      if (!firstAny) firstAny = it.text;
+      if (caps.length < 4) caps.push({label: it.label || "해설", text: comicClip(it.text, 112)});
     }
-    var bubbleTxt = comicClip(comicFirstSentence(firstP, 78), 86) || comicClip(headline || (tm.label + " 풀이"), 80);
+    var summaryTxt = headline ? comicClip(headline, 96) : (caps.length ? comicClip(caps[0].text, 96) : "");
+    /* v37 — 말풍선은 이 주제의 실제 내용에서 뽑는다 (대표 문장 headline 을 그대로 다시 쓰지 않는다)
+       · 삼재: 삼재 표의 '지금' 칸을 문장으로 ("지금은 삼재가 아니며, 2034년부터 들삼재가 시작돼요.")
+       · 그 밖의 주제: 주제 첫 문단 → 없으면 첫 카드 내용 */
+    var bubbleTxt = "";
+    if (key === "samjae") bubbleTxt = comicSamjaeBubble(items);
+    if (!bubbleTxt && firstP) bubbleTxt = comicFirstSentence(firstP, 78);
+    if (!bubbleTxt && firstAny) bubbleTxt = comicFirstSentence(firstAny, 78);
+    bubbleTxt = comicClip(bubbleTxt || (tm.label + " 풀이"), 86);
+    /* 가드 — 말풍선과 '핵심 한 줄 요약'이 같은 문장이면 절대 겹쳐 보이지 않게 다른 문장으로 바꾼다 */
+    if (!bubbleTxt || (summaryTxt && bubbleTxt === summaryTxt)){
+      var altP = firstP ? comicClip(comicFirstSentence(firstP, 78), 86) : "";
+      bubbleTxt = (altP && altP !== summaryTxt) ? altP : (tm.label + "에서 꼭 챙길 점만 골라 담았어요.");
+    }
     specs.push({no: pad2(ti + 1),
       eyebrow: "MANHWA SAJU · 고른 주제 " + (ti + 1) + " / " + topics.length + " — 만화로 쉽게 보는 나의 사주",
       title: "만화로 보는 " + tm.label, sub: who, dmKey: dm.key, dmEl: dm.el,
       bubble: bubbleTxt, guide: "고른 주제만 콕 집어서 볼까요?",
-      captions: caps, summary: headline ? comicClip(headline, 96) : (caps.length ? comicClip(caps[0].text, 96) : ""),
+      captions: caps, summary: summaryTxt,
       next: "뒤쪽 정통 풀이 — " + tm.label + " 상세 풀이"});
   }
   return specs;
@@ -13636,6 +13683,14 @@ function paintComicMatchCover(doc, mi){
   drawSeal(doc, x + w - 44, 736, 0.9);
   doc.text("地溫 · 지온사주 — 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", x, 760, 11, 6.8, {font: "R", color: T.muted});
 }
+/* v37 — 5대 조화 쪽 말풍선: 1번 카드(일간 관계 문단)와 같은 문장이 겹치지 않도록 관계 한 줄로 따로 쓴다 */
+function comicMatchBubble(mi){
+  var a = comicDmLabelOf(mi.dmA, mi.elA), b = comicDmLabelOf(mi.dmB, mi.elB);
+  if (mi.relLabel === "상생") return "일간 " + a + "과 " + b + "은 상생 — 한쪽이 챙기고 밀어 주는 결이에요.";
+  if (mi.relLabel === "상극") return "일간 " + a + "과 " + b + "은 상극 — 부딪히는 만큼 서로를 다듬는 결이에요.";
+  if (mi.relLabel === "비화") return "일간 " + a + "과 " + b + "은 같은 기운 — 말이 통하지만 양보가 필요한 결이에요.";
+  return "일간 " + a + "과 " + b + " — 다섯 가지 조화로 우리 궁합을 봤어요.";
+}
 function paintComicMatchPage(doc, mi){
   var x = COMIC.x, w = COMIC.w, cx = doc.W / 2, i;
   doc.text("MANHWA SAJU · 만화로 쉽게 보는 우리 궁합", x, COMIC.top, 10, 6.8, {font: "B", color: T.gold, sp: 1.25});
@@ -13657,7 +13712,7 @@ function paintComicMatchPage(doc, mi){
   doc.rrect(bx, by, bw, bh, 12, C("FFFDF8"), C("C9A45C"), 0.9);
   doc.circle(bx - 5, by + 24, 8, C("FFFDF8"), C("C9A45C"), 0.8);
   doc.circle(bx - 11, by + 34, 5.4, C("FFFDF8"), C("C9A45C"), 0.8);
-  var btxt = comicClip(mi.paras[0] || (mi.relLabel ? ("일간 관계 — " + mi.relLabel + "입니다.") : "두 사람의 결을 봅니다."), 100);
+  var btxt = comicMatchBubble(mi);
   var bsz = 10.6, blines = null;
   for (var k = 0; k < 8; k++){
     blines = wrapPlain(doc, btxt, bsz, bw - 22, "S");
@@ -13752,10 +13807,11 @@ function paintComicMatchPage(doc, mi){
 function numOr(v){ var n = Number(v); return isNaN(n) ? 0 : n; }
 
 /* ---------- 앞면(만화) 페이지 그리기 + 쪽번호 ---------- */
-function drawComicFront(doc, blocks, meta, an, kind, flow){
+function drawComicFront(doc, blocks, meta, an, kind, flow, opts){
   var stamp = {count: 0, pages: []};
+  var afterCover = !!(opts && opts.afterCover);   /* v37 — 단건 주제: 01 표지 뒤 02쪽부터 만화 해설 */
   function begin(seed, foot){
-    if (stamp.count > 0) doc.newPage();
+    if (stamp.count > 0 || (afterCover && stamp.count === 0)) doc.newPage();
     paintPaper(doc, true);
     paintPaperFiber(doc, seed || 17);
     stamp.pages.push({idx: doc.pages.length - 1, foot: foot || ""});
@@ -14069,23 +14125,39 @@ function layoutReport(doc, blocks, meta){
     var totalD = flow.decorate();
     return {pages: totalD, flow: flow};
   }
-  /* v36 — 만화 해설 앞면 (전체 사주 종합 · 단건 주제 · 궁합) */
-  if (kind === "saju" || kind === "topic" || kind === "match"){
-    front = drawComicFront(doc, blocks, meta, an, kind, flow);
+  /* v37 — 책 순서 바로잡기
+     · 단건 주제: 01 주제 사주 리포트 표지 → 02~ 만화 해설 → 그 뒤 정통 상세 풀이
+     · 전체 사주 종합: 01 만화 표지 → 02~07 만화 해설 6쪽 → 08~ 정통 본문 (중간 정통 표지 없음)
+     · 궁합 보기: 01 만화 표지 → 02 5대 조화 → 03~ 정통 궁합 풀이 */
+  if (kind === "topic"){
+    doc.page(0);
+    flow.coverIdx = 0;
+    flow.coverFoot = drawCoverTopic(doc, blocks, meta);
+    flow.coverPage = true;
+    flow.curHead = null;
+    front = drawComicFront(doc, blocks, meta, an, kind, flow, {afterCover: true});
     flow.frontCount = front ? front.count : 0;
-  }
-  if (kind === "calSingle"){
-    flow.startCalSingle();
-    items = buildCalSingleItems(blocks, flow);
-  } else if (kind === "saju" && hasPillars){
-    flow.startSaju(blocks);
-    items = buildSajuItems(blocks, flow);
-  } else if (kind === "topic"){
-    flow.startTopic(blocks);
+    flow.startBodyAfterFront();
     items = buildTopicItems(blocks, flow);
   } else {
-    flow.startGeneric();
-    items = buildGenericItems(blocks, flow, false);
+    if (kind === "saju" || kind === "match"){
+      front = drawComicFront(doc, blocks, meta, an, kind, flow);
+      flow.frontCount = front ? front.count : 0;
+    }
+    if (kind === "calSingle"){
+      flow.startCalSingle();
+      items = buildCalSingleItems(blocks, flow);
+    } else if (kind === "saju" && hasPillars){
+      if (flow.frontCount > 0) flow.startBodyAfterFront();   /* v37 — 만화 표지·해설 뒤 정통 표지 없이 본문 시작 */
+      else flow.startSaju(blocks);
+      items = buildSajuItems(blocks, flow);
+    } else if (kind === "topic"){
+      flow.startTopic(blocks);
+      items = buildTopicItems(blocks, flow);
+    } else {
+      flow.startGeneric();
+      items = buildGenericItems(blocks, flow, false);
+    }
   }
   flow.run(items);
   var total = flow.decorate();
