@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0F1117">
 <meta name="color-scheme" content="light dark">
 <title>지온사주 사주 리포트 — 주제별 사주 풀이 · 궁합 · 오늘의 운세 (무료)</title>
-<meta name="description" content="지온사주 사주 리포트 — 주제를 골라 보는 사주 풀이(1개 5,000원 · 최대 30,000원), 궁합 보기 5,000원, 오늘의 운세 무료. 계좌이체, 카카오톡 1:1 상담으로 결제.">
+<meta name="description" content="지온사주 사주 리포트 — 주제를 골라 보는 사주 풀이(1개 3,900원 · 최대 30,000원), 궁합 보기 5,000원, 오늘의 운세 무료. 계좌이체, 카카오톡 1:1 상담으로 결제.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1510,6 +1510,18 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
   .allcard .all-bonus{display:block; margin-top:3px; color:var(--gold); font-weight:700; font-size:12px}
   .allcard .price-line{margin-top:12px}
 
+  /* v34 — 전체 사주 종합 끝: 이달의 일운 달력은 📅 일운 달력 탭에서 따로 열기 안내 카드 */
+  .all-extras{margin-top:12px}
+  .all-cal-cta{padding:14px 14px 14px}
+  .all-cal-cta .all-cal-kicker{font-size:10px; letter-spacing:.26em; color:var(--gold); font-weight:700}
+  .all-cal-cta .all-cal-t{margin:3px 0 0; font-family:Hahmlet, serif; font-weight:600; font-size:17.5px; color:var(--ink); line-height:1.35; word-break:keep-all}
+  .all-cal-cta .all-cal-lead{margin:8px 0 0; font-size:12.5px; line-height:1.62; color:var(--ink-mid); word-break:keep-all}
+  .all-cal-cta .all-cal-list{list-style:none; margin:9px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:5px}
+  .all-cal-cta .all-cal-list li{padding:4px 9px; border-radius:99px; border:1px solid rgba(169,124,49,.42); background:var(--tint); font-size:11px; font-weight:600; color:var(--ink-mid); line-height:1.3; white-space:nowrap}
+  .all-cal-cta .all-cal-price{margin:9px 0 0; font-size:11.5px; color:var(--ink-soft); line-height:1.55}
+  .all-cal-cta .all-cal-price b{color:var(--gold); font-weight:800; font-size:13px}
+  .all-cal-cta .all-cal-go{margin-top:11px; width:100%}
+
   /* 궁합 결과 미니 카드 — 두 사람의 태어난 시각 줄(예: 남 · 10시) */
   .mini .mini-who{margin-top:1px; font-variant-numeric:tabular-nums}
 
@@ -1572,7 +1584,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
       <div class="topscope payscope" id="scope-top" role="group" aria-label="주제별 조회 범위 (복수 선택 가능)">
         <div class="topscope-head">
           <span class="topscope-title">주제별로 보기</span>
-          <span class="topscope-hint" id="scopeHint">1개당 5,000원 · 최대 30,000원</span>
+          <span class="topscope-hint" id="scopeHint">1개당 3,900원 · 최대 30,000원</span>
         </div>
         <div class="topscope-rows">
           <div class="topscope-row">
@@ -1601,7 +1613,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
         <h2 class="sec">누구의 사주를 볼까요</h2>
         <div class="person" id="form-saju"></div>
         <p class="msg" id="msg-saju"></p>
-        <p class="price-line" id="priceLine">주제 1개당 5,000원 · 여러 개 골라도 최대 30,000원</p>
+        <p class="price-line" id="priceLine">주제 1개당 3,900원 · 여러 개 골라도 최대 30,000원</p>
         <div style="margin-top:10px">
           <button class="primary" id="btn-saju" type="button">선택 주제 사주 보기</button>
         </div>
@@ -1612,7 +1624,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 
       <div class="card allcard" id="allCard">
         <h2 class="sec">전체 사주 종합 <span class="hint">10개 주제 한 번에</span></h2>
-        <p class="muted all-lead">주제를 하나씩 고르지 않고 명식·상세 풀이 12갈래·대운·연운·월운·신살까지 전체를 한 번에 봅니다.<b class="all-bonus">자동 포함: 이달의 일운 달력(막대 그래프·달력·상세 풀이) + 평생 대운 흐름 곡선 그래프</b></p>
+        <p class="muted all-lead">주제를 하나씩 고르지 않고 명식·상세 풀이 12갈래·대운·연운·월운·신살까지 전체를 한 번에 봅니다.<b class="all-bonus">자동 포함: 평생 대운 흐름 곡선 그래프 · 이달의 일운 달력(31일 + 12시진 바이오리듬)과 다음 달 흐름은 📅 일운 달력 탭에서 따로 봅니다 (1달 5,000원)</b></p>
         <p class="price-line" id="allPriceLine">1회 전체 사주 종합 리포트 · 30,000원</p>
         <div style="margin-top:10px">
           <button class="primary alt" id="btn-saju-all" type="button">전체 사주 종합 보기</button>
@@ -1690,7 +1702,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
           <div class="bizref-body">
             <span>제1조(목적) 이 약관은 지온사주(이하 "회사")가 제공하는 사주 풀이·궁합 보기·오늘의 운세·일운 달력 등 디지털 콘텐츠 서비스의 이용 조건과 절차를 정합니다.</span>
             <span>제2조(콘텐츠의 성격) 모든 풀이는 만세력에 근거한 참고·오락용 콘텐츠이며, 의료·법률·투자 등 전문적인 판단을 대신하지 않습니다.</span>
-            <span>제3조(요금 및 결제) 사주 풀이는 주제 1개당 5,000원(최대 30,000원), 전체 사주 종합은 30,000원, 궁합 보기·일운 달력은 각 5,000원이며 오늘의 운세는 무료입니다. 결제는 계좌이체 또는 카카오톡 1:1 상담으로 진행합니다.</span>
+            <span>제3조(요금 및 결제) 사주 풀이는 주제 1개당 3,900원(최대 30,000원 · 8개 이상 30,000원), 전체 사주 종합은 30,000원, 궁합 보기·일운 달력은 각 5,000원이며 오늘의 운세는 무료입니다. 결제는 계좌이체 또는 카카오톡 1:1 상담으로 진행합니다.</span>
             <span>제4조(1회 결제권) 1회 결제로 결과를 열람하며, 결과지 저장·복사(내보내기) 전까지 같은 조건으로 다시 볼 수 있습니다. 내보내기 후에는 결제권이 사용 완료됩니다.</span>
             <span>제5조(환불) 열람·생성 전 또는 시스템 오류 시 전액 환불하고, 열람·PDF 저장 후 단순 변심은 환불하지 않습니다. 문의 후 1~3영업일 내 처리합니다.</span>
             <span>제6조(저작권) 콘텐츠의 저작권은 회사에 있으며, 무단 복제·배포·재판매를 금합니다.</span>
@@ -1806,7 +1818,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 
 /* ======================================================================
    유료 사이트(pay.html) 결제 설정 — 여기 값만 바꾸면 화면과 연결이 바로 바뀝니다.
-   · 주제 1개당 5,000원 · 여러 개 골라도 30,000원 상한 (Math.min(선택개수 * 5000, 30000))
+   · 주제 1개당 3,900원 · 여러 개 골라도 30,000원 상한 (1개 3,900원 / 7개 27,300원 / 8개 이상 30,000원 · Math.min(선택개수 * 3900, 30000))
    · 궁합 보기 1회 5,000원 · 일운 달력 1달 5,000원 · 전체 사주 종합 1회 30,000원 · 오늘의 운세는 무료
    · 결제는 [계좌이체] 한 가지입니다(v30) — 선택 버튼 없이 결제 창을 열면 바로 펼쳐진 단일 안내 박스입니다.
      - 계좌이체 안내 박스(#payBank · pay.html 마크업): [입금] 계좌이체 헤더 · 입금 금액 · 입금 계좌 · [계좌 복사].
@@ -1819,7 +1831,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
      index.html 의 [🔑 고객 확인 코드] 생성기와 같은 jdCode6() 함수를 씁니다(두 파일에서 같은 규칙 유지).
    ====================================================================== */
 var PAY_CONFIG = {
-  perTopic: 5000,            /* 주제 1개당 */
+  perTopic: 3900,            /* 주제 1개당 (1개 3,900원 · 8개 이상 30,000원 상한) */
   cap: 30000,                /* 여러 개 골라도 이 금액을 넘지 않는다 */
   matchPrice: 5000,          /* 1회 궁합 보기 리포트 */
   calPrice: 5000,            /* 1회 일운 달력 리포트(1달 · 막대 그래프·달력·상세 풀이·12시진) */
@@ -5854,7 +5866,7 @@ function calDetailInnerHtml(saju, cm, dnum){
 /* ---------------- 일운 달력 무료 맛보기(부분 공개) 규칙 ----------------
    · 결제 전: 막대 그래프·달력 그리드·어제까지의 상세 풀이(12시진·토요일 오행 숫자 6개)는 무료.
    · 오늘(당일)부터 이후 날짜(미래 날짜·다음 달 전체)는 달력 셀에 🔒 — 누르면 잠금 안내 + 결제 버튼.
-   · 확인 코드(cal:YYYY-MM 또는 전체 사주 종합)로 그 달이 열리면 1일~말일 전부 열리고 오늘 자동 오픈.
+   · 확인 코드(cal:YYYY-MM)로 그 달이 열리면 1일~말일 전부 열리고 오늘 자동 오픈.
    · 열쇠는 state.calPaid[calPayKey(사람, 달)] — 메모리에만 둔다(새로고침하면 무료 맛보기로 돌아간다). */
 function calUnlockedYm(p, ym){
   return !!(p && state.calPaid && ym && state.calPaid[calPayKey(p, ym)]);
@@ -5917,8 +5929,8 @@ function calLockInnerHtml(cm, dnum){
   return h;
 }
 
-/* 달력 한 벌 HTML — tab(일운 달력 탭) · report(전체 사주 종합 자동 포함) 공용
-   opt.lockFrom 가 있으면 그 날부터 🔒 잠금(무료 맛보기). 리포트(결제 후)는 넘기지 않아 달 전체가 열린다. */
+/* 달력 한 벌 HTML — 일운 달력 탭 전용 (v34: 전체 사주 종합 자동 포함 제거)
+   opt.lockFrom 가 있으면 그 날부터 🔒 잠금(무료 맛보기). 결제(확인 코드) 후에는 넘기지 않아 달 전체가 열린다. */
 function calBlockHtml(saju, cm, opt){
   opt = opt || {};
   var id = "calh" + (++calHostSeq);
@@ -6528,14 +6540,20 @@ function lifeFlowCardHtml(d, embed){
   '</div>';
 }
 
-/* 전체 사주 종합 — 이달의 일운 달력(막대·달력·상세 풀이)을 자동으로 함께 싣는다. 평생 대운 흐름 곡선은 대운 섹션 제목 바로 밑에 들어간다.
-   (다른 달의 일운 달력은 📅 일운 달력 탭에서 1달 5,000원으로 따로 봅니다) */
+/* 전체 사주 종합 — 끝에는 '이달의 일운 달력은 따로' 안내 카드만 둔다 (v34: 이달의 일운 달력 자동 포함 제거).
+   이달의 일운 달력(31일 + 12시진 바이오리듬)과 다음 달 흐름은 📅 일운 달력 탭에서 1달 5,000원으로 따로 연다. */
 function allExtrasHtml(d){
-  var t = kstNow();
-  var cm = buildCalMonth(d, t.year, t.month);
   return '<div id="allExtras" class="all-extras">' +
-    '<div id="allCalBox" class="cal-back card all-cal-card"><div class="all-cal-kicker">이달의 일운 달력 — 전체 사주 종합에 자동 포함</div>' +
-      calBlockHtml(d, cm, {embed: true, openDay: t.day}) + '</div>' +
+    '<div id="allCalCta" class="card all-cal-cta">' +
+      '<div class="all-cal-kicker">D A I L Y   F L O W · 📅 일운 달력</div>' +
+      '<h2 class="all-cal-t">이달의 일운 달력과 다음 달 흐름은 따로 열어 보세요</h2>' +
+      '<p class="all-cal-lead" id="allCalCtaText">이달의 일운 달력(31일 + 12시진 바이오리듬)과 다음 달 흐름은 📅 일운 달력 탭에서 따로 열어 보실 수 있습니다.</p>' +
+      '<ul class="all-cal-list" aria-label="일운 달력 포함 구성">' +
+        '<li>31일 막대 그래프</li><li>7열 달력</li><li>하루 상세 풀이</li><li>12시진 바이오리듬</li><li>토요일 오행 숫자 6개 + 이유</li>' +
+      '</ul>' +
+      '<p class="all-cal-price">📅 일운 달력 · 1달 <b>5,000원</b> <span>(어제까지 무료 · 오늘부터 잠금)</span></p>' +
+      '<button type="button" class="primary alt all-cal-go" id="allCalGoBtn" data-go-cal>📅 일운 달력 탭에서 열기 · 5,000원</button>' +
+    '</div>' +
   '</div>';
 }
 
@@ -7305,7 +7323,7 @@ var state = {
   /* 1회용 결제권 — 메모리에만 둔다(새로고침하면 초기화).
      paid/paidKey: 결제를 마치고 아직 전송·저장을 하지 않은 결제권. voucherUsed: 한 번 소진된 뒤 표시용. */
   paid: false, paidKey: "", voucherUsed: false,
-  /* 일운 달력 — 확인 코드(cal:YYYY-MM · 전체 사주 종합)로 잠금이 풀린 달의 열쇠(calPayKey). 메모리에만 둔다(새로고침하면 무료 맛보기로 돌아간다). */
+  /* 일운 달력 — 확인 코드(cal:YYYY-MM)로 잠금이 풀린 달의 열쇠(calPayKey). 메모리에만 둔다(새로고침하면 무료 맛보기로 돌아간다). */
   calPaid: {},
   /* 지금 화면에 열어 둔(결제한) 범위 — "topics"(고른 주제만) 또는 "all"(전체 사주 종합) */
   viewMode: null, viewTopics: []
@@ -7316,8 +7334,8 @@ var state = {
      — 위 3×3 9개 + '선택 N개 · N원' 금액 줄 바로 왼쪽에 💕 연애·결혼 1개
      — 궁합 보기 탭이 따로 있어 사주 풀이의 연애·결혼 주제는 배우자운·가정운(일지 배우자궁)·
        대인관계와 애정 중심으로 풀고, 궁합 탭은 궁합 보기(5,000원)로 따로 둔다
-   · state.topics: 지금 고른 주제 키 목록 — 1개당 5,000원, 6개 이상은 30,000원 상한
-     (Math.min(선택개수 * 5000, 30000))
+   · state.topics: 지금 고른 주제 키 목록 — 1개당 3,900원, 8개 이상은 30,000원 상한
+     (Math.min(선택개수 * 3900, 30000))
    · '전체 사주 종합'은 상단 주제와 별개인 하단 버튼(30,000원) */
 var TOPIC_LIST = [
   {key:"money",  emoji:"💰", label:"재물·사업운"},
@@ -7346,7 +7364,7 @@ function viewedTopics(){
   if(state.viewMode === "topics" && state.viewTopics && state.viewTopics.length) return state.viewTopics.slice();
   return [];
 }
-/* 주제 요금 — 1개 5,000원 · 여러 개 골라도 Math.min(선택개수 * 5000, 30000) 상한 */
+/* 주제 요금 — 1개 3,900원 · 여러 개 골라도 Math.min(선택개수 * 3900, 30000) 상한 (8개 이상 30,000원) */
 function topicPriceOf(n){ return Math.min((Number(n) || 0) * PAY_CONFIG.perTopic, PAY_CONFIG.cap); }
 function paintScopePrice(){
   var n = selectedTopics().length;
@@ -7546,14 +7564,14 @@ function renderSaju(d){
     bindTopicBar(host);
     return;
   }
-  /* 전체 사주 종합 — 이달의 일운 달력(막대·달력·상세 풀이) + 평생 대운 흐름 곡선을 자동으로 함께 싣는다 */
+  /* 전체 사주 종합 — 평생 대운 흐름 곡선은 06. 대운 첫 화면에, 이달의 일운 달력은 v34부터 자동 포함하지 않고
+     맨 끝의 '📅 일운 달력 탭에서 따로' 안내 카드로만 알린다 */
   var isAll = (state.viewMode === "all");
   host.innerHTML = sajuPanelsHtml(d, state.sub, state.daeunSel, state.wolunYear) + (isAll ? allExtrasHtml(d) : "");
   bindSubnav(host);
   bindJump(host);
   bindTime(host);
   bindSajuActions(host);
-  if(isAll) bindCalActions(host);
   setSub(state.sub);
 }
 
@@ -8493,6 +8511,9 @@ function bindSajuActions(host){
       });
     })(btns[i]);
   }
+  /* v34 — 전체 사주 종합 끝 안내 카드의 [📅 일운 달력 탭에서 열기] → 일운 달력 탭으로 이동(생년월일·시각 이어받음) */
+  var gocal = host.querySelector("[data-go-cal]");
+  if(gocal) on(gocal, "click", function(){ setTab("cal"); });
 }
 
 
@@ -12207,6 +12228,26 @@ Flow.prototype.decorate = function(){
         doc.text(String(toc[q2].page) + "쪽", ix + colW2 - 8, iy + 0.6, 11, 7.4, {font: "B", color: T.muted, align: "right"});
         doc.line(ix + 20, iy + 12.4, ix + colW2 - 8, iy + 12.4, C("EFE6D2"), 0.4);
       }
+
+      /* v34 — 이달의 일운 달력은 전체 사주 종합에서 빼고, 일운 달력 탭에서 따로 여는 안내를 마무리 쪽에 둔다 */
+      if (rec.closing && this.kind === "saju"){
+        var nbW = bw, nbPadX = 12, nbY = by + boxH + 14;
+        var nbLead = "이달의 일운 달력(31일 + 12시진 바이오리듬)과 다음 달 흐름은 일운 달력 탭에서 따로 열어 보실 수 있습니다.";
+        var nbComp = "포함 구성 — 31일 막대 그래프 · 7열 달력 · 하루 상세 풀이 · 12시진 바이오리듬 · 토요일 오행 숫자 6개 + 이유";
+        var nbFoot = "일운 달력 탭에서 1달 5,000원 · 어제까지 무료, 오늘부터 잠금";
+        var nbLeadL = wrapPlain(doc, nbLead, 8.9, nbW - nbPadX * 2, "R");
+        var nbCompL = wrapPlain(doc, nbComp, 8.0, nbW - nbPadX * 2, "B");
+        var nbH = 32 + nbLeadL.length * 13 + 2 + nbCompL.length * 11 + 4 + 11 + 8;
+        doc.rrect(bx, nbY, nbW, nbH, 8, C("FBF3E0"), C("DCC59A"), 0.7);
+        doc.rect(bx + nbPadX, nbY + 9, 2.6, 12, T.gold);
+        doc.text("이달의 일운 달력 · 다음 달 흐름은 따로 봅니다", bx + nbPadX + 7, nbY + 6, 14, 10.4, {font: "S", color: C("3A2E1E")});
+        for (var nl1 = 0; nl1 < nbLeadL.length; nl1++)
+          doc.text(nbLeadL[nl1], bx + nbPadX, nbY + 24 + nl1 * 13, 13, 8.9, {font: "R", color: C("3A3025")});
+        var ncY = nbY + 24 + nbLeadL.length * 13 + 2;
+        for (var nl2 = 0; nl2 < nbCompL.length; nl2++)
+          doc.text(nbCompL[nl2], bx + nbPadX, ncY + nl2 * 11, 11, 8.0, {font: "B", color: C("8A6412")});
+        doc.text(nbFoot, bx + nbPadX, ncY + nbCompL.length * 11 + 4, 11, 7.6, {font: "R", color: T.soft});
+      }
     }
   }
   doc.ops = doc.pages[doc.pages.length - 1];
@@ -12557,22 +12598,9 @@ function buildSajuItems(blocks, flow){
   }
   if (wNote) items.push(itNote(wNote));
 
-  /* 전체 사주 종합 — 이달의 일운 달력 (평생 대운 곡선은 06 섹션 첫 장으로 이동) */
-  var calB = null;
-  for (i = 0; i < s11.blocks.length; i++){
-    if (s11.blocks[i] && s11.blocks[i].t === "dailyCal") calB = s11.blocks[i];
-  }
-
-  /* 닫힘 쪽 */
+  /* 닫힘 쪽 — v34: 이달의 일운 달력은 전체 사주 종합에서 빼고(자동 포함 0),
+     마무리 쪽(닫힘 쪽)의 '일운 달력 탭에서 따로' 안내 카드로만 알린다 */
   items.push({forcePage: true, closing: true, fn: function(g){ return paintClosingPage(g, flow.meta, flow.an); }});
-  if (calB){
-    (function(cb2){
-      items.push({forcePage: true, bonus: true, toc: "이달의 일운 달력 — 막대 그래프·달력",
-        fn: function(g){ return paintCalPage1(g, cb2.d, cb2.year, cb2.month, flow.meta, flow.an); }});
-      items.push({forcePage: true, bonus: true, toc: "오늘 상세 풀이 · 12시진 · 오행 숫자",
-        fn: function(g){ return paintCalPage2(g, cb2.d, cb2.year, cb2.month, flow.meta, flow.an); }});
-    })(calB);
-  }
   return items;
 }
 
@@ -13280,10 +13308,10 @@ function rpSajuReport(d, now, topics){
   blocks.push({t: "divider"});
   blocks.push({t: "note", text: "지온사주 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
 
-  /* 전체 사주 종합 — 이달의 일운 달력(막대·달력·상세 풀이) + 평생 대운 흐름 곡선을 자동으로 함께 싣는다 */
-  var tCal = now || rpNow();
+  /* 전체 사주 종합 — 평생 대운 흐름 곡선은 자동 포함. v34: 이달의 일운 달력은 더 이상 자동으로 싣지 않는다
+     (마무리 쪽의 '일운 달력 탭에서 따로' 안내 카드로 알리고, 인쇄 대체 화면에는 note 로 남긴다) */
   blocks.push({t: "lifeGraph", d: d});
-  blocks.push({t: "dailyCal", d: d, year: tCal.year, month: tCal.month});
+  blocks.push({t: "note", text: "이달의 일운 달력(31일 + 12시진 바이오리듬)과 다음 달 흐름은 📅 일운 달력 탭에서 따로 열어 보실 수 있습니다."});
 
   var t = now || rpNow();
   var ymd = t.year + pad2(t.month) + pad2(t.day);
@@ -13494,11 +13522,6 @@ function rpBlocksHtml(blocks){
       out.push('<div class="rscore"><div class="rnum">' + rpEsc(String(b.value)) + rpEsc(b.unit || "점") + '</div><div class="rgrade">' + rpEsc(b.grade || "") + '</div><div class="rdesc">' + rpEsc(b.desc || "") + "</div></div>");
     } else if (t === "lifeGraph"){
       if (typeof lifeFlowCardHtml === "function") out.push(lifeFlowCardHtml(b.d));
-    } else if (t === "dailyCal"){
-      if (typeof buildCalMonth === "function" && typeof calBlockHtml === "function"){
-        out.push('<h2>' + b.year + '년 ' + b.month + '월 일운 달력</h2>');
-        out.push(calBlockHtml(b.d, buildCalMonth(b.d, b.year, b.month), {embed: true, openDay: 0}));
-      }
     } else if (t === "calSingle"){
       /* 인쇄 대체 화면(글꼴을 못 받았을 때) — 단건 일운 달력은 글 요약으로 대신한다 */
       if (typeof calPlainText === "function") out.push('<pre style="white-space:pre-wrap;font-family:inherit">' + rpEsc(calPlainText(b.d, b.year, b.month)) + "</pre>");
@@ -14098,9 +14121,9 @@ function confirmPay(){
   state.paidKey = pd.key;
   state.paidKind = pd.kind;
   state.voucherUsed = false;
-  /* 일운 달력 자물쇠 해제 — cal:YYYY-MM 이면 그 달, 전체 사주 종합이면 이번 달(자동 포함분) */
+  /* 일운 달력 자물쇠 해제 — cal:YYYY-MM 결제(확인 코드)일 때만 그 달을 연다.
+     v34: 전체 사주 종합에는 이달의 일운 달력을 자동 포함하지 않는다(📅 일운 달력 탭에서 1달 5,000원으로 따로 결제). */
   if (pd.kind === "cal") state.calPaid[pd.key] = 1;
-  else if (pd.kind === "all") state.calPaid[calPayKey(pd.person || {}, kstCalYm())] = 1;
   paintVoucherNote();
   closePayModal();
   state.pendingPay = null;
@@ -14153,7 +14176,7 @@ function executePayProduct(pd){
   if(pd.kind === "cal"){ calViewYm = pd.ym; paintCalMonthBar(); loadCal(byId("btn-cal")); return; }
   runSajuPurchase(pd);
 }
-/* 사주 풀이 — 고른 주제(1개 5,000원 · 6개 이상 30,000원 상한) 결제 */
+/* 사주 풀이 — 고른 주제(1개 3,900원 · 8개 이상 30,000원 상한) 결제 */
 function startSajuOrder(){
   var host = byId("form-saju");
   var p = readPerson(host);
