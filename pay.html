@@ -1552,6 +1552,33 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
   }
   .acts .act.act-kakao:active{background:#F4DC00; border-color:#D4BE00}
 </style>
+<style id="pay-v35">
+  /* ===== v35 — 이어 하기 배너(진행 중인 주문 · 저장 전 리포트) ===== */
+  .resumebar{
+    position:sticky; top:var(--tabs-h, 54px); z-index:19;
+    margin:10px 0 0; padding:11px 13px 12px; border-radius:14px;
+    border:1px solid rgba(255,236,190,.55);
+    background:linear-gradient(180deg,#F4D793 0%,#DEB762 55%,#C99C4A 100%);
+    color:#1A1306; box-shadow:0 10px 24px -16px rgba(223,185,107,.7);
+    word-break:keep-all;
+  }
+  .resumebar[hidden]{display:none}
+  .resumebar.is-done{background:linear-gradient(180deg,#E9E2CF 0%,#CFC3A2 100%); border-color:rgba(255,240,205,.45); color:#2A2110}
+  .resumebar .rb-top{display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:800; letter-spacing:-.01em; line-height:1.35}
+  .resumebar .rb-ico{font-size:15px; line-height:1}
+  .resumebar .rb-sub{margin-top:3px; font-size:12px; font-weight:600; line-height:1.5; color:#3B2B0E}
+  .resumebar.is-done .rb-sub{color:#4A3D22}
+  .resumebar .rb-acts{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .resumebar .rb-btn{
+    appearance:none; cursor:pointer; font:inherit; font-size:12px; font-weight:800; line-height:1.25;
+    padding:8px 13px; border-radius:999px; border:1px solid rgba(50,32,8,.42);
+    background:rgba(38,25,6,.9); color:#FBEBC8; -webkit-tap-highlight-color:transparent;
+  }
+  .resumebar .rb-btn:active{transform:translateY(1px)}
+  .resumebar .rb-btn.light{background:rgba(255,250,235,.82); color:#3A2A0C; border-color:rgba(60,40,10,.28)}
+  /* 결과 칸으로 스크롤할 때 고정 탭 + 이어 하기 배너에 가리지 않게 */
+  #out-saju, #out-match, #out-cal{scroll-margin-top:calc(var(--tabs-h, 54px) + var(--bar-h, 0px) + 10px)}
+</style>
 </head>
 <body>
 
@@ -1569,6 +1596,10 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
       <b id="yearGanji">&nbsp;</b>
     </div>
   </header>
+
+  <!-- v35 — 이어 하기 배너: 진행 중인 주문(미완료 결제) · 저장 전 리포트 -->
+  <div id="pendingBar" class="resumebar" role="status" aria-live="polite" hidden></div>
+  <div id="unlockedBar" class="resumebar resumebar-done" role="status" aria-live="polite" hidden></div>
 
   <nav class="tabs" role="tablist" aria-label="보기 선택">
     <button class="tab" role="tab" id="tab-saju" aria-selected="true" data-panel="saju">사주 풀이</button>
@@ -7130,6 +7161,119 @@ function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return
 function lsSet(k, v){ try{ window.localStorage.setItem(k, v); }catch(e){} }
 function lsDel(k){ try{ window.localStorage.removeItem(k); }catch(e){} }
 
+/* ======================================================================
+   v35 — 입력값 · 결제 대기 주문 · 열람 상태 자동 저장/복원 (localStorage)
+   키: jion_pay_draft_v35
+   · input/change·칩 클릭·탭 전환·visibilitychange·pagehide·결제 버튼 클릭마다 즉시 저장
+   · 페이지를 나갔다 돌아오거나 새로고침·모바일 메모리 정리 후에도
+     폼·주제·탭·금액 요약·결제 모달·열린 리포트(PDF 저장 전까지)가 그대로 살아난다
+   · 결제 대기 주문(pendingOrder)은 24시간이 지나면 자동 만료
+   · 열람 상태(unlockedOrder)는 PDF 파일이 실제로 저장(downloaded:true)되거나
+     ‘새 사주 보기’를 명시적으로 누를 때까지 유지
+   ====================================================================== */
+var LS_DRAFT = "jion_pay_draft_v35";
+var DRAFT_TTL = 24 * 60 * 60 * 1000;   /* 결제 대기 주문 자동 만료 — 24시간 */
+var draftReady = false;                 /* 복원이 끝나기 전에는 저장하지 않는다 */
+
+function draftNumOrBlank(v){
+  if(v === null || v === undefined || v === "" || isNaN(Number(v))) return "";
+  return Number(v);
+}
+function draftSnapPerson(host, isDaily){
+  if(!host) return null;
+  var p = null;
+  try{ p = isDaily ? readDailyPerson(host) : readPerson(host); }catch(e){ return null; }
+  if(!p) return null;
+  var out = {
+    name: String(p.name || "").replace(/^\s+|\s+$/g, "").slice(0, 20),
+    cal: (p.cal === "lunar") ? "lunar" : "solar",
+    leap: !!p.leap,
+    year: draftNumOrBlank(p.year),
+    month: draftNumOrBlank(p.month),
+    day: draftNumOrBlank(p.day),
+    hour: (p.hour == null || p.hour === "" || isNaN(Number(p.hour))) ? -1 : Number(p.hour)
+  };
+  if(!isDaily) out.gender = (p.gender === "M" || p.gender === "F") ? p.gender : "";
+  var any = out.name || out.year !== "" || out.month !== "" || out.day !== "" ||
+            out.hour >= 0 || out.cal === "lunar" || out.leap || out.gender === "M" || out.gender === "F";
+  return any ? out : null;
+}
+function draftBuild(){
+  return {
+    v: 35,
+    savedAt: Date.now(),
+    tab: state.tab || "saju",
+    sub: state.sub || "chart",
+    topics: selectedTopics(),
+    saju: draftSnapPerson(byId("form-saju"), false),
+    matchA: draftSnapPerson(byId("form-a"), false),
+    matchB: draftSnapPerson(byId("form-b"), false),
+    daily: draftSnapPerson(byId("form-daily"), true),
+    cal: draftSnapPerson(byId("form-cal"), false),
+    calYm: (calViewYm && /^\d{4}-\d{2}$/.test(calViewYm)) ? calViewYm : null,
+    payModalOpen: !!state.payModalOpen,
+    pendingOrder: state.pendingOrder || null,
+    payCode: state.payCodeDraft || "",
+    unlockedOrder: state.unlockedOrder || null
+  };
+}
+function saveDraft(){
+  if(!draftReady) return;
+  try{ lsSet(LS_DRAFT, JSON.stringify(draftBuild())); }catch(e){}
+}
+function loadDraft(){
+  try{
+    var raw = lsGet(LS_DRAFT);
+    if(!raw) return null;
+    var d = JSON.parse(raw);
+    return (d && typeof d === "object" && d.v === 35) ? d : null;
+  }catch(e){ return null; }
+}
+function draftPersonValid(p){
+  if(!p || typeof p !== "object") return null;
+  var out = {
+    name: String(p.name || "").replace(/^\s+|\s+$/g, "").slice(0, 20),
+    cal: (p.cal === "lunar") ? "lunar" : "solar",
+    leap: !!p.leap,
+    year: draftNumOrBlank(p.year),
+    month: draftNumOrBlank(p.month),
+    day: draftNumOrBlank(p.day),
+    hour: (p.hour == null || p.hour === "" || isNaN(Number(p.hour))) ? -1 : Number(p.hour),
+    gender: (p.gender === "M" || p.gender === "F") ? p.gender : ""
+  };
+  if(!out.name && out.year === "" && out.month === "" && out.day === "" && out.hour < 0 &&
+     !out.gender && out.cal === "solar" && !out.leap) return null;
+  return out;
+}
+function draftOrderCoreValid(o){
+  if(!o || typeof o !== "object") return false;
+  if(!(o.kind === "topics" || o.kind === "all" || o.kind === "match" || o.kind === "cal")) return false;
+  if(!o.key || !(Number(o.amount) > 0)) return false;
+  if(!(Number(o.at) > 0)) return false;
+  if(o.kind === "match"){
+    var a = draftPersonValid(o.pa), b = draftPersonValid(o.pb);
+    if(!a || !b || a.year === "" || a.month === "" || a.day === "" || b.year === "" || b.month === "" || b.day === "") return false;
+  } else {
+    var s = draftPersonValid(o.person);
+    if(!s || s.year === "" || s.month === "" || s.day === "") return false;
+    if(o.kind === "topics" && (!Array.isArray(o.topics) || !o.topics.length)) return false;
+    if(o.kind === "cal" && !/^\d{4}-\d{2}$/.test(String(o.ym || ""))) return false;
+  }
+  return true;
+}
+/* 24시간이 지난 결제 대기 주문은 자동 만료한다. */
+function draftPendingValid(o){
+  if(!draftOrderCoreValid(o)) return null;
+  if(Date.now() - Number(o.at) > DRAFT_TTL) return null;
+  return o;
+}
+/* 열람(인증 완료) 상태는 PDF 다운로드 전까지 만료하지 않는다 — ‘새 사주 보기’ 또는 PDF 저장으로만 해제/완료 */
+function draftUnlockedValid(o){
+  if(!draftOrderCoreValid(o)) return null;
+  o.downloaded = !!o.downloaded;
+  return o;
+}
+
 function cacheLoad(kind, key){
   try{
     var blob = JSON.parse(lsGet(LS_CACHE + kind) || "{}");
@@ -7320,6 +7464,8 @@ var state = {
   manse: null, daeunSel: 0, wolunYear: null, last: null,
   topics: [],                   /* 상단 주제 칩에서 고른 주제 키(결제할 주제) */
   pendingPay: null, paidKind: "",
+  /* v35 — 저장해 둔 결제 대기 주문(미완료) · 결제 창 열림 여부 · 코드 입력 중 값 · 열람(인증 완료) 주문 */
+  pendingOrder: null, payModalOpen: false, payCodeDraft: "", unlockedOrder: null,
   /* 1회용 결제권 — 메모리에만 둔다(새로고침하면 초기화).
      paid/paidKey: 결제를 마치고 아직 전송·저장을 하지 않은 결제권. voucherUsed: 한 번 소진된 뒤 표시용. */
   paid: false, paidKey: "", voucherUsed: false,
@@ -7402,10 +7548,12 @@ function toggleTopic(key){
   if(i >= 0) keys.splice(i, 1); else keys.push(key);
   state.topics = keys;
   refreshTopicResult();
+  saveDraft();   /* v35 — 주제 칩 클릭 즉시 저장 */
 }
 function clearTopics(){
   state.topics = [];
   refreshTopicResult();
+  saveDraft();
 }
 function bindScope(){
   var top = byId("scope-top");
@@ -7543,6 +7691,7 @@ function setSub(name){
         btns[i].getAttribute("data-sub") === name ? "true" : "false");
     }
   }
+  saveDraft();   /* v35 — 탭 전환 즉시 저장 */
 }
 
 function renderSaju(d){
@@ -7659,6 +7808,7 @@ function setTab(name){
   var sTop = byId("scope-top");
   if(sTop) sTop.hidden = (name !== "saju");
   try{ window.scrollTo({top: 0, behavior: "smooth"}); }catch(e){}
+  saveDraft();   /* v35 — 현재 탭 즉시 저장 */
 }
 
 function loadSaju(person, btn){
@@ -7748,8 +7898,81 @@ function startApp(){
   if(lastSub === "read" || lastSub === "time" || lastSub === "chart") state.sub = lastSub;
 
   state.topics = [];
+
+  /* ===== v35 — 저장해 둔 입력값·주제·탭·결제 대기 주문·열람 상태 복원 ===== */
+  var draft = loadDraft();
+  var savedDaily = null;
+  if(draft){
+    var dSaju = draftPersonValid(draft.saju);
+    if(dSaju) applyPersonToForm(byId("form-saju"), dSaju);
+    var dA = draftPersonValid(draft.matchA);
+    if(dA) applyPersonToForm(byId("form-a"), dA);
+    var dB = draftPersonValid(draft.matchB);
+    if(dB) applyPersonToForm(byId("form-b"), dB);
+    savedDaily = draftPersonValid(draft.daily);
+    if(savedDaily) applyPersonToForm(byId("form-daily"), savedDaily);
+    var dCal = draftPersonValid(draft.cal);
+    if(dCal){ applyPersonToForm(byId("form-cal"), dCal); calLastTouch = "cal"; }
+    if(draft.calYm && /^\d{4}-\d{2}$/.test(draft.calYm)) calViewYm = draft.calYm;
+    paintCalMonthBar();
+    if(Array.isArray(draft.topics)){
+      state.topics = draft.topics.filter(function(k){ return !!topicMeta(k); });
+    }
+    if(draft.tab === "saju" || draft.tab === "match" || draft.tab === "daily" || draft.tab === "cal") state.tab = draft.tab;
+    if(draft.sub === "chart" || draft.sub === "read" || draft.sub === "time") state.sub = draft.sub;
+
+    /* 결제 대기 주문 — 24시간 안이라면 그대로 살리고, 결제 창이 열려 있었으면 다시 연다 */
+    var po = draftPendingValid(draft.pendingOrder);
+    if(po){ state.pendingOrder = po; state.payModalOpen = !!draft.payModalOpen; }
+
+    /* 열람(인증 완료) 주문 — PDF 저장 전까지는 결과 화면·PDF 저장 버튼을 그대로 되살린다 */
+    var uo = draftUnlockedValid(draft.unlockedOrder);
+    if(uo){
+      state.unlockedOrder = uo;
+      if(!uo.downloaded){
+        applyUnlockedOrder(uo);
+        if(uo.kind === "match"){
+          state.tab = "match";
+          if(byId("form-a") && uo.pa) applyPersonToForm(byId("form-a"), uo.pa);
+          if(byId("form-b") && uo.pb) applyPersonToForm(byId("form-b"), uo.pb);
+        } else if(uo.kind === "cal"){
+          state.tab = "cal";
+          if(uo.ym && /^\d{4}-\d{2}$/.test(uo.ym)){ calViewYm = uo.ym; calLastTouch = "cal"; }
+          if(byId("form-cal") && uo.person) applyPersonToForm(byId("form-cal"), uo.person);
+        } else {
+          state.tab = "saju";
+          if(byId("form-saju") && uo.person) applyPersonToForm(byId("form-saju"), uo.person);
+        }
+      }
+    }
+    state.payCodeDraft = String(draft.payCode || "").replace(/[^0-9]/g, "").slice(0, 6);
+  }
+
   setTab(state.tab);
+
+  /* 오늘의 운세 입력칸은 사주 폼 값으로 덮어쓰이지 않게 저장해 둔 값을 다시 채운다 */
+  if(savedDaily){
+    fillDailyForm(savedDaily);
+    updateDailyStemNote();
+    try{
+      var sp0 = readDailyPerson(byId("form-saju"));
+      if(sp0 && sp0.year && sp0.month && sp0.day && !validBirthDate(sp0))
+        dailySyncKey = personDateKey(sp0) + "|" + sp0.hour;
+    }catch(e){}
+  }
   syncScopeUI();
+
+  draftReady = true;   /* 여기부터 입력·탭·결제 상태를 즉시 저장한다 */
+
+  /* 복귀 직후 — 결제 창이 열려 있었으면 그대로 다시 열고, 저장 전 리포트가 있으면 결과 화면을 되살린다 */
+  if(state.pendingOrder && state.payModalOpen){
+    openPayModal(state.pendingOrder, {restore: true});
+  }
+  if(state.unlockedOrder && !state.unlockedOrder.downloaded){
+    resumeUnlockedReport();
+  }
+  paintResumeBars();
+  saveDraft();
 
   bindShell();
 }
@@ -7777,8 +8000,8 @@ function bindShell(){
   on(byId("btn-daily"), "click", function(){ loadDaily("today", this); });
   on(byId("btn-daily-tomorrow"), "click", function(){ loadDaily("tomorrow", this); });
   on(byId("btn-cal"), "click", function(){ startCalOrder(); });
-  on(byId("calPrev"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), -1); paintCalMonthBar(); showMsg("msg-cal", ""); calAutoLoad(); });
-  on(byId("calNext"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), 1); paintCalMonthBar(); showMsg("msg-cal", ""); calAutoLoad(); });
+  on(byId("calPrev"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), -1); paintCalMonthBar(); showMsg("msg-cal", ""); calAutoLoad(); saveDraft(); });
+  on(byId("calNext"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), 1); paintCalMonthBar(); showMsg("msg-cal", ""); calAutoLoad(); saveDraft(); });
   /* 일운 달력 탭 — 생년월일시·성별·양력/음력을 바꾸면 무료 맛보기를 다시 그린다 */
   var fcalHost = byId("form-cal");
   if(fcalHost){
@@ -7798,7 +8021,26 @@ function bindShell(){
       var mode = (host && host.getAttribute("data-mode") === "tomorrow") ? "tomorrow" : "today";
       if(shown && shown !== dailyDateInfo(mode).date) loadDaily(mode);
     }
+    saveDraft();   /* v35 — 앱을 나가거나 돌아올 때마다 즉시 저장 */
   });
+
+  /* v35 — 입력·칩 클릭·셀렉트 변경·성별/달력 버튼 클릭마다 즉시 저장 */
+  ["form-saju", "form-a", "form-b", "form-daily", "form-cal"].forEach(function(id){
+    var h = byId(id);
+    if(!h) return;
+    on(h, "input", saveDraft);
+    on(h, "change", saveDraft);
+    on(h, "click", function(ev){
+      var t = ev && ev.target;
+      if(t && t.closest && t.closest(".seg-btn,.calseg-btn")) saveDraft();
+    });
+  });
+  /* 모바일 브라우저가 탭을 메모리에서 정리하기 직전(pagehide)에도 저장 */
+  if(typeof window !== "undefined" && window.addEventListener){
+    window.addEventListener("pagehide", saveDraft);
+    window.addEventListener("beforeunload", saveDraft);
+    window.addEventListener("resize", syncResumeBarTop);
+  }
 
   bindScope();
   bindCalSync();
@@ -8418,6 +8660,8 @@ function saveSajuFile(kind){
     return RP.deliverPdf(res.bytes, rep.filename, "save", rep.title);
   }).then(function(r){
     if(r && r.message) showToast(r.message);
+    /* v35 — PDF 파일이 실제로 저장된 뒤에만 downloaded:true 로 표시한다 */
+    if(r && r.ok) markReportDownloaded(kind);
   }).catch(function(e){
     if(RP.printFallback(rep)) showToast("PDF 글꼴을 받지 못해 인쇄 화면으로 열었습니다 — ‘PDF로 저장’을 골라 주세요");
     else showToast("PDF를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요");
@@ -8503,11 +8747,9 @@ function bindSajuActions(host){
         else if(act === "save") saveSajuFile(kind);
         else if(act === "share") shareSajuFile(kind);
         else if(act === "kakao") sendKakaoShare(kind);
-        /* 1회용 결제권 — 유료 결과(사주·궁합·일운 달력)를 저장·복사하면 소진한다. 무료(오늘의 운세)와
-           카톡으로 보내기(0원 · 친구 목록 열기)는 소진하지 않는다. */
-        if(act === "copy" || act === "save" || act === "share"){
-          if(kind === "saju" || kind === "match" || kind === "cal") consumeVoucher("export");
-        }
+        /* v35 — 결제권 소진(완료 표시)은 PDF 파일이 실제로 저장(downloaded)된 뒤에만 saveSajuFile 안에서 한다
+           (RP.deliverPdf 성공 → markReportDownloaded(kind)). 복사·공유는 저장 전까지 다시 들어와도
+           리포트를 그대로 볼 수 있도록 소진하지 않는다. */
       });
     })(btns[i]);
   }
@@ -14051,8 +14293,173 @@ function copyPayOrder(btn){
     }
   });
 }
-function openPayModal(pd){
+/* ---------------- v35 — 이어 하기 배너 · 저장 전 리포트 복원 ---------------- */
+function resumeOrderItemText(o){
+  if(!o) return "";
+  if(o.kind === "match") return "궁합 보기";
+  if(o.kind === "cal") return "일운 달력 · " + calMonthLabel(o.ym || "");
+  if(o.kind === "all") return "전체 사주 종합";
+  var ts = o.topics || [], n = ts.length;
+  var first = topicMeta(ts[0]);
+  if(n === 1) return "사주 풀이 · " + (first ? (first.emoji + " " + first.label) : "");
+  if(n > 1) return "사주 풀이 " + n + "개 주제 · " + (first ? (first.emoji + " " + first.label) : "") + " 외 " + (n - 1);
+  return "사주 풀이";
+}
+function syncResumeBarTop(){
+  try{
+    var tabs = document.querySelector(".tabs");
+    var root = document.documentElement;
+    if(!root || !root.style || !root.style.setProperty) return;
+    root.style.setProperty("--tabs-h", (tabs ? tabs.offsetHeight : 54) + "px");
+    var bh = 0;
+    ["pendingBar", "unlockedBar"].forEach(function(id){
+      var el = byId(id);
+      if(el && !el.hidden) bh += el.offsetHeight + 10;
+    });
+    root.style.setProperty("--bar-h", bh + "px");
+  }catch(e){}
+}
+function paintResumeBars(){
+  var pb = byId("pendingBar");
+  if(pb){
+    var po = state.pendingOrder;
+    if(po){
+      pb.innerHTML =
+        '<div class="rb-top"><span class="rb-ico" aria-hidden="true">💰</span><span class="rb-title">진행 중인 주문이 있습니다</span></div>' +
+        '<div class="rb-sub">(' + esc(won(po.amount)) + ' · ' + esc(resumeOrderItemText(po)) + ')</div>' +
+        '<div class="rb-acts"><button type="button" class="rb-btn" id="pendingResumeBtn">결제·코드 입력 이어서 하기</button></div>';
+      pb.hidden = false;
+      var rbtn = byId("pendingResumeBtn");
+      if(rbtn) on(rbtn, "click", function(){ if(state.pendingOrder) openPayModal(state.pendingOrder, {restore: true}); });
+    } else if(!pb.hidden || pb.innerHTML){
+      pb.hidden = true; pb.innerHTML = "";
+    }
+  }
+  var ub = byId("unlockedBar");
+  if(ub){
+    var u = state.unlockedOrder;
+    if(u){
+      var done = !!u.downloaded;
+      ub.className = "resumebar resumebar-done" + (done ? " is-done" : "");
+      ub.innerHTML =
+        '<div class="rb-top"><span class="rb-ico" aria-hidden="true">✅</span><span class="rb-title">' +
+          (done ? "리포트 저장 완료" : "저장 전 리포트가 있습니다") + '</span></div>' +
+        '<div class="rb-sub">(' + esc(won(u.amount)) + ' · ' + esc(resumeOrderItemText(u)) + ') — ' +
+          (done ? "저장을 마쳤습니다. 새 리포트를 보시려면 ‘새 사주 보기’를 눌러 주세요."
+                : "PDF 저장 버튼을 눌러 저장해 주세요. 저장 전까지는 다시 들어와도 그대로 열립니다.") + '</div>' +
+        '<div class="rb-acts">' +
+          (done ? "" : '<button type="button" class="rb-btn light" id="unlockedReopenBtn">리포트 다시 열기</button>') +
+          '<button type="button" class="rb-btn" id="unlockedResetBtn">새 사주 보기</button>' +
+        '</div>';
+      ub.hidden = false;
+      var ob = byId("unlockedReopenBtn");
+      if(ob) on(ob, "click", function(){ scrollToUnlockedResult(); });
+      var xb = byId("unlockedResetBtn");
+      if(xb) on(xb, "click", resetUnlockedReport);
+    } else if(!ub.hidden || ub.innerHTML){
+      ub.hidden = true; ub.innerHTML = "";
+    }
+  }
+  syncResumeBarTop();
+}
+function applyUnlockedOrder(u){
+  if(!u) return;
+  state.paid = true;
+  state.paidKey = u.key || "";
+  state.paidKind = u.kind;
+  state.voucherUsed = false;
+  if(u.kind === "cal" && u.key) state.calPaid[u.key] = 1;
+  paintVoucherNote();
+}
+function scrollToUnlockedResult(){
+  var u = state.unlockedOrder;
+  if(!u || u.downloaded) return;
+  var id = (u.kind === "match") ? "out-match" : (u.kind === "cal" ? "out-cal" : "out-saju");
+  var el = byId(id);
+  if(el && getHTML(id)){
+    try{ el.scrollIntoView({behavior: "smooth", block: "start"}); }catch(e){}
+  } else {
+    resumeUnlockedReport();
+  }
+}
+/* 저장 전 리포트 — 새로고침·재진입 후에도 결과 화면과 PDF 저장 버튼을 그대로 되살린다. */
+function resumeUnlockedReport(){
+  var u = state.unlockedOrder;
+  if(!u || u.downloaded) return;
+  applyUnlockedOrder(u);
+  if(u.kind === "match"){
+    if(byId("form-a") && u.pa) applyPersonToForm(byId("form-a"), u.pa);
+    if(byId("form-b") && u.pb) applyPersonToForm(byId("form-b"), u.pb);
+    if(state.tab !== "match") setTab("match");
+    runMatch(byId("btn-match"));
+  } else if(u.kind === "cal"){
+    calViewYm = u.ym || calViewYm || kstCalYm();
+    calLastTouch = "cal";
+    if(byId("form-cal") && u.person) applyPersonToForm(byId("form-cal"), u.person);
+    if(state.tab !== "cal") setTab("cal");   /* setTab → calAutoLoad 가 결제된 달(calPaid)로 그린다 */
+    paintCalMonthBar();
+    if(!getHTML("out-cal")) loadCal(byId("btn-cal"));
+  } else {
+    if(byId("form-saju") && u.person) applyPersonToForm(byId("form-saju"), u.person);
+    if(state.tab !== "saju") setTab("saju");
+    runSajuPurchase(u);
+  }
+  paintResumeBars();
+  saveDraft();
+}
+function resetUnlockedReport(){
+  state.unlockedOrder = null;
+  state.paid = false; state.paidKey = ""; state.paidKind = ""; state.voucherUsed = false;
+  state.viewMode = null; state.viewTopics = [];
+  state.calPaid = {};
+  state.last = null; state.manse = null;
+  rpMatchData = null; rpCalData = null; rpCalYear = 0; rpCalMonth = 0;
+  paintVoucherNote();
+  setHTML("out-saju", ""); showMsg("msg-saju", "");
+  setHTML("out-match", ""); showMsg("msg-match", "");
+  setHTML("out-cal", ""); showMsg("msg-cal", "");
+  paintCalMonthBar();
+  paintResumeBars();
+  if(state.tab !== "saju") setTab("saju");
+  saveDraft();
+  showToast("새 사주를 볼 준비가 됐어요 — 결제하고 6자리 확인 코드를 넣어 주세요");
+  try{ window.scrollTo({top: 0, behavior: "smooth"}); }catch(e){}
+}
+function unlockedKindMatchesReport(reportKind){
+  var u = state.unlockedOrder;
+  if(!u) return false;
+  if(reportKind === "match") return u.kind === "match";
+  if(reportKind === "cal") return u.kind === "cal";
+  return (u.kind === "topics" || u.kind === "all");
+}
+/* PDF 파일이 실제로 저장된 뒤에만 downloaded:true 로 표시한다 — 그 전까지는 열람 상태를 유지 */
+function markReportDownloaded(reportKind){
+  var u = state.unlockedOrder;
+  if(!u || u.downloaded) return;
+  if(!unlockedKindMatchesReport(reportKind)) return;
+  u.downloaded = true;
+  u.downloadedAt = Date.now();
+  state.paid = false; state.paidKey = ""; state.voucherUsed = true;   /* 1회용 결제권 — 저장으로 사용 완료 */
+  paintVoucherNote();
+  paintResumeBars();
+  saveDraft();
+}
+
+function openPayModal(pd, opt){
+  opt = opt || {};
+  if(!pd) return;
+  if(!opt.restore){
+    /* 새 주문 — 주문 시각·주문 요약 텍스트를 남긴다(복원용) */
+    pd.at = Date.now();
+    pd.summaryText = payOrderText(pd);
+    state.payCodeDraft = "";
+  } else {
+    if(!pd.at) pd.at = Date.now();
+    if(!pd.summaryText) pd.summaryText = payOrderText(pd);
+  }
   state.pendingPay = pd;
+  state.pendingOrder = pd;
+  state.payModalOpen = true;
   paintPayBank(pd);
   resetPayOrderCopy();
   var title = byId("payTitle"); if(title) title.textContent = pd.title || "결제";
@@ -14087,17 +14494,37 @@ function openPayModal(pd){
       items.hidden = false;
     } else { items.hidden = true; items.textContent = ""; }
   }
-  var ci = byId("payCodeInput"); if(ci) ci.value = "";
+  var ci = byId("payCodeInput"); if(ci) ci.value = opt.restore ? (state.payCodeDraft || "") : "";
   clearPayCodeError();
   var box = byId("payModal");
   if(box) box.hidden = false;
   try{ document.body.classList.add("modal-open"); }catch(e){}
   try{ var c = byId("payClose"); if(c && c.focus) c.focus(); }catch(e){}
+  paintResumeBars();
+  saveDraft();
 }
-function closePayModal(){
+function hidePayModal(){
   var box = byId("payModal");
   if(box) box.hidden = true;
   try{ document.body.classList.remove("modal-open"); }catch(e){}
+}
+function closePayModal(){ hidePayModal(); }   /* 내부용 — 창만 닫는다 */
+/* X(취소) — 결제 대기 주문을 해제한다. 폼 입력값·선택 주제는 그대로 둔다. */
+function dismissPayModal(){
+  hidePayModal();
+  state.payModalOpen = false;
+  state.pendingOrder = null;
+  state.pendingPay = null;
+  state.payCodeDraft = "";
+  paintResumeBars();
+  saveDraft();
+}
+/* 바깥 터치·Esc — 주문은 남겨 두고 창만 닫는다 → 금빛 배너 ‘결제·코드 입력 이어서 하기’로 다시 연다 */
+function softClosePayModal(){
+  hidePayModal();
+  state.payModalOpen = false;
+  paintResumeBars();
+  saveDraft();
 }
 function submitPayCode(){
   var pd = state.pendingPay;
@@ -14124,15 +14551,30 @@ function confirmPay(){
   /* 일운 달력 자물쇠 해제 — cal:YYYY-MM 결제(확인 코드)일 때만 그 달을 연다.
      v34: 전체 사주 종합에는 이달의 일운 달력을 자동 포함하지 않는다(📅 일운 달력 탭에서 1달 5,000원으로 따로 결제). */
   if (pd.kind === "cal") state.calPaid[pd.key] = 1;
+  /* v35 — 인증 완료 주문을 저장한다. PDF 파일을 실제로 저장하기 전(또는 ‘새 사주 보기’ 전)까지 유지된다. */
+  state.unlockedOrder = {
+    kind: pd.kind, key: pd.key, amount: pd.amount, title: pd.title || "", itemLabel: pd.itemLabel || "",
+    topics: (pd.topics || []).slice(),
+    person: pd.person ? cloneJson(pd.person) : null,
+    pa: pd.pa ? cloneJson(pd.pa) : null, pb: pd.pb ? cloneJson(pd.pb) : null,
+    ym: pd.ym || "",
+    at: Date.now(), downloaded: false,
+    summaryText: pd.summaryText || payOrderText(pd)
+  };
+  state.pendingOrder = null;
+  state.payModalOpen = false;
+  state.payCodeDraft = "";
   paintVoucherNote();
   closePayModal();
   state.pendingPay = null;
+  paintResumeBars();
+  saveDraft();
   showToast("결제가 확인되었습니다 — 리포트를 엽니다");
   executePayProduct(pd);
 }
 function bindPay(){
   paintPayTexts();
-  on(byId("payClose"), "click", closePayModal);
+  on(byId("payClose"), "click", function(){ dismissPayModal(); });   /* X = 명시적 취소 */
   on(byId("payOpen"), "click", submitPayCode);
   /* 계좌이체 입금 안내 박스 — [계좌 복사] */
   var bc = byId("payBankCopy");
@@ -14152,16 +14594,18 @@ function bindPay(){
       var el = (ev && ev.target) ? ev.target : ci;
       el.value = String(el.value || "").replace(/[^0-9]/g, "").slice(0, 6);
       clearPayCodeError();
+      state.payCodeDraft = el.value;   /* v35 — 입력 중인 코드도 저장 */
+      saveDraft();
     });
     on(ci, "keydown", function(ev){
       if(ev && (ev.key === "Enter" || ev.keyCode === 13)){ if(ev.preventDefault) ev.preventDefault(); submitPayCode(); }
     });
   }
   var box = byId("payModal");
-  if(box) on(box, "click", function(ev){ if(ev && ev.target === box) closePayModal(); });
+  if(box) on(box, "click", function(ev){ if(ev && ev.target === box) softClosePayModal(); });
   on(document, "keydown", function(ev){
     var b = byId("payModal");
-    if(ev && ev.key === "Escape" && b && !b.hidden) closePayModal();
+    if(ev && ev.key === "Escape" && b && !b.hidden) softClosePayModal();
   });
 }
 
