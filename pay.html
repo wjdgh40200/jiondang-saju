@@ -5179,6 +5179,7 @@ var CAL_HOSTS = {};            /* hostId → {saju, cm}  (달력 결과를 그�
 var calHostSeq = 0;
 var rpCalData = null;          /* 일운 달력 탭에서 연 사주 */
 var rpCalYear = 0, rpCalMonth = 0;
+var rpCalFocusDay = 0;         /* v32: 일운 달력 탭에서 사용자가 누른 날 — 단건 PDF 2쪽에 그 날 상세 */
 var calLastTouch = "";
 var calViewYm = null;          /* 일운 달력 탭에서 고른 달 (YYYY-MM) */
 
@@ -5735,6 +5736,7 @@ function calOpenDay(hostEl, dnum){
   var box = hostEl.querySelector("[data-cal-detail]");
   if (!box) return;
   var dn = parseInt(dnum, 10) || 0;
+  try{ if (hostEl.closest && hostEl.closest("#out-cal")) rpCalFocusDay = dn; }catch(e){}   /* v32: 단건 PDF 2쪽에 선택한 날 */
   /* 미결제 맛보기 — 오늘부터의 날짜는 상세 대신 잠금 안내 + 결제 버튼 */
   if (rec.lockFrom && dn >= rec.lockFrom) box.innerHTML = calLockInnerHtml(rec.cm, dn);
   else box.innerHTML = calDetailInnerHtml(rec.saju, rec.cm, dn);
@@ -5811,6 +5813,7 @@ function loadCal(btn, noScroll){
   var bad = validPerson(p);
   if (bad){ showMsg("msg-cal", bad); return; }
   var ym = calParseYm(calViewYm || kstCalYm());
+  rpCalFocusDay = 0;               /* 달·사람을 새로 불러오면 선택한 날 초기화(기본: 오늘) */
   showMsg("msg-cal", "");
   var out = byId("out-cal");
   if (!out) return;
@@ -5993,38 +5996,16 @@ function calReportFor(){
   var saju = rpCalData, year = rpCalYear, month = rpCalMonth;
   var cm = buildCalMonth(saju, year, month);
   var p = saju.person || {};
-  var blocks = [];
-  blocks.push({t: "band", seal: "地溫", brand: "地 溫 · ZION", title: year + "년 " + month + "월 일운 달력",
-    sub: (p.name || "무명") + " · " + (saju.birth_label || "") + " · 일간 " + (dayStemOf(saju) || ""), meta: "작성일 " + (function(){ var q = kstNow(); return q.year + "년 " + q.month + "월 " + q.day + "일"; })()});
-  blocks.push({t: "h2", text: "일운 달력 — 한 달 31일 일진·점수"});
-  blocks.push({t: "kv", rows: cm.days.map(function(d){
-    return [d.d + "일 (" + CAL_WD[d.wd] + ")", d.stem + d.branch + " " + d.hz + " · " + calFmtScore(d.total) + " · " + CAL_LVL_KO[d.lvl] + (d.d === cm.today ? " · 오늘" : "")];
-  })});
-  var t = kstNow();
-  var focus = null;
-  for (var i = 0; i < cm.days.length; i++){ var d = cm.days[i]; if (t.year === year && t.month === month && d.d === cm.today) focus = d; }
-  if (!focus) for (var j = 0; j < cm.days.length; j++) if (cm.days[j].wd === 6){ focus = cm.days[j]; break; }
-  if (focus){
-    blocks.push({t: "h2", text: month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") 상세 풀이"});
-    blocks.push({t: "kv", rows: [["일진", focus.stem + focus.branch + " (" + focus.hz + ") · " + calFmtScore(focus.total) + " · " + CAL_LVL_KO[focus.lvl]], ["등급", focus.grade + " " + focus.stars + " · " + focus.gradeLabel]]});
-    calDayDetailParas(saju, focus).forEach(function(pp){ blocks.push({t: "p", text: pp}); });
-    blocks.push({t: "h2", text: "12시진 — 시간대별 점수"});
-    blocks.push({t: "kv", rows: calHoursOf(saju, focus.stem).map(function(h){ return [h.label + " " + h.hz, calFmtScore(h.total) + " · " + h.grade]; })});
-    blocks.push({t: "p", text: calHoursSummary(calHoursOf(saju, focus.stem)).line});
-    if (focus.wd === 6){
-      var oh = calOhNumbers(saju, focus);
-      if (oh){
-        blocks.push({t: "h2", text: "토요일 오행 숫자 6개"});
-        blocks.push({t: "p", text: oh.numbers.map(calPad2).join("  ")});
-        oh.numbers.forEach(function(n, k){ blocks.push({t: "p", text: calPad2(n) + " — " + oh.roles[k] + " · " + oh.why[k]}); });
-        blocks.push({t: "note", text: "※ 이 숫자는 재미로만 봐 주세요."});
-      }
-    }
+  /* v32: 단건 일운 달력은 '전체 사주 종합' 09·10쪽과 같은 전용 2쪽 그래픽 렌더러(paintCalPage1·2)로 만든다.
+     구버전 일반 텍스트 빌더는 빈 표지·글자 겹침·□ 깨짐이 있어 쓰지 않는다. */
+  var focusDay = 0;
+  if (rpCalFocusDay){
+    for (var i = 0; i < cm.days.length; i++) if (cm.days[i].d === rpCalFocusDay) focusDay = rpCalFocusDay;
   }
-  blocks.push({t: "divider"});
-  blocks.push({t: "note", text: "지온사주 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요."});
-  return {kind: "cal", title: "지온사주 일운 달력", subTitle: (p.name || "") + " · " + year + "년 " + month + "월",
-    filename: "지온사주_일운달력_" + String(p.name || "무명").replace(/[\\/:*?"<>|\s]+/g, "_").substring(0, 20) + "_" + year + calPad2(month) + ".pdf", blocks: blocks};
+  return {kind: "cal", title: "지온사주 일운 달력",
+    subTitle: (p.name || "무명") + " · " + (saju.birth_label || ""),
+    filename: "지온사주_일운달력_" + String(p.name || "무명").replace(/[\\/:*?"<>|\s]+/g, "_").substring(0, 20) + "_" + year + calPad2(month) + ".pdf",
+    blocks: [{t: "calSingle", d: saju, year: year, month: month, focusDay: focusDay}]};
 }
 
 /* =====================================================================
@@ -8174,7 +8155,7 @@ function reportFor(kind){
   return RP.sajuReport(d, kstNow(), viewedTopics());
 }
 function reportSubTitle(rep){
-  if(rep.kind === "daily") return rep.subTitle || "";
+  if(rep.kind === "daily" || rep.kind === "cal") return rep.subTitle || "";
   if(rep.kind !== "saju") return "";
   var d = state.last || {};
   return (((d.person && d.person.name) || "무명") + " · " + (d.birth_label || "")).replace(/^ · $/, "");
@@ -8599,6 +8580,30 @@ Doc.prototype.newPage = function(){
 };
 Doc.prototype.page = function(i){ this.ops = this.pages[i]; return this.ops; };
 
+/* v32: 글꼴(jd-report-font*.ttf)에 없는 글자를 PDF에 그리기 전에 바꾼다 — □(두부) 깨짐 원천 차단.
+   · − (U+2212, 유니코드 마이너스) → ASCII '-'   · ± → '+/-'   · ÷ → '/'   · ● → '•'   · ○ → '·'
+   · ♥ · ✕ ✗ ✔ → 보유 글자      · 이모지·변형 선택자·ZWJ 는 지운다. */
+var PDF_CHAR_FIX = {
+  0x2212: "-", 0x00B1: "+/-", 0x00F7: "/", 0x25CF: "\u2022", 0x25CB: "\u00b7", 0x2665: "\u00b7",
+  0x2715: "\u00d7", 0x2717: "\u00d7", 0x2716: "\u00d7", 0x2714: "\u2713", 0x301C: "~", 0x00A0: " ",
+  0x200B: "", 0x200C: "", 0x200D: "", 0xFE0E: "", 0xFE0F: ""
+};
+function pdfSafeGids(f, cp, used){
+  /* 한 글자가 여러 글자로 바뀔 수 있어(± → +/-) gid 배열을 돌려준다. 없으면 null */
+  var arr = [];
+  var rep = PDF_CHAR_FIX[cp];
+  if (rep !== undefined){
+    for (var k = 0; k < rep.length; k++){
+      var rcp = rep.charCodeAt(k), rg = f.gidOf(rcp);
+      if (rg){ if (!(rg in used)) used[rg] = rcp; arr.push(rg); }
+    }
+    return arr;
+  }
+  var gid = f.gidOf(cp);
+  if (!gid) return null;
+  if (!(gid in used)) used[gid] = cp;
+  return [gid];
+}
 Doc.prototype.gids = function(fk, str){
   var f = this.fonts[fk], out = [];
   str = String(str == null ? "" : str);
@@ -8609,15 +8614,9 @@ Doc.prototype.gids = function(fk, str){
       if (lo >= 0xDC00 && lo <= 0xDFFF){ cp = 0x10000 + ((c - 0xD800) << 10) + (lo - 0xDC00); i++; }
       else cp = c;
     } else cp = c;
-    var gid = f.gidOf(cp);
-    if (!gid){
-      this.missing[String.fromCharCode(c)] = 1;
-      gid = f.gidOf(0x25A1);
-      if (!gid) gid = f.gidOf(0x003F);
-      if (!gid) gid = f.gidOf(0x0020);
-    }
-    if (!(gid in f.used)) f.used[gid] = cp;
-    out.push(gid);
+    var gs = pdfSafeGids(f, cp, f.used);
+    if (gs === null){ this.missing["U+" + cp.toString(16).toUpperCase()] = 1; continue; }   /* 모르는 글자는 □ 대신 건너뛴다 */
+    for (var g = 0; g < gs.length; g++) out.push(gs[g]);
   }
   return out;
 };
@@ -9278,7 +9277,8 @@ function analyzeBlocks(blocks){
       }
     }
   }
-  if (band0 && (band0.title || "").indexOf("궁합") >= 0) out.kind = "match";
+  if (blocks[0] && blocks[0].t === "calSingle") out.kind = "calSingle";
+  else if (band0 && (band0.title || "").indexOf("궁합") >= 0) out.kind = "match";
   else if (band0 && (band0.title || "").indexOf("운세") >= 0) out.kind = "daily";
   else if (out.topics.length) out.kind = "topic";
   return out;
@@ -9300,6 +9300,7 @@ function seasonIllustOf(an){ return "season_" + (an.season || "spring"); }
 /* 이 리포트에 필요한 그림 키 전체 (미리 받기) */
 function illustKeysForBlocks(blocks){
   var an = analyzeBlocks(blocks);
+  if (an.kind === "calSingle") return [];
   var keys = [seasonIllustOf(an), dmIllustOf(an)];
   function add(k){ if (k && keys.indexOf(k) < 0) keys.push(k); }
   if (an.kind === "match"){ add("pt_love"); return keys; }
@@ -11150,12 +11151,17 @@ function paintLifePage(g, d, meta, an){
 }
 
 /* ---------- 전체 사주 종합 10 — 📅 이달의 일운 달력 (막대 그래프 + 달력 그리드) ---------- */
-function paintCalPage1(g, d, year, month, meta, an){
+function paintCalPage1(g, d, year, month, meta, an, o){
+  o = o || {};
+  var single = !!o.single;
   var doc = g.doc, x = g.x, y = g.y, w = g.w;
   var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
   var cm = buildCalMonth(d, year, month);
-  drawBodyHead(doc, x, 26, w, {no: "09", title: "이달의 일운 달력 — " + year + "년 " + month + "월",
-    en: "DAILY FLOW · MONTHLY CALENDAR", meta: "일진 60갑자 · 용신 부합 점수(-4~+4)"}, pageNo);
+  drawBodyHead(doc, x, 26, w, single
+    ? {no: "01", title: year + "년 " + month + "월 일운 달력",
+       en: "DAILY FLOW · MONTHLY CALENDAR", meta: "일진 60갑자 · 용신 부합 점수(-4~+4)"}
+    : {no: "09", title: "이달의 일운 달력 — " + year + "년 " + month + "월",
+       en: "DAILY FLOW · MONTHLY CALENDAR", meta: "일진 60갑자 · 용신 부합 점수(-4~+4)"}, pageNo);
   var cy = y;
 
   /* 막대 그래프 */
@@ -11165,6 +11171,26 @@ function paintCalPage1(g, d, year, month, meta, an){
     if (!best || dd.total > best.total) best = dd;
     if (!worst || dd.total < worst.total) worst = dd;
   });
+  if (single){
+    /* 핵심 요약 3칸 — 최고의 날 · 조심할 날 · 집계 */
+    var sGap = 6, sW = (w - sGap * 2) / 3, sH = 42;
+    var bestV = month + "월 " + best.d + "일 (" + CAL_WD[best.wd] + ") " + best.stem + best.branch;
+    var worstV = month + "월 " + worst.d + "일 (" + CAL_WD[worst.wd] + ") " + worst.stem + worst.branch;
+    var cntV = "길일 " + ng + "일 · 평일 " + nm + "일 · 주의 " + nw + "일";
+    var sumCards = [
+      {k: "★ 최고의 날", v: bestV, s: calPdfScore(best.total) + " · " + CAL_LVL_KO[best.lvl], c: C("8A6412"), bg: C("FFF9E6"), bd: C("E3CB92")},
+      {k: "조심할 날", v: worstV, s: calPdfScore(worst.total) + " · " + CAL_LVL_KO[worst.lvl], c: C("5E4A82"), bg: C("F8F4FB"), bd: C("CBBBDD")},
+      {k: "집계", v: cntV, s: year + "년 " + month + "월 · " + cm.days.length + "일", c: C("2F6B50"), bg: C("FAFBF5"), bd: C("CFDDCC")}
+    ];
+    for (var si = 0; si < sumCards.length; si++){
+      var sx0 = x + si * (sW + sGap), sc = sumCards[si];
+      doc.rrect(sx0, cy, sW, sH, 6, sc.bg, sc.bd, 0.7);
+      doc.text(sc.k, sx0 + 9, cy + 5.0, 10, 7.0, {font: "B", color: sc.c});
+      doc.text(sc.v, sx0 + 9, cy + 16.4, 12, fitSize2(doc, sc.v, 9.4, sW - 18, "S", 0, 6.4), {font: "S", color: C("2E271F")});
+      doc.text(sc.s, sx0 + 9, cy + 29.4, 10, 7.2, {font: "B", color: sc.c});
+    }
+    cy += sH + 9;
+  }
   var lg = [["good", "길일 " + ng + "일 (+2~+4)"], ["mid", "평일 " + nm + "일 (-1~+1)"], ["warn", "주의 " + nw + "일 (-2~-4)"]];
   var lx = x;
   var dotCol = {good: C("EBC97F"), mid: C("FFFDF7"), warn: C("CBB8E4")};
@@ -11253,16 +11279,20 @@ function paintCalPage1(g, d, year, month, meta, an){
 }
 
 /* ---------- 전체 사주 종합 11 — 오늘(토요일) 상세 풀이 + 12시진 + 오행 숫자 6개 ---------- */
-function paintCalPage2(g, d, year, month, meta, an){
+function paintCalPage2(g, d, year, month, meta, an, o){
+  o = o || {};
+  var single = !!o.single;
   var doc = g.doc, x = g.x, y = g.y, w = g.w;
   var pageNo = (g.flow && g.doc === g.flow.doc) ? g.doc.pages.length : 0;
   var cm = buildCalMonth(d, year, month);
   var t = kstNow();
   var focus = null;
-  for (var i = 0; i < cm.days.length; i++) if (t.year === year && t.month === month && cm.days[i].d === cm.today) focus = cm.days[i];
+  /* 단건 리포트 — 달력에서 사용자가 누른 날(또는 오늘)을 먼저 고른다 */
+  if (single && o.focusDay){ for (var f0 = 0; f0 < cm.days.length; f0++) if (cm.days[f0].d === o.focusDay) focus = cm.days[f0]; }
+  for (var i = 0; i < cm.days.length && !focus; i++) if (t.year === year && t.month === month && cm.days[i].d === cm.today) focus = cm.days[i];
   if (!focus) for (var j = 0; j < cm.days.length; j++) if (cm.days[j].wd === 6){ focus = cm.days[j]; break; }
   if (!focus) focus = cm.days[0];
-  drawBodyHead(doc, x, 26, w, {no: "10", title: month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") 상세 풀이 · 12시진",
+  drawBodyHead(doc, x, 26, w, {no: single ? "02" : "10", title: month + "월 " + focus.d + "일 (" + CAL_WD[focus.wd] + ") 상세 풀이 · 12시진",
     en: "DAILY READING · 12 DOUBLE-HOURS" + (focus.wd === 6 ? " · FIVE-ELEMENT NUMBERS" : ""), meta: focus.stem + focus.branch + " · " + calPdfScore(focus.total) + " · " + CAL_LVL_KO[focus.lvl]}, pageNo);
   var cy = y;
   doc.rrect(x, cy, w, 30, 7, C("FBF6EC"), C("E3D1A8"), 0.7);
@@ -11333,6 +11363,20 @@ function paintCalPage2(g, d, year, month, meta, an){
     }
   }
   doc.text("지온사주 사주·궁합 · 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", x + w / 2, cy + 2, 10, 6.8, {font: "R", color: T.muted, align: "center"});
+  if (single){
+    /* 하단 地溫 서명 — 단건 리포트는 2쪽 끝을 서명 카드로 닫는다 */
+    var sy = Math.max(cy + 30, 640);
+    if (sy + 66 < 780){
+      doc.gradH(x, sy, w, 1.05, [[0, C("B08A3E")], [0.5, C("D9BE84")], [1, C("B08A3E")]]);
+      doc.rect(x, sy + 3.4, w, 0.55, C("E3D5B5"));
+      drawSeal(doc, x, sy + 16, 0.88);
+      doc.text("地 溫 · 지온사주 일운 달력", x + 50, sy + 18, 12, 10.2, {font: "S", color: C("3A2E1E")});
+      doc.text((g.flow && g.flow.meta && g.flow.meta.sub) ? g.flow.meta.sub : "", x + 50, sy + 32.4, 11, 7.8, {font: "R", color: C("6A5E4D")});
+      doc.text("만세력으로 본 풀이입니다.", x + w, sy + 18, 11, 7.4, {font: "R", color: T.muted, align: "right"});
+      doc.text("참고로만 받아들이세요.", x + w, sy + 31, 11, 7.4, {font: "R", color: T.muted, align: "right"});
+      cy = sy + 62;
+    }
+  }
   return (cy + 16) - y;
 }
 
@@ -11591,6 +11635,12 @@ Flow.prototype.startGeneric = function(){
   var rec = {idx: 0, noHeader: true, head: null, reads: [], sec: ""};
   this.pages.push(rec); this.cur = rec; this.y = 40;
 };
+/* v32: 단건 일운 달력 — 표지 없이 1쪽(막대·달력)·2쪽(상세·12시진·오행 숫자) 그래픽으로 바로 시작 */
+Flow.prototype.startCalSingle = function(){
+  this.coverPage = false;
+  var rec = {idx: 0, noHeader: true, head: null, reads: [], sec: ""};
+  this.pages.push(rec); this.cur = rec; this.y = this.top;
+};
 Flow.prototype.g = function(sec, docOverride){
   return {doc: docOverride || this.doc, x: this.x0, y: this.y, w: this.cw, sec: sec, flow: this, an: this.an};
 };
@@ -11694,7 +11744,7 @@ Flow.prototype.decorate = function(){
     var fy = 792;
     doc.line(X, fy, X + W, fy, C("E2D4B8"), 0.55);
     var sub = String(this.meta.sub || "").trim();
-    var footL = "地溫 · 지온사주 사주 리포트" + (sub ? " — " + sub : "") + " · 만세력으로 본 풀이(참고용)";
+    var footL = "地溫 · " + (this.kind === "calSingle" ? "지온사주 일운 달력" : "지온사주 사주 리포트") + (sub ? " — " + sub : "") + " · 만세력으로 본 풀이(참고용)";
     doc.text(ellipsis(doc, footL, 7.0, W - 70, "R"), X, fy + 5.4, 11, 7.0, {font: "R", color: C("8E816C")});
     if (rec.sec) doc.text(rec.sec, X + W - 44, fy + 5.2, 10, 6.8, {font: "B", color: C("8A7347"), align: "right"});
     doc.text(padNum(pageNo) + " / " + padNum(total), X + W, fy + 4.2, 12, 8.2, {font: "S", color: C("4D3F2C"), align: "right"});
@@ -12096,6 +12146,20 @@ function buildSajuItems(blocks, flow){
   return items;
 }
 
+/* ---------- v32: 단건 일운 달력 — 2쪽 그래픽 (전체 사주 종합 09·10쪽과 같은 전용 렌더러) ---------- */
+function buildCalSingleItems(blocks, flow){
+  var cb = null;
+  for (var i = 0; i < blocks.length; i++) if (blocks[i] && blocks[i].t === "calSingle") cb = blocks[i];
+  if (!cb) return [];
+  var opt = {single: true, focusDay: cb.focusDay || 0};
+  return [
+    {bonus: true, toc: "일운 달력 — 막대 그래프·달력",
+      fn: function(g){ return paintCalPage1(g, cb.d, cb.year, cb.month, flow.meta, flow.an, opt); }},
+    {forcePage: true, bonus: true, toc: "선택한 날 상세 풀이 · 12시진",
+      fn: function(g){ return paintCalPage2(g, cb.d, cb.year, cb.month, flow.meta, flow.an, opt); }}
+  ];
+}
+
 /* 사주 블록이 12섹션 모양이 아닐 때: h2 마다 일반 흐름 */
 function buildGenericSajuItems(blocks, flow){ return buildGenericItems(blocks, flow, true); }
 
@@ -12265,7 +12329,10 @@ function layoutReport(doc, blocks, meta){
   var hasPillars = false;
   for (var i = 0; i < blocks.length; i++) if (blocks[i] && blocks[i].t === "pillars"){ hasPillars = true; break; }
   var items;
-  if (kind === "saju" && hasPillars){
+  if (kind === "calSingle"){
+    flow.startCalSingle();
+    items = buildCalSingleItems(blocks, flow);
+  } else if (kind === "saju" && hasPillars){
     flow.startSaju(blocks);
     items = buildSajuItems(blocks, flow);
   } else if (kind === "topic"){
@@ -13002,6 +13069,9 @@ function rpBlocksHtml(blocks){
         out.push('<h2>' + b.year + '년 ' + b.month + '월 일운 달력</h2>');
         out.push(calBlockHtml(b.d, buildCalMonth(b.d, b.year, b.month), {embed: true, openDay: 0}));
       }
+    } else if (t === "calSingle"){
+      /* 인쇄 대체 화면(글꼴을 못 받았을 때) — 단건 일운 달력은 글 요약으로 대신한다 */
+      if (typeof calPlainText === "function") out.push('<pre style="white-space:pre-wrap;font-family:inherit">' + rpEsc(calPlainText(b.d, b.year, b.month)) + "</pre>");
     } else if (t === "divider"){
       out.push("<hr>");
     }
