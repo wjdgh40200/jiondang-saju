@@ -232,6 +232,22 @@ button.tile:active{transform:scale(.96)}
 .wcell.nb{font-size:12.5px;font-weight:700;padding:5px 0;letter-spacing:-.02em}
 .wcell.hch{font-size:12px;font-weight:700;padding:4px 0;min-height:34px;line-height:1.22;color:#5c3d06}
 .wcell.hch.diag{font-weight:800;color:#3c2a05;font-size:13px}
+/* 형충회합 — 방합(오행 색 배지)·삼합(테두리 배지) 강조 */
+.wcell.hch .hch-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px 2px;line-height:1.15;max-width:100%}
+.wcell.hch .hrel{font-weight:700;color:#5c3d06}
+.wcell.hch .hsep{color:#b3a273;font-weight:700;margin:0 -1px}
+.wcell.hch .hchip{display:inline-block;white-space:nowrap;border-radius:6px;line-height:1.25;letter-spacing:-.02em;font-weight:900}
+.wcell.hch .hchip.bh{font-size:12px;padding:1px 5px;border:1.5px solid;box-shadow:0 1px 2px rgba(25,45,25,.14)}
+.wcell.hch .hchip.sh{font-size:11px;padding:0 4px;border:1px dashed #C4B48A;font-weight:700;background:#fffdf8;color:#7a6428}
+/* 방합 오행 색: 목(0) 초록 · 화(1) 빨강 · 금(3) 슬레이트 · 수(4) 파랑 */
+.wcell.hch .hchip.bh.bh-e0{background:#DCF4E4;border-color:#45B168;color:#0D5A2A}
+.wcell.hch .hchip.bh.bh-e1{background:#FDE1E1;border-color:#E57474;color:#9A1A1A}
+.wcell.hch .hchip.bh.bh-e3{background:#E6ECEF;border-color:#8AA0AC;color:#2E4350}
+.wcell.hch .hchip.bh.bh-e4{background:#DFE9FB;border-color:#6A8EDF;color:#16317D}
+.wcell.hch.has-bh.bh-e0{background:#EAF7EE}
+.wcell.hch.has-bh.bh-e1{background:#FFECEC}
+.wcell.hch.has-bh.bh-e3{background:#EDF1F3}
+.wcell.hch.has-bh.bh-e4{background:#E9F0FD}
 .wrow .wcell.span4{grid-column:2 / span 4}
 .wcell.ohang{font-size:13.5px;font-weight:800;padding:6px 0;letter-spacing:.01em;cursor:pointer}
 .wcell.ohang .c0{color:var(--wood)} .wcell.ohang .c1{color:var(--fire)} .wcell.ohang .c2{color:#a97400} .wcell.ohang .c3{color:var(--metal)} .wcell.ohang .c4{color:var(--water)}
@@ -772,8 +788,9 @@ var MR = (function(){
   var WONJIN = [[0,7],[1,6],[2,9],[3,8],[4,11],[5,10]];
   var GWIMUN = [[0,9],[1,6],[2,7],[3,8],[4,11],[5,10]];
   var JIMANG = [[4,5],[10,11]];
-  var BANGHAP = [[2,3,4,"목"],[5,6,7,"화"],[8,9,10,"금"],[11,0,1,"수"]];
-  var SAMHAP  = [[8,0,4,"수"],[2,6,10,"화"],[11,3,7,"목"],[5,9,1,"금"]];
+  /* [지지1, 지지2, 지지3, 오행이름, 오행번호(0목·1화·3금·4수)] */
+  var BANGHAP = [[2,3,4,"목",0],[5,6,7,"화",1],[8,9,10,"금",3],[11,0,1,"수",4]];
+  var SAMHAP  = [[8,0,4,"수",4],[2,6,10,"화",1],[11,3,7,"목",0],[5,9,1,"금",3]];
   var SELF_HYEONG = [4,6,9,11];                  /* 辰午酉亥 자형 */
 
   function inPairs(a,b,list){
@@ -795,12 +812,12 @@ var MR = (function(){
     }
     var i;
     for (i = 0; i < BANGHAP.length; i++){
-      if (inTriple(a,b,BANGHAP[i])) { out.push({t:"방합", s:"방합(" + BANGHAP[i][3] + ")"}); break; }
+      if (inTriple(a,b,BANGHAP[i])) { out.push({t:"방합", s:"방합(" + BANGHAP[i][3] + ")", e:BANGHAP[i][4]}); break; }
     }
     for (i = 0; i < SAMHAP.length; i++){
       if (inTriple(a,b,SAMHAP[i])){
         var full = allBranches && allBranches.indexOf(SAMHAP[i][0]) >= 0 && allBranches.indexOf(SAMHAP[i][1]) >= 0 && allBranches.indexOf(SAMHAP[i][2]) >= 0;
-        out.push({t: full ? "삼합" : "반합", s:(full ? "삼합" : "반합") + "(" + SAMHAP[i][3] + ")"});
+        out.push({t: full ? "삼합" : "반합", s:(full ? "삼합" : "반합") + "(" + SAMHAP[i][3] + ")", e:SAMHAP[i][4]});
         break;
       }
     }
@@ -993,7 +1010,8 @@ var MR = (function(){
     var diffMin = 0, termRef = nt;
     if (nt) diffMin = forward ? (nt.t - kstMin) : (kstMin - nt.t);
     var daeunYears = diffMin / (3 * 1440);         /* 3일 = 1년 */
-    var daeunNumber = Math.floor(daeunYears + 1e-9);
+    /* 반올림 — 나머지가 1일 12시간(0.5년) 이상이면 올림 */
+    var daeunNumber = Math.round(daeunYears);
     if (daeunNumber < 1) daeunNumber = 1;
 
     var monthIdx60 = ganjiIdx60(mStem, mBranch);
@@ -1853,7 +1871,7 @@ var MDesc = (function(){
         var dtTerm = ch.daeun.term, dm = ch.daeun.diffMin;
         var diffTxt = Math.floor(dm / 1440) + "일 " + Math.floor((dm % 1440) / 60) + "시간 " + (dm % 60) + "분";
         var tc = MR.clockOfMin(dtTerm.t);
-        bodyD += '<span class="k">대운수 계산</span><p>생시에서 ' + (ch.daeun.forward ? "다음" : "이전") + ' 절입인 ' + MR.TERM_NAME[dtTerm.k] + '(' + tc.y + '-' + MR.pad2(tc.m) + '-' + MR.pad2(tc.d) + ' ' + MR.pad2(tc.hh) + ':' + MR.pad2(tc.mi) + ')까지 ' + diffTxt + ' → 3일=1년으로 나누면 ' + ch.daeun.years.toFixed(2) + '년이라 대운수 ' + ch.daeun.number + '입니다. 대운은 전통나이 ' + ch.daeun.number + '세부터 10년씩 바뀝니다.</p>';
+        bodyD += '<span class="k">대운수 계산</span><p>생시에서 ' + (ch.daeun.forward ? "다음" : "이전") + ' 절입인 ' + MR.TERM_NAME[dtTerm.k] + '(' + tc.y + '-' + MR.pad2(tc.m) + '-' + MR.pad2(tc.d) + ' ' + MR.pad2(tc.hh) + ':' + MR.pad2(tc.mi) + ')까지 ' + diffTxt + ' → 3일=1년으로 나누면 ' + ch.daeun.years.toFixed(2) + '년이라 반올림하면 대운수 ' + ch.daeun.number + '입니다. <span style="color:var(--mute);font-size:12px">(반올림 기준: 3일=1년이니 1일=4개월 — 나머지 1일 12시간 이상이면 올림)</span> 대운은 전통나이 ' + ch.daeun.number + '세부터 10년씩 바뀝니다.</p>';
       }
       bodyD += '<p style="color:var(--mute);font-size:12px">대운 방향은 ' + (ch.daeun.forward ? "순행" : "역행") + '이고 대운수는 ' + ch.daeun.number + '입니다. 타일을 누르면 아래 세운(년운)이 이 대운의 10년으로 바뀝니다.</p>';
       return { title: dd.age + "세 대운 · " + stHan(dd.stem) + BH[dd.branch] + " (" + K[dd.stem] + BK[dd.branch] + ")", badges: [{t: dd.stemTG, c:"now"}, {t: dd.branchTG}, {t: MR.UNSUNG[dd.unsung]}, {t: dd.startYear + "~" + dd.endYear}].concat(isCur ? [{t:"현재 대운", c:"now"}] : []), body: bodyD };
@@ -1941,7 +1959,7 @@ var MDesc = (function(){
         return { title:"납음오행 읽는 법", badges:[], body: bR };
       }
       if (what === "hch"){
-        bR = '<p class="q">형충회합 — 네 지지가 서로 맺고 부딪히는 관계</p><p>방합·삼합·반합·육합(合), 충(沖), 형(刑), 파(破), 해(害), 원진(怨嗔), 귀문(鬼門), 지망(天羅地網)을 4×4 표로 보여 줍니다. 가로·세로 양쪽이 같은 기둥이 만나는 대각선 칸에는 그 지지 자신을 적고, 자형(辰午酉亥)이면 자형으로 표시합니다.</p>';
+        bR = '<p class="q">형충회합 — 네 지지가 서로 맺고 부딪히는 관계</p><p>방합·삼합·반합·육합(合), 충(沖), 형(刑), 파(破), 해(害), 원진(怨嗔), 귀문(鬼門), 지망(天羅地網)을 4×4 표로 보여 줍니다. 가로·세로 양쪽이 같은 기둥이 만나는 대각선 칸에는 그 지지 자신을 적고, 자형(辰午酉亥)이면 자형으로 표시합니다.</p><p><b>방합</b>이 있는 칸은 방합 오행 색 배지(寅卯辰 목=초록 · 巳午未 화=빨강 · 申酉戌 금=슬레이트 · 亥子丑 수=파랑)로, <b>삼합</b>은 점선 테두리 배지로 강조해 한눈에 구분합니다.</p>';
         return { title:"형충회합 표 읽는 법", badges:[], body: bR };
       }
       if (what === "sb"){
@@ -2312,6 +2330,12 @@ var MDesc = (function(){
   }
 
   /* ── ① 원국표 ── */
+  /* 형충회합 칸 표시 — 방합은 오행 색 배지, 삼합은 테두리 배지로 살짝 구분 */
+  function hchRelHtml(x){
+    if (x.t === "방합") return '<span class="hchip bh bh-e' + x.e + '">방합</span>';
+    if (x.t === "삼합") return '<span class="hchip sh bh-e' + x.e + '">삼합</span>';
+    return '<span class="hrel">' + x.t + '</span>';
+  }
   function wongukCardInner(){
     var ch = S.chart, d = ch.derived, P = ch.pillars;
     var h = cardHead(1, "원국표", "사주팔자 · 시·일·월·년", "ov|wonguk");
@@ -2401,8 +2425,14 @@ var MDesc = (function(){
           h += '<button type="button" class="wcell hch band diag" data-d="hc|' + r + '|' + c + '">← (' + BH[pp.branch] + ') →' + (self ? '<span style="display:block;font-size:10.5px;font-weight:700">자형</span>' : '') + '</button>';
         } else {
           var rs = ch.hch[r][c];
-          var txt = rs.length ? rs.map(function(x){ return x.t; }).join(",") : "-";
-          h += '<button type="button" class="wcell hch band" data-d="hc|' + r + '|' + c + '">' + txt + '</button>';
+          if (!rs.length){
+            h += '<button type="button" class="wcell hch band" data-d="hc|' + r + '|' + c + '">-</button>';
+          } else {
+            var bhEl = -1;
+            for (var q = 0; q < rs.length; q++){ if (rs[q].t === "방합") bhEl = rs[q].e; }
+            var inner = rs.map(function(x){ return hchRelHtml(x); }).join('<span class="hsep">,</span>');
+            h += '<button type="button" class="wcell hch band' + (bhEl >= 0 ? ' has-bh bh-e' + bhEl : '') + '" data-d="hc|' + r + '|' + c + '"><span class="hch-in">' + inner + '</span></button>';
+          }
         }
       }
       h += '</div>';
