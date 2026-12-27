@@ -73,6 +73,16 @@ button{cursor:pointer}
 #formCard .card-h .hint{color:#4a5b8f;font-weight:600}
 #formCard .recent{border-top:1.5px solid #c9d2ea;background:#f3f6ff}
 #formCard .btn-primary{margin:12px 12px 8px;width:calc(100% - 24px);box-shadow:0 4px 12px rgba(31,67,184,.32)}
+/* v4.2: 만세력 보기 + 🔄 새로 입력 같은 줄 배치 */
+.go-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch;margin:12px 12px 8px}
+#formCard .go-row .btn-primary{margin:0;width:100%;min-width:0;white-space:nowrap;padding-left:6px;padding-right:6px}
+.btn-reset{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0;padding:13px 13px;border:1.5px solid #2A438A;border-radius:12px;
+  background:#fff;color:#1e2f6b;font-weight:800;font-size:15px;letter-spacing:.01em;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(42,67,138,.14);
+}
+.btn-reset:active{transform:translateY(1px);background:#eef2ff}
+.go-row+.form-err{margin-top:0}
 .f-row{padding:9px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px dashed #c7d1e8;}
 .f-row:last-of-type{border-bottom:0}
 .f-lbl{width:72px;flex:0 0 72px;font-size:13px;color:#1e2f6b;font-weight:800;line-height:1.25}
@@ -577,7 +587,10 @@ button.scell:active{background:#eef3ff}
     </div>
     <div class="note" id="jasiNote">조자시는 23시 이후를 다음 날 일주로 보고, 야자시는 23:00~23:59를 당일 일주로 둡니다.</div>
 
-    <button type="button" class="btn-primary" id="btnGo">만세력 보기</button>
+    <div class="go-row" id="goRow">
+      <button type="button" class="btn-primary" id="btnGo">만세력 보기</button>
+      <button type="button" class="btn-reset" id="btnReset" aria-label="입력칸 새로 입력">🔄 새로 입력</button>
+    </div>
     <div class="form-err" id="formErr"></div>
 
     <div class="recent" id="recentWrap" hidden>
@@ -3652,6 +3665,7 @@ var MDesc = (function(){
       $(id).addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); go(); } });
     });
     $("btnGo").addEventListener("click", go);
+    $("btnReset").addEventListener("click", resetForm);
     $("recClear").addEventListener("click", function(){
       if (!confirm("최근 본 사주 목록을 모두 지울까요?")) return;
       try { localStorage.removeItem(RECENT_KEY); } catch(e){}
@@ -3669,6 +3683,29 @@ var MDesc = (function(){
       fillForm(rec); go();
     });
   }
+  /* ══════════ v4.2: 🔄 새로 입력 (원클릭 초기화) ══════════ */
+  function resetForm(){
+    $("fName").value = "";
+    $("fY").value = ""; $("fM").value = ""; $("fD").value = ""; $("fH").value = "";
+    $("fH").disabled = false;
+    $("fLeap").checked = false; $("fLeap").disabled = true; $("fLeapWrap").classList.add("off");
+    $("fUnknown").checked = false; $("fUnknownWrap").classList.remove("off");
+    F.gender = "M"; setSeg("fGender", "M");
+    F.cal = "S"; setSeg("fCal", "S");
+    F.dst = "auto"; setSeg("fDst", "auto");
+    F.jasi = "jo"; setSeg("fJasi", "jo");
+    $("formErr").textContent = "";
+    /* 펼쳐져 있던 💰 재물운·🩺 건강운 패널 접기 (초기 상태) */
+    closeV4Panel();
+    /* 입력 폼 상단으로 부드럽게 스크롤(고정 상단바 높이만큼 띄움) + 이름 칸 자동 포커스 */
+    try {
+      var tb = document.querySelector(".topbar");
+      var off = (tb ? tb.getBoundingClientRect().height : 0) + 6;
+      var top = $("formCard").getBoundingClientRect().top + (window.pageYOffset || 0) - off;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    } catch(e){ try { $("formCard").scrollIntoView({ behavior:"smooth", block:"start" }); } catch(e1){} }
+    try { $("fName").focus({ preventScroll:true }); } catch(e2){ try { $("fName").focus(); } catch(e3){} }
+  }
   function fillForm(r){
     $("fName").value = r.name || "";
     F.gender = r.gender; setSeg("fGender", r.gender);
@@ -3685,14 +3722,31 @@ var MDesc = (function(){
   }
 
   /* ══════════ 최근 본 사주 (localStorage) ══════════ */
+  /* v4.2: 같은 사람 키 = 이름+성별+달력+윤달+YYYY-MM-DD+HH/모름 */
+  function recId(r){
+    return [r.name||"", r.gender, r.cal, r.leap?1:0, r.y, r.m, r.d, r.unknown?1:(r.hh)].join("|");
+  }
+  /* 로드 시 중복 정리(dedupe) — 최신 순(앞쪽) 유지, 정리된 목록은 즉시 저장 */
   function loadRecent(){
-    try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]") || []; } catch(e){ return []; }
+    var raw;
+    try { raw = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]") || []; } catch(e){ return []; }
+    if (!Array.isArray(raw)) return [];
+    var seen = {}, out = [], changed = false;
+    for (var i = 0; i < raw.length; i++){
+      var r = raw[i];
+      if (!r || typeof r !== "object"){ changed = true; continue; }
+      var k = recId(r);
+      if (seen[k]){ changed = true; continue; }
+      seen[k] = 1;
+      if (r.id !== k){ r.id = k; changed = true; }
+      out.push(r);
+    }
+    if (out.length > 12){ out = out.slice(0, 12); changed = true; }
+    if (changed){ try { localStorage.setItem(RECENT_KEY, JSON.stringify(out)); } catch(e){} }
+    return out;
   }
   function saveRecent(list){
     try { localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 12))); } catch(e){}
-  }
-  function recId(r){
-    return [r.name||"", r.gender, r.cal, r.leap?1:0, r.y, r.m, r.d, r.unknown?1:(r.hh), r.dst, r.jasi].join("|");
   }
   function addRecent(inp, ch){
     var r = {
@@ -3834,7 +3888,8 @@ var MDesc = (function(){
   }
   function toggleV4(kind){
     if (!S.chart) return;
-    S.v4 = (S.v4 === kind) ? null : kind;
+    if (S.v4 === kind){ closeV4Panel(); return; }
+    S.v4 = kind;
     var bs = document.querySelectorAll("#v4btns [data-v4]");
     for (var i = 0; i < bs.length; i++){
       var on = bs[i].getAttribute("data-v4") === S.v4;
@@ -3845,9 +3900,20 @@ var MDesc = (function(){
     }
     var panel = $("v4panel");
     if (!panel) return;
-    if (!S.v4){ panel.hidden = true; panel.innerHTML = ""; return; }
     panel.hidden = false;
     panel.innerHTML = MDesc.overviewHtml(S.chart, S.v4);
+  }
+  function closeV4Panel(){
+    S.v4 = null;
+    var bs = document.querySelectorAll("#v4btns [data-v4]");
+    for (var i = 0; i < bs.length; i++){
+      bs[i].classList.remove("on");
+      bs[i].setAttribute("aria-expanded", "false");
+      var ar = bs[i].querySelector(".v4-ar");
+      if (ar) ar.textContent = "▼";
+    }
+    var panel = $("v4panel");
+    if (panel){ panel.hidden = true; panel.innerHTML = ""; }
   }
 
   function renderToggles(){
