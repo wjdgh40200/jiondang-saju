@@ -464,6 +464,20 @@ button.scell:active{background:#eef3ff}
 .v4-ul b{font-weight:800;color:#16318a}
 .v4-card.v4-h .v4-ul b{color:#0f4a43}
 .v4-disc{font-size:10.5px;color:var(--mute);line-height:1.5;margin:8px 0 0;word-break:keep-all}
+.v4-ys{margin:8px 12px 0;padding:7px 10px 8px;border-radius:11px;background:#fff;border:1.5px solid #e6d9a8;border-left:5px solid #b8860b}
+.v4-card.v4-h .v4-ys{border-color:#b7dcd6;border-left-color:#2a8f83}
+.v4-ys-row{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.v4-chip{display:inline-flex;align-items:baseline;gap:4px;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap}
+.v4-chip b{font-size:13.5px;font-weight:900}
+.v4-chip.v4-ys-y{background:#fdf2cf;border:1px solid #d9b44a;color:#5a3d00}
+.v4-card.v4-h .v4-chip.v4-ys-y{background:#dff2ee;border-color:#6bb3a7;color:#0f4a43}
+.v4-chip.v4-ys-g{background:#f3f1ee;border:1px solid #cfc7ba;color:#5b4a3a}
+.v4-ys-r{font-size:12px;font-weight:700;color:#4a4130;line-height:1.55;margin-top:4px;word-break:keep-all}
+.v4-card.v4-h .v4-ys-r{color:#1e4a44}
+.v4-sec{margin:0 0 8px;border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+.v4-sec:last-child{margin-bottom:0}
+.v4-sec-t{font-size:13px;font-weight:900;color:#5a3d00;padding:6px 10px 5px;background:#faf3dd;border-bottom:1px solid var(--line);letter-spacing:.01em}
+.v4-card.v4-h .v4-sec-t{color:#124f47;background:#e9f5f2}
 
 /* ── 토글 숨김 ── */
 .hide-sipsung .r-sipsung{display:none !important}
@@ -2020,7 +2034,7 @@ var MDesc = (function(){
       if (relY.length) bodyY += '<ul>' + relY.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>';
       else bodyY += '<p>원국과 뚜렷한 충·형·합 없이 지나가는 해입니다.</p>';
       bodyY += '<span class="k">기간</span><p>' + sl.year + '년 · 전통나이 ' + sl.age + '세. ' + (sl.isNow ? "<b>올해입니다.</b> " : "") + '이 해를 누르면 아래 월운표가 ' + sl.year + '년 1~12월 월운으로 바뀝니다.</p>';
-      bodyY += seunCardsHtml(ch, sl, S);
+      /* v4.1: 세운 상세의 재물운·건강운 카드 제거(상단 💰 재물운·🩺 건강운 버튼으로 일원화) */
       return { title: sl.year + "년 세운 · " + stHan(sl.stem) + BH[sl.branch] + " (" + K[sl.stem] + BK[sl.branch] + ")", badges: [{t: sl.stemTG, c:"now"}, {t: sl.branchTG}, {t: MR.UNSUNG[sl.unsung]}, {t: "전통나이 " + sl.age + "세"}].concat(sl.isNow ? [{t:"올해", c:"now"}] : []), body: bodyY };
     }
 
@@ -2464,7 +2478,11 @@ var MDesc = (function(){
     if (qsum[qmax] > 0) spend += " 분기로는 " + qNames[qmax] + "에 지출이 몰리기 쉬워, 그 전에 고정 지출과 카드 한도를 먼저 정리해 두세요.";
 
     return { score:score, status:status, sCls:sCls, tags:tags,
-             reasons:[r1, r2, r3, r4], income:inc, invest:invest, spend:spend };
+             reasons:[r1, r2, r3, r4], income:inc, invest:invest, spend:spend,
+             flags:{ wStem:wStem, wBr:wBr, wJjg:wJjg, biSeun:biSeun, fSeun:fSeun, wYear:wYear,
+                     foodMode:foodMode, biMode:biMode, strengthMode:strengthMode, gwanProtect:gwanProtect,
+                     chungWol:!!chungKeys.wol, chungIl:!!chungKeys.il, hyeongWI:!!(hyeongKeys.wol || hyeongKeys.il),
+                     hp:hp, hn:hn } };
   }
 
   /* ───────────── 🩺 건강운 ───────────── */
@@ -2639,39 +2657,7 @@ var MDesc = (function(){
              organ:organ, cond:cond.join(" "), care:care };
   }
 
-  function seunCardsHtml(ch, sl, S){
-    var f = seunFacts(ch, sl, S);
-    var W = wealthOf(ch, sl, S, f);
-    var Hh = healthOf(ch, sl, S, f);
-    var h = '<div class="vh-wrap">';
-    h += '<div class="vh-card vh-w" id="vh-wealth">' +
-      '<div class="vh-top"><div class="vh-name">💰 재물운 상세 분석</div>' +
-      '<div class="vh-side"><span class="vh-score">' + W.score + '<small>/100</small></span><span class="vh-badge ' + W.sCls + '">' + W.status + '</span></div></div>' +
-      '<div class="vh-meter"><i class="' + W.sCls + '" style="width:' + W.score + '%"></i></div>' +
-      '<div class="vh-body">' +
-        '<span class="k">판단 근거 — 원국 × 대운 × 세운</span>' +
-        '<ul class="vh-list">' + W.reasons.map(function(r){ return '<li>' + r + '</li>'; }).join("") + '</ul>' +
-        (W.tags.length ? '<div class="tagrow">' + W.tags.map(function(t){ return '<span class="tg2 ' + t.k + '">' + t.t + '</span>'; }).join("") + '</div>' : '') +
-        '<div class="vh-it"><b>수입·현금 흐름</b><span>' + W.income + '</span></div>' +
-        '<div class="vh-it"><b>투자·사업·계약</b><span>' + W.invest + '</span></div>' +
-        '<div class="vh-it"><b>지출·주의 포인트</b><span>' + W.spend + '</span></div>' +
-      '</div></div>';
-    h += '<div class="vh-card vh-h" id="vh-health">' +
-      '<div class="vh-top"><div class="vh-name">🩺 건강운 상세 분석</div>' +
-      '<div class="vh-side"><span class="vh-score">' + Hh.score + '<small>/100</small></span><span class="vh-badge ' + Hh.sCls + '">' + Hh.status + '</span></div></div>' +
-      '<div class="vh-meter"><i class="' + Hh.sCls + '" style="width:' + Hh.score + '%"></i></div>' +
-      '<div class="vh-body">' +
-        '<span class="k">판단 근거 — 원국 × 세운</span>' +
-        '<ul class="vh-list">' + Hh.reasons.map(function(r){ return '<li>' + r + '</li>'; }).join("") + '</ul>' +
-        '<div class="vh-it"><b>' + (sl.isNow ? "올해" : sl.year + "년") + ' 주의할 장기·증상</b><span>' + Hh.organ + '</span></div>' +
-        '<div class="vh-it"><b>컨디션·사고 주의</b><span>' + Hh.cond + '</span></div>' +
-        '<div class="vh-it"><b>생활 관리·검진 팁</b><span>' + Hh.care + '</span></div>' +
-        '<p class="vh-disc">※ 명리학 오행 흐름에 따른 참고용 안내이며, 실제 증상과 진단은 반드시 전문의 상담을 받으세요.</p>' +
-      '</div></div>';
-    h += '</div>';
-    return h;
-  }
-
+  /* v4.1: 세운 상세의 재물운·건강운 카드(seunCardsHtml) 제거 — 상단 💰 재물운·🩺 건강운 버튼으로 일원화 */
 
   /* ══════════════════════════════════════════════════════════════
      v4 상단 종합 진단 — 원국 12요소 × 현재 대운 × 당해 세운
@@ -3065,373 +3051,494 @@ var MDesc = (function(){
   /* ── 장기 매핑 문구 ── */
   function v4OrganTxt(e, n){ return ELH[e] + " " + n + "개(" + V4_ORGAN[e] + ")"; }
 
-  /* ══════════════════ 💰 재물운 ══════════════════ */
-  function v4Wealth(ch, F, W){
-    var R = F.R, c = F.c, cAll = F.cAll, dd = F.dd, sl = F.sl, P = F.P, ds = F.ds;
+  /* ══════════════════ v4.1 공통: 용신·기신 (억부 + 조후) ══════════════════ */
+  var V41_ORG = ["간·담·근육·신경", "심장·혈압·혈관·수면", "위·소화기·피부", "폐·호흡기·대장", "신장·허리·수분대사"];
+  var V41_ORG2 = ["간·담·근육", "심장·혈압·수면", "위·소화기", "폐·호흡기", "신장·수분대사"];
+  var V41_CHK = ["간 기능·복부(간·담) 초음파", "혈압·심전도(심혈관)", "위·소화기 내시경·공복혈당", "흉부 X-ray·폐 기능", "신장 기능(크레아티닌)·요검사"];
+  var V41_CARE = [
+    "눈·목·어깨를 한 시간마다 풀고 유산소 20분",
+    "카페인·야식·늦은 술을 줄이고 잠 7시간",
+    "식사 시간을 일정하게, 과식·야식 줄이고 식후 10분 걷기",
+    "금연·환기, 물 자주 마시고 건조하면 가습",
+    "물 1.5~2L 나눠 마시고 허리·발을 따뜻하게"
+  ];
 
-    /* ── 1순위: 원국 그릇 ── */
+  function v4Yongsin(F){
+    var c = F.c, cAll = F.cAll, R = F.R, dEl = F.dEl;
+    var jEl = F.jNeed === 1 ? 1 : (F.jNeed === 4 ? 4 : -1);
+    var yong = [], gi = [];
+    var e;
+    if (F.strength === "신강"){
+      var cand = [R.식상, R.재성, R.관성];
+      var best = cand[0], bs = -1;
+      cand.forEach(function(x){
+        var s = (c[x] === 0 ? 6 : c[x] === 1 ? 4 : c[x] === 2 ? 2 : 0) + (x === jEl ? 5 : 0) + (x === R.식상 ? 2 : 0);
+        if (s > bs){ bs = s; best = x; }
+      });
+      yong.push(best);
+      cand.forEach(function(x){ if (x !== best && c[x] === 0 && yong.length < 2) yong.push(x); });
+      var giCand = [R.비겁, R.인성].filter(function(x){ return c[x] >= 1; });
+      giCand.sort(function(a, b){ return c[b] - c[a]; });
+      gi = giCand.length ? giCand.slice(0, 2) : [R.비겁];
+    } else if (F.strength === "신약"){
+      yong = [R.인성, R.비겁];
+      if (jEl >= 0 && yong.indexOf(jEl) < 0) yong.unshift(jEl);
+      yong = v4Uniq(yong).slice(0, 2);
+      var giCand2 = [R.식상, R.재성, R.관성];
+      giCand2.sort(function(a, b){ return (cAll[b] - cAll[a]) || (c[b] - c[a]); });
+      gi = giCand2.slice(0, 2);
+    } else {
+      if (jEl >= 0) yong.push(jEl);
+      var mn = 99, weak = -1;
+      for (e = 0; e < 5; e++){ if (c[e] < mn){ mn = c[e]; weak = e; } }
+      if (weak >= 0 && yong.indexOf(weak) < 0 && c[weak] <= 1) yong.push(weak);
+      if (!yong.length) yong.push(weak >= 0 ? weak : R.식상);
+      var sorted = [0,1,2,3,4].sort(function(a, b){ return cAll[b] - cAll[a]; });
+      gi = sorted.filter(function(x){ return yong.indexOf(x) < 0 && cAll[x] >= 3; }).slice(0, 2);
+      if (!gi.length){
+        var ctrl = (yong[0] + 2) % 5;
+        if (yong.indexOf(ctrl) < 0) gi = [ctrl];
+      }
+    }
+    var yl = c[yong[0]] <= 1 ? "약" : (c[yong[0]] === 2 ? "적정" : "과다");
+    var jNm = F.jNeed === 1 ? (F.season === 3 ? "겨울 한기" : (F.season === 0 ? "서늘한 봄기" : "한기")) :
+              (F.jNeed === 4 ? (F.season === 1 ? "여름 조열" : "가을 건조") : "");
+    var reason = "";
+    if (F.strength === "신강"){
+      var parts = [];
+      if (jNm) parts.push(jNm);
+      parts.push("비겁 " + ELH[R.비겁] + " " + c[R.비겁] + "개 과다");
+      var y0 = yong[0];
+      var verb = y0 === R.식상 ? (F.jNeed === 1 ? "덥히고 빼 줄" : (F.jNeed === 4 ? "눅여 주고 빼 줄" : "빼 줄")) : (y0 === R.재성 ? "덜어 낼" : "눌러 줄");
+      reason = parts.join("·") + " — " + verb + " " + ELH[y0] + (c[y0] === 0 ? " 0개로 약합니다" : (c[y0] === 1 ? " 1개뿐이라 약합니다" : "가 용신입니다"));
+    } else if (F.strength === "신약"){
+      var z = [];
+      if (c[R.인성] === 0) z.push(ELH[R.인성] + " 0개");
+      var tail = z.length ? "(" + z.join("·") + "로 뿌리 없음)" : "";
+      reason = "일간 " + H[F.ds] + ELH[dEl] + " 신약" + tail + " — " + yong.map(function(x){ return ELH[x]; }).join("·") + "로 받쳐 주고 " + gi.map(function(x){ return ELH[x]; }).join("·") + "를 눌러야 합니다";
+    } else {
+      if (jNm) reason = jNm + " 조후 — " + yong.map(function(x){ return ELH[x]; }).join("·") + "로 균형을 잡아야 합니다";
+      else reason = "오행이 고른 편이나 " + ELH[yong[0]] + " " + c[yong[0]] + "개로 약해 보충이 필요합니다";
+    }
+    return { yong:yong, gi:gi, yLabel:yl, reason:reason };
+  }
+  function v4YongBox(ys){
+    return '<div class="v4-ys">' +
+      '<div class="v4-ys-row">' +
+        '<span class="v4-chip v4-ys-y">용신(' + ys.yLabel + ') <b>' + ys.yong.map(function(e){ return ELH[e]; }).join("·") + '</b></span>' +
+        '<span class="v4-chip v4-ys-g">기신(부담) <b>' + ys.gi.map(function(e){ return ELH[e]; }).join("·") + '</b></span>' +
+      '</div>' +
+      '<div class="v4-ys-r">' + ys.reason + '</div>' +
+    '</div>';
+  }
+  function v4ShortJ(F){
+    var s = F.jBase;
+    var addF = F.addFire, addW = F.addWater, cAll = F.cAll, c = F.c;
+    if (F.jNeed === 1){
+      if (addF >= 1) s += (cAll[1] >= 4 ? " → 운에서 火 " + addF + "개가 더해져 火 " + cAll[1] + "개로 과열 기미" : (c[1] === 0 ? " → 운에서 火 " + addF + "개가 채워져 한기 완화" : " → 운에서 火 " + addF + "개가 보태져 한기 완화"));
+      else s += " → 운에도 火가 없어 한기가 그대로";
+    } else if (F.jNeed === 4){
+      if (addW >= 2) s += " → 운에서 水 " + addW + "개가 보태져 건조 완화";
+      else if (addF >= 1 && addW === 0) s += " → 운이 火만 " + addF + "개 더해 과열·건조가 깊어짐";
+      else s += " → 운의 水 " + addW + "·火 " + addF + "개로 조후 변화가 작음";
+    } else {
+      if (addF >= 2 && cAll[1] >= 4) s += " → 운의 火 " + addF + "개가 겹쳐 火 " + cAll[1] + "개로 과열 기미";
+      else s += " → 운의 火 " + addF + "·水 " + addW + "개로 조후는 무난";
+    }
+    return s;
+  }
+
+  /* ══════════════════ 💰 재물운 (v4.1 압축) ══════════════════ */
+  function v4Wealth(ch, F, W){
+    var R = F.R, c = F.c, cAll = F.cAll, dd = F.dd, sl = F.sl, ds = F.ds;
+    var wCnt = c[R.재성], sCnt = c[R.식상], bCnt = c[R.비겁], gCnt = c[R.관성], iCnt = c[R.인성];
+    var ys = v4Yongsin(F);
+    var fl = W.flags;
+
+    /* ── 1. 원국 기저 ── */
     var b1 = [];
     var ssW = [];
     if (F.ssC["정재"]) ssW.push("정재 " + F.ssC["정재"]);
     if (F.ssC["편재"]) ssW.push("편재 " + F.ssC["편재"]);
-    var wBrLabs = [];
-    P.forEach(function(p){
-      var tb = MR.tenGod(ds, MR.jeonggi(p.branch));
-      if (MR.GROUP_OF[tb] === "재성") wBrLabs.push(p.label + " " + BH[p.branch] + "(" + tb + ")");
-    });
-    var wTxt;
-    if (c[R.재성] > 0){
-      wTxt = "재성 " + ELH[R.재성] + " " + c[R.재성] + "개" + (ssW.length ? "(" + ssW.join("·") + ")" : "") +
-        (F.wStemN ? " — " + F.wStemLabs.join("·") + "로 천간에 투출" : (wBrLabs.length ? " — " + wBrLabs.join("·") + "로 지지에 자리" : "")) + ".";
-    } else {
-      wTxt = "재성 " + ELH[R.재성] + "이 0개로 원국에 재물 그릇이 비어 있습니다.";
-    }
-    b1.push(v4B("원국", "오행 " + v4elLine(c) + "개. " + wTxt));
+    var s = "오행 " + v4elLine(c) + ". 재성 " + ELH[R.재성] + " " + wCnt + "개";
+    if (wCnt > 0 && ssW.length) s += "(" + ssW.join("·") + (F.wStemN ? ", " + F.wStemLabs.join("·").replace(/\([^)]*\)/g, "") + " 투출" : "") + ")";
+    s += " — ";
+    var gCl = [];
+    if (wCnt === 0) gCl.push("원국에 재물 그릇이 비어 있음");
+    if (sCnt === 0 && wCnt > 0) gCl.push("식상 0으로 <b>食傷生財</b> 통로가 막혀 있음");
+    else if (sCnt > 0 && wCnt > 0) gCl.push("식상 " + sCnt + "개 → 재성 " + wCnt + "개 <b>食傷生財</b> 통로는 살아 있음");
+    if (bCnt >= 3 && wCnt > 0) gCl.push("비겁 " + bCnt + "개가 재를 나눠 먹는 <b>군겁쟁재</b>(동업·보증·대여)에 약");
+    else if (bCnt <= 1 && wCnt > 0 && !(F.strength === "신약" && (wCnt + sCnt) >= 4)) gCl.push("비겁 " + bCnt + "개로 재를 나눌 경쟁자가 적어 혼자 감당");
+    if (wCnt > 0 && gCnt > 0) gCl.push("관성 " + gCnt + "개 <b>財生官</b>");
+    if (F.strength === "신약" && (wCnt + sCnt) >= 4) gCl.push("비겁 " + bCnt + "·인성 " + iCnt + "의 <b>재다신약</b>");
+    else if (F.strength === "신강" && wCnt >= 2 && bCnt <= 2) gCl.push("<b>신강재왕</b>");
+    s += gCl.join(", ") + ".";
+    b1.push(v4B("그릇", s));
 
-    var gc = F.gC, s2 = "비겁 " + gc.비겁 + " · 식상 " + gc.식상 + " · 재성 " + gc.재성 + " · 관성 " + gc.관성 + " · 인성 " + gc.인성 + " — ";
-    if (gc.식상 === 0 && gc.재성 > 0) s2 += "재성을 낳아 줄 식상이 0개라 재주·영업·표현이 돈으로 이어지는 통로가 막혀 있습니다. ";
-    else if (gc.식상 > 0 && gc.재성 > 0) s2 += "식상 " + gc.식상 + "개가 재성 " + gc.재성 + "개를 낳는 <b>食傷生財</b> 통로가 살아 있습니다. ";
-    else if (gc.재성 === 0) s2 += "재성이 없어 돈은 식상·관성 자리를 통해 간접적으로 들어옵니다. ";
-    if (gc.비겁 >= 3 && gc.재성 > 0) s2 += "비겁 " + gc.비겁 + "개가 재성 " + gc.재성 + "개를 나눠 먹는 비율이라 <b>겁재탈재·군겁쟁재</b>(동업·대여·보증)에 약합니다.";
-    else if (gc.비겁 >= 2 && gc.재성 > 0) s2 += "비겁 " + gc.비겁 + "개가 재성 " + gc.재성 + "개를 견제해 분배·보증에서 새기 쉽습니다.";
-    if (gc.관성 > 0 && gc.재성 > 0) s2 += " 관성 " + gc.관성 + "개가 재성을 받아 지키는 <b>財生官</b> 자리가 있습니다.";
-    b1.push(v4B("십성", s2));
-
-    var tgM = MR.tenGod(ds, MR.jeonggi(ch.monthBranch));
     var otherRoots = F.roots.filter(function(x){ return x.indexOf("일주") < 0; });
-    var s3 = "월지 " + BH[ch.monthBranch] + "(" + ELH[F.wEl] + "·" + tgM + ") " + (F.deuk ? "득령" : "실령") +
-      " · 일지 " + BH[F.dB] + (F.rootIl ? " 통근" : " 무근") +
-      (otherRoots.length ? " · " + otherRoots.join("·") + "에도 뿌리" : "") +
-      " → 비겁·인성 " + F.sup + " : 식상·재성·관성 " + F.drv + " (월지 가중) = <b>" + F.strength + "</b>.";
-    b1.push(v4B("위치힘", s3));
+    var tgM = MR.tenGod(ds, MR.jeonggi(ch.monthBranch));
+    b1.push(v4B("위치힘", "월지 " + BH[ch.monthBranch] + "(" + ELH[F.wEl] + "·" + tgM + ") " + (F.deuk ? "득령" : "실령") +
+      " · 일지 " + BH[F.dB] + (F.rootIl ? " 통근" : " 무근") + (otherRoots.length ? " · " + otherRoots.join("·") + " 뿌리" : "") +
+      " → 비겁·인성 " + F.sup + " : 식상·재성·관성 " + F.drv + " = <b>" + F.strength + "</b>."));
 
-    var hiddenW = [], jjTxt = F.jjg.map(function(j){ return j.label + " " + BH[j.branch] + " " + j.items.map(function(x){ return H[x.stem]; }).join(""); }).join(" · ");
-    F.jjg.forEach(function(j){ j.items.forEach(function(it){ if (MR.GROUP_OF[it.tg] === "재성") hiddenW.push(j.label + " " + BH[j.branch] + " 속 " + H[it.stem] + "(" + it.role + "·" + it.tg + ")"); }); });
-    var s4 = "지장간: " + jjTxt + ". ";
-    if (hiddenW.length) s4 += "숨은 재성 — " + hiddenW.join(", ") + ". ";
-    else s4 += "지장간에도 재성은 없습니다. ";
-    if (F.stBr < 0){
-      if (F.storeIn.length) s4 += "재성 土의 창고(辰戌丑未) 중 " + F.storeIn.join("·") + "을 깔고 있어 곳간은 있습니다" + (F.storeOpen === "충" ? " — 충으로 開庫되어 들어오고 나가는 폭이 큽니다." : (F.storeOpen === "형" ? " — 형으로 庫가 긁혀 들고나는 변동이 있습니다." : " — 아직 닫힌 庫라 冲·刑이 올 때 열립니다."));
-      else s4 += "재성 土의 창고(辰戌丑未)가 원국에 없어 실물·부동산처럼 묶어 두는 그릇이 얇습니다.";
-    } else {
-      var snm = V4_STORE_NM[R.재성];
-      if (F.storeIn.length) s4 += "재고 " + snm + "(" + F.storeIn.join("·") + ")를 깔고 있어 큰돈이 묶였다 풀리는 자리가 있습니다" + (F.storeOpen === "충" ? " — 충으로 開庫." : (F.storeOpen === "형" ? " — 형으로 庫가 흔들립니다." : " — 아직 닫힌 庫라 冲·刑이 올 때 열립니다."));
-      else if (dd && F.stBr === dd.branch) s4 += "원국에 없던 재고 " + snm + "이 현재 대운에 들어와 곳간이 열릴 자리가 생겼습니다" + (F.storeOpen === "충" ? " — 충으로 開庫." : ".");
-      else if (F.stBr === sl.branch) s4 += "원국에 없던 재고 " + snm + "이 세운에 들어와 곳간이 열릴 자리가 생겼습니다" + (F.storeOpen === "충" ? " — 충으로 開庫." : ".");
-      else s4 += "재고 " + snm + "이 원국·운 모두에 없어 실물·부동산처럼 묶어 두는 그릇이 약합니다.";
-    }
-    b1.push(v4B("지장간", s4));
+    var storeTxt = "";
+    if (F.storeIn.length){
+      storeTxt = "재고 " + (F.stBr >= 0 ? V4_STORE_NM[R.재성] + " " : "") + "(" + F.storeIn.join("·") + ")" + (F.storeOpen === "충" ? " 開庫(충)" : (F.storeOpen === "형" ? " 형으로 흔들림" : " 닫힌 庫"));
+    } else if (dd && F.stBr === dd.branch) storeTxt = "대운 " + BH[dd.branch] + " 재고 진입" + (F.storeOpen === "충" ? " 開庫(충)" : "");
+    else if (F.stBr === sl.branch) storeTxt = "세운 " + BH[sl.branch] + " 재고 진입" + (F.storeOpen === "충" ? " 開庫(충)" : "");
+    else if (F.stBr < 0) storeTxt = "재성 창고(辰戌丑未) 없음";
+    else storeTxt = "재고 " + V4_STORE_NM[R.재성] + " 없음";
+    b1.push(v4B("조후", v4ShortJ(F) + (storeTxt ? " · " + storeTxt : "") + "."));
 
-    b1.push(v4B("조후", F.jBase + ". " + F.jCur + "."));
-
-    /* ── 2순위: 대운·세운 상생·상극·상충 ── */
+    /* ── 2. 대운·세운 작용 ── */
     var b2 = [];
     var ddElS = dd ? MR.STEM_EL[dd.stem] : -1, ddElB = dd ? MR.BR_EL[dd.branch] : -1;
-    var ddTxt;
+    var runTxt = "";
     if (dd){
-      ddTxt = "현재 <b>" + v4gz(dd.stem, dd.branch) + "대운</b>(" + dd.age + "세 " + dd.startYear + "~" + dd.endYear + ", " + dd.stemTG + "·" + dd.branchTG + ", 12운성 " + MR.UNSUNG[dd.unsung] + ") — ";
       var pc = [];
       [[H[dd.stem], ddElS, dd.stemTG], [BH[dd.branch], ddElB, dd.branchTG]].forEach(function(x){
         var grp = MR.GROUP_OF[x[2]], e = x[1], sub = v4Subj(x[0], x[2], e);
-        if (grp === "식상") pc.push(sub + (c[e] === 0 ? " 0개이던 " : " ") + ELH[e] + " 식상을 " + (c[e] === 0 ? "채워" : "보태") + " 食傷生財의 불씨를 댑니다");
-        else if (grp === "재성") pc.push(sub + " 재성을 직접 보태 수입 자리를 키웁니다");
-        else if (grp === "관성") pc.push(sub + " " + (c[R.재성] > 0 ? "재성을 받아 財生官으로 지키고" : "들어와 규정·직책이 앞섭니다"));
-        else if (grp === "비겁") pc.push(sub + " 비겁을 보태 " + (c[R.재성] > 0 ? "재성을 나눠 먹습니다" : "경쟁을 붙입니다"));
-        else pc.push(sub + " 인성을 보태 " + (c[R.재성] > 0 ? "재성을 극(財剋印)하며 문서·체력 쪽으로 돈이 갑니다" : "생각·문서 쪽이 앞섭니다"));
+        if (grp === "식상") pc.push(sub + (c[e] === 0 ? " 0개이던 " : " ") + ELH[e] + " 식상을 " + (c[e] === 0 ? "채워" : "보태") + " 食傷生財");
+        else if (grp === "재성") pc.push(sub + " 재성을 보태 수입 자리를 키움");
+        else if (grp === "관성") pc.push(sub + " " + (wCnt > 0 ? "財生官" : "규정·직책이 앞섬"));
+        else if (grp === "비겁") pc.push(sub + " 비겁을 보태 " + (wCnt > 0 ? "재를 나눠 먹음" : "경쟁을 붙임"));
+        else pc.push(sub + " 인성을 보태 " + (wCnt > 0 ? "재극인(문서·체력 지출)" : "생각·문서가 앞섬"));
       });
-      ddTxt += pc.join(", ") + ".";
+      runTxt += "<b>" + v4gz(dd.stem, dd.branch) + "대운</b>(" + dd.startYear + "~" + dd.endYear + ", " + dd.stemTG + "·" + dd.branchTG + ") — " + pc.slice(0, 2).join(", ") + ". ";
     } else {
-      ddTxt = "아직 대운 들기 전(첫 대운 " + ch.daeun.number + "세·" + ch.daeun.list[0].startYear + "년 " + v4gz(ch.daeun.list[0].stem, ch.daeun.list[0].branch) + ")이라 세운 단독으로 봤습니다.";
+      runTxt += "대운 들기 전(첫 대운 " + ch.daeun.number + "세) — 세운 단독. ";
     }
-    b2.push(v4B("대운", ddTxt));
-    b2.push(v4B("세운", "<b>" + F.curY + " " + v4gzKo(sl.stem, sl.branch) + "</b> 기준 — " + W.reasons[0]));
+    var r0 = W.reasons[0] || "";
+    var r0tail = r0.indexOf(" — ") >= 0 ? r0.slice(r0.indexOf(" — ") + 3) : r0;
+    r0tail = r0tail.replace(/해입니다\.$/, "해.").replace(/습니다\.$/, "습니다.");
+    runTxt += "<b>" + F.curY + " " + v4gzKo(sl.stem, sl.branch) + "세운</b>(" + sl.stemTG + "·" + sl.branchTG + ") — " + r0tail;
+    b2.push(v4B("대운·세운", runTxt));
 
-    var fl = v4Flows(F);
-    var sp = v4FlowPick(fl.saeng, ["식상→재성", "비겁→식상", "재성→관성", "관성→인성", "인성→비겁"], 3);
-    var sSaeng = "상생: ";
-    if (sp.length) sSaeng += sp.map(function(x){ return v4FlowTxt(x.item) + (V4_SAENG_NOTE[x.key] ? " <b>" + V4_SAENG_NOTE[x.key] + "</b>" : ""); }).join(" / ") + ".";
-    else sSaeng += "운과 원국 사이에 뚜렷한 상생 연결이 없습니다.";
+    var fls = v4Flows(F);
+    var sp = v4FlowPick(fls.saeng, ["식상→재성", "비겁→식상", "재성→관성", "관성→인성", "인성→비겁"], 1);
+    var sSaeng = sp.length ? sp.map(function(x){ return v4FlowTxt(x.item) + (V4_SAENG_NOTE[x.key] ? " " + V4_SAENG_NOTE[x.key] : ""); }).join(" / ") : "뚜렷한 상생 연결 없음";
     var hapO = v4OrigHapTxt(F);
-    if (hapO) sSaeng += " 원국 합: " + hapO + ".";
-    b2.push(v4B("상생", sSaeng));
-
-    var gp = v4FlowPick(fl.geuk, ["비겁→재성", "식상→관성", "재성→인성", "관성→비겁", "인성→식상"], 3);
-    var sGeuk = "상극: ";
-    if (gp.length) sGeuk += gp.map(function(x){ return v4FlowTxt(x.item) + (V4_GEOK_NOTE[x.key] ? " <b>" + V4_GEOK_NOTE[x.key] + "</b>" : ""); }).join(" / ") + ".";
-    else sGeuk += "운과 원국 사이에 뚜렷한 상극 충돌이 없습니다.";
-    var stTxt = F.stemRels.map(function(x){ return v4StemPhrase(x); });
-    if (stTxt.length) sGeuk += " 천간: " + stTxt.join(", ") + ".";
-    b2.push(v4B("상극", sGeuk));
+    var gp = v4FlowPick(fls.geuk, ["비겁→재성", "식상→관성", "재성→인성", "관성→비겁", "인성→식상"], 1);
+    var sGeuk = gp.length ? gp.map(function(x){ return v4FlowTxt(x.item) + (V4_GEOK_NOTE[x.key] ? " " + V4_GEOK_NOTE[x.key] : ""); }).join(" / ") : "뚜렷한 상극 충돌 없음";
+    var stTxt = F.stemRels.map(function(x){ return v4StemPhrase(x); }).slice(0, 2);
+    b2.push(v4B("상생·상극", "상생: " + sSaeng + (hapO ? " (원국 합 " + hapO + ")" : "") + ". 상극: " + sGeuk + (stTxt.length ? ". 천간 " + stTxt.join(", ") : "") + "."));
 
     var runRels = F.rels.filter(function(e){ return e.scope !== "원국" && v4RelBad(e.rs); });
     var origRels = F.rels.filter(function(e){ return e.scope === "원국" && v4RelBad(e.rs); });
-    var sChung = "";
-    if (runRels.length){
-      var hitP = {};
-      runRels.forEach(function(e){
-        if (v4RelBad(e.rs) && e.scope === "세운" && (e.bLab === "월주" || e.bLab === "일주")) hitP[e.bLab] = 1;
-        if (v4RelBad(e.rs) && e.scope === "대운" && (e.bLab === "월주" || e.bLab === "일주")) hitP[e.bLab] = 1;
-      });
-      var hitTxt = [];
-      if (hitP["월주"]) hitTxt.push("월지(직장·거래처·계약)");
-      if (hitP["일주"]) hitTxt.push("일지(배우자·사업장·거처)");
-      sChung = "상충: " + runRels.slice(0, 6).map(function(e){ return v4RelPhrase(e, true); }).join(" · ") + (hitTxt.length ? " — " + hitTxt.join("·") + "가 직접 흔들려 지출·계약 변동이 큽니다." : ".");
-    } else sChung = "상충: 현재 운에서 원국을 직접 치는 충·형·파·해는 없습니다.";
-    if (origRels.length) sChung += " 원국 내부: " + origRels.slice(0, 4).map(function(e){ return v4RelPhrase(e, true); }).join(" · ") + ".";
+    var hitP = {};
+    runRels.forEach(function(e){ if (e.bLab === "월주" || e.bLab === "일주") hitP[e.bLab] = 1; });
+    var hitTxt = [];
+    if (hitP["월주"]) hitTxt.push("월지(직장·거래처·계약)");
+    if (hitP["일주"]) hitTxt.push("일지(배우자·사업장·거처)");
+    var sChung = runRels.length ? runRels.slice(0, 4).map(function(e){ return v4RelShort(e, true); }).join(" · ") + (hitTxt.length ? " — " + hitTxt.join("·") + "가 흔들려 지출·계약 변동이 큼." : ".") : "현재 운에서 원국을 직접 치는 충·형·파·해 없음.";
+    if (origRels.length) sChung += " 원국 " + origRels.slice(0, 2).map(function(e){ return v4RelShort(e, true); }).join("·") + ".";
     b2.push(v4B("상충", sChung));
 
-    /* ── 3순위: 12운성·신살·실전 ── */
+    /* ── 3. 지침·주의 달 ── */
     var b3 = [];
-    var usS = "";
-    function usTraits(i){ var p = MD.US[i].line.split(" — "); return p.length > 1 ? p[1] : p[0]; }
-    if (F.ilUnsung >= 0) usS += "일지 " + BH[F.dB] + " " + MR.UNSUNG[F.ilUnsung] + "(" + usTraits(F.ilUnsung) + ")";
-    if (dd) usS += (usS ? " · " : "") + "대운 " + BH[dd.branch] + " " + MR.UNSUNG[dd.unsung] + "(" + usTraits(dd.unsung) + ")";
-    var slUL = usTraits(sl.unsung);
-    usS += (usS ? " · " : "") + "세운 " + BH[sl.branch] + " " + MR.UNSUNG[sl.unsung] + "(" + slUL + ")";
-    var slU = sl.unsung;
-    if ([6,7,8,9].indexOf(slU) >= 0) usS += " — 세운 기운이 가라앉는 자리라 무리한 확장보다 수성(守成)이 맞습니다.";
-    else if ([1,5,10,11].indexOf(slU) >= 0) usS += " — 세운 기운에 기복이 있어 속도 조절이 필요합니다.";
-    else usS += " — 세운 기운이 오르는 자리라 새 수입원을 여는 데 유리합니다.";
-    b3.push(v4B("12운성", usS));
+    var incTxt = "";
+    if (fl.wStem && fl.wBr) incTxt = "천간 " + sl.stemTG + "·지지 " + sl.branchTG + " — 정규 수입과 부수입이 함께.";
+    else if (fl.wStem) incTxt = "천간 " + sl.stemTG + " — " + (sl.stemTG === "정재" ? "급여·계약금 같은 정규 수입" : "부업·중개 같은 유동 수입") + "이 먼저 보임.";
+    else if (fl.wBr) incTxt = "지지 " + sl.branchTG + " — " + (sl.branchTG === "정재" ? "꾸준한 정규 수입" : "들고나는 부수입·횡재성 기회") + ".";
+    else if (fl.wJjg) incTxt = "재성이 지장간에 숨어 겉보다 뒤에서 수입이 따라옴.";
+    else if (fl.biSeun) incTxt = "비겁이 들어와 돈이 사람에게 나뉨.";
+    else if (fl.fSeun) incTxt = "식상은 들어왔으나 재성 통로가 약해 수입이 얇을 수 있음.";
+    else incTxt = "세운에 재성이 겉으로 드러나지 않아 현금 흐름 관리가 먼저.";
+    if (fl.foodMode === 2) incTxt += " 식상+재성 <b>식상생재</b> — 재주·표현·장사가 곧 돈으로.";
+    else if (fl.foodMode === 1) incTxt += " 원국 식상 " + sCnt + "개가 재를 낳음.";
+    if (fl.gwanProtect) incTxt += " 관성이 재를 지켜 계약·직책 수입은 안정.";
+    if (fl.strengthMode === "재다신약") incTxt += " 다만 <b>재다신약</b> — 버는 만큼 체력이 못 받쳐 현금이 묶임.";
+    b3.push(v4B("현금", incTxt));
 
-    var sx = v4Sinsal(ch, F);
-    var sxBase = v4SxSummary(sx.base);
-    var sxTxt = "";
-    if (sxBase.length) sxTxt += "원국 " + sxBase.slice(0, 8).join(" · ");
-    if (sx.dd.length) sxTxt += (sxTxt ? " / " : "") + "대운 " + BH[dd.branch] + ": " + sx.dd.join("·");
-    if (sx.sl.length) sxTxt += (sxTxt ? " / " : "") + "세운 " + BH[sl.branch] + ": " + sx.sl.join("·");
-    if (!sxTxt) sxTxt = "원국·현재 운 모두 두드러지는 신살이 없습니다";
-    b3.push(v4B("신살", sxTxt + "."));
+    var invTxt = [];
+    if (fl.strengthMode === "신강재왕" && bCnt <= 2) invTxt.push("<b>신강재왕</b> — 몸이 재를 감당할 힘이 있으니 계약 숫자·날짜·범위를 글로 못 박기");
+    else if (fl.strengthMode === "재다신약") invTxt.push("<b>재다신약</b> — 신규 확장·큰 투자보다 현금 비중을 지키는 방어");
+    if (bCnt >= 3 && wCnt > 0) invTxt.push("원국 비겁 " + bCnt + "개 과다 — 동업·보증·큰 대여 금지");
+    if (fl.biMode === "gun") invTxt.push("<b>군겁쟁재</b> — 동업·보증·큰 대여는 금물");
+    else if (fl.biMode === "gwan") invTxt.push("비겁은 관성이 제어하니 계약·규정 안에서 움직이면 다툼이 적음");
+    else if (fl.biMode === "bi") invTxt.push("동업·보증·충동 투자는 삼가기");
+    if (fl.chungWol) invTxt.push("월지 충 — 거래처·계약 변동, 서류를 두 번 확인하고 구두 약속은 글로 남기기");
+    else if (fl.chungIl) invTxt.push("일지 충 — 사업장·거처 변화, 이사·차량 같은 큰 지출 주의");
+    if (fl.hyeongWI) invTxt.push("형 — 문서·말 다툼, 계약 조항 꼼꼼히 보기");
+    if (fl.hp > fl.hn && fl.wYear) invTxt.push("소개·중개·사람을 통한 계약이 도움");
+    if (!invTxt.length) invTxt.push("공격적 투자보다 예적금처럼 지키며 종잇돈을 모으기");
+    b3.push(v4B("지침", invTxt.slice(0, 2).join(". ") + "."));
 
-    b3.push(v4B("현금", W.income));
-    b3.push(v4B("지침", W.invest));
     var wScan = v4MonthScan(ch, F, "wealth");
-    var wGood = wScan.slice().sort(function(a, b){ return b.good - a.good || a.rk - b.rk || a.m - b.m; }).filter(function(x){ return x.good >= 2 && x.rk <= 1; }).slice(0, 2);
-    if (!wGood.length) wGood = wScan.slice().sort(function(a, b){ return b.good - a.good || a.rk - b.rk || a.m - b.m; }).filter(function(x){ return x.good >= 1 && x.rk === 0; }).slice(0, 2);
-    b3.push(v4B("월운", W.spend + (wGood.length ? " 기회 달: " + wGood.map(function(x){ return "양력 " + x.m + "월(" + x.gz + ")"; }).join(", ") + "." : "")));
-
-    /* ── 제목 ── */
-    var r1Title;
-    if (c[R.재성] === 0) r1Title = "재성 0개의 빈 그릇 — 기저 구조";
-    else if (gc.식상 === 0 && gc.비겁 >= 3) r1Title = "재성 " + c[R.재성] + "개는 드러났으나 식상 0·비겁 " + gc.비겁 + "개인 원국 그릇 (기저)";
-    else if (F.strength === "신약" && (c[R.재성] + c[R.식상]) >= 4) r1Title = "신약한 몸에 식상 " + c[R.식상] + "·재성 " + c[R.재성] + "가 몰린 원국 그릇 (기저)";
-    else r1Title = "재성 " + c[R.재성] + "·식상 " + c[R.식상] + "·비겁 " + c[R.비겁] + "의 원국 그릇 (기저)";
-    var r2Title = (dd ? v4gz(dd.stem, dd.branch) + "대운 × " : "대운 전 × ") + F.curY + " " + v4gz(sl.stem, sl.branch) + "세운 — 상생·상극·상충 연쇄";
-    var r3Title = "12운성·신살·실전 지침과 주의 달";
+    b3.push(v4B("주의 달", v4MonthTxt(wScan, "wealth").replace(/^주의 달: /, "") + "."));
 
     /* ── 한 줄 총평 ── */
-    var wCnt = c[R.재성], sCnt = c[R.식상], bCnt = c[R.비겁], gCnt = c[R.관성], iCnt = c[R.인성];
     var base;
-    if (wCnt === 0){
-      base = "원국에 재성이 0개인 " + F.seasonNm + " 태생 " + F.strength + " 사주 위에서";
-    } else if (sCnt === 0 && bCnt >= 3){
-      base = "재성 " + ELH[R.재성] + " " + wCnt + "개" + (F.wStemN ? "가 천간에 드러나 있으나" : "는 있으나") + " 식상이 0개·비겁 " + bCnt + "개인 " + F.strength + " 사주 위에서";
-    } else if (F.strength === "신약" && (wCnt + sCnt) >= 4){
-      base = "식상 " + sCnt + "개·재성 " + wCnt + "개로 食傷生財는 살아 있으나 비겁 " + bCnt + "개·인성 " + iCnt + "개로 " + F.strength + "한 사주 위에서";
-    } else if (wCnt === 0){
-      base = "재성이 없고 비겁 " + bCnt + "개인 " + F.strength + " 사주 위에서";
-    } else {
-      base = "재성 " + wCnt + "개·식상 " + sCnt + "개·비겁 " + bCnt + "개의 " + F.strength + " 사주 위에서";
-    }
+    if (wCnt === 0) base = "재성 0개의 빈 그릇인 " + F.seasonNm + " 태생 " + F.strength + " 사주";
+    else if (sCnt === 0 && bCnt >= 3) base = "재성 " + ELH[R.재성] + " " + wCnt + "개는 드러났으나 식상 0·비겁 " + bCnt + "개인 " + F.strength + " 사주";
+    else if (F.strength === "신약" && (wCnt + sCnt) >= 4) base = "식상 " + sCnt + "·재성 " + wCnt + "개로 食傷生財는 살아 있으나 비겁 " + bCnt + "·인성 " + iCnt + "개인 신약 사주";
+    else base = "재성 " + wCnt + "·식상 " + sCnt + "·비겁 " + bCnt + "개의 " + F.strength + " 사주";
     var addST = F.slGs.indexOf("식상") >= 0 || F.ddGs.indexOf("식상") >= 0;
     var addW = F.slGs.indexOf("재성") >= 0 || F.ddGs.indexOf("재성") >= 0;
     var addBi = F.slGs.indexOf("비겁") >= 0 || F.ddGs.indexOf("비겁") >= 0;
     var runNm = (dd ? v4gz(dd.stem, dd.branch) + "대운·" : "") + F.curY + " " + v4gz(sl.stem, sl.branch) + "세운";
-    var pos;
-    if (sCnt === 0 && addST) pos = { c:runNm + "이 0개이던 " + ELH[R.식상] + " 식상을 채워 食傷生財를 열고", f:runNm + "이 0개이던 " + ELH[R.식상] + " 식상을 채워 食傷生財를 여는" };
-    else if (addST && addW) pos = { c:runNm + "이 식상과 재성을 함께 들여 食傷生財를 열고", f:runNm + "이 식상과 재성을 함께 들여 食傷生財를 여는" };
-    else if (addW && !addBi) pos = { c:runNm + "이 재성을 들여 수입의 문을 키우고", f:runNm + "이 재성을 들여 수입의 문을 키우는" };
-    else if (addBi && wCnt > 0) pos = { c:runNm + "이 비겁을 더해 재성을 나눠 먹고", f:runNm + "이 비겁을 더해 재성을 나눠 먹는" };
-    else pos = { c:runNm + "이 원국 재성 흐름을 크게 바꾸지 않고", f:runNm + "이 원국 재성 흐름을 크게 바꾸지 않는" };
-    var risk = [];
-    if (F.strength === "신약" && (wCnt + sCnt) >= 4) risk.push({ c:"신약한 몸이 몰려든 재를 감당하기 버거워", f:"신약한 몸이 몰려든 재를 감당하기 버거운" });
+    var posTxt;
+    if (sCnt === 0 && addST) posTxt = runNm + "이 0개이던 " + ELH[R.식상] + " 식상을 채워 食傷生財를 열고";
+    else if (addST && addW) posTxt = runNm + "이 식상과 재성을 함께 들여 食傷生財를 열고";
+    else if (addW && !addBi) posTxt = runNm + "이 재성을 들여 수입의 문을 키우고";
+    else if (addBi && wCnt > 0) posTxt = runNm + "이 비겁을 더해 재를 나눠 먹고";
+    else posTxt = runNm + "이 원국 재성 흐름을 크게 바꾸지 않고";
     var negRun = v4Uniq(runRels.map(function(e){ return v4RelShort(e, true); }));
+    var riskTxt = "";
+    if (F.strength === "신약" && (wCnt + sCnt) >= 4) riskTxt = "신약한 몸이 몰려든 재를 감당하기 버거워";
     if (negRun.length){
       var tgW = [];
       if (runRels.some(function(e){ return e.bLab === "월주"; })) tgW.push("월지");
       if (runRels.some(function(e){ return e.bLab === "일주"; })) tgW.push("일지");
-      var rl = negRun.slice(0, 3).join("·");
-      risk.push({ c:rl + " 등이 " + (tgW.length ? tgW.join("·") + "에 " : "") + "걸려 지출·계약 변동을 부르고", f:rl + " 등이 " + (tgW.length ? tgW.join("·") + "에 " : "") + "걸려 지출·계약 변동을 부르는" });
-    }
-    var total;
-    if (risk.length){
-      var rc = risk.slice(0, -1).map(function(x){ return x.c; }).join(" ");
-      total = base + ", " + pos.c + " " + (rc ? rc + " " : "") + risk[risk.length - 1].f + " 해입니다.";
-    } else {
-      total = base + ", " + pos.f + " 해입니다.";
-    }
-    if (F.pre) total = total.replace(/해입니다\.$/, "해입니다(대운 들기 전이라 세운 단독 기준).");
+      riskTxt += (riskTxt ? " " : "") + negRun.slice(0, 2).join("·") + "이 " + (tgW.length ? tgW.join("·") + "에 " : "") + "걸려 지출·계약 변동을 부릅니다.";
+    } else riskTxt += (riskTxt ? " 해입니다." : "해입니다.");
+    var total = base + ", " + posTxt + " " + riskTxt;
+    if (F.pre) total = total.replace(/해입니다\.$/, "해입니다(대운 들기 전·세운 단독 기준).");
 
-    return { b1:b1, b2:b2, b3:b3, r1Title:r1Title, r2Title:r2Title, r3Title:r3Title, total:total };
+    return { secs: [ {t:"원국 기저", items:b1}, {t:"대운·세운 작용", items:b2}, {t:"지침·주의 달", items:b3} ],
+             yong: ys, total: total };
   }
 
-  /* ══════════════════ 🩺 건강운 ══════════════════ */
+  /* ══════════════════ 🩺 건강운 (v4.1 급소 2개 압축) ══════════════════ */
+  function v4HealthApex(F){
+    var c = F.c, cAll = F.cAll, R = F.R, dEl = F.dEl, dd = F.dd, sl = F.sl;
+    var sc = [0, 0, 0, 0, 0], iso = [false, false, false, false, false];
+    var relHit = [[], [], [], [], []], geukHit = [[], [], [], [], []], jcha = ["", "", "", "", ""];
+    var runEls = [MR.STEM_EL[sl.stem], MR.BR_EL[sl.branch]];
+    if (dd){ runEls.push(MR.STEM_EL[dd.stem], MR.BR_EL[dd.branch]); }
+    var e;
+    for (e = 0; e < 5; e++){
+      var gen = (e + 4) % 5, ctrl = (e + 3) % 5;
+      if (c[e] === 0) sc[e] += 30;
+      else if (c[e] === 1){
+        if (c[gen] === 0){ sc[e] += 26; iso[e] = true; }
+        else sc[e] += 8;
+      }
+      if (cAll[e] >= 5) sc[e] += 36;
+      else if (cAll[e] >= 4) sc[e] += 30;
+      else if (cAll[e] >= 3) sc[e] += 16;
+      if (c[e] <= 1){
+        var runCtrl = runEls.indexOf(ctrl) >= 0;
+        if (runCtrl){ sc[e] += 12; geukHit[e].push("운 " + ELH[ctrl] + "의 克"); }
+        if (c[ctrl] >= 3){ sc[e] += 6; geukHit[e].push(ELH[ctrl] + " " + c[ctrl] + "개가 克"); }
+        if (c[e] === 0 && (runCtrl || c[ctrl] >= 3)) sc[e] += 4;
+      }
+      if (e === dEl){
+        if (F.strength === "신약") sc[e] += 6;
+        else if (c[e] >= 3) sc[e] += 8;
+      }
+    }
+    if (F.jNeed === 1){ sc[1] += 12; sc[4] += 8; jcha[1] = "겨울 한습"; }
+    else if (F.jNeed === 4){ sc[4] += 12; sc[1] += 8; jcha[4] = "여름·가을 조열"; }
+    if (cAll[1] >= 4){ sc[1] += 10; jcha[1] = jcha[1] ? jcha[1] + "·火 과열" : "火 과열"; if (c[4] <= 1){ sc[4] += 12; jcha[4] = "火 과열로 수분 고갈"; } }
+
+    var relAdd = [0, 0, 0, 0, 0];
+    F.rels.forEach(function(rel){
+      if (rel.scope === "원국") return;
+      var badRs = rel.rs.filter(function(x){ return x.t === "충" || x.t === "형" || x.t === "파" || x.t === "해"; });
+      if (!badRs.length) return;
+      var pair = v4RelPair(rel) + badRs.map(v4RelName).join("·");
+      [rel.aBr, rel.bBr].forEach(function(br){
+        var bel = MR.BR_EL[br];
+        relAdd[bel] += 14;
+        if (relHit[bel].indexOf(pair) < 0) relHit[bel].push(pair);
+        MR.JJG[br].forEach(function(st, si){
+          if (st == null) return;
+          var sel = MR.STEM_EL[st];
+          if (sel === bel) return;
+          relAdd[sel] += (si === 2 ? 5 : 3);
+          if (relHit[sel].indexOf(pair) < 0) relHit[sel].push(pair + "(" + H[st] + ")");
+        });
+      });
+    });
+    for (e = 0; e < 5; e++) sc[e] += Math.min(relAdd[e], 30);
+
+    var order = [0,1,2,3,4].sort(function(a, b){ return sc[b] - sc[a] || a - b; });
+    return order.slice(0, 2).map(function(e2){
+      var fac = [];
+      if (c[e2] === 0) fac.push("원국 0개");
+      else if (iso[e2]) fac.push("1개 고립(" + ELH[(e2 + 4) % 5] + " 0개)");
+      else if (c[e2] === 1) fac.push("원국 1개");
+      if (cAll[e2] >= 4) fac.push("운 포함 " + cAll[e2] + "개 과다");
+      else if (cAll[e2] >= 3 && c[e2] <= 1) fac.push("운 포함 " + cAll[e2] + "개로 급증");
+      else if (cAll[e2] >= 3) fac.push("운 포함 " + cAll[e2] + "개");
+      if (relHit[e2].length) fac.push(relHit[e2].slice(0, 3).join("·") + " 직격");
+      if (geukHit[e2].length) fac.push(geukHit[e2].join("·"));
+      if (jcha[e2]) fac.push(jcha[e2]);
+      if (e2 === dEl && F.strength === "신약") fac.push("일간 신약");
+      else if (e2 === dEl && c[e2] >= 3) fac.push("일간 과다(실증)");
+      return { e:e2, score:sc[e2], fac:fac, c:c[e2], cAll:cAll[e2], iso:iso[e2] };
+    });
+  }
+  function v4ApexPhrase(a){
+    var s = "";
+    if (a.c === 0) s = "원국 0개";
+    else if (a.iso) s = "원국 1개 고립(" + ELH[(a.e + 4) % 5] + " 0개)";
+    else s = "원국 " + a.c + "개";
+    if (a.cAll >= 4) s += "·운 포함 " + a.cAll + "개 과다";
+    else if (a.cAll >= 3) s += "·운 포함 " + a.cAll + "개";
+    var rels = a.fac.filter(function(x){ return x.indexOf("직격") >= 0; });
+    if (rels.length) s += "·" + rels[0].replace(" 직격", "");
+    var jc = a.fac.filter(function(x){ return x.indexOf("한습") >= 0 || x.indexOf("조열") >= 0 || x.indexOf("과열") >= 0 || x.indexOf("고갈") >= 0; });
+    if (jc.length) s += "·" + jc[0].replace("·火 과열", "");
+    return ELH[a.e] + "는 " + s;
+  }
+  var V41_STORE_E = [7, 10, -1, 1, 4]; /* 木未 火戌 土- 金丑 水辰 */
+  var V41_STORE_NM = ["목고(木庫) 未", "화고(火庫) 戌", "", "금고(金庫) 丑", "수고(水庫) 辰"];
+  function v4StoreHit(F){
+    var out = [];
+    for (var e = 0; e < 5; e++){
+      var sb = V41_STORE_E[e];
+      if (sb < 0 || F.c[e] > 1) continue;
+      if (!F.P.some(function(p){ return p.branch === sb; })) continue;
+      var hit = null;
+      F.rels.forEach(function(rel){
+        if (rel.scope === "원국") return;
+        if (!rel.rs.some(function(x){ return x.t === "충"; })) return;
+        if (rel.aBr === sb || rel.bBr === sb) hit = v4RelPair(rel) + "충";
+      });
+      if (hit) out.push({ e:e, txt: hit + "으로 " + V41_STORE_NM[e] + " 파손 → " + (F.c[e] === 0 ? "0개이던 " : F.c[e] + "개뿐인 ") + ELH[e] + "가 겉뿐 아니라 뿌리까지 흔들림" });
+    }
+    return out;
+  }
+  function v4BanGeuk(F, apexEls){
+    var c = F.c, cAll = F.cAll, out = [];
+    for (var e = 0; e < 5; e++){
+      if (c[e] > 1) continue;
+      var t = (e + 2) % 5;
+      if (cAll[t] < 3) continue;
+      if (apexEls.indexOf(e) < 0 && apexEls.indexOf(t) < 0) continue;
+      var weak = (c[e] === 0 ? "0개인 " : c[e] + "개뿐인 ") + ELH[e];
+      var j = korP(ELK[e], "r").slice(-1);
+      var s;
+      if (t === 1) s = "강한 火 " + cAll[1] + "개가 " + weak + j + " 증발시키는 반극(수분 고갈·열증)";
+      else if (t === 0) s = "강한 木 " + cAll[0] + "개가 " + weak + j + " 밀어내는 반극(金 기운 고갈)";
+      else if (t === 2) s = "강한 土 " + cAll[2] + "개가 " + weak + j + " 막아 버리는 반극";
+      else if (t === 3) s = "강한 金 " + cAll[3] + "개가 " + weak + j + " 베어 내는 반극";
+      else s = "강한 水 " + cAll[4] + "개가 " + weak + j + " 꺼 버리는 반극";
+      out.push({ t:t, s:s });
+    }
+    out.sort(function(a, b){ return (apexEls.indexOf(a.t) + 9) % 9 - (apexEls.indexOf(b.t) + 9) % 9; });
+    return out.map(function(x){ return x.s; });
+  }
+  function v4Physical(ch, F){
+    var origBad = F.rels.filter(function(e){ return e.scope === "원국" && e.rs.some(function(x){ return x.t === "충" || x.t === "형"; }); });
+    var runChung = F.rels.filter(function(e){ return e.scope !== "원국" && e.rs.some(function(x){ return x.t === "충"; }); });
+    if (!origBad.length || !runChung.length) return null;
+    var slU = F.sl.unsung, ddU = F.dd ? F.dd.unsung : -1;
+    var weakU = [7, 8, 9].indexOf(slU) >= 0 || [7, 8, 9].indexOf(ddU) >= 0;
+    var idx60 = MR.ganjiIdx60(F.sl.stem, F.sl.branch);
+    var shen = weakU || MD.RULE.baekho.indexOf(idx60) >= 0 || MD.RULE.goegang.indexOf(idx60) >= 0 || MD.RULE.yangin[ch.dayStem] === F.sl.branch;
+    if (!shen) return null;
+    var oTxt = origBad.slice(0, 1).map(function(e){ return v4RelShort(e, true); }).join("");
+    var rTxt = runChung.slice(0, 1).map(function(e){ return v4RelShort(e, true); }).join("");
+    var uTxt = [7, 8, 9].indexOf(slU) >= 0 ? "세운 12운성 " + MR.UNSUNG[slU] : ([7, 8, 9].indexOf(ddU) >= 0 ? "대운 12운성 " + MR.UNSUNG[ddU] : "백호·양인·괴강");
+    return { txt: "형·충 겹침(원국 " + oTxt + " + 운 " + rTxt + ", " + uTxt + ") — 약한 부위 시술·입원 같은 물리적 변수 유의(참고 안내)" };
+  }
+  function v4ApexMonths(ch, F, apexEls){
+    var wl = MR.wolunList(ch, F.curY);
+    var out = [];
+    wl.forEach(function(w){
+      var we = [MR.STEM_EL[w.stem], MR.BR_EL[w.branch]];
+      var sc = 0, why = [];
+      apexEls.forEach(function(e){
+        var ctrl = (e + 3) % 5;
+        if (F.c[e] <= 1 && we.indexOf(ctrl) >= 0){ sc += 3; var s1 = ELH[ctrl] + " 克 " + ELH[e]; if (why.indexOf(s1) < 0) why.push(s1); }
+        if (F.cAll[e] >= 3 && we.indexOf(e) >= 0){ sc += 2; var s2 = ELH[e] + " 겹침"; if (why.indexOf(s2) < 0) why.push(s2); }
+      });
+      F.P.forEach(function(p){
+        var relBr = apexEls.indexOf(MR.BR_EL[p.branch]) >= 0;
+        apexEls.forEach(function(e){ if (V41_STORE_E[e] === p.branch) relBr = true; });
+        if (!relBr) return;
+        MR.branchRels(w.branch, p.branch, F.brs).forEach(function(x){
+          if (x.t === "충" || x.t === "형" || x.t === "파" || x.t === "해"){ sc += 2; if (why.indexOf(x.t) < 0) why.push(x.t); }
+        });
+      });
+      if (sc >= 2) out.push({ m:w.m, gz:H[w.stem] + BH[w.branch], sc:sc, why:v4Uniq(why) });
+    });
+    out.sort(function(a, b){ return b.sc - a.sc || a.m - b.m; });
+    return out.slice(0, 3);
+  }
   function v4Health(ch, F, Hh){
     var R = F.R, c = F.c, cAll = F.cAll, dd = F.dd, sl = F.sl, P = F.P, ds = F.ds;
+    var apex = v4HealthApex(F);
+    var a1 = apex[0], a2 = apex[1];
+    var apexEls = [a1.e, a2.e];
+    var ys = v4Yongsin(F);
 
-    /* 기저 오행 진단 */
-    var zeroEls = [], weakEls = [], manyEls = [], isoEls = [];
-    for (var e = 0; e < 5; e++){
-      if (c[e] === 0) zeroEls.push(e);
-      else if (c[e] === 1) weakEls.push(e);
-      else if (c[e] >= 3) manyEls.push(e);
-    }
-    for (var e2 = 0; e2 < 5; e2++){ if (c[e2] === 1 && c[(e2 + 4) % 5] === 0) isoEls.push(e2); }
-    var riskEls = [];
-    isoEls.forEach(function(x){ riskEls.push(x); });
-    zeroEls.forEach(function(x){ if (riskEls.indexOf(x) < 0) riskEls.push(x); });
-    manyEls.forEach(function(x){ if (riskEls.indexOf(x) < 0) riskEls.push(x); });
-    weakEls.forEach(function(x){ if (riskEls.indexOf(x) < 0) riskEls.push(x); });
-
+    /* ── 1. 원국 기저 ── */
     var b1 = [];
-    var s1 = "오행 " + v4elLine(c) + "개. ";
-    var wParts = [];
-    zeroEls.forEach(function(x){ wParts.push(ELH[x] + " 0개(없음 → " + V4_ORGAN[x] + ")"); });
-    weakEls.forEach(function(x){ wParts.push(ELH[x] + " 1개(약" + (isoEls.indexOf(x) >= 0 ? "·고립(" + ELH[(x + 4) % 5] + " 0개)" : "") + " → " + V4_ORGAN[x] + ")"); });
-    if (wParts.length) s1 += "부족·취약: " + wParts.join(", ") + ". ";
-    if (manyEls.length) s1 += "과다: " + manyEls.map(function(x){ return ELH[x] + " " + c[x] + "개 → " + V4_ORGAN[x]; }).join(", ") + ".";
-    b1.push(v4B("원국", s1));
+    b1.push(v4B("급소", "① <b>" + ELH[a1.e] + "</b>(" + V41_ORG[a1.e] + ") — " + a1.fac.slice(0, 4).join(", ") + " / ② <b>" + ELH[a2.e] + "</b>(" + V41_ORG[a2.e] + ") — " + a2.fac.slice(0, 4).join(", ") + "."));
+    b1.push(v4B("체질", "일간 " + H[ds] + ELH[F.dEl] + " <b>" + F.strength + "</b>(비겁·인성 " + F.sup + " : 식상·재성·관성 " + F.drv + ", 월지 가중) — 월지 " + BH[ch.monthBranch] + (F.deuk ? " 득령" : " 실령") + " · 일지 " + BH[F.dB] + (F.rootIl ? " 통근" : " 무근") + ". " +
+      (F.strength === "신강" ? "기운이 넘쳐 실증(충혈·염증·긴장·수면 얕음)으로 덜어 내는 관리." :
+       (F.strength === "신약" ? "기운이 약해 허증(피로·면역·체온 저하)으로 보하고 쉬는 관리." :
+        "중화에 가까워 컨디션 기복은 크지 않은 편."))));
+    b1.push(v4B("조후", v4ShortJ(F) + "."));
 
-    var s2 = "일간 " + H[ds] + ELH[F.dEl] + " <b>" + F.strength + "</b>(비겁·인성 " + F.sup + " : 식상·재성·관성 " + F.drv + ", 월지 가중) — " +
-      "월지 " + BH[ch.monthBranch] + (F.deuk ? " 득령" : " 실령") + " · 일지 " + BH[F.dB] + (F.rootIl ? " 통근" : " 무근") + ". " +
-      (F.strength === "신강" ? "기운이 넘쳐 실증(충혈·염증·긴장·수면 얕음) 쪽으로 기울기 쉬워, 덜어 내는 관리가 맞습니다."
-       : (F.strength === "신약" ? "기운이 약해 허증(피로·소화력 저하·면역·체온 저하) 쪽으로 기울기 쉬워, 보하고 쉬는 관리가 맞습니다."
-       : "기운이 중화에 가까워 컨디션 기복은 크지 않으나 조후 치우침은 살펴야 합니다."));
-    b1.push(v4B("위치힘", s2));
-
-    b1.push(v4B("조후", F.jBase + ". " + F.jCur + "."));
-
-    var jjTxt = F.jjg.map(function(j){ return j.label + " " + BH[j.branch] + " " + j.items.map(function(x){ return H[x.stem]; }).join(""); }).join(" · ");
-    var hideTxt = [];
-    riskEls.slice(0, 2).forEach(function(x){
-      var hits = [];
-      F.jjg.forEach(function(j){ j.items.forEach(function(it){ if (it.el === x) hits.push(j.label + " " + BH[j.branch] + " 속 " + H[it.stem] + "(" + it.role + ")"); }); });
-      hideTxt.push(ELH[x] + korP(ELK[x], "n").slice(-1) + (hits.length ? " " + hits.join("·") + "에만 숨어" : " 지장간에도 없어") + (c[x] <= 1 ? " 겉으로 " + c[x] + "개뿐" : " " + c[x] + "개"));
-    });
-    b1.push(v4B("지장간", "지장간: " + jjTxt + ". " + hideTxt.join(" · ") + "."));
-
-    /* ── 2순위 ── */
+    /* ── 2. 대운·세운 작용 ── */
     var b2 = [];
-    var ddTxt;
-    if (dd){
-      var ddEls = [MR.STEM_EL[dd.stem], MR.BR_EL[dd.branch]];
-      var cDd = c.slice(); cDd[ddEls[0]]++; cDd[ddEls[1]]++;
-      ddTxt = "현재 <b>" + v4gz(dd.stem, dd.branch) + "대운</b>(" + dd.age + "세 " + dd.startYear + "~" + dd.endYear + ", " + dd.stemTG + "·" + dd.branchTG + ", 12운성 " + MR.UNSUNG[dd.unsung] + ") — " +
-        ddEls.map(function(x){ return ELH[x] + "(" + elRoleOf(R, x) + ") " + (c[x] === 0 ? "0→" + cDd[x] + "개(채워짐)" : (c[x] >= 3 ? c[x] + "→" + cDd[x] + "개(과다에 더함)" : c[x] + "→" + cDd[x] + "개 보탬")); }).join(", ") + ". " +
-        (cDd[ddEls[0]] >= 3 || cDd[ddEls[1]] >= 3 ? "이 대운이 원국 과다 축을 더 키웁니다." : (c[ddEls[0]] === 0 || c[ddEls[1]] === 0 ? "이 대운이 원국에 없던 " + ELH[c[ddEls[0]] === 0 ? ddEls[0] : ddEls[1]] + "를 채워 오행 균형을 바꿉니다." : "원국 균형을 크게 흔들지 않습니다."));
-    } else {
-      ddTxt = "어린 나이라 대운 들기 전(" + ch.daeun.number + "세 첫 대운) — 세운 단독 기준입니다.";
+    var deltas = [];
+    for (var de = 0; de < 5; de++){
+      if (cAll[de] > c[de]) deltas.push({ e:de, a:c[de], b:cAll[de] });
     }
-    b2.push(v4B("대운", ddTxt));
-    b2.push(v4B("세운", "<b>" + F.curY + " " + v4gzKo(sl.stem, sl.branch) + "</b> 세운(" + sl.stemTG + "·" + sl.branchTG + ", 12운성 " + MR.UNSUNG[sl.unsung] + ") — " + Hh.reasons[1]));
-
-    var fl = v4Flows(F);
-    var maxEl = 0;
-    for (var me = 1; me < 5; me++){ if (cAll[me] > cAll[maxEl]) maxEl = me; }
-    var feed = [];
-    Object.keys(fl.saeng).forEach(function(k){
-      var it = fl.saeng[k].first;
-      if (it.a.el === maxEl) feed.push(v4FlowTxt(it) + " — 과다한 " + ELH[maxEl] + "(" + cAll[maxEl] + "개)이 " + ELH[it.b.el] + "를 生해 기운이 더 번집니다");
-      else if (it.b.el === maxEl) feed.push(v4FlowTxt(it) + " — " + ELH[maxEl] + " 과다(" + cAll[maxEl] + "개)를 계속 지핍니다");
+    deltas.sort(function(x, y){
+      var xi = apexEls.indexOf(x.e) >= 0 ? 0 : 1, yi = apexEls.indexOf(y.e) >= 0 ? 0 : 1;
+      return xi - yi || y.b - x.b || x.e - y.e;
     });
-    var sSaeng2 = "상생: ";
-    if (feed.length) sSaeng2 += feed.slice(0, 2).join(" / ") + ".";
-    else sSaeng2 += "운이 원국의 과다 오행을 직접 북돋는 상생 연결은 없습니다.";
-    b2.push(v4B("상생", sSaeng2));
-
-    var hurtKeys = Object.keys(fl.geuk).filter(function(k){
-      var b = fl.geuk[k].first.b.el;
-      return c[b] <= 1 && cAll[b] <= 2;
-    });
-    var sGeuk2 = "상극: ";
-    if (hurtKeys.length){
-      sGeuk2 += hurtKeys.slice(0, 2).map(function(k){ return v4FlowTxt(fl.geuk[k].first) + " → " + ELH[fl.geuk[k].first.b.el] + " 취약 장기(" + V4_ORGAN[fl.geuk[k].first.b.el] + ")"; }).join(" / ") + ".";
-    } else if (Object.keys(fl.geuk).length){
-      var gk = Object.keys(fl.geuk)[0];
-      sGeuk2 += v4FlowTxt(fl.geuk[gk].first) + " " + (V4_GEOK_NOTE[gk] || "") + ".";
-    } else sGeuk2 += "운과 원국 사이에 뚜렷한 상극 충돌이 없습니다.";
-    b2.push(v4B("상극", sGeuk2));
+    var runT = "";
+    if (dd) runT += "<b>" + v4gz(dd.stem, dd.branch) + "대운</b>(" + dd.age + "세 " + dd.startYear + "~" + dd.endYear + ", " + dd.stemTG + "·" + dd.branchTG + ") · ";
+    else runT += "대운 들기 전(" + ch.daeun.number + "세 첫 대운) · ";
+    runT += "<b>" + F.curY + " " + v4gzKo(sl.stem, sl.branch) + "세운</b>(" + sl.stemTG + "·" + sl.branchTG + ", 12운성 " + MR.UNSUNG[sl.unsung] + ") → " +
+      deltas.slice(0, 4).map(function(x){ return ELH[x.e] + " " + x.a + "→" + x.b + "개"; }).join(", ") + ".";
+    var slSx = v4Sinsal(ch, F).sl;
+    if (slSx.length) runT += " 세운 신살 " + slSx.slice(0, 3).join("·") + ".";
+    b2.push(v4B("대운·세운", runT));
 
     var runRels = F.rels.filter(function(e){ return e.scope !== "원국" && v4RelBad(e.rs); });
-    var origRels = F.rels.filter(function(e){ return e.scope === "원국" && v4RelBad(e.rs); });
-    var sChung = "";
-    if (runRels.length){
-      var hitEls = [];
-      runRels.forEach(function(e){
-        [MR.BR_EL[e.aBr], MR.BR_EL[e.bBr]].forEach(function(x){ if (hitEls.indexOf(x) < 0) hitEls.push(x); });
-      });
-      sChung = "상충: " + runRels.slice(0, 6).map(function(e){ return v4RelPhrase(e, true); }).join(" · ") + " — 닿는 장기: " + hitEls.slice(0, 3).map(function(x){ return ELH[x] + "(" + V4_ORGAN[x] + ")"; }).join(", ") + ".";
-    } else sChung = "상충: 현재 운에서 원국을 직접 치는 충·형·파·해는 없습니다.";
-    if (origRels.length) sChung += " 원국 내부: " + origRels.slice(0, 4).map(function(e){ return v4RelPhrase(e, true); }).join(" · ") + ".";
-    b2.push(v4B("상충", sChung));
+    var apexHits = runRels.filter(function(e){
+      if (apexEls.indexOf(MR.BR_EL[e.aBr]) >= 0 || apexEls.indexOf(MR.BR_EL[e.bBr]) >= 0) return true;
+      var hitSt = false;
+      [e.aBr, e.bBr].forEach(function(br){ MR.JJG[br].forEach(function(st){ if (st != null && apexEls.indexOf(MR.STEM_EL[st]) >= 0) hitSt = true; }); });
+      return hitSt;
+    });
+    var hitSet = [];
+    apexHits.forEach(function(e){
+      [MR.BR_EL[e.aBr], MR.BR_EL[e.bBr]].forEach(function(x){ if (apexEls.indexOf(x) >= 0 && hitSet.indexOf(x) < 0) hitSet.push(x); });
+      [e.aBr, e.bBr].forEach(function(br){ MR.JJG[br].forEach(function(st){ if (st != null && apexEls.indexOf(MR.STEM_EL[st]) >= 0 && hitSet.indexOf(MR.STEM_EL[st]) < 0) hitSet.push(MR.STEM_EL[st]); }); });
+    });
+    hitSet.sort(function(a, b){ return apexEls.indexOf(a) - apexEls.indexOf(b); });
+    var hitTxt = apexHits.length
+      ? apexHits.slice(0, 3).map(function(e){ return v4RelShort(e, true); }).join(" · ") + " → 급소 " + hitSet.map(function(x){ return ELH[x]; }).join("·") + "."
+      : "현재 운에서 급소를 직접 치는 충·형·파·해 없음.";
+    b2.push(v4B("직격", hitTxt));
 
-    /* ── 3순위 ── */
+    /* 5단계 인과: 창고 충 → 반극 → 형·충 겹침(물리 변수) → 핵심 월운 */
+    var storeHits = v4StoreHit(F);
+    var bgs = v4BanGeuk(F, apexEls);
+    var phys = v4Physical(ch, F);
+    var aMonths = v4ApexMonths(ch, F, apexEls);
+    var steps = [], circ = "①②③④";
+    if (storeHits.length) steps.push(storeHits[0].txt);
+    if (bgs.length) steps.push(bgs.slice(0, 2).join(" · "));
+    if (phys) steps.push(phys.txt);
+    var mTxt = aMonths.length ? "핵심 월운: 양력 " + aMonths.map(function(x){ return x.m + "월(" + x.gz + "·" + x.why.join("·") + ")"; }).join(", ") + "" : "";
+    if (mTxt) steps.push(mTxt);
+    if (steps.length) b2.push(v4B("인과", steps.map(function(s, i){ return circ.charAt(i) + " " + s; }).join(" ")));
+
+    /* ── 3. 관리·주의 달 ── */
     var b3 = [];
-    b3.push(v4B("장기", (ch.curYear) + "년 주의할 장기·증상 — " + Hh.organ));
-    b3.push(v4B("컨디션", (Hh.cond) + (sxAddTxt(ch, F, "h"))));
-    var usS = "";
-    if (F.ilUnsung >= 0) usS += "일지 " + BH[F.dB] + " " + MR.UNSUNG[F.ilUnsung];
-    if (dd) usS += " · 대운 " + BH[dd.branch] + " " + MR.UNSUNG[dd.unsung];
-    usS += " · 세운 " + BH[sl.branch] + " " + MR.UNSUNG[sl.unsung] + "(" + MD.US[sl.unsung].line.split(" — ")[0] + ")";
-    b3.push(v4B("12운성", usS + " — " + MD.US[sl.unsung].long.split(".")[0] + "."));
-    b3.push(v4B("관리", Hh.care));
-    var hSeason = (cAll[1] >= 3 ? "특히 火가 겹치는 양력 6~8월 여름철에 심혈관·수면·수분 관리" : (cAll[4] <= 1 ? "특히 水가 마르는 양력 12~2월 겨울철에 신장·한기 관리" : "계절 기복은 크지 않으나 환절기 체온 관리"));
-    b3.push(v4B("월운", v4MonthTxt(v4MonthScan(ch, F, "health"), "health") + " — " + hSeason + "."));
-
-    var r1Title;
-    if (isoEls.length) r1Title = ELH[isoEls[0]] + " 고립(원인 " + ELH[(isoEls[0] + 4) % 5] + " 0개)과 " + (manyEls.length ? ELH[manyEls[0]] + " " + c[manyEls[0]] + "개 과다" : "오행 균형") + " — 기저 리스크";
-    else if (zeroEls.length || manyEls.length) r1Title = (manyEls.length ? ELH[manyEls[0]] + " " + c[manyEls[0]] + "개 과다" : "") + (zeroEls.length ? (manyEls.length ? "·" : "") + ELH[zeroEls[0]] + " 0개 부족" : "") + " — 기저 리스크";
-    else r1Title = "오행 균형과 조후 — 기저";
-    var r2Title = (dd ? v4gz(dd.stem, dd.branch) + "대운 × " : "대운 전 × ") + F.curY + " " + v4gz(sl.stem, sl.branch) + "세운 연쇄 작용";
-    var r3Title = "12운성·신살·주의 시기와 관리 지침";
+    b3.push(v4B("검진", "권장 검진은 " + apex.map(function(a){ return V41_CHK[a.e]; }).join(" · ") + " — 급소 " + apex.map(function(a){ return ELH[a.e]; }).join("·") + "에 맞춘 것만."));
+    b3.push(v4B("관리", apex.map(function(a){ return ELH[a.e] + ": " + V41_CARE[a.e]; }).join(" · ") + "."));
+    var hSeason = (cAll[1] >= 3 ? "특히 火가 겹치는 양력 6~8월에 " + (apexEls.indexOf(1) >= 0 ? "심혈관·수면" : "체온·수분") + " 관리" : (cAll[4] <= 1 ? "특히 水가 마르는 양력 12~2월에 체온·수분 관리" : "계절 기복은 크지 않으나 환절기 체온 관리"));
+    b3.push(v4B("주의 달", hSeason + "."));
 
     /* ── 한 줄 총평 ── */
-    var bits = [];
-    var srcUsed = {};
-    isoEls.forEach(function(x){ bits.push(ELH[x] + " 1개 고립(" + ELH[(x + 4) % 5] + " 0개로 뿌리 없음)"); srcUsed[(x + 4) % 5] = 1; });
-    zeroEls.forEach(function(x){ if (!srcUsed[x]) bits.push(ELH[x] + " 0개"); });
-    manyEls.forEach(function(x){ bits.push(ELH[x] + " " + c[x] + "개 과다"); });
-    var base;
-    if (bits.length) base = bits.join("·") + "인 " + F.seasonNm + " 태생 " + F.strength + " 사주 위에서";
-    else base = "오행이 고른 " + F.seasonNm + " 태생 " + F.strength + " 사주 위에서";
-    var runNm = (dd ? v4gz(dd.stem, dd.branch) + "대운·" : "") + F.curY + " " + v4gz(sl.stem, sl.branch) + "세운";
-    var pos2;
-    function pos2Make(cc, ff){ return { c:runNm + "이 " + cc, f:runNm + "이 " + ff }; }
-    if (F.jNeed === 1){
-      if (F.addFire > 0 && c[1] === 0) pos2 = pos2Make("0개이던 火를 " + F.addFire + "개로 채워 한기를 덥히고", "0개이던 火를 " + F.addFire + "개로 채워 한기를 덥히는");
-      else if (F.addFire > 0) pos2 = pos2Make("火 " + F.addFire + "개를 더해 火를 " + cAll[1] + "개로 키우고", "火 " + F.addFire + "개를 더해 火를 " + cAll[1] + "개로 키우는");
-      else if (F.addWater > 0 && c[4] <= 1) pos2 = pos2Make("水 " + F.addWater + "개를 보태 조후를 눅여 주고", "水 " + F.addWater + "개를 보태 조후를 눅여 주는");
-      else pos2 = pos2Make("원국 오행을 크게 흔들지 않고", "원국 오행을 크게 흔들지 않는");
-    } else if (F.jNeed === 4){
-      if (F.addFire > 0) pos2 = pos2Make((c[1] === 0 ? "0개이던 火를 " + F.addFire + "개로 채워" : "火 " + F.addFire + "개를 더해 火를 " + cAll[1] + "개로 키워") + " 과열·건조를 부추기고", (c[1] === 0 ? "0개이던 火를 " + F.addFire + "개로 채워" : "火 " + F.addFire + "개를 더해 火를 " + cAll[1] + "개로 키워") + " 과열·건조를 부추기는");
-      else if (F.addWater > 0) pos2 = pos2Make("水 " + F.addWater + "개를 보태 건조를 눌러 주고", "水 " + F.addWater + "개를 보태 건조를 눌러 주는");
-      else pos2 = pos2Make("원국 오행을 크게 흔들지 않고", "원국 오행을 크게 흔들지 않는");
-    } else {
-      if (F.addFire > 0 && cAll[1] >= 3) pos2 = pos2Make("火 " + F.addFire + "개를 더해 火를 " + cAll[1] + "개로 키우고", "火 " + F.addFire + "개를 더해 火를 " + cAll[1] + "개로 키우는");
-      else if (F.addWater > 0 && c[4] <= 1) pos2 = pos2Make("水 " + F.addWater + "개를 보태 건조를 눌러 주고", "水 " + F.addWater + "개를 보태 건조를 눌러 주는");
-      else pos2 = pos2Make("원국 오행을 크게 흔들지 않고", "원국 오행을 크게 흔들지 않는");
-    }
-    var risk2 = [];
-    var negRun = v4Uniq(runRels.map(function(e){ return v4RelShort(e, true); }));
-    if (negRun.length){
-      var organs = [];
-      runRels.forEach(function(e){ [MR.BR_EL[e.aBr], MR.BR_EL[e.bBr]].forEach(function(x){ if (organs.indexOf(x) < 0) organs.push(x); }); });
-      var otxt = organs.slice(0, 3).map(function(x){ return V4_ORGAN[x].split("·")[0]; }).join("·");
-      risk2.push({ c:negRun.slice(0, 3).join("·") + " 등이 " + otxt + "을 동시에 흔들고", f:negRun.slice(0, 3).join("·") + " 등이 " + otxt + "을 동시에 흔드는" });
-    }
-    if (cAll[1] >= 4) risk2.push({ c:"과열된 火가 金을 눌러 폐·기관지까지 압박하고", f:"과열된 火가 金을 눌러 폐·기관지까지 압박하는" });
-    else if (cAll[4] <= 1 && c[4] <= 1 && cAll[1] >= 3) risk2.push({ c:"水 1개로는 火를 감당하지 못해 탈수·수면까지 밀리고", f:"水 1개로는 火를 감당하지 못해 탈수·수면까지 밀리는" });
-    var total2;
-    if (risk2.length){
-      var rc2 = risk2.slice(0, -1).map(function(x){ return x.c; }).join(" ");
-      total2 = base + ", " + pos2.c + " " + (rc2 ? rc2 + " " : "") + risk2[risk2.length - 1].f + " 해입니다.";
-    } else {
-      total2 = base + ", " + pos2.f + " 해입니다.";
-    }
-    if (F.pre) total2 = total2.replace(/해입니다\.$/, "해입니다(대운 들기 전이라 세운 단독 기준).");
+    var total2 = "올해 급소는 " + ELH[a1.e] + "(" + V41_ORG2[a1.e] + ")·" + ELH[a2.e] + "(" + V41_ORG2[a2.e] + ") — " + v4ApexPhrase(a1) + ", " + v4ApexPhrase(a2) + ".";
+    if (F.pre) total2 = total2.replace(/\.$/, " (대운 들기 전·세운 단독 기준).");
 
-    return { b1:b1, b2:b2, b3:b3, r1Title:r1Title, r2Title:r2Title, r3Title:r3Title, total:total2,
-             disc:"※ 의료 진단이 아닌 명리학적 참고 안내입니다. 실제 증상이 있으면 반드시 의료진(전문의) 상담과 검진을 받으세요." };
+    return { secs: [ {t:"원국 기저", items:b1}, {t:"대운·세운 작용", items:b2}, {t:"관리·주의 달", items:b3} ],
+             yong: ys, total: total2,
+             disc:"※ 의료 진단이 아닌 명리학적 참고 안내입니다. 실제 증상이 있으면 전문의 상담과 검진을 받으세요." };
   }
   function sxAddTxt(ch, F, mode){
     var sx = v4Sinsal(ch, F);
@@ -3455,10 +3562,11 @@ var MDesc = (function(){
     h += '<div class="v4-head"><div class="v4-title">' + (isH ? "🩺 건강운 종합 진단" : "💰 재물운 종합 진단") + ' <span class="v4-sub">' + sub + '</span></div>';
     h += '<div class="v4-bds">' + V4_BADGES.map(function(b){ return '<span class="v4-bd">' + b + '</span>'; }).join("") + '</div></div>';
     h += '<div class="v4-total"><span class="v4-q">“</span>' + V.total + '<span class="v4-q">”</span></div>';
-    h += '<div class="v4-body"><div class="v4-h1">1. 핵심 진단 (우선순위 순)</div>';
-    h += v4Rk("1", "", V.r1Title, V.b1);
-    h += v4Rk("2", "n2", V.r2Title, V.b2);
-    h += v4Rk("3", "n3", V.r3Title, V.b3);
+    h += v4YongBox(V.yong);
+    h += '<div class="v4-body">';
+    V.secs.forEach(function(sec){
+      h += '<div class="v4-sec"><div class="v4-sec-t">' + sec.t + '</div><ul class="v4-ul">' + sec.items.join("") + '</ul></div>';
+    });
     if (isH) h += '<p class="v4-disc">' + V.disc + '</p>';
     h += '</div></div>';
     return { html:h, total:V.total, header: (isH ? "🩺 건강운 종합 진단 " : "💰 재물운 종합 진단 ") + sub };
