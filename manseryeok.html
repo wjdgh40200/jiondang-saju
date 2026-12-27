@@ -2500,7 +2500,8 @@ var MDesc = (function(){
     if (isYangin) sxTxt.push("양인살(칼날·다툼·시술 주의)");
     if (isYeokma) sxTxt.push("역마살(이동·교통 주의)");
     r3 += " " + (sxTxt.length ? "세운 " + stHan(sl.stem) + brHan(sl.branch) + "는 " + sxTxt.join("·") + "에 해당합니다." : "백호살·양인살·역마살은 해당하지 않습니다.");
-    r3 += " 12운성은 " + MR.UNSUNG[sl.unsung] + "(" + MR.UNSUNG_H[sl.unsung] + ") — " + MD.US[sl.unsung].line.split(" — ")[0] + " 자리입니다.";
+    var usFirst = MD.US[sl.unsung].line.split(" — ")[0];
+    r3 += " 12운성은 " + MR.UNSUNG[sl.unsung] + "(" + MR.UNSUNG_H[sl.unsung] + ") — " + usFirst + (/자리$/.test(usFirst) ? "입니다." : " 자리입니다.");
 
     /* ── 상세 ①: 올해 주의할 장기·증상 ── */
     var organItems = [], seen = {};
@@ -2554,7 +2555,7 @@ var MDesc = (function(){
     var careParts = careEls.slice(0, 2).map(function(e2){ return EL_ORG[e2].care + "(" + ELH[e2] + ")"; });
     var chkParts = careEls.slice(0, 2).map(function(e2){ return EL_ORG[e2].chk; });
     var care = (careParts.length ? careParts.join(". ") + ". " : "물을 충분히 마시고 잠은 일곱 시간 전후로 지키세요. ") +
-               "올해 권하는 검진은 " + (chkParts.length ? chkParts.join("·") : "기본 건강검진") + "입니다.";
+               (sl.isNow ? "올해" : sl.year + "년") + " 권하는 검진은 " + (chkParts.length ? chkParts.join("·") : "기본 건강검진") + "입니다.";
 
     return { score:score, status:status, sCls:sCls, reasons:[r1, r2, r3],
              organ:organ, cond:cond.join(" "), care:care };
@@ -2584,7 +2585,7 @@ var MDesc = (function(){
       '<div class="vh-body">' +
         '<span class="k">판단 근거 — 원국 × 세운</span>' +
         '<ul class="vh-list">' + Hh.reasons.map(function(r){ return '<li>' + r + '</li>'; }).join("") + '</ul>' +
-        '<div class="vh-it"><b>올해 주의할 장기·증상</b><span>' + Hh.organ + '</span></div>' +
+        '<div class="vh-it"><b>' + (sl.isNow ? "올해" : sl.year + "년") + ' 주의할 장기·증상</b><span>' + Hh.organ + '</span></div>' +
         '<div class="vh-it"><b>컨디션·사고 주의</b><span>' + Hh.cond + '</span></div>' +
         '<div class="vh-it"><b>생활 관리·검진 팁</b><span>' + Hh.care + '</span></div>' +
         '<p class="vh-disc">※ 명리학 오행 흐름에 따른 참고용 안내이며, 실제 증상과 진단은 반드시 전문의 상담을 받으세요.</p>' +
