@@ -559,36 +559,46 @@ button.scell:active{background:#eef3ff}
 .v4-card.v5-contract .v4-ul li::before{background:#66a377}
 .v4-card.v5-contract .v4-tag{color:#1f4a2a;background:#eef7ed;border-color:#b9d9be}
 
-/* ── v5.1: 가중치 규칙 엔진 — 종합 지수 바·게이지·접이식 점수 내역·원국표 공망 배지 ── */
-.v51-score{margin:8px 12px 0;padding:7px 10px 8px;border-radius:11px;background:#fff;border:1.5px solid #d8d2c0}
-.v51-srow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;line-height:1.25}
-.v51-slab{font-size:12.5px;font-weight:900;color:#3a3324;white-space:nowrap}
-.v51-sval{font-size:19px;font-weight:900;line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.v51-sval.pos,.v51-sgrade.pos{color:#1462c4}
-.v51-sval.neg,.v51-sgrade.neg{color:#c62828}
-.v51-sval.mid,.v51-sgrade.mid{color:#8a6200}
-.v51-sgrade{font-size:12px;font-weight:900;white-space:nowrap}
-.v51-gauge{position:relative;flex:0 0 auto;width:74px;height:9px;margin-left:auto;border-radius:999px;background:linear-gradient(90deg,#e05252 0%,#f0b24a 38%,#ece2b6 50%,#7fc08f 62%,#2f86d6 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-.v51-gauge i{position:absolute;left:50%;top:-2px;bottom:-2px;width:1.5px;background:rgba(30,35,50,.5)}
-.v51-gauge b{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;border:2.5px solid #222;box-shadow:0 1px 2px rgba(0,0,0,.25)}
-.v51-crow{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;margin-top:5px}
-.v51-chip{display:inline-block;font-size:10.5px;font-weight:800;line-height:1.5;padding:1px 6px;border-radius:999px;border:1px solid;white-space:nowrap}
+/* ── v5.2: 기운 흐름 5단계 게이지·자연어 칩·접이식 핵심 근거·원국표 공망 배지 ── */
+.v51-score{margin:8px 12px 0;padding:8px 10px 9px;border-radius:11px;background:#fff;border:1.5px solid #d8d2c0}
+.v52-srow{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;line-height:1.25}
+.v52-slab{font-size:12.5px;font-weight:900;color:#3a3324;white-space:nowrap;letter-spacing:-.02em}
+.v52-badge{display:inline-block;font-size:13px;font-weight:900;line-height:1.35;padding:1px 10px 2px;border-radius:999px;color:#fff;white-space:nowrap;letter-spacing:-.01em;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.v52-badge.up{background:linear-gradient(180deg,#4d9bf0,#1d6fd0);border:1px solid #1a5cb0}
+.v52-badge.good{background:linear-gradient(180deg,#57bd97,#2b9471);border:1px solid #237d5f}
+.v52-badge.mid{background:linear-gradient(180deg,#efd77f,#d4b04e);border:1px solid #b8963a;color:#513a00}
+.v52-badge.care{background:linear-gradient(180deg,#f3aa52,#df8226);border:1px solid #bd6a17}
+.v52-badge.warn{background:linear-gradient(180deg,#e76767,#c93030);border:1px solid #a92626}
+.v52-gauge{position:relative;height:10px;margin:7px 1px 0;border-radius:999px;background:linear-gradient(90deg,#d9534f 0%,#e07a3e 22%,#e9b24a 42%,#dcc887 50%,#93c795 62%,#55a9c9 80%,#2f86d6 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}
+.v52-gauge i{position:absolute;top:1px;bottom:1px;width:1px;background:rgba(255,255,255,.55)}
+.v52-gauge i.z1{left:20%}.v52-gauge i.z2{left:40%}.v52-gauge i.z3{left:60%}.v52-gauge i.z4{left:80%}
+.v52-gauge b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:3px solid #2c2c2c;box-shadow:0 1px 3px rgba(0,0,0,.30);transition:left .35s ease}
+.v52-gauge.up b{border-color:#1d6fd0}
+.v52-gauge.good b{border-color:#2b9471}
+.v52-gauge.mid b{border-color:#b8963a}
+.v52-gauge.care b{border-color:#df8226}
+.v52-gauge.warn b{border-color:#c93030}
+.v51-crow{display:flex;flex-wrap:wrap;align-items:center;gap:3px 4px;margin-top:7px}
+.v51-chip{display:inline-block;font-size:10.5px;font-weight:800;line-height:1.5;padding:1px 7px;border-radius:999px;border:1px solid;white-space:nowrap}
 .v51-chip.cp{color:#0f4f9e;background:#eaf2fd;border-color:#b6d0f0}
 .v51-chip.cn{color:#a51f1f;background:#fdeeee;border-color:#efbfbf}
 .v51-chip.cz{color:#5b5546;background:#f5f2ea;border-color:#d8d0bf}
-.v51-tg{margin-left:auto;flex:0 0 auto;border:1.5px solid #b9b09a;background:#fbf8ef;color:#4a4130;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:900;line-height:1.5;white-space:nowrap;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v51-tg{margin-left:auto;flex:0 0 auto;border:1.5px solid #b9b09a;background:#fbf8ef;color:#4a4130;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:900;line-height:1.5;white-space:nowrap;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .v51-tg:active{background:#f1ead7}
-.v51-det{margin:6px 0 0;padding:6px 8px;border-radius:9px;background:#faf7ef;border:1px dashed #cfc5aa}
+.v51-det{margin:7px 0 0;padding:7px 8px 6px;border-radius:9px;background:#faf7ef;border:1px dashed #cfc5aa}
 .v51-det[hidden]{display:none}
 .v51-det ul{list-style:none;margin:0;padding:0}
-.v51-det li{display:flex;align-items:baseline;gap:5px;font-size:11.5px;line-height:1.5;color:#332c1d;padding:1.5px 0;word-break:keep-all;overflow-wrap:anywhere}
-.v51-det li b{flex:0 0 auto;font-weight:900;color:#2a2417;white-space:nowrap}
-.v51-det li span:last-child{min-width:0}
-.v51-pt{flex:0 0 auto;display:inline-block;min-width:30px;text-align:center;font-size:11px;font-weight:900;border-radius:5px;padding:0 4px;line-height:1.55;font-variant-numeric:tabular-nums}
-.v51-pt.cp{color:#0f4f9e;background:#e2eefc;border:1px solid #b6d0f0}
-.v51-pt.cn{color:#a51f1f;background:#fbe4e4;border:1px solid #efbfbf}
-.v51-pt.cz{color:#5b5546;background:#eeeae0;border:1px solid #d8d0bf}
-.v51-det li.v51-rl{color:#8a1c1c}
+.v52-li{display:flex;align-items:baseline;gap:5px;font-size:11.5px;line-height:1.5;color:#332c1d;padding:2px 0;word-break:keep-all;overflow-wrap:anywhere}
+.v52-li b{flex:0 0 auto;font-weight:900;color:#2a2417;white-space:nowrap}
+.v52-tag{flex:0 0 56px;display:inline-block;text-align:center;font-size:10.5px;font-weight:900;border-radius:5px;padding:0 3px;line-height:1.6;white-space:nowrap;letter-spacing:-.03em}
+.v52-tag.strong{color:#0f4f9e;background:#dfecfc;border:1px solid #a9c8ee}
+.v52-tag.help{color:#1b6b52;background:#e3f3ec;border:1px solid #a9d6c4}
+.v52-tag.mid{color:#5b5546;background:#eeeae0;border:1px solid #d8d0bf}
+.v52-tag.care{color:#9a5300;background:#fff0d8;border:1px solid #ecc58d}
+.v52-tag.warn{color:#a51f1f;background:#fbe4e4;border:1px solid #efbfbf}
+.v52-rule{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#8a1c1c;background:#fbe7dc;border:1px solid #e3b7a4;border-radius:5px;padding:0 5px;line-height:1.6;white-space:nowrap}
+.v52-tx{min-width:0}
+.v51-det li.v51-rl{color:#7a2a1a}
 .v51-note{margin-top:5px;padding-top:4px;border-top:1px solid #e3dcc9;font-size:10px;line-height:1.45;color:#6b6352;word-break:keep-all}
 .whead .wcell small.gmh{display:block;margin-top:1px;font-size:10px;font-weight:900;color:#b3261e;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
 
@@ -613,10 +623,8 @@ button.scell:active{background:#eef3ff}
   .v4-total{font-size:13.5px;padding:9px 10px}
   .v4-ul li{font-size:12.5px}
   .v51-score{margin:7px 8px 0;padding:6px 8px}
-  .v51-sval{font-size:17px}
-  .v51-gauge{width:58px}
-  .v51-slab{font-size:11.5px}
-  .v51-sgrade{font-size:11px}
+  .v52-slab{font-size:11.5px}
+  .v52-badge{font-size:12px;padding:1px 8px 2px}
   .whead .wcell small.gmh{font-size:9.5px}
 }
 @media (prefers-color-scheme: dark){
@@ -4377,14 +4385,15 @@ var MDesc = (function(){
   }
 
   /* ══════════════════════════════════════════════════════════════
-     v5.1 가중치 규칙 엔진 — + / − 길흉 종합 지수 · 육합 양면성 · 공망
+     v5.2 가중치 규칙 엔진 — 내부 점수는 그대로, 화면에는 기운 흐름 5단계만
      · 6개 카드(재물·건강·사업직장·애정부부·삼재사고·이사계약) 공통 적용
      · 위치 월지5·일지4·시지3·년지2 / 힘 ±5·+2 / 지장간 본기5·중기2·여기1
        조후 ±5 / 상생 +5·상극 −5·상충 −7·형 −4·해 −3 / 대운 ±5·세운 ±3
-       12운성 / 신살 길 +3·흉 −4 / 공망 −5 / 육합 +5·−2~−4
-     · [우선 규칙] ① 조후 불량 + 대운·세운 克 → 감점 2배(추가 −5)
+       운성 / 신살 길 +3·흉 −4(합계 상·하한 −8~+8 캡) / 공망 −5 / 육합 +5·−2~−4
+     · [핵심 규칙] ① 조후 불량 + 대운·세운 克 → 감점 2배(추가 −5)
        ② 공망 + 육합 겹침 → 공망 우선(육합 가점 무효)
        ③ 용신과 상충·반극 → 추가 감점 −4
+     · [화면 표시] 화면 숫자 점수 0건 — 상승·순조·보통·조심·각별 주의
      ══════════════════════════════════════════════════════════════ */
   var V51_POSW = { wol:5, il:4, si:3, nyeon:2 };
   /* 六合 合化: 子丑土 · 寅亥木 · 卯戌火 · 辰酉金 · 巳申水 · 午未土 */
@@ -4412,17 +4421,27 @@ var MDesc = (function(){
     samjae:   ["백호살","괴강살","양인살","역마살","겁살","재살","육해살","현침살"],
     contract: ["겁살","재살","망신살","양인살","백호살","괴강살"]
   };
-  var V51_SHORT = { pos:"위치", power:"힘", jjg:"지장간", johu:"조후", saeng:"상생", geuk:"상극", chung:"상충", hyeong:"형", hae:"해", daeun:"대운", seun:"세운", unsung:"12운성", sinsal:"신살", gongmang:"공망", yukhap:"육합", rule1:"우선규칙①", rule3:"우선규칙③" };
+  var V51_SHORT = { pos:"위치", power:"힘", jjg:"지장간", johu:"조후", saeng:"상생", geuk:"상극", chung:"상충", hyeong:"형", hae:"해", daeun:"대운", seun:"세운", unsung:"운성", sinsal:"신살", gongmang:"공망", yukhap:"육합", rule1:"핵심 규칙", rule3:"핵심 규칙" };
+  /* v5.2: 근거 칩 자연어 라벨 (숫자 0건) — 긍정 / 부정 */
+  var V52_CHIP_POS = { pos:"핵심 자리", power:"용신의 힘", jjg:"지장간 지지", johu:"조후 보완", saeng:"상생 흐름", daeun:"대운 순조", seun:"세운 순조", unsung:"운성 순조", sinsal:"신살 도움", yukhap:"육합 조력" };
+  var V52_CHIP_NEG = { pos:"핵심 자리 약함", power:"힘 부담", jjg:"지장간 약함", johu:"조후 어긋남", saeng:"상생 약함", geuk:"상극 변수", chung:"상충 변수", hyeong:"형 변수", hae:"해 변수", daeun:"대운 부담", seun:"세운 부담", unsung:"운성 약함", sinsal:"신살 변수", gongmang:"공망 주의", yukhap:"육합 묶임", rule1:"조후 악화", rule3:"용신 충돌" };
 
   function v51In(arr, v){ return arr.indexOf(v) >= 0; }
   function v51Uniq(a){ var o = []; a.forEach(function(x){ if (o.indexOf(x) < 0) o.push(x); }); return o; }
-  function v51Sgn(n){ return n > 0 ? "+" + n : (n < 0 ? "−" + Math.abs(n) : "0"); }
+  /* v5.2: 기운 흐름 5단계 — 상승(강한 긍정) · 순조(무난한 긍정) · 보통(기복·균형) · 조심(관리 필요) · 각별 주의(큰 변수 주의) */
   function v51Grade(total){
-    if (total >= 10) return { t:"길", cls:"pos" };
-    if (total >= 3) return { t:"무난", cls:"pos" };
-    if (total >= -2) return { t:"보통·기복", cls:"mid" };
-    if (total >= -9) return { t:"주의", cls:"neg" };
-    return { t:"크게 주의", cls:"neg" };
+    if (total >= 15)  return { t:"상승",     cls:"up",   lvl:0, pct:90 };
+    if (total >= 5)   return { t:"순조",     cls:"good", lvl:1, pct:70 };
+    if (total >= -8)  return { t:"보통",     cls:"mid",  lvl:2, pct:50 };
+    if (total >= -18) return { t:"조심",     cls:"care", lvl:3, pct:30 };
+    return { t:"각별 주의", cls:"warn", lvl:4, pct:10 };
+  }
+  /* 펼친 근거의 항목별 품격 라벨 — 강점 · 도움 · 보통 · 주의 · 강한 주의 */
+  function v52EntryLv(pts){
+    if (pts >= 5)  return { lbl:"강점",     cls:"strong" };
+    if (pts >= 1)  return { lbl:"도움",     cls:"help" };
+    if (pts >= -4) return { lbl:"주의",     cls:"care" };
+    return { lbl:"강한 주의", cls:"warn" };
   }
 
   /* 카드별 핵심 글자(십성 묶음·오행·자리) */
@@ -4446,33 +4465,34 @@ var MDesc = (function(){
 
   /* 1. 위치 가중치 — 월지 5 · 일지 4 · 시지 3 · 년지 2 */
   function v51PosEntry(ch, F, fo){
-    var best = 0, bestTxt = "", all = [];
+    var best = 0, bestTxt = "", bestLab = "", all = [];
     F.P.forEach(function(p){
       var d = ch.derived[ch.pillars.indexOf(p)];
       if (!d || d.hollow) return;
       var w = V51_POSW[p.key] || 0;
       var why = [];
-      if (d.stemTG && fo.groups.indexOf(MR.GROUP_OF[d.stemTG]) >= 0) why.push("천간 " + H[p.stem] + " " + d.stemTG);
-      if (fo.groups.indexOf(MR.GROUP_OF[d.branchTG]) >= 0) why.push("지지 " + BH[p.branch] + " " + d.branchTG);
-      if (fo.els.indexOf(MR.STEM_EL[p.stem]) >= 0) why.push("천간 " + H[p.stem] + " " + ELH[MR.STEM_EL[p.stem]]);
-      if (fo.els.indexOf(MR.BR_EL[p.branch]) >= 0) why.push("지지 " + BH[p.branch] + " " + ELH[MR.BR_EL[p.branch]]);
+      var sG = d.stemTG && fo.groups.indexOf(MR.GROUP_OF[d.stemTG]) >= 0, sE = fo.els.indexOf(MR.STEM_EL[p.stem]) >= 0;
+      if (sG || sE) why.push("천간 " + H[p.stem] + " " + (sG ? d.stemTG : ELH[MR.STEM_EL[p.stem]]));
+      var bG = d.branchTG && fo.groups.indexOf(MR.GROUP_OF[d.branchTG]) >= 0, bE = fo.els.indexOf(MR.BR_EL[p.branch]) >= 0;
+      if (bG || bE) why.push("지지 " + BH[p.branch] + " " + (bG ? d.branchTG : ELH[MR.BR_EL[p.branch]]));
       if (fo.ilKey && p.key === fo.ilKey) why.push("일지 배우자궁");
       if (why.length){
-        all.push(p.label + "(" + why.join("·") + ")");
-        if (w > best){ best = w; bestTxt = p.label + " — " + why.join("·"); }
+        all.push(p.label);
+        if (w > best){ best = w; bestLab = p.label; bestTxt = p.label + " — " + why.join("·"); }
       }
     });
     if (!best) return { k:"pos", pts:0, txt:"항목 핵심 글자가 원국 주요 자리에 없음" };
-    return { k:"pos", pts:best, txt:bestTxt + " " + best + "점 (후보 " + all.join(", ") + ")" };
+    var others = all.filter(function(x){ return x !== bestLab; });
+    return { k:"pos", pts:best, txt:bestTxt + (others.length ? " (그 외 " + others.join("·") + "에도)" : "") };
   }
 
   /* 2. 힘 — 강/유리 +5 · 중 +2 · 약/불리 −2 */
   function v51PowerEntry(F, fo, ys){
     var st = "일간 " + F.strength + " · ";
-    if (fo.powerEl < 0) return { k:"power", pts:2, txt:st + "핵심 오행 없음(중) +2" };
-    if (ys.yong.indexOf(fo.powerEl) >= 0) return { k:"power", pts:5, txt:st + "핵심 " + ELH[fo.powerEl] + "가 용신·희신 방향(강·유리) +5" };
-    if (ys.gi.indexOf(fo.powerEl) >= 0) return { k:"power", pts:-2, txt:st + "핵심 " + ELH[fo.powerEl] + "가 기신(부담)(약·불리) −2" };
-    return { k:"power", pts:2, txt:st + "핵심 " + ELH[fo.powerEl] + "가 용신·기신 밖 중립 +2" };
+    if (fo.powerEl < 0) return { k:"power", pts:2, txt:st + "핵심 오행이 없어 중립으로 봄" };
+    if (ys.yong.indexOf(fo.powerEl) >= 0) return { k:"power", pts:5, txt:st + "핵심 " + ELH[fo.powerEl] + "가 용신·희신 방향이라 힘을 실어 줌" };
+    if (ys.gi.indexOf(fo.powerEl) >= 0) return { k:"power", pts:-2, txt:st + "핵심 " + ELH[fo.powerEl] + "가 기신이라 부담으로 작용" };
+    return { k:"power", pts:2, txt:st + "핵심 " + ELH[fo.powerEl] + "가 용신·기신 밖에서 중립" };
   }
 
   /* 3. 지장간 — 본기(정기) +5 · 중기 +2 · 여기(초기) +1 */
@@ -4496,24 +4516,24 @@ var MDesc = (function(){
       });
     });
     if (!best) return { k:"jjg", pts:0, txt:"지장간에 핵심 십성·오행이 숨어 있지 않음" };
-    return { k:"jjg", pts:best, txt:bestTxt + " — " + bestRole + " +" + best };
+    return { k:"jjg", pts:best, txt:bestTxt + " — " + bestRole };
   }
 
   /* 4. 조후 — 균형 +5 · 어긋남 −5 */
   function v51JohuEntry(F){
     var pts, txt;
     if (F.jNeed === 1){
-      if (F.addFire >= 1 && F.cAll[1] <= 4){ pts = 5; txt = "한습 → 운 火 " + F.addFire + "개로 보완(균형) +5"; }
-      else if (F.addFire >= 1){ pts = -5; txt = "한습을 덥히려다 火 " + F.cAll[1] + "개로 과열(어긋남) −5"; }
-      else { pts = -5; txt = "한습 — 운에 火가 없어 조후 어긋남 −5"; }
+      if (F.addFire >= 1 && F.cAll[1] <= 4){ pts = 5; txt = "한습한 원국에 운의 火가 더해져 조후를 보완함"; }
+      else if (F.addFire >= 1){ pts = -5; txt = "한습을 덥히려는 운의 火가 과해져 조후가 어긋남"; }
+      else { pts = -5; txt = "한습한 원국인데 운에 火가 없어 조후가 어긋남"; }
     } else if (F.jNeed === 4){
-      if (F.addWater >= 1){ pts = 5; txt = "조열·건조 → 운 水 " + F.addWater + "개로 보완(균형) +5"; }
-      else if (F.addFire >= 1){ pts = -5; txt = "조열·건조 — 운이 火만 더해 어긋남 −5"; }
-      else { pts = -5; txt = "조열·건조 — 운에 水가 없어 어긋남 −5"; }
+      if (F.addWater >= 1){ pts = 5; txt = "조열·건조한 원국에 운의 水가 더해져 조후를 보완함"; }
+      else if (F.addFire >= 1){ pts = -5; txt = "조열·건조한 원국에 운의 火만 더해져 조후가 어긋남"; }
+      else { pts = -5; txt = "조열·건조한 원국인데 운에 水가 없어 조후가 어긋남"; }
     } else {
-      if (F.cAll[1] >= 5 || (F.cAll[1] >= 4 && F.addFire >= 2)){ pts = -5; txt = "조후 균형이나 火 " + F.cAll[1] + "개로 과열 기미(어긋남) −5"; }
-      else if (F.cAll[4] === 0){ pts = -5; txt = "조후 균형이나 水 0개로 건조(어긋남) −5"; }
-      else { pts = 5; txt = "조후 균형(" + F.jLabel + ") +5"; }
+      if (F.cAll[1] >= 5 || (F.cAll[1] >= 4 && F.addFire >= 2)){ pts = -5; txt = "조후는 균형이나 火가 많아 과열 기미가 있음"; }
+      else if (F.cAll[4] === 0){ pts = -5; txt = "조후는 균형이나 水가 없어 건조함"; }
+      else { pts = 5; txt = "조후가 균형을 이룸 (" + F.jLabel + ")"; }
     }
     return { k:"johu", pts:pts, txt:txt };
   }
@@ -4533,9 +4553,9 @@ var MDesc = (function(){
       if (fo.groups.indexOf(b.g) >= 0 || fo.els.indexOf(b.el) >= 0) geuk.push({ k:k, it:it });
     });
     return [
-      saeng.length ? { k:"saeng", pts:5, txt:"상생 +5 — " + saeng.slice(0, 2).map(function(x){ return v4FlowTxt(x.it); }).join(" / ") }
+      saeng.length ? { k:"saeng", pts:5, txt:"상생 흐름 — " + saeng.slice(0, 2).map(function(x){ return v4FlowTxt(x.it); }).join(" / ") }
                    : { k:"saeng", pts:0, txt:"두드러진 상생 연결 없음" },
-      geuk.length ? { k:"geuk", pts:-5, txt:"상극 −5 — " + geuk.slice(0, 2).map(function(x){ return v4FlowTxt(x.it); }).join(" / ") }
+      geuk.length ? { k:"geuk", pts:-5, txt:"상극 변수 — " + geuk.slice(0, 2).map(function(x){ return v4FlowTxt(x.it); }).join(" / ") }
                   : { k:"geuk", pts:0, txt:"핵심을 직접 치는 상극 없음" }
     ];
   }
@@ -4570,11 +4590,11 @@ var MDesc = (function(){
     function relTxt(e, t){ return (e.scope === "원국" ? "원국 " : e.scope + " ") + v4RelPair(e) + t; }
     function uniqTxt(list, t){ return v51Uniq(list.map(function(e){ return relTxt(e, t); })).slice(0, 3).join(" · "); }
     return {
-      chung: byType["충"].length ? { k:"chung", pts:-7, txt:"상충 −7 — " + uniqTxt(byType["충"], "충") }
+      chung: byType["충"].length ? { k:"chung", pts:-7, txt:"상충 변수 — " + uniqTxt(byType["충"], "충") }
                                   : { k:"chung", pts:0, txt:"핵심을 치는 충 없음" },
-      hyeong: byType["형"].length ? { k:"hyeong", pts:-4, txt:"형 −4 — " + uniqTxt(byType["형"], "형") }
+      hyeong: byType["형"].length ? { k:"hyeong", pts:-4, txt:"형 변수 — " + uniqTxt(byType["형"], "형") }
                                    : { k:"hyeong", pts:0, txt:"핵심을 치는 형 없음" },
-      hae: byType["해"].length ? { k:"hae", pts:-3, txt:"해 −3 — " + uniqTxt(byType["해"], "해") }
+      hae: byType["해"].length ? { k:"hae", pts:-3, txt:"해 변수 — " + uniqTxt(byType["해"], "해") }
                                 : { k:"hae", pts:0, txt:"핵심을 치는 해 없음" },
       badBase: v51Uniq(badBase), badRun: v51Uniq(badRun)
     };
@@ -4592,17 +4612,17 @@ var MDesc = (function(){
     var pts = (y.length ? base : 0) + (g.length ? -base : 0);
     var nm = H[run.stem] + BH[run.branch] + lab;
     var txt;
-    if (y.length && !g.length) txt = nm + " — " + y.join("·") + " 용신·희신 일치 " + v51Sgn(base);
-    else if (g.length && !y.length) txt = nm + " — " + g.join("·") + " 기신 일치 " + v51Sgn(-base);
-    else if (y.length && g.length) txt = nm + " — " + y.join("·") + " 용신과 " + g.join("·") + " 기신 혼재 " + v51Sgn(pts);
-    else txt = nm + " — 용신·기신 밖 중립 0";
+    if (y.length && !g.length) txt = nm + " — " + y.join("·") + " 용신·희신 일치";
+    else if (g.length && !y.length) txt = nm + " — " + g.join("·") + " 기신 일치";
+    else if (y.length && g.length) txt = nm + " — " + y.join("·") + " 용신과 " + g.join("·") + " 기신 혼재";
+    else txt = nm + " — 용신·기신 밖 중립";
     return { k:kind, pts:pts, txt:txt };
   }
 
   /* 8. 12운성 (세운) */
   function v51UnsungEntry(F){
     var u = F.sl.unsung, nm = MR.UNSUNG[u], pts = V51_US_PTS[nm] || 0;
-    return { k:"unsung", pts:pts, txt:"세운 " + v4gz(F.sl.stem, F.sl.branch) + " 12운성 " + nm + " " + v51Sgn(pts) };
+    return { k:"unsung", pts:pts, txt:"세운 " + v4gz(F.sl.stem, F.sl.branch) + " 운성 " + nm };
   }
 
   /* 9. 신살 — 길살 +3 · 흉살 −4 */
@@ -4615,13 +4635,14 @@ var MDesc = (function(){
     var baseBad = v51Uniq(baseNames.filter(function(n){ return badN.indexOf(n) >= 0; }).concat(rel.badBase));
     var runGood = v51Uniq(runNames.filter(function(n){ return goodN.indexOf(n) >= 0; }));
     var runBad = v51Uniq(runNames.filter(function(n){ return badN.indexOf(n) >= 0; }).concat(rel.badRun));
-    var pts = Math.min(baseGood.length, 2) * 3 - Math.min(baseBad.length, 2) * 4 + Math.min(runGood.length, 2) * 3 - Math.min(runBad.length, 3) * 4;
+    var raw = Math.min(baseGood.length, 2) * 3 - Math.min(baseBad.length, 2) * 4 + Math.min(runGood.length, 2) * 3 - Math.min(runBad.length, 3) * 4;
+    var pts = Math.max(-8, Math.min(8, raw));   /* v5.2: 신살 합계 상·하한 캡(−8~+8) */
     var segs = [];
     if (baseGood.length) segs.push("원국 길 " + baseGood.join("·"));
     if (baseBad.length) segs.push("원국 흉 " + baseBad.join("·"));
     if (runGood.length) segs.push("운 길 " + runGood.join("·"));
     if (runBad.length) segs.push("운 흉 " + runBad.join("·"));
-    return { k:"sinsal", pts:pts, txt:(segs.length ? segs.join(" / ") : "해당 신살 없음") + " " + v51Sgn(pts) };
+    return { k:"sinsal", pts:pts, txt:(segs.length ? segs.join(" / ") : "해당 신살 없음") };
   }
 
   /* 10. 공망 −5 — 일주 기준 旬 공망 2지지가 재성·관성·일지/월지에 걸릴 때 */
@@ -4646,7 +4667,7 @@ var MDesc = (function(){
     runHit(F.sl, "세운");
     hits = v51Uniq(hits);
     if (!hits.length) return { k:"gongmang", pts:0, txt:"공망 " + gmTx + " 걸림 없음" };
-    return { k:"gongmang", pts:-5, txt:"일 공망 " + gmTx + " 걸림 — " + hits.join(", ") + " −5" };
+    return { k:"gongmang", pts:-5, txt:"일 공망 " + gmTx + " 걸림 — " + hits.join(", ") };
   }
 
   /* 11. 육합 양면성 — 용신·기신 기준 +5 / −2~−4 / 중립 +2 (공망 겹치면 공망 우선) */
@@ -4661,27 +4682,27 @@ var MDesc = (function(){
       if (he == null) return;
       var pairTx = (e.scope === "원국" ? "원국 " : e.scope + " ") + BH[a] + BH[b] + "육합→" + ELH[he];
       if (gm.indexOf(a) >= 0 || gm.indexOf(b) >= 0){
-        out.push({ k:"yukhap", pts:0, rule:2, txt:pairTx + " — [우선 규칙 ②] 공망 지지와 겹쳐 육합 가점 무효(공망 우선)" });
+        out.push({ k:"yukhap", pts:0, rule:2, txt:pairTx + " — 공망 지지와 겹쳐 육합의 도움이 무효(공망 우선)" });
         return;
       }
       var elA = MR.BR_EL[a], elB = MR.BR_EL[b];
       var heY = ys.yong.indexOf(he) >= 0, heG = ys.gi.indexOf(he) >= 0;
       var brY = ys.yong.indexOf(elA) >= 0 || ys.yong.indexOf(elB) >= 0;
       var brG = ys.gi.indexOf(elA) >= 0 || ys.gi.indexOf(elB) >= 0;
-      if (heY) out.push({ k:"yukhap", pts:5, txt:pairTx + " — 합화 " + ELH[he] + "가 용신·희신 방향, 유리한 합 +5" });
-      else if (brG && !heG) out.push({ k:"yukhap", pts:5, txt:pairTx + " — 기신 " + ELH[ys.gi.indexOf(elA) >= 0 ? elA : elB] + "을 합으로 묶어 덜어 줌, 유리한 합 +5" });
-      else if (heG) out.push({ k:"yukhap", pts:-4, txt:pairTx + " — 합화 " + ELH[he] + "가 기신을 강화, 불리한 합 −4" });
-      else if (brY) out.push({ k:"yukhap", pts:-4, txt:pairTx + " — 용신 " + ELH[ys.yong.indexOf(elA) >= 0 ? elA : elB] + "이 합으로 묶여 제 역할이 약해짐(합거), 불리한 합 −4" });
+      if (heY) out.push({ k:"yukhap", pts:5, txt:pairTx + " — 합화 " + ELH[he] + "가 용신·희신 방향이라 유리한 합" });
+      else if (brG && !heG) out.push({ k:"yukhap", pts:5, txt:pairTx + " — 기신 " + ELH[ys.gi.indexOf(elA) >= 0 ? elA : elB] + "을 합으로 묶어 덜어 줌 — 유리한 합" });
+      else if (heG) out.push({ k:"yukhap", pts:-4, txt:pairTx + " — 합화 " + ELH[he] + "가 기신을 강화해 불리한 합" });
+      else if (brY) out.push({ k:"yukhap", pts:-4, txt:pairTx + " — 용신 " + ELH[ys.yong.indexOf(elA) >= 0 ? elA : elB] + "이 합으로 묶여 제 역할이 약해짐(합거) — 불리한 합" });
       else if (F.c[elA] >= 3 || F.c[elB] >= 3){
         var overEl = F.c[elA] >= 3 ? elA : elB;
-        out.push({ k:"yukhap", pts:-2, txt:pairTx + " — 과다 오행 " + ELH[overEl] + "을 더 묶어 소통이 막힘, 불리한 합 −2" });
+        out.push({ k:"yukhap", pts:-2, txt:pairTx + " — 과다 오행 " + ELH[overEl] + "을 더 묶어 소통이 막힘 — 불리한 합" });
       }
-      else out.push({ k:"yukhap", pts:2, txt:pairTx + " — 중립 합, 무난하게 소폭 가산 +2" });
+      else out.push({ k:"yukhap", pts:2, txt:pairTx + " — 중립 합으로 무난하게 작용" });
     });
     return out;
   }
 
-  /* [우선 규칙 ①] 조후 불량 + 대운·세운 克 → 감점 2배(추가 −5) */
+  /* [핵심 규칙 ①] 조후 불량 + 대운·세운 克 → 감점 2배(추가 −5) */
   function v51Rule1(F, jEntry){
     if (!jEntry || jEntry.pts >= 0) return null;
     var needEl = F.jNeed === 1 ? 1 : (F.jNeed === 4 ? 4 : -1);
@@ -4694,10 +4715,10 @@ var MDesc = (function(){
     if (ctrlNeed >= 0 && runEls.indexOf(ctrlNeed) >= 0) hit = ctrlNeed;
     else if (runEls.indexOf(ctrlSelf) >= 0) hit = ctrlSelf;
     if (hit < 0) return null;
-    return { k:"rule1", pts:-5, rule:1, txt:"[우선 규칙 ①] 조후 불량 + 대운·세운 " + ELH[hit] + "의 克 → 조후 감점 2배(−5→−10, 추가 −5)" };
+    return { k:"rule1", pts:-5, rule:1, txt:"조후 불량에 대운·세운 " + ELH[hit] + "의 克이 겹쳐 조후의 어긋남이 두 배로 커짐" };
   }
 
-  /* [우선 규칙 ③] 용신과 상충·반극 → 추가 감점 −4 */
+  /* [핵심 규칙 ③] 용신과 상충·반극 → 추가 감점 −4 */
   function v51Rule3(F, ys){
     var yong = ys.yong, hitTxt = "";
     F.rels.forEach(function(e){
@@ -4723,7 +4744,7 @@ var MDesc = (function(){
       });
     }
     if (!hitTxt) return null;
-    return { k:"rule3", pts:-4, rule:3, txt:"[우선 규칙 ③] 용신과 상충·반극 → 추가 감점 −4 (" + hitTxt + ")" };
+    return { k:"rule3", pts:-4, rule:3, txt:hitTxt + " → 용신이 흔들려 한 번 더 주의" };
   }
 
   function v51Score(ch, F, kind){
@@ -4753,35 +4774,35 @@ var MDesc = (function(){
     return { kind:kind, total:total, grade:v51Grade(total), entries:entries, yong:ys };
   }
 
+  function v52ChipLabel(e){
+    if (e.pts > 0) return V52_CHIP_POS[e.k] || "길한 기운";
+    return V52_CHIP_NEG[e.k] || "주의 변수";
+  }
+  /* v5.2: 화면에는 숫자 점수 0건 — 기운 흐름 5단계 배지 + 좌→우 게이지 + 자연어 칩 + 접이식 핵심 근거 */
   function v51ScoreHtml(sc){
-    var cls = sc.total >= 3 ? "pos" : (sc.total <= -3 ? "neg" : "mid");
-    var pct = Math.max(-20, Math.min(20, sc.total)) / 20;   /* −1 .. +1 */
-    var left = 6 + ((pct + 1) / 2) * 88;                     /* 게이지 안쪽 6%~94% = 0(중앙 50%) */
+    var g = sc.grade;
     var chips = sc.entries.filter(function(e){ return e.pts; })
       .sort(function(a, b){ return Math.abs(b.pts) - Math.abs(a.pts); })
       .slice(0, 3)
       .map(function(e){
-        var nm = V51_SHORT[e.k] || e.k;
-        return '<span class="v51-chip ' + (e.pts > 0 ? "cp" : "cn") + '">' + nm + ' ' + v51Sgn(e.pts) + '</span>';
+        return '<span class="v51-chip ' + (e.pts > 0 ? "cp" : "cn") + '">' + v52ChipLabel(e) + '</span>';
       }).join("");
     var li = sc.entries.filter(function(e){ return e.pts || e.rule; }).map(function(e){
-      var nm = V51_SHORT[e.k] || e.k;
-      var ptc = e.pts > 0 ? "cp" : (e.pts < 0 ? "cn" : "cz");
-      return '<li' + (e.rule ? ' class="v51-rl"' : '') + '><span class="v51-pt ' + ptc + '">' + v51Sgn(e.pts || 0) + '</span>' +
-        (e.rule ? '' : '<b>' + nm + '</b>') + '<span>' + e.txt + '</span></li>';
+      var lv = (e.pts === 0) ? { lbl:"보통", cls:"mid" } : v52EntryLv(e.pts);
+      var nm = e.rule ? '<span class="v52-rule">[핵심 규칙]</span>' : '<b>' + (V51_SHORT[e.k] || e.k) + '</b>';
+      return '<li class="v52-li' + (e.rule ? ' v51-rl' : '') + '"><span class="v52-tag ' + lv.cls + '">' + lv.lbl + '</span>' + nm + '<span class="v52-tx">' + e.txt + '</span></li>';
     }).join("");
-    return '<div class="v51-score" id="v51score-' + sc.kind + '">' +
-      '<div class="v51-srow">' +
-        '<span class="v51-slab">📊 종합 지수</span>' +
-        '<span class="v51-sval ' + cls + '">' + v51Sgn(sc.total) + '</span>' +
-        '<span class="v51-sgrade ' + cls + '">(' + sc.grade.t + ')</span>' +
-        '<span class="v51-gauge" aria-hidden="true"><i></i><b style="left:' + left.toFixed(1) + '%"></b></span>' +
+    return '<div class="v51-score v52-flow" id="v51score-' + sc.kind + '">' +
+      '<div class="v52-srow">' +
+        '<span class="v52-slab">🌡️ 기운 흐름 ·</span>' +
+        '<span class="v52-badge ' + g.cls + '">' + g.t + '</span>' +
       '</div>' +
-      '<div class="v51-crow">' + (chips || '<span class="v51-chip cz">가감 없음</span>') +
-        '<button type="button" class="v51-tg" data-v51t="1" aria-expanded="false">▸ 점수 내역 보기</button>' +
+      '<div class="v52-gauge ' + g.cls + '" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><b style="left:' + g.pct + '%"></b></div>' +
+      '<div class="v51-crow">' + (chips || '<span class="v51-chip cz">특별한 변수 없음</span>') +
+        '<button type="button" class="v51-tg" data-v51t="1" aria-expanded="false">▸ 핵심 근거 보기</button>' +
       '</div>' +
-      '<div class="v51-det" hidden><ul>' + (li || '<li>점수 내역 없음</li>') + '</ul>' +
-        '<div class="v51-note">가중치: 위치 월지5·일지4·시지3·년지2 / 힘 ±5·+2 / 지장간 본기5·중기2·여기1 / 조후 ±5 / 상생 +5·상극 −5·상충 −7·형 −4·해 −3 / 대운 ±5·세운 ±3 / 12운성 / 신살 길 +3·흉 −4 / 공망 −5 / 육합 +5·−2~−4 · 등급: +10 이상 길 · +3~+9 무난 · −2~+2 보통·기복 · −3~−9 주의 · −10 이하 크게 주의</div>' +
+      '<div class="v51-det" hidden><ul>' + (li || '<li class="v52-li"><span class="v52-tx">세부 근거 없음</span></li>') + '</ul>' +
+        '<div class="v51-note">※ 원국·대운·세운·조후·합충·공망·신살을 종합한 명리학적 흐름입니다.</div>' +
       '</div>' +
     '</div>';
   }
@@ -4811,7 +4832,7 @@ var MDesc = (function(){
     var cur = (yr === ch.curYear);
     var ddTxt = F.dd ? v4gz(F.dd.stem, F.dd.branch) + " 대운" : "대운 전";
     var sub = "(" + (cur ? "현재 " : "선택 ") + yr + "년 " + v4gz(F.sl.stem, F.sl.branch) + " 세운" + (F.dd ? " · " + ddTxt : " · 대운 전") + " 기준)";
-    var SC = v51Score(ch, F, kind);   /* v5.1 가중치 규칙 엔진 종합 지수 */
+    var SC = v51Score(ch, F, kind);   /* v5.2 가중치 규칙 엔진 → 기운 흐름 5단계 */
     var h = '<div class="v4-card v5-card ' + mk.cls + '" id="v4card-' + kind + '">';
     h += '<div class="v4-head"><div class="v4-title">' + mk.ic + ' ' + mk.nm + ' 종합 진단 <span class="v4-sub">' + sub + '</span></div>';
     h += '<div class="v4-bds">' + V4_BADGES.map(function(b){ return '<span class="v4-bd">' + b + '</span>'; }).join("") + '</div></div>';
@@ -5532,7 +5553,7 @@ var MDesc = (function(){
   }
 
   /* ══════════ 선택 변경(재렌더) ══════════ */
-  /* (v5.1: 점수 내역 토글은 onResultClick의 [data-v51t] 위임 처리) */
+  /* (v5.2: 핵심 근거 토글은 onResultClick의 [data-v51t] 위임 처리) */
   function rerenderSection(id, inner){
     var sec = $(id);
     if (!sec) return;
@@ -5697,7 +5718,7 @@ var MDesc = (function(){
     /* v5: 기준 연도 바의 [2026년 복귀] 칩 */
     var bkY = e.target.closest("[data-v5back]");
     if (bkY && S.chart){ selectYear(S.chart.curYear); return; }
-    /* v5.1: 종합 지수 [▸ 점수 내역 보기] 펼침/접힘 */
+    /* v5.2: 기운 흐름 [▸ 핵심 근거 보기] 펼침/접힘 */
     var tgS = e.target.closest("[data-v51t]");
     if (tgS){
       var scBox = tgS.closest(".v51-score");
@@ -5705,7 +5726,7 @@ var MDesc = (function(){
       if (det){
         det.hidden = !det.hidden;
         tgS.setAttribute("aria-expanded", det.hidden ? "false" : "true");
-        tgS.textContent = (det.hidden ? "▸" : "▾") + " 점수 내역 " + (det.hidden ? "보기" : "접기");
+        tgS.textContent = (det.hidden ? "▸" : "▾") + " 핵심 근거 " + (det.hidden ? "보기" : "접기");
       }
       return;
     }
