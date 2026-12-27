@@ -47,14 +47,14 @@ button{cursor:pointer}
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
 }
 .brand{display:flex;align-items:center;gap:8px;min-width:0}
-/* v5.3: 상단 로고 → 地溫 사각 낙관 (선셋 코랄 바탕 + 흰 地溫, 작은 크기여도 선명) */
+/* v5.4: 상단 로고 → 地溫 사각 낙관 (로열 에메랄드 바탕 + 흰 地溫, 작은 크기여도 선명) */
 .brand-mark{
   flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;
-  background:linear-gradient(180deg,#EA580C 0%,#C2410C 100%);color:#fff;font-weight:900;font-size:14px;letter-spacing:-.02em;line-height:1;
-  border:1.5px solid #FED7AA;box-shadow:0 2px 5px rgba(154,52,18,.25);white-space:nowrap;
+  background:linear-gradient(180deg,#0D9488 0%,#0F766E 100%);color:#fff;font-weight:900;font-size:14px;letter-spacing:-.02em;line-height:1;
+  border:1.5px solid #99F6E4;box-shadow:0 2px 5px rgba(15,118,110,.25);white-space:nowrap;
 }
 .brand-name{font-weight:800;font-size:19px;letter-spacing:.01em;white-space:nowrap}
-a.brand-sub{font-size:12px;font-weight:800;color:#C2410C;letter-spacing:.01em;white-space:nowrap;text-decoration:none;flex:0 0 auto}
+a.brand-sub{font-size:12px;font-weight:800;color:#0F766E;letter-spacing:.01em;white-space:nowrap;text-decoration:none;flex:0 0 auto}
 a.brand-sub:active{opacity:.7}
 
 /* ── 카드 공통 ── */
@@ -68,44 +68,44 @@ a.brand-sub:active{opacity:.7}
 .card-b{padding:11px 12px 13px}
 
 /* ── 사주 입력 폼 ── */
-/* 사주 입력 강조 네모칸 (v3 → v5.3 선셋 코랄) — 바깥 2px 코랄 테두리 + Cream 배경, 내부 입력칸 1.5px 코랄 사각 테두리 */
-#formCard{border:2px solid #EA580C;border-radius:14px;background:linear-gradient(180deg,#FFFCF7 0%,#FFF4E6 100%);box-shadow:0 0 0 1px rgba(234,88,12,.10),0 8px 22px rgba(194,65,12,.16);margin:10px 0 12px}
-#formCard .card-h{border-bottom:1.5px solid #FED7AA;background:linear-gradient(180deg,#FFF7ED,#FFEDD5);padding:11px 13px 9px}
-#formCard .card-h h2{color:#9A3412;font-weight:900}
-#formCard .card-h .hint{color:#B45309;font-weight:600}
-#formCard .recent{border-top:1.5px solid #FED7AA;background:#FFF7ED}
-#formCard .btn-primary{margin:12px 12px 8px;width:calc(100% - 24px);box-shadow:0 4px 12px rgba(234,88,12,.32)}
+/* 사주 입력 강조 네모칸 (v3 → v5.4 로열 에메랄드) — 바깥 2px 에메랄드 테두리 + 은은한 민트/아이보리 배경, 내부 입력칸 1.5px 에메랄드 사각 테두리 */
+#formCard{border:2px solid #0F766E;border-radius:14px;background:linear-gradient(180deg,#F8FDFC 0%,#EFFAF8 100%);box-shadow:0 0 0 1px rgba(13,148,136,.10),0 8px 22px rgba(15,118,110,.16);margin:10px 0 12px}
+#formCard .card-h{border-bottom:1.5px solid #BCE5DE;background:linear-gradient(180deg,#ECFEFA,#E6F7F4);padding:11px 13px 9px}
+#formCard .card-h h2{color:#0F766E;font-weight:900}
+#formCard .card-h .hint{color:#476865;font-weight:600}
+#formCard .recent{border-top:1.5px solid #BCE5DE;background:#F0FAF8}
+#formCard .btn-primary{margin:12px 12px 8px;width:calc(100% - 24px);box-shadow:0 4px 12px rgba(13,148,136,.32)}
 /* v4.2: 만세력 보기 + 🔄 새로 입력 같은 줄 배치 */
 .go-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch;margin:12px 12px 8px}
 #formCard .go-row .btn-primary{margin:0;width:100%;min-width:0;white-space:nowrap;padding-left:6px;padding-right:6px}
 .btn-reset{
-  display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0;padding:13px 13px;border:1.5px solid #FDBA74;border-radius:12px;
-  background:#FFF7ED;color:#9A3412;font-weight:800;font-size:15px;letter-spacing:.01em;white-space:nowrap;
-  box-shadow:0 2px 6px rgba(234,88,12,.12);
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0;padding:13px 13px;border:1.5px solid #5EEAD4;border-radius:12px;
+  background:#F0FDFA;color:#0F766E;font-weight:800;font-size:15px;letter-spacing:.01em;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(13,148,136,.12);
 }
-.btn-reset:active{transform:translateY(1px);background:#FFEDD5}
+.btn-reset:active{transform:translateY(1px);background:#CCFBF1}
 .go-row+.form-err{margin-top:0}
-.f-row{padding:9px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px dashed #FED7AA;}
+.f-row{padding:9px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px dashed #BCE5DE;}
 .f-row:last-of-type{border-bottom:0}
-.f-lbl{width:72px;flex:0 0 72px;font-size:13px;color:#7C2D12;font-weight:800;line-height:1.25}
-.f-lbl small{display:block;font-weight:600;color:#A15C3C;font-size:10.5px}
+.f-lbl{width:72px;flex:0 0 72px;font-size:13px;color:#115E59;font-weight:800;line-height:1.25}
+.f-lbl small{display:block;font-weight:600;color:#4E8A83;font-size:10.5px}
 .f-body{flex:1 1 180px;min-width:0}
-.seg{display:inline-flex;background:#FFF3E4;border:1.5px solid #EA580C;border-radius:9px;padding:2px;gap:2px;box-shadow:inset 0 0 0 .5px #EA580C}
+.seg{display:inline-flex;background:#EFFAF8;border:1.5px solid #0D9488;border-radius:9px;padding:2px;gap:2px;box-shadow:inset 0 0 0 .5px #0D9488}
 .seg-b{
-  border:0;background:transparent;padding:6px 12px;border-radius:6px;font-size:13px;font-weight:700;color:#9A3412;
+  border:0;background:transparent;padding:6px 12px;border-radius:6px;font-size:13px;font-weight:700;color:#115E59;
   white-space:nowrap;
 }
-.seg-b.on{background:#EA580C;color:#fff;box-shadow:0 1px 3px rgba(194,65,12,.28)}
+.seg-b.on{background:#0D9488;color:#fff;box-shadow:0 1px 3px rgba(15,118,110,.28)}
 .seg-b:disabled{opacity:.45}
-.chk{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#7C2D12;padding:5px 8px;cursor:pointer;border:1.5px solid #EA580C;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 .5px #EA580C}
-.chk input{width:17px;height:17px;accent-color:#EA580C;margin:0}
-.chk.off{opacity:.42;border-color:#F5C39A}
+.chk{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:#115E59;padding:5px 8px;cursor:pointer;border:1.5px solid #0D9488;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 .5px #0D9488}
+.chk input{width:17px;height:17px;accent-color:#0D9488;margin:0}
+.chk.off{opacity:.42;border-color:#A7E6DC}
 input[type=text],input[type=number]{
-  border:1.5px solid #EA580C;border-radius:8px;background:#fff;padding:8px 8px;font-size:15px;font-weight:600;
-  color:var(--ink);outline:none;min-width:0;box-shadow:inset 0 0 0 .5px #EA580C;
+  border:1.5px solid #0D9488;border-radius:8px;background:#fff;padding:8px 8px;font-size:15px;font-weight:600;
+  color:var(--ink);outline:none;min-width:0;box-shadow:inset 0 0 0 .5px #0D9488;
 }
-input[type=text]:focus,input[type=number]:focus,select:focus{border-color:#C2410C;box-shadow:0 0 0 3px rgba(234,88,12,.18)}
-input::placeholder{color:#C4A38E;font-weight:500}
+input[type=text]:focus,input[type=number]:focus,select:focus{border-color:#0F766E;box-shadow:0 0 0 3px rgba(13,148,136,.18)}
+input::placeholder{color:#7FB5AE;font-weight:500}
 #fName{flex:1 1 150px;min-width:0}
 .ymd{display:flex;gap:5px;align-items:center;flex:1 1 auto;min-width:0}
 .ymd .num{display:flex;align-items:center;gap:3px;min-width:0}
@@ -113,17 +113,17 @@ input::placeholder{color:#C4A38E;font-weight:500}
 .ymd .y{flex:0 0 72px}
 .ymd .m{flex:0 0 50px}
 .ymd .d{flex:0 0 50px}
-.ymd span{font-size:12px;color:#9A5A33;font-weight:700;flex:0 0 auto}
+.ymd span{font-size:12px;color:#3F7C75;font-weight:700;flex:0 0 auto}
 .hm{display:flex;gap:5px;align-items:center}
 .hm input{width:62px;text-align:center;padding:8px 2px}
-.hm span{font-size:12px;color:#9A5A33;font-weight:700}
-.note{font-size:11.5px;color:#8A5A3C;line-height:1.45;padding:0 12px 4px}
-.note b{color:#9A3412}
+.hm span{font-size:12px;color:#3F7C75;font-weight:700}
+.note{font-size:11.5px;color:#476865;line-height:1.45;padding:0 12px 4px}
+.note b{color:#0F766E}
 .btn-primary{
   display:block;width:calc(100% - 24px);margin:10px 12px 4px;padding:13px 10px;border:0;border-radius:12px;
-  background:linear-gradient(180deg,#F97316 0%,#EA580C 100%);color:#fff;font-weight:800;font-size:16.5px;letter-spacing:.02em;
-  text-shadow:0 1px 1px rgba(124,45,18,.35);
-  box-shadow:0 3px 10px rgba(234,88,12,.30);
+  background:linear-gradient(180deg,#0D9488 0%,#0F766E 100%);color:#fff;font-weight:800;font-size:16.5px;letter-spacing:.02em;
+  text-shadow:0 1px 1px rgba(7,68,62,.35);
+  box-shadow:0 3px 10px rgba(13,148,136,.30);
 }
 .btn-primary:active{transform:translateY(1px)}
 .form-err{margin:4px 12px 0;font-size:12.5px;color:var(--err);font-weight:700;min-height:0}
@@ -138,35 +138,35 @@ input::placeholder{color:#C4A38E;font-weight:500}
 .rec-main{flex:1 1 auto;min-width:0}
 .rec-nm{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rec-sub{font-size:11.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rec-b{border:1px solid var(--line2);background:var(--soft);border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:700;color:#C2410C;flex:0 0 auto}
+.rec-b{border:1px solid var(--line2);background:var(--soft);border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:700;color:#0F766E;flex:0 0 auto}
 .rec-b.del{color:var(--mute)}
 .rec-empty{font-size:12px;color:var(--faint);padding:4px 0}
 
-/* ── 결과: 요약 바 (v5.3 선셋 코랄 + 地溫 낙관) ── */
+/* ── 결과: 요약 바 (v5.4 로열 에메랄드 + 地溫 낙관) ── */
 .summary{
-  border-radius:var(--r);overflow:hidden;box-shadow:0 4px 16px rgba(154,52,18,.26);
-  background:linear-gradient(180deg,#EA580C 0%,#C2410C 100%);
+  border-radius:var(--r);overflow:hidden;box-shadow:0 4px 16px rgba(15,118,110,.26);
+  background:linear-gradient(180deg,#0D9488 0%,#0F766E 100%);
   color:#fff;margin:12px 0 8px;padding:12px 14px 12px;
   display:flex;gap:11px;align-items:center;
 }
-/* 地溫 사각 낙관 — 크림 바탕 #FFFAEB · 바깥 살구 테두리 #FED7AA · 안쪽 이중 테두리 #C2410C */
+/* 地溫 사각 낙관 — 크림 바탕 #FFFAEB · 바깥 민트 테두리 #99F6E4 · 안쪽 이중 테두리 #0F766E */
 .seal{
   position:relative;flex:0 0 60px;width:60px;height:62px;border-radius:15px;
-  background:#FFFAEB;border:2.5px solid #FED7AA;
-  box-shadow:0 2px 6px rgba(120,40,8,.22);
+  background:#FFFAEB;border:2.5px solid #99F6E4;
+  box-shadow:0 2px 6px rgba(15,95,88,.22);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
-  color:#C2410C;font-weight:900;line-height:1;
+  color:#0F766E;font-weight:900;line-height:1;
 }
 .seal::before{
-  content:"";position:absolute;inset:2.5px;border-radius:9px;border:1.75px solid #C2410C;
-  box-shadow:inset 0 0 0 1px #FFFAEB, inset 0 0 0 2px #C2410C;pointer-events:none;
+  content:"";position:absolute;inset:2.5px;border-radius:9px;border:1.75px solid #0F766E;
+  box-shadow:inset 0 0 0 1px #FFFAEB, inset 0 0 0 2px #0F766E;pointer-events:none;
 }
 .seal-t{position:relative;display:block;font-size:19px;line-height:1.08;letter-spacing:0}
 .sum-main{flex:1 1 auto;min-width:0}
 .sum-nm{font-size:19px;font-weight:800;letter-spacing:.01em;line-height:1.25;color:#fff}
-.sum-nm .age{font-weight:700;font-size:16px;color:#FFF4E8;opacity:1}
-.sum-l{font-size:13px;line-height:1.45;color:#FFEDD5;opacity:1;margin-top:1px;word-break:keep-all}
-.sum-meta{font-size:11px;color:#FFE6CC;opacity:1;margin-top:3px;line-height:1.4;word-break:keep-all}
+.sum-nm .age{font-weight:700;font-size:16px;color:#E6FFFA;opacity:1}
+.sum-l{font-size:13px;line-height:1.45;color:#CCFBF1;opacity:1;margin-top:1px;word-break:keep-all}
+.sum-meta{font-size:11px;color:#D8FAF3;opacity:1;margin-top:3px;line-height:1.4;word-break:keep-all}
 
 /* ── 체크박스 토글 바 ── */
 .toggles{
