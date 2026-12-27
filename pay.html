@@ -8981,6 +8981,7 @@ function loadFonts(){
 /* ---------------- 수채화 일러스트 불러오기 ---------------- */
 var ILLUST_BASE = "./assets/illust/";
 var COMIC_BASE = "./assets/comic/";   /* v36 — 만화 일간 캐릭터·안내자(수채화) */
+var COMIC_PAGES_BASE = "./assets/comic_pages/";   /* v38 — 진짜 4컷 만화책 페이지 (최적화 JPEG · PDF 를 만들 때만 지연 로드) */
 var rpIllustCache = {};       /* key -> {w,h,bytes,idx} */
 var rpIllustIndex = 0;
 function jpegSize(u8){
@@ -9006,8 +9007,8 @@ function loadIllusts(keys){
   });
   if (!want.length) return Promise.resolve(rpIllustCache);
   function fetchOne(k, attempt){
-    var isComic = k.indexOf("cm_") === 0;
-    var url = (isComic ? COMIC_BASE + k.substring(3) : ILLUST_BASE + k) + ".jpg";
+    var isComic = k.indexOf("cm_") === 0, isPage = k.indexOf("cp_") === 0;
+    var url = (isPage ? COMIC_PAGES_BASE + k.substring(3) : (isComic ? COMIC_BASE + k.substring(3) : ILLUST_BASE + k)) + ".jpg";
     return fetch(url, {cache: "force-cache"}).then(function(r){
       if (!r.ok) throw new Error("illust_" + r.status + "_" + k);
       return r.arrayBuffer();
@@ -9788,6 +9789,8 @@ function illustKeysForBlocks(blocks){
   var an = analyzeBlocks(blocks);
   var ck = (typeof comicKeysFor === "function") ? comicKeysFor(blocks, an) : [];
   for (var i = 0; i < ck.length; i++) if (keys.indexOf(ck[i]) < 0) keys.push(ck[i]);
+  var pk = (typeof comicPageKeysFor === "function") ? comicPageKeysFor(blocks) : [];
+  for (var j = 0; j < pk.length; j++) if (keys.indexOf(pk[j]) < 0) keys.push(pk[j]);
   return keys;
 }
 function illustKeysForBlocksBase(blocks){
@@ -10156,6 +10159,7 @@ function drawCoverTopic(doc, blocks, meta){
     doc.text(ellipsis(doc, isMe ? ("일간(나) · " + (col.stage || "")) : ((col.stem.god || "") + " · " + (col.branch.god || "")), 7.1, pcw - 10, "R"), px + pcw / 2, iy + 79, 11, 7.1, {font: "R", color: C("6F6350"), align: "center"});
   }
   iy += pch;
+  doc.text(ellipsis(doc, COMIC_GUIDE_NOTE, 6.8, W - 10, "R"), X, 772, 9, 6.8, {font: "R", color: C("6A5A42")});
   var fy = 795;
   doc.line(X, fy, X + W, fy, C("E3D5B5"), 0.55);
   doc.text("地溫 · 지온사주 사주 리포트 — " + vName + " 님 · 만세력으로 본 풀이", X, fy + 5.5, 11, 7.1, {font: "R", color: C("8E816C")});
@@ -12465,6 +12469,8 @@ Flow.prototype.decorate = function(){
     var ops = doc.pages[rec.idx];
     doc.ops = ops;
     var pageNo = rec.idx + 1;
+    /* v38 — 진짜 만화책 페이지 이미지 쪽은 이미지 안에 틀이 다 있어 바탕·머리·꼬리말을 그리지 않는다 */
+    if (rec.imgPage) continue;
     /* 바탕(한지) — 맨 앞에 끼워 넣는다 */
     var bg = paperOpsOf(doc, false, 5 + i * 7);
     doc.ops = ops;
@@ -13074,6 +13080,54 @@ function buildGenericItems(blocks, flow, isSajuLike){
    ====================================================================== */
 var COMIC = {x: 42.52, w: 510.24, top: 30, footY: 795};
 var COMIC_GUIDE_IMG = "cm_guide";
+
+/* v38 — 진짜 4컷 만화책 페이지(assets/comic_pages/*.jpg)
+   · book_01~17 : 24쪽 만화책의 진짜 4컷 만화 17쪽 (전체 사주 종합 — 02~18쪽)
+   · match_01~02: 궁합 4컷 만화 + 오래 가는 3가지 약속 (궁합 보기)
+   · daily_01    : 한 달 일운 다이어리 4컷 안내 만화 (일운 달력)
+   PDF 를 만들 때 이 리포트에 필요한 페이지만 지연 로드한다. 이름·생일 등 개인정보는 들어 있지 않다. */
+var COMIC_BOOK_PAGES = ["cp_book_01", "cp_book_02", "cp_book_03", "cp_book_04", "cp_book_05", "cp_book_06",
+  "cp_book_07", "cp_book_08", "cp_book_09", "cp_book_10", "cp_book_11", "cp_book_12", "cp_book_13",
+  "cp_book_14", "cp_book_15", "cp_book_16", "cp_book_17"];
+var COMIC_MATCH_PAGES = ["cp_match_01", "cp_match_02"];
+var COMIC_DAILY_PAGE = "cp_daily_01";
+/* 주제 1개 → 가장 맞는 4컷 만화 페이지(들) 매핑
+   book_04·05 재물 / 06·07 직업 / 08·09 애정·인연 / 10·11 건강 / 12 대운 · 15·16 2027 상·하반기
+   book_13 초년·중년·말년 / book_14 삼재 / book_05 이사·계약·문서 / book_08 가족·인연 / book_09 대인·귀인 */
+var COMIC_TOPIC_PAGES = {
+  money: ["cp_book_04", "cp_book_05"],
+  work: ["cp_book_06", "cp_book_07"],
+  year: ["cp_book_12", "cp_book_15", "cp_book_16"],
+  health: ["cp_book_10", "cp_book_11"],
+  home: ["cp_book_05"],
+  family: ["cp_book_08"],
+  life: ["cp_book_13"],
+  people: ["cp_book_09"],
+  samjae: ["cp_book_14"],
+  love: ["cp_book_08", "cp_book_09"]
+};
+var COMIC_GUIDE_NOTE = "※ 아래 만화는 사주를 쉽게 이해하기 위한 기본 만화 가이드이며, 뒤쪽 정통 풀이는 입력하신 사주로 맞춤 계산된 결과입니다.";
+function comicTopicPageKeys(topics){
+  var out = [], i, j;
+  for (i = 0; i < (topics || []).length; i++){
+    var arr = COMIC_TOPIC_PAGES[topics[i]] || [];
+    for (j = 0; j < arr.length; j++) if (out.indexOf(arr[j]) < 0) out.push(arr[j]);
+  }
+  if (!out.length) out = ["cp_book_01"];
+  return out;
+}
+/* 이 리포트에 넣을 진짜 만화책 페이지 키 — 종류별로 필요한 것만 */
+function comicPageKeysFor(blocks){
+  var an = analyzeBlocks(blocks), i;
+  if (an.kind === "calDiary") return [COMIC_DAILY_PAGE];
+  if (an.kind === "match") return COMIC_MATCH_PAGES.slice();
+  if (an.kind === "topic") return comicTopicPageKeys(an.topics);
+  if (an.kind === "saju"){
+    if (an.topics && an.topics.length) return comicTopicPageKeys(an.topics);
+    return COMIC_BOOK_PAGES.slice();
+  }
+  return [];
+}
 function comicDmImg(key){ return "cm_dm_" + (key || "gap"); }
 function comicDmKeyByKo(ko){ var h = STEM_HZ[ko] || ko; return DM_KEY[h] || "gap"; }
 function comicDmKeyOfStem(stem){ return DM_KEY[STEM_HZ[stem] || stem] || "gap"; }
@@ -13578,17 +13632,22 @@ function paintComicSajuCover(doc, blocks, an){
 
   /* 이 책의 구성 */
   cy += 8;
-  var boxH = 86;
+  var boxH = 146;
   doc.rrect(x, cy, w, boxH, 8, C("FBF7EC"), C("E5D5B2"), 0.7);
   doc.rect(x + 12, cy + 9, 2.6, 12, T.gold);
-  doc.text("이 책의 구성 — 만화 해설 6쪽 + 정통 상세 풀이", x + 20, cy + 6.4, 13, 9.6, {font: "S", color: C("3A2E1E")});
-  var toc = ["01 나는 어떤 사람? — 타고난 기질", "02 재물 — 돈이 모이는 길", "03 직업 — 성공을 부르는 무대",
-             "04 연애 — 마음을 나누는 자리", "05 건강 — 계절별 몸 챙기기", "06 대운 — 10년 주기 큰 흐름"];
+  doc.text("이 책의 구성 — 진짜 4컷 만화 17쪽 + 정통 상세 풀이", x + 20, cy + 6.4, 13, 9.6, {font: "S", color: C("3A2E1E")});
+  var toc = ["01-1 나는 어떤 사람? — 타고난 기질", "01-2 오행의 균형", "01-3 숨은 성향 · 행동 습관",
+             "02-1 재물 · 사업운 (벌기)", "02-2 재물 · 사업운 (지키기)", "03-1 직업 · 적성운",
+             "03-2 성공을 부르는 무대", "04-1 애정 · 인간관계", "04-2 귀인과 주의할 인연",
+             "05-1 건강 · 컨디션", "05-2 계절별 몸 챙기기", "06-1 대운 · 2027년 흐름",
+             "06-2 초년 · 중년 · 말년 흐름", "06-3 삼재(2034~36) 지혜롭게 넘기기", "07-1 2027년 정미년 상반기",
+             "07-2 2027년 정미년 하반기", "08 나의 개운법 & 地溫의 한 마디"];
   for (i = 0; i < toc.length; i++){
     var tcol = i % 2, trow = Math.floor(i / 2);
-    doc.text(toc[i], x + 20 + tcol * (w / 2), cy + 23 + trow * 14.4, 12, 7.8, {font: "R", color: C("3A3025")});
+    doc.text(ellipsis(doc, toc[i], 7.2, w / 2 - 34, "R"), x + 20 + tcol * (w / 2), cy + 22 + trow * 11.5, 11.5, 7.2, {font: "R", color: C("3A3025")});
   }
   doc.text("그 뒤에 정통 상세 풀이(사주 명식 · 격국 · 조후 · 오행 · 신살 · 상세 풀이 열두 갈래 · 대운 · 세운 · 월운)가 이어집니다.", x + 14, cy + boxH - 14.5, 10, 6.6, {font: "R", color: T.muted});
+  doc.text(ellipsis(doc, COMIC_GUIDE_NOTE, 6.6, w - 70, "R"), x, 742, 9, 6.6, {font: "R", color: C("6A5A42")});
 
   drawSeal(doc, x + w - 44, 736, 0.9);
   doc.text("地溫 · 지온사주 — 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", x, 760, 11, 6.8, {font: "R", color: T.muted});
@@ -13678,8 +13737,9 @@ function paintComicMatchCover(doc, mi){
   var py = sy + 86;
   doc.rrect(x, py, w, 60, 8, C("FBF7EC"), C("E5D5B2"), 0.7);
   doc.rect(x + 12, py + 9, 2.6, 12, T.gold);
-  doc.text("이 만화 다음에는 — 5대 조화 요약과 정통 궁합 풀이", x + 20, py + 6.4, 13, 9.6, {font: "S", color: C("3A2E1E")});
-  doc.text("1쪽. 두 사람의 일간 캐릭터가 만나는 표지  ·  2쪽. 5대 조화 그래프 + 두 사람의 결 해설  ·  그 뒤에 정통 궁합 리포트가 이어집니다.", x + 14, py + 26, 12, 7.2, {font: "R", color: C("5A4B3A")});
+  doc.text("이 궁합 책의 구성 — 진짜 4컷 궁합 만화 2쪽 + 5대 조화 + 정통 궁합 풀이", x + 20, py + 6.4, 13, 9.6, {font: "S", color: C("3A2E1E")});
+  doc.text("02쪽. 우리 궁합 네 컷 만화  ·  03쪽. 두 사람의 5대 조화와 해설  ·  04쪽. 오래 가는 3가지 약속  ·  그 뒤에 정통 궁합 리포트가 이어집니다.", x + 14, py + 26, 11, 6.9, {font: "R", color: C("5A4B3A")});
+  doc.text(ellipsis(doc, COMIC_GUIDE_NOTE, 6.6, w - 70, "R"), x, 742, 9, 6.6, {font: "R", color: C("6A5A42")});
   drawSeal(doc, x + w - 44, 736, 0.9);
   doc.text("地溫 · 지온사주 — 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", x, 760, 11, 6.8, {font: "R", color: T.muted});
 }
@@ -13809,7 +13869,7 @@ function numOr(v){ var n = Number(v); return isNaN(n) ? 0 : n; }
 /* ---------- 앞면(만화) 페이지 그리기 + 쪽번호 ---------- */
 function drawComicFront(doc, blocks, meta, an, kind, flow, opts){
   var stamp = {count: 0, pages: []};
-  var afterCover = !!(opts && opts.afterCover);   /* v37 — 단건 주제: 01 표지 뒤 02쪽부터 만화 해설 */
+  var afterCover = !!(opts && opts.afterCover);   /* v37 — 단건 주제: 01 표지 뒤 02쪽부터 만화 */
   function begin(seed, foot){
     if (stamp.count > 0 || (afterCover && stamp.count === 0)) doc.newPage();
     paintPaper(doc, true);
@@ -13818,29 +13878,37 @@ function drawComicFront(doc, blocks, meta, an, kind, flow, opts){
     stamp.count++;
     return doc.pages.length - 1;
   }
+  /* v38 — 진짜 4컷 만화책 페이지(assets/comic_pages)를 한 쪽에 꽉 차게 넣는다.
+     쪽번호는 전체 쪽수가 정해진 뒤 stampComicImageNumbers 가 이미지의 빈 자리에 찍는다. */
+  function page(key){
+    doc.newPage();
+    var idx = doc.pages.length - 1;
+    doc.image(key, 0, 0, doc.W, doc.H, {round: 0});
+    doc._comicImgPages.push(idx);
+    stamp.count++;
+    return idx;
+  }
   var i;
   if (kind === "match"){
     var mi = comicMatchInfo(blocks);
     var mfoot = "地溫 · 지온사주 궁합 리포트 — " + mi.na + " · " + mi.nb + " · 만세력으로 본 풀이(참고용)";
-    begin(31, mfoot); paintComicMatchCover(doc, mi);
-    begin(37, mfoot); paintComicMatchPage(doc, mi);
+    begin(31, mfoot); paintComicMatchCover(doc, mi);       /* 01 — 두 사람 일간 캐릭터 표지 */
+    page(COMIC_MATCH_PAGES[0]);                            /* 02 — 진짜 4컷 궁합 만화 */
+    begin(37, mfoot); paintComicMatchPage(doc, mi);        /* 03 — 두 사람의 5대 조화 */
+    page(COMIC_MATCH_PAGES[1]);                            /* 04 — 오래 가는 3가지 약속 */
     return stamp;
   }
   if (kind === "topic" || (kind === "saju" && an.topics && an.topics.length)){
-    var tspecs = comicTopicSpecs(blocks, an);
-    var dmt = comicDmOf(blocks, an);
-    var nmT = String((blocks[0] || {}).sub || "").split(" · ")[0] || "손님";
-    var tfoot = "地溫 · 지온사주 만화 리포트 — " + nmT + " 님 · " + dmt.label + " · 만세력으로 본 풀이(참고용)";
-    for (i = 0; i < tspecs.length; i++){ begin(17 + i * 5, tfoot); paintComicPage(doc, tspecs[i], i); }
+    var tkeys = comicTopicPageKeys(an.topics);
+    for (i = 0; i < tkeys.length; i++) page(tkeys[i]);
     return stamp;
   }
   if (kind === "saju"){
     var nmS = String((blocks[0] || {}).sub || "").split(" · ")[0] || "손님";
     var dms = comicDmOf(blocks, an);
     var sfoot = "地溫 · 지온사주 만화 사주 — " + nmS + " 님 · " + dms.label + " · 만세력으로 본 풀이(참고용)";
-    begin(11, sfoot); paintComicSajuCover(doc, blocks, an);
-    var specs = comicSajuSpecs(blocks);
-    for (i = 0; i < specs.length; i++){ begin(17 + i * 5, sfoot); paintComicPage(doc, specs[i], i); }
+    begin(11, sfoot); paintComicSajuCover(doc, blocks, an);   /* 01 — 만화 표지 */
+    for (i = 0; i < COMIC_BOOK_PAGES.length; i++) page(COMIC_BOOK_PAGES[i]);   /* 02~18 — 진짜 4컷 만화 17쪽 */
     return stamp;
   }
   return null;
@@ -13856,6 +13924,18 @@ function stampComicPageNumbers(doc, stamp, total){
     doc.text(padNum(pg.idx + 1) + " / " + padNum(total), COMIC.x + COMIC.w, COMIC.footY + 4.2, 12, 8.2, {font: "S", color: C("4D3F2C"), align: "right"});
   }
   doc.ops = doc.pages[doc.pages.length - 1];
+}
+
+/* v38 — 진짜 만화책 페이지 이미지 쪽(전 폭 이미지)의 왼쪽 아래 빈 자리(옛 쪽번호 자리)에 전체 쪽번호를 찍는다 */
+function stampComicImageNumbers(doc, total){
+  var pages = doc._comicImgPages || [];
+  for (var i = 0; i < pages.length; i++){
+    var idx = pages[i];
+    if (!doc.pages[idx]) continue;
+    doc.ops = doc.pages[idx];
+    doc.text(padNum(idx + 1) + " / " + padNum(total), 28.3, 803.4, 12, 11.5, {font: "S", color: C("8f6a22")});
+  }
+  if (pages.length) doc.ops = doc.pages[doc.pages.length - 1];
 }
 
 /* ======================================================================
@@ -13894,7 +13974,7 @@ function paintDiaryCover(g, d, year, month, cm, meta, an){
   drawPlumMotif(doc, cx - twd / 2 - 26, 55, 0.62, true);
   drawPlumMotif(doc, cx + twd / 2 + 26, 55, 0.62, false);
   doc.text((p.name || "무명") + " 님 · " + (d.birth_label || "") + " · 일간 " + dmHz + ((ELP[dmEl] && ELP[dmEl].hanja) || dmEl) + "(" + dmKo + ")", cx, 72, 13, 8.8, {font: "R", color: C("6A5E4D"), align: "center"});
-  doc.text("한 달 " + cm.days.length + "일을 하루 한 쪽씩 — " + year + "년 " + month + "월 · " + cm.days.length + "쪽 + 표지·달력 = " + (cm.days.length + 2) + "쪽", cx, 86, 11, 7.2, {font: "R", color: T.muted, align: "center"});
+  doc.text("한 달 " + cm.days.length + "일을 하루 한 쪽씩 — " + year + "년 " + month + "월 · " + cm.days.length + "쪽 + 표지·안내 만화·달력 = " + (cm.days.length + 3) + "쪽", cx, 86, 11, 7.2, {font: "R", color: T.muted, align: "center"});
   doc.gradH(x, 100, w, 1.1, [[0, C("B08A3E")], [0.5, C("D9BE84")], [1, C("B08A3E")]]);
   doc.rect(x, 103.4, w, 0.55, C("E3D5B5"));
 
@@ -13930,10 +14010,10 @@ function paintDiaryCover(g, d, year, month, cm, meta, an){
   doc.rect(x + 12, cy + 9, 2.6, 12, T.gold);
   doc.text("한 달 " + cm.days.length + "일을 하루 한 쪽씩 — 이렇게 보여요", x + 20, cy + 6.4, 13, 9.6, {font: "S", color: C("3A2E1E")});
   var rows = [
-    "02쪽 — 이달의 달력 : 31일 막대 그래프 + 7열 달력 (일진 · 점수 · 등급)",
-    "03~" + (cm.days.length + 2) + "쪽 — 하루 한 쪽 : 그날의 일운 풀이 4문단 + 時 12시진 바이오리듬",
-    "좋은 시간대(+2 이상) · 주의할 시간대(-2 이하) · TIP  ·  토요일은 오행 숫자 6개와 이유",
-    "맨 아래 오늘의 메모 한 줄 + 地溫 인장"
+    "02쪽 — 일운 4컷 안내 만화 : 이 다이어리를 읽는 방법",
+    "03쪽 — 이달의 달력 : 막대 그래프 + 7열 달력 (일진 · 점수 · 등급)",
+    "04~" + (cm.days.length + 3) + "쪽 — 하루 한 쪽 : 그날의 일운 4문단 + 時 12시진 바이오리듬",
+    "좋은/주의 시간대 · TIP · 토요일 오행 숫자 6개 · 오늘의 메모 한 줄 + 地溫 인장"
   ];
   for (i = 0; i < rows.length; i++){
     doc.circle(x + 20, cy + 26 + i * 15 + 4, 2.4, C("D9A23A"));
@@ -13943,10 +14023,11 @@ function paintDiaryCover(g, d, year, month, cm, meta, an){
 
   if (cm.today){
     doc.rrect(x, cy, w, 26, 6, T.nowBg, C("D9B86A"), 0.8);
-    doc.text("오늘은 " + month + "월 " + cm.today + "일 — " + (cm.today + 2) + "쪽을 펴 보세요. 그날의 일운과 12시진 바이오리듬이 기다립니다.", x + w / 2, cy + 5.4, 12, 8.2, {font: "B", color: C("7A5A16"), align: "center"});
+    doc.text("오늘은 " + month + "월 " + cm.today + "일 — " + (cm.today + 3) + "쪽을 펴 보세요. 그날의 일운과 12시진 바이오리듬이 기다립니다.", x + w / 2, cy + 5.4, 12, 8.2, {font: "B", color: C("7A5A16"), align: "center"});
   } else {
     doc.text("보고 싶은 날짜의 쪽을 펴 보세요 — 하루 한 쪽씩 일운과 12시진 바이오리듬이 담겨 있습니다.", x + w / 2, cy + 8, 12, 8.2, {font: "R", color: C("7A5A16"), align: "center"});
   }
+  doc.text(ellipsis(doc, COMIC_GUIDE_NOTE, 6.6, w - 70, "R"), x, 742, 9, 6.6, {font: "R", color: C("6A5A42")});
   drawSeal(doc, x + w - 44, 736, 0.9);
   doc.text("地溫 · 지온사주 일운 다이어리 — 만세력으로 본 풀이입니다. 참고로만 받아들이세요.", x, 760, 11, 6.8, {font: "R", color: T.muted});
 }
@@ -14100,8 +14181,16 @@ function buildCalDiaryItems(blocks, flow){
   var cm = buildCalMonth(d, year, month);
   var items = [];
   items.push(itFn(function(g){ return paintDiaryCover(g, d, year, month, cm, flow.meta, flow.an); }, false));
+  /* v38 — 02쪽: 진짜 4컷 일운 안내 만화(이미지) → 03쪽: 이달의 달력 → 04~ 하루 1쪽 */
+  items.push({forcePage: true, fn: function(g){
+    if (g.doc !== g.flow.doc) return 0;   /* 측정 단계(scratch doc)에서는 그리지 않는다 */
+    g.flow.cur.imgPage = true;
+    g.doc.image(COMIC_DAILY_PAGE, 0, 0, g.doc.W, g.doc.H, {round: 0});
+    g.doc._comicImgPages.push(g.doc.pages.length - 1);
+    return 0;
+  }});
   items.push({forcePage: true,
-    fn: function(g){ return paintCalPage1(g, d, year, month, flow.meta, flow.an, {single: true, focusDay: 0, no: "02", title: year + "년 " + month + "월 이달의 달력"}); }});
+    fn: function(g){ return paintCalPage1(g, d, year, month, flow.meta, flow.an, {single: true, focusDay: 0, no: "03", title: year + "년 " + month + "월 이달의 달력"}); }});
   cm.days.forEach(function(day){
     items.push({forcePage: true, fn: function(g){ return paintDiaryDay(g, d, year, month, day, cm, flow); }});
   });
@@ -14123,6 +14212,7 @@ function layoutReport(doc, blocks, meta){
     items = buildCalDiaryItems(blocks, flow);
     flow.run(items);
     var totalD = flow.decorate();
+    stampComicImageNumbers(doc, totalD);
     return {pages: totalD, flow: flow};
   }
   /* v37 — 책 순서 바로잡기
@@ -14162,6 +14252,7 @@ function layoutReport(doc, blocks, meta){
   flow.run(items);
   var total = flow.decorate();
   if (front) stampComicPageNumbers(doc, front, total);
+  stampComicImageNumbers(doc, total);
   return {pages: total, flow: flow};
 }
 /* ===== 06_reports.js — 리포트 내용(블록) 만들기 + 인쇄용 HTML ===== */
@@ -15040,6 +15131,7 @@ function rpBuildPdf(blocks, meta){
     var fonts = arr[0], imgs = arr[1];
     try { rpPrepareCalBio(imgs, blocks); } catch(e){}
     var doc = new Doc(fonts, imgs);
+    doc._comicImgPages = [];   /* v38 — 진짜 만화책 페이지 이미지 쪽 목록 */
     meta._blocks = blocks;
     layoutReport(doc, blocks, meta);
     return rpFinalizeDoc(doc, meta).then(function(res){
