@@ -1363,7 +1363,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=2">
 <script>
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).then(function(r){ try { r.update(); } catch(e){} }).catch(function(){}); }
 </script>
 </head>
 <body>

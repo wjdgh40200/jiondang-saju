@@ -8905,7 +8905,9 @@ function reportAppUpdateToast(){
 /* v40 — 📄 PDF 저장도 v39 책장과 같은 5단(표지 · 요약 · 차트 · 대화 · 원문)으로 통일한다.
    · 유료 리포트(전체 사주 종합·선택 주제·궁합·일운 달력)는 jbBuildBook 의 책장 페이지를
      RP.bookPdf 로 A4 PDF 에 조판한다(같은 손님 데이터·같은 문구·같은 그림, 4컷 만화 0장).
-   · 오늘의 운세(kind==="daily")는 책장이 없으므로 기존 RP.buildPdf(blocks) 그대로 쓴다. */
+   · 오늘의 운세(kind==="daily")는 책장이 없으므로 기존 RP.buildPdf(blocks) 그대로 쓴다.
+   · v41.1 — 책장이 만들어지지 않아도 예전 v38 4컷 만화 PDF(RP.buildPdf) 로 절대 내려가지 않는다.
+     (RP.buildPdf 자체도 daily 외에는 거부한다 — 예전 PDF 경로 완전 차단) */
 function bookPdfKind(kind){ return kind === "saju" || kind === "match" || kind === "cal"; }
 function bookPdfFootLabel(kind){
   if(kind === "cal") return "지온사주 일운 달력";
@@ -8913,11 +8915,13 @@ function bookPdfFootLabel(kind){
   return "지온사주 사주 리포트";
 }
 function buildSajuPdfBytes(kind, rep){
-  if(bookPdfKind(kind) && typeof jbBuildBook === "function" && RP.bookPdf){
-    var book = jbBuildBook(kind);
+  if(bookPdfKind(kind)){
+    var book = (typeof jbBuildBook === "function" && RP.bookPdf) ? jbBuildBook(kind) : null;
     if(book && book.pages && book.pages.length){
       return RP.bookPdf(book, {title: rep.title, sub: reportSubTitle(rep), footLabel: bookPdfFootLabel(kind)});
     }
+    /* v41.1 — 예전 v38 PDF 로 폴백하지 않는다 */
+    return Promise.reject(new Error("book_unavailable:" + kind));
   }
   return RP.buildPdf(rep.blocks, {title: rep.title, sub: reportSubTitle(rep)});
 }
@@ -8934,7 +8938,7 @@ function saveSajuFile(kind){
     /* v35 — PDF 파일이 실제로 저장된 뒤에만 downloaded:true 로 표시한다 */
     if(r && r.ok) markReportDownloaded(kind);
   }).catch(function(e){
-    if(RP.printFallback(rep)) showToast("PDF 글꼴을 받지 못해 인쇄 화면으로 열었습니다 — ‘PDF로 저장’을 골라 주세요");
+    if(!bookPdfKind(kind) && RP.printFallback(rep)) showToast("PDF 글꼴을 받지 못해 인쇄 화면으로 열었습니다 — ‘PDF로 저장’을 골라 주세요");
     else showToast("PDF를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요");
   });
 }
@@ -8949,7 +8953,7 @@ function shareSajuFile(kind){
   }).then(function(r){
     if(r && r.message) showToast(r.message);
   }).catch(function(e){
-    if(RP.printFallback(rep)) showToast("PDF 글꼴을 받지 못해 인쇄 화면으로 열었습니다 — ‘PDF로 저장’을 골라 주세요");
+    if(!bookPdfKind(kind) && RP.printFallback(rep)) showToast("PDF 글꼴을 받지 못해 인쇄 화면으로 열었습니다 — ‘PDF로 저장’을 골라 주세요");
     else showToast("PDF를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요");
   });
 }
@@ -15403,6 +15407,13 @@ function rpFinalizeDoc(doc, meta){
 
 function rpBuildPdf(blocks, meta){
   meta = meta || {};
+  /* v41.1 — 이 엔진은 무료 '오늘의 운세'(daily) 전용이다.
+     유료 리포트(전체·주제·궁합·일운 달력)와 예전 v38 4컷 만화 PDF(cp_* · assets/comic_pages/) 경로는
+     영구 차단 — 유료 리포트는 반드시 책장 5단 PDF(RP.bookPdf)만 쓴다. */
+  try {
+    var legacyKind = analyzeBlocks(blocks || []).kind;
+    if (legacyKind !== "daily") return Promise.reject(new Error("legacy_pdf_disabled:" + legacyKind));
+  } catch(e){ return Promise.reject(e); }
   var keys = [];
   try { keys = illustKeysForBlocks(blocks); } catch(e){ keys = []; }
   return Promise.all([loadFonts(), loadIllusts(keys)]).then(function(arr){
@@ -18724,6 +18735,53 @@ function jbSaveHtmlFile(kind){
   });
 }
 try { window.JB_VIEWER_INIT = JB_VIEWER_INIT; } catch(e){}
+
+/* ======================================================================
+   v41.1 — 새 버전 자동 반영 (서비스 워커 + 페이지 캐시 확인)
+   · 폰 브라우저가 옛 pay.html(v38·v39…)을 캐시로 열어 예전 PDF가 다운되는 일을 막는다.
+   · sw.js 는 HTML 을 네트워크 우선(+CDN·브라우저 캐시 우회)으로 받아 오고, 새 서비스 워커가
+     활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
+   · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
+     무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
+var PAGE_CACHE = "jiondang-v41";
+function swReloadFor(target){
+  try {
+    if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
+    sessionStorage.setItem("jion_reloaded_for", target);
+  } catch(e){}
+  try { location.reload(); } catch(e){}
+  return true;
+}
+function checkPayVersion(){
+  try {
+    if (!/^https?:$/.test(location.protocol)) return;
+    fetch("sw.js?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
+      var m = /CACHE\s*=\s*'([^']+)'/.exec(t || "");
+      if (m && m[1] && m[1] !== PAGE_CACHE) swReloadFor(m[1]);
+    }).catch(function(){});
+  } catch(e){}
+}
+if (typeof navigator !== "undefined" && navigator && navigator.serviceWorker && /^https?:$/.test(location.protocol)){
+  try {
+    navigator.serviceWorker.register("./sw.js", {updateViaCache: "none"}).then(function(reg){
+      try { reg.update(); } catch(e){}
+      try { setInterval(function(){ reg.update(); }, 30 * 60 * 1000); } catch(e){}
+    }).catch(function(){});
+    var swReloaded = false, swHadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function(){
+      /* 첫 설치(이전 컨트롤러 없음)는 새로고침하지 않는다 — 이미 새 sw.js 로 받아온 화면이다.
+         기존 서비스 워커를 새 버전이 바꿔치기한 경우에만 한 번 새로고침한다. */
+      if (!swHadController){ swHadController = true; return; }
+      if (swReloaded) return;
+      swReloaded = true;
+      swReloadFor(PAGE_CACHE);
+    });
+    document.addEventListener("visibilitychange", function(){
+      if (document.visibilityState === "visible") checkPayVersion();
+    });
+    setTimeout(checkPayVersion, 1200);
+  } catch(e){}
+}
 
 })();
 </script>
