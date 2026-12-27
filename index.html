@@ -404,7 +404,7 @@
   .bar-row .top b{font-variant-numeric:tabular-nums; font-weight:600}
 
   /* ── 오늘 운세 ── */
-  .daily-acts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px}
+  .daily-acts{display:grid; grid-template-columns:1fr; gap:8px; margin-top:14px}
   .daily-acts button.primary{padding:15px 6px; font-size:15px; white-space:nowrap}
   button.primary.alt{
     background:linear-gradient(180deg,#3c362d,#2a251f); color:#f3e3c4;
@@ -433,6 +433,10 @@
   .dailyhead .adv{font-family:Hahmlet, serif; font-size:17px; line-height:1.35}
   .dailyhead .dp{font-size:12.5px; color:var(--ink-soft); margin-top:3px}
   .dailyhead .dp b{font-family:Hahmlet, serif; color:var(--ink-mid); letter-spacing:.06em}
+  /* v46 — 오늘·내일의 운세 결과 (오늘 + 내일 두 칸) */
+  .dl-day + .dl-day{margin-top:14px; padding-top:12px; border-top:1px dashed var(--line-2)}
+  .dl-tag{display:inline-block; margin-right:6px; padding:1px 9px; border-radius:999px; font-family:Pretendard,-apple-system,sans-serif; font-size:11.5px; font-weight:800; letter-spacing:0; color:#1a1408; background:linear-gradient(180deg,#F2D58B,#D9A227); vertical-align:middle}
+  .dl-sum{margin-top:3px; font-size:12.5px; line-height:1.5}
 
   /* ── 상세 풀이 ── */
   .rd-lead{
@@ -1139,7 +1143,7 @@ details.rd-acc .rd-body p:first-of-type{color:var(--ink)}
 /* 비활성(처리 중) 주 버튼 — 흐린 회색 글씨를 조금 밝혀 읽히게 */
 button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-image:linear-gradient(180deg,#3A4050,#2D3342)}
 
-/* ===== 상단 탭 4개 (사주 풀이 · 궁합 보기 · 오늘의 운세 · 📅 일운 달력) =====
+/* ===== 상단 탭 4개 (사주 풀이 · 궁합 보기 · 내일의 사주 · 📅 일운 달력) =====
    390px 폭에서도 한 줄로 가지런히 — 네 탭을 같은 폭(flex:1)으로 나눠 채운다. */
 @media (max-width: 480px){
   .tabs{gap:5px; padding-left:10px; padding-right:10px; overflow:visible}
@@ -1587,6 +1591,56 @@ body.jb-open{overflow:hidden}
 .acts .act.act-book{border-color:var(--gold-2,#d8b878);color:var(--ink,#241f19);background:var(--tint,rgba(169,124,49,.09));font-weight:800}
 .acts .act.act-html{border-color:var(--gold-2,#d8b878);color:var(--ink-mid,#4a4238);background:var(--card-2,#fbf4e5);font-weight:700}
 .acts .act.act-book:active,.acts .act.act-html:active{background:var(--card-2,#fbf4e5)}
+/* ---------- v46: 무료 ‘오늘·내일의 운세’ 책장 (표지 · 요약 · 차트 · 대화 · 원국) ---------- */
+.jb-oday2{width:100%;max-width:360px;margin:16px 0 0;display:flex;flex-direction:column;gap:6px}
+.jb-odayrow{display:flex;align-items:center;gap:8px;border:1.4px solid #E0D5B9;border-radius:14px;background:#FFF9EA;background-image:linear-gradient(#FFF9EA,#FFF9EA);padding:8px 10px;text-align:left}
+.jb-odw{flex:0 0 auto;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:900;color:#fff;background:#1F355E}
+.jb-odw.tom{background:#1E6B3A}
+.jb-oddate{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.32}
+.jb-oddate b{font-size:12.5px;font-weight:900;color:#1F355E}
+.jb-oddate em{font-style:normal;font-size:11px;font-weight:800;color:#876410}
+.jb-odscore{flex:0 0 auto;font-size:13px;font-weight:900;color:#9C7326;white-space:nowrap}
+.jb-dmhero{text-align:center;padding:2px 0 0}
+.jb-dmhero img{display:block;width:100%;max-width:250px;height:auto;margin:0 auto;border-radius:14px}
+.jb-dmhero .jb-cap{display:block;font-size:11px;font-weight:800;color:#6B6352;margin-top:6px;word-break:keep-all}
+.jb-dcard{border:1.5px solid #E6DBC2;border-radius:16px;background:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);padding:11px 12px 12px;margin:10px 0}
+.jb-dcard.good{border-color:#B9D8C3}
+.jb-dcard.warn{border-color:#E9B7AA}
+.jb-dc-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.jb-dc-day{font-size:12px;font-weight:900;color:#fff;background:#1F355E;border-radius:999px;padding:1px 9px}
+.jb-dcard.warn .jb-dc-day{background:#B53A22}
+.jb-dcard.good .jb-dc-day{background:#1E6B3A}
+.jb-dc-date{font-size:11.5px;font-weight:900;color:#5C4A2A}
+.jb-dc-gj{margin-left:auto;font-size:11.5px;font-weight:900;color:#876410;white-space:nowrap}
+.jb-dc-mid{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:6px}
+.jb-dc-score{font-size:27px;font-weight:900;color:#9C7326;line-height:1}
+.jb-dc-score small{font-size:11px;font-weight:900;color:#8B8068;margin-left:1px}
+.jb-dc-stars{font-size:13px;font-weight:900;color:#D9A227;letter-spacing:1px;white-space:nowrap}
+.jb-dc-adv{font-size:14px;font-weight:900;color:#1F355E}
+.jb-dc-line{margin:6px 0 0;font-size:12.8px;font-weight:700;color:#2A2E35;line-height:1.6;word-break:keep-all}
+.jb-dc-kw{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
+.jb-dc-tag{font-size:10px;font-weight:900;border-radius:6px;padding:1px 5px;letter-spacing:.2px}
+.jb-dc-tag.good{background:#E3F1E7;color:#2F7D52}
+.jb-dc-tag.warn{background:#FBE6E0;color:#B53A22}
+.jb-b12head{display:flex;align-items:baseline;gap:6px;margin:10px 0 0}
+.jb-b12head b{font-size:12.5px;font-weight:900;color:#1F355E}
+.jb-b12head span{font-size:11px;font-weight:900;color:#876410;white-space:nowrap}
+.jb-b12{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;align-items:end;margin:4px 0 2px}
+.jb-b12c{display:flex;flex-direction:column;align-items:center;min-width:0}
+.jb-b12v{font-size:8.5px;font-weight:900;line-height:1.35;white-space:nowrap}
+.jb-b12t{position:relative;width:100%;height:46px;display:flex;align-items:flex-end;justify-content:center;border-bottom:1.4px solid #D9C99F;background:linear-gradient(transparent calc(50% - .6px), #E6DBC2 calc(50% - .6px), #E6DBC2 calc(50% + .6px), transparent calc(50% + .6px))}
+.jb-b12t i{display:block;width:64%;max-width:18px;border-radius:3px 3px 0 0;min-height:3px}
+.jb-b12n{font-size:10px;font-weight:900;color:#1F355E;margin-top:2px;line-height:1.2}
+.jb-b12h{font-style:normal;font-size:8px;font-weight:800;color:#8B8068;line-height:1.2;white-space:nowrap}
+.jb-dkw{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px}
+.jb-dkw b{font-size:10.5px;font-weight:900;color:#8B8068;margin-right:2px}
+.jb-upsell{margin:12px 0 4px;border:1.5px solid #E0C27A;border-radius:16px;background:#FFF9E8;background-image:linear-gradient(#FFF9E8,#FFF9E8);padding:11px 13px 12px}
+.jb-upsell b{display:block;font-size:12.5px;font-weight:900;color:#1F355E;margin-bottom:5px}
+.jb-upsell ul{margin:0;padding:0;list-style:none}
+.jb-upsell li{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed #E6DBC2;font-size:12px;font-weight:800;color:#3B3F47}
+.jb-upsell li:last-child{border-bottom:0}
+.jb-upsell li em{font-style:normal;font-weight:900;color:#876410;white-space:nowrap}
+.jb-upsell p{margin:6px 0 0;font-size:10.5px;font-weight:700;color:#8B8068;line-height:1.55;word-break:keep-all}
 /* ---------- v41: 다크 모드에서도 밝은 한지 크림 · 흰 카드 · 어두운 잉크 고정 ----------
    v42: background-image:linear-gradient(같은 색) 까지 깔아 삼성 인터넷·크롬의 강제 다크 색 반전을 막는다 */
 @media (prefers-color-scheme: dark){
@@ -1600,6 +1654,11 @@ body.jb-open{overflow:hidden}
   .jb-card p,.jb-dtext,.jb-dtext p,.jb-bub,.jb-bub p,.jb-kvv,.jb-list li,.jb-olead,.jb-leadbox,.jb-key{color:#1F2430 !important}
   .jb-ptitle,.jb-sec-t,.jbtitle,.jb-clb,.jb-fact span,.jb-toc-head b,.jb-card h4{color:#1F355E !important}
   .jb-note,.jb-foot,.jb-kvk,.jb-pcount,.jb-odate,.jb-ofoot,.jb-darknote{color:#6B6352 !important}
+  .jb-dcard{background-color:#FFFFFF !important;background-image:linear-gradient(#FFFFFF,#FFFFFF) !important}
+  .jb-odayrow,.jb-upsell{background-color:#FFF9EA !important;background-image:linear-gradient(#FFF9EA,#FFF9EA) !important}
+  .jb-dcard p,.jb-dc-line,.jb-upsell li{color:#1F2430 !important}
+  .jb-dc-adv,.jb-dc-date,.jb-odayrow b,.jb-upsell b,.jb-b12head b{color:#1F355E !important}
+  .jb-b12n{color:#1F355E !important}
 }
 
 /* ---------- 인쇄: 이 항목만 ---------- */
@@ -1659,7 +1718,7 @@ body.jb-open{overflow:hidden}
   <nav class="tabs" role="tablist" aria-label="보기 선택">
     <button class="tab" role="tab" id="tab-saju" aria-selected="true" data-panel="saju">사주 풀이</button>
     <button class="tab" role="tab" id="tab-match" aria-selected="false" data-panel="match">궁합 보기</button>
-    <button class="tab" role="tab" id="tab-daily" aria-selected="false" data-panel="daily">오늘의 운세</button>
+    <button class="tab" role="tab" id="tab-daily" aria-selected="false" data-panel="daily">내일의 사주</button>
     <button class="tab" role="tab" id="tab-cal" aria-selected="false" data-panel="cal"><span class="tab-emo" aria-hidden="true">📅</span>일운 달력</button>
   </nav>
 
@@ -1740,14 +1799,13 @@ body.jb-open{overflow:hidden}
 
     <section id="panel-daily" role="tabpanel" aria-labelledby="tab-daily" hidden>
       <div class="card">
-        <h2 class="sec">생년월일 넣기</h2>
-        <p class="muted">태어난 날의 천간이 일간입니다. 생년월일을 넣으면 그 날의 일간(갑~계)을 찾아 오늘·내일 운세를 봅니다.</p>
+        <h2 class="sec">오늘·내일의 운세 <span class="hint">무료</span></h2>
+        <p class="muted">생년월일을 넣으면 태어난 날의 일간(갑~계)으로 오늘과 내일의 운세를 무료로 봅니다.</p>
         <div class="person" id="form-daily"></div>
         <p class="msg" id="msg-daily"></p>
         <div class="dmnote" id="dailyStemNote" hidden></div>
         <div class="daily-acts">
-          <button class="primary alt" id="btn-daily" type="button" aria-pressed="false">오늘 운세 보기</button>
-          <button class="primary alt" id="btn-daily-tomorrow" type="button" aria-pressed="false">내일 운세 보기</button>
+          <button class="primary alt" id="btn-daily" type="button" aria-pressed="false">오늘·내일의 운세 보기</button>
         </div>
       </div>
       <div id="out-daily"></div>
@@ -4400,8 +4458,9 @@ function buildDailyDetail(dayMaster, dayStem, dayBranch, score, adviceLabel, day
   var gs = godOf(dm, dayStem);
   var gb = godOf(dm, BRANCH_MAIN[dayBranch] || "");
   var se = STEM_EL[dayStem] || "", be = BRANCH_EL[dayBranch] || "";
+  var dme = STEM_EL[dm] || "";   /* v46 — 일간의 오행(천간 오행 se 와 구분) */
   var paras = [];
-  paras.push(dw + "은 " + dayStem + dayBranch + "일로, 일간 " + dm + "(" + se + ")에게 천간 " + dayStem +
+  paras.push(dw + "은 " + dayStem + dayBranch + "일로, 일간 " + dm + "(" + dme + ")에게 천간 " + dayStem +
     "은 " + (gs || "-") + ", 지지 " + dayBranch + "의 기운은 " + (gb || "-") + "입니다.");
 
   var advice = [];
@@ -5084,16 +5143,8 @@ function jbDarkHintHtml(){
     '</div>';
 }
 function reportActionsHtml(kind, topicMode){
-  if (kind === "daily"){
-    var saveLbl = topicMode ? "선택 주제 PDF 저장" : "전체 리포트 PDF 저장";
-    var copyLbl = topicMode ? "선택 주제 복사" : "카톡용 복사";
-    return '<div class="acts acts-daily">' +
-      '<button type="button" class="act act-kakao" data-act="kakao">💬 카톡으로 보내기</button>' +
-      '<button type="button" class="act act-pdf" data-act="save">' + saveLbl + '</button>' +
-      '<button type="button" class="act act-copy" data-act="copy">' + copyLbl + '</button>' +
-    "</div>";
-  }
-  var cls = (kind === "match") ? "acts acts-match" : "acts";
+  /* v46 — 무료 ‘오늘·내일의 운세’도 유료 4종과 같은 책장 버튼 2개 + 다크 모드 해제 안내 */
+  var cls = (kind === "match") ? "acts acts-match" : (kind === "daily" ? "acts acts-daily" : "acts");
   return '<div class="' + cls + '">' +
     '<button type="button" class="act act-book" data-act="book">📖 책장 넘기기로 보기</button>' +
     '<button type="button" class="act act-html" data-act="html">💾 책장 파일 저장 (.html)</button>' +
@@ -5153,31 +5204,33 @@ function dailyText(score, dayWord){
 }
 
 function renderDaily(d, stem, info){
-  info = info || dailyDateInfo(state.dailyMode === "tomorrow" ? "tomorrow" : "today");
-  var s = Number(d.score) || 0;
-  var dp = d.day_pillar || {};
-  var adv = d.advice_label || "";
-  var dayWord = info.dayWord || (info.mode === "tomorrow" ? "내일" : "오늘");
+  info = info || dailyDateInfo("today");
+  var dm = d.day_master || stem || "";
+  var d2 = rpDailyTomorrow;
+  var info2 = dailyDateInfo("tomorrow");
   var rpActs = reportActionsHtml("daily");
   var birthLine = dailyBirthLine(d, stem);
-  return rpActs + '<div class="card">' +
-      '<h2 class="daily-title">' + esc(info.label) + '</h2>' +
-      '<div class="dailyhead">' +
-        ring(s) +
+  function block(dd, inf, dayWord){
+    if(!dd) return "";
+    var s = Number(dd.score) || 0, dp = dd.day_pillar || {};
+    return '<div class="dl-day">' +
+      '<h2 class="daily-title"><span class="dl-tag">' + dayWord + '</span>' + esc(inf.year + '년 ' + inf.month + '월 ' + inf.day + '일 ' + KWD[inf.weekday] + '요일') + '</h2>' +
+      '<div class="dailyhead">' + ring(s) +
         '<div class="txt">' +
-          '<div class="muted">'+esc(d.date || "")+"</div>" +
-          '<div class="adv">'+esc(d.day_master)+" 일간의 "+dayWord+"</div>" +
-          '<div class="dp">'+dayWord+'의 간지 <b>'+esc(dp.stem || "")+esc(dp.branch || "")+"</b> ("+esc(dp.hanja || "")+")" +
-            ((d.day_master || stem) ? " · " + esc(d.day_master || stem) + " 일간" : "") + "</div>" +
-        "</div>" +
-      "</div>" +
-      (birthLine ? '<div class="daily-birth">'+esc(birthLine)+"</div>" : "") +
-      (adv ? '<div class="chips"><span class="chip gold">'+esc(adv)+"</span></div>" : "") +
-      '<p class="quote">'+esc(dailyText(s, dayWord))+"</p>" +
-      (d.detail && d.detail.paras && d.detail.paras.length ?
-        '<div class="rd-inline">'+ d.detail.paras.map(function(pp){ return "<p>"+esc(pp)+"</p>"; }).join("") +"</div>" : "") +
-      '<p class="muted" style="margin-top:10px">점수가 높을수록 '+dayWord+' 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다.</p>' +
-    "</div>" + rpActs;
+          '<div class="muted">' + esc(dd.date || inf.date) + '</div>' +
+          '<div class="adv">' + esc(dd.day_master || dm) + ' 일간의 ' + dayWord + '</div>' +
+          '<div class="dp">' + dayWord + '의 간지 <b>' + esc(dp.stem || "") + esc(dp.branch || "") + '</b> (' + esc(dp.hanja || "") + ')' +
+            (dd.advice_label ? ' · ' + esc(dd.advice_label) : '') + '</div>' +
+          '<div class="muted dl-sum">' + esc(dailyText(s, dayWord)) + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  return rpActs + '<div class="card">' +
+      block(d, info, "오늘") + (d2 ? block(d2, info2, "내일") : "") +
+      (birthLine ? '<div class="daily-birth">' + esc(birthLine) + '</div>' : "") +
+      '<p class="muted" style="margin-top:10px">점수가 높을수록 그날 기운이 일간과 잘 맞는다는 뜻입니다. 하루를 통째로 정하지는 않습니다. <b>📖 책장 넘기기로 보기</b>를 누르면 오늘·내일을 표지 · 요약 · 차트 · 대화 · 원국 다섯 단 책장으로 봅니다.</p>' +
+    '</div>' + rpActs;
 }
 
 
@@ -7413,6 +7466,7 @@ function renderSaju(d){
 
 /* 오늘의 운세는 생년월일로 찾은 일간으로 시작한다. */
 function loadDaily(mode, btn){
+  /* v46 — 오늘·내일의 운세: 버튼 하나로 오늘과 내일을 함께 본다 (mode 는 하위 호환용) */
   mode = (mode === "tomorrow") ? "tomorrow" : "today";
   var p = readDailyPerson();
   if(!p || !p.year || !p.month || !p.day){ showMsg("msg-daily", "생년월일을 넣어 주세요."); return; }
@@ -7422,35 +7476,48 @@ function loadDaily(mode, btn){
   if(!s){ showMsg("msg-daily", "생년월일을 다시 확인해 주세요."); return; }
   var g = dayGanjiOfSolar(s.year, s.month, s.day);
   state.dailyStem = g.stem;
-  state.dailyHour = (p.hour == null ? -1 : p.hour);     /* 결과·복사문·PDF에 함께 보여 줄 태어난 시각 */
+  state.dailyHour = (p.hour == null ? -1 : p.hour);     /* 결과·복사문·책장에 함께 보여 줄 태어난 시각 */
   state.dailyWhen = (p.cal === "lunar")
     ? "음력 " + p.year + "년 " + (p.leap ? "윤" : "") + p.month + "월 " + p.day + "일 (양력 " + s.year + "년 " + s.month + "월 " + s.day + "일)"
     : p.year + "년 " + p.month + "월 " + p.day + "일";
   updateDailyStemNote();
-  var info = dailyDateInfo(mode);
+  var infoT = dailyDateInfo("today"), infoM = dailyDateInfo("tomorrow");
   showMsg("msg-daily", "");
-  setDailyActive(mode);          /* 지금 보고 있는 쪽 버튼만 금색(활성) */
+  setDailyActive("today");
   if(!getHTML("out-daily")) setHTML("out-daily", skeletonHtml());
-  var b = btn || byId(mode === "tomorrow" ? "btn-daily-tomorrow" : "btn-daily");
+  var b = btn || byId("btn-daily");
   busy(b, true, "보는 중…");
-  fetchDaily(g.stem, info.date, info.dayWord).then(function(d){
-    rpDailyData = d;
-    rpDailyMode = info.mode;
-    rpDailyInfo = info;
-    setHTML("out-daily", renderDaily(d, g.stem, info));
+  var sajuPerson = null;
+  try { sajuPerson = parsePerson(resolvePerson(p), "M"); } catch(e){ sajuPerson = null; }
+  var waitGap = function(){ return new Promise(function(r){ setTimeout(r, 1150); }); };   /* 무료 API 초당 1회 제한 */
+  rpDailyTomorrow = null; rpDailySaju = null;
+  fetchDaily(g.stem, infoT.date, "오늘").then(function(dT){
+    rpDailyData = dT; rpDailyMode = "today"; rpDailyInfo = infoT;
+    return (cacheLoad("daily", infoM.date + "_" + g.stem) ? Promise.resolve() : waitGap()).then(function(){
+      return fetchDaily(g.stem, infoM.date, "내일");
+    });
+  }).then(function(dM){
+    rpDailyTomorrow = dM;
+    if (!sajuPerson) return null;
+    return (cacheLoad("interpret", birthCacheKey(sajuPerson)) ? Promise.resolve() : waitGap()).then(function(){
+      return fetchSaju(sajuPerson).catch(function(){ return null; });
+    });
+  }).then(function(sj){
+    rpDailySaju = sj || null;
+    rpDailyPerson = p;
+    setHTML("out-daily", renderDaily(rpDailyData, g.stem, infoT));
     var host = byId("out-daily");
     if(host){
-      host.setAttribute("data-date", d.date || info.date);
-      host.setAttribute("data-mode", info.mode);
+      host.setAttribute("data-date", rpDailyData.date || infoT.date);
+      host.setAttribute("data-mode", "both");
       bindSajuActions(host);
     }
     try{ if(host && host.scrollIntoView) host.scrollIntoView({behavior: "smooth", block: "start"}); }catch(e){}
   }).catch(function(e){
-    rpDailyData = null;
+    rpDailyData = null; rpDailyTomorrow = null; rpDailySaju = null;
     setHTML("out-daily", "");
     showMsg("msg-daily", errText(e));
-    var dh = byId("out-daily");
-    setDailyActive((dh && dh.getAttribute("data-mode")) || null);   /* 실패하면 보던 쪽 표시로 되돌림 */
+    setDailyActive(null);
   }).then(function(){ busy(b, false); });
 }
 
@@ -7458,17 +7525,11 @@ function loadDaily(mode, btn){
    · 지금 보고 있는 쪽(오늘/내일) 버튼은 금색(button.primary), 다른 쪽은 남색·금테(button.primary.alt)
    · 클릭 전 초기 상태에서는 두 버튼 모두 남색·금테(기본 상태)다. */
 function setDailyActive(mode){
-  var bt = byId("btn-daily"), bm = byId("btn-daily-tomorrow");
-  if(bt){
-    var onT = (mode === "today");
-    if(onT) bt.classList.remove("alt"); else bt.classList.add("alt");
-    bt.setAttribute("aria-pressed", onT ? "true" : "false");
-  }
-  if(bm){
-    var onM = (mode === "tomorrow");
-    if(onM) bm.classList.remove("alt"); else bm.classList.add("alt");
-    bm.setAttribute("aria-pressed", onM ? "true" : "false");
-  }
+  var bt = byId("btn-daily");
+  if(!bt) return;
+  var on = (mode === "today" || mode === "tomorrow" || mode === "both");
+  if(on) bt.classList.remove("alt"); else bt.classList.add("alt");
+  bt.setAttribute("aria-pressed", on ? "true" : "false");
 }
 
 function setTab(name){
@@ -7483,7 +7544,7 @@ function setTab(name){
     syncDailyFromSaju();
     updateDailyStemNote();
     var dn = byId("dailyStemNote");
-    if(!getHTML("out-daily") && (!dn || dn.hidden)) showMsg("msg-daily", "생년월일을 넣고 ‘오늘 운세 보기’ 또는 ‘내일 운세 보기’를 누르면 운세를 봅니다.");
+    if(!getHTML("out-daily") && (!dn || dn.hidden)) showMsg("msg-daily", "생년월일을 넣고 ‘오늘·내일의 운세 보기’를 누르면 오늘과 내일의 운세를 무료로 봅니다.");
   }
   if(name === "cal"){
     syncCalFromOthers();
@@ -7671,7 +7732,6 @@ function bindShell(){
   });
   on(byId("btn-match"), "click", function(){ runMatch(this); });
   on(byId("btn-daily"), "click", function(){ loadDaily("today", this); });
-  on(byId("btn-daily-tomorrow"), "click", function(){ loadDaily("tomorrow", this); });
   on(byId("btn-cal"), "click", function(){ loadCal(this); });
   on(byId("calPrev"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), -1); paintCalMonthBar(); showMsg("msg-cal", ""); });
   on(byId("calNext"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), 1); paintCalMonthBar(); showMsg("msg-cal", ""); });
@@ -8346,7 +8406,7 @@ var KAKAO_JS_KEY = "9b272599fe04606787b40f857fb60078";
 var KAKAO_IMAGE_URL = "https://wjdgh40200.github.io/jiondang-saju/share-cover.png";
 var KAKAO_SHARE_URL = "https://wjdgh40200.github.io/jiondang-saju/pay.html";
 function kakaoShareSpec(kind){
-  if(kind === "daily") return {title:"지온사주 — 오늘의 운세 (무료)", desc:"오늘의 운세와 내일의 운세를 무료로 보실 수 있습니다", btn:"오늘의 운세 보기"};
+  if(kind === "daily") return {title:"지온사주 — 오늘·내일의 운세 (무료)", desc:"오늘과 내일의 운세를 책장으로 무료로 보실 수 있습니다", btn:"내일의 사주 보기"};
   if(kind === "match") return {title:"지온사주 — 궁합 보기", desc:"두 사람의 궁합을 만세력으로 봅니다", btn:"궁합 보기"};
   if(kind === "cal") return {title:"지온사주 — 일운 달력", desc:"한 달 31일의 일운 달력과 12시진·토요일 오행 숫자 6개를 봅니다", btn:"일운 달력 보기"};
   return {title:"지온사주 — 사주 풀이", desc:"만세력으로 보는 사주 풀이·궁합·오늘의 운세", btn:"사주 보기"};
@@ -16380,9 +16440,245 @@ function jbBuildDailyItem(book, saju, year, month){
 /* =====================================================================
    책 만들기 (지금 열려 있는 리포트 기준)
    ===================================================================== */
+/* =====================================================================
+   v46 — 무료 ‘오늘·내일의 운세’ 고급 책장 (표지 · 요약 · 차트 · 대화 · 원국)
+   · 오늘(rpDailyData) · 내일(rpDailyTomorrow) · 원국(rpDailySaju) 으로 만든다.
+   · 무료 리포트이므로 결제권(markReportDownloaded · jion_used_codes_v45)을 건드리지 않는다.
+   ===================================================================== */
+var rpDailyTomorrow = null, rpDailySaju = null, rpDailyPerson = null;
+
+function jbDailyStars(score){
+  var s = Number(score) || 0;
+  var n = s >= 80 ? 5 : (s >= 65 ? 4 : (s >= 50 ? 3 : (s >= 35 ? 2 : 1)));
+  return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+}
+function jbDailyBand(score){
+  var s = Number(score) || 0;
+  return s >= 65 ? "good" : (s >= 35 ? "mid" : "warn");
+}
+function jbDailyWho(){
+  var p = rpDailyPerson || {};
+  var nm = String(p.name || "").replace(/^\s+|\s+$/g, "");
+  var who = nm ? (nm + " 님") : "이름 없음";
+  if (state.dailyWhen) who += " · " + state.dailyWhen;
+  var ht = dailyHourText(state.dailyHour);
+  if (ht) who += " · " + ht;
+  return who;
+}
+/* 십신 → 좋은/주의 키워드 (그날의 천간·지지 십신과 오행 관계에서 뽑는다) */
+var JB_DAY_GOOD = {"비견":"내 페이스","겁재":"함께 풀기","식신":"표현·창작","상관":"말과 재주","정재":"정산·계획","편재":"영업·활동","정관":"약속·서류","편관":"결단·추진","정인":"공부·정리","편인":"아이디어·직관"};
+var JB_DAY_WARN = {"비견":"남과 견주기","겁재":"지출·과욕","식신":"말이 길어짐","상관":"말이 세짐","정재":"계산 실수","편재":"충동 지출","정관":"마감에 쫓김","편관":"갑작스러운 압박","정인":"결정 미루기","편인":"생각 과다"};
+function jbDailyKeywords(d){
+  var de = d.detail || {}, gs = de.god_stem || "", gb = de.god_branch || "";
+  var dp = d.day_pillar || {}, se = STEM_EL[dp.stem] || "", be = BRANCH_EL[dp.branch] || "";
+  var good = [], warn = [];
+  [gs, gb].forEach(function(g){ var w = JB_DAY_GOOD[g]; if (w && good.indexOf(w) < 0) good.push(w); });
+  if (gs === "상관") warn.push("말조심");
+  if (gs === "편관") warn.push("즉답 주의");
+  if (be && se && GEUK[be] === se) warn.push("큰 결정 미루기");
+  if (!warn.length) warn.push("과음·밤샘");
+  return {good: good, warn: warn};
+}
+function jbDailyCoreCard(dayWord, info, d){
+  var dp = d.day_pillar || {};
+  var score = Number(d.score) || 0, band = jbDailyBand(score), kw = jbDailyKeywords(d);
+  var dateStr = info.year + "년 " + info.month + "월 " + info.day + "일 (" + KWD[info.weekday] + "요일)";
+  return '<div class="jb-dcard ' + band + '">' +
+      '<div class="jb-dc-head"><span class="jb-dc-day">' + dayWord + '</span>' +
+        '<span class="jb-dc-date">' + esc(dateStr) + '</span>' +
+        '<span class="jb-dc-gj">' + esc((dp.stem || "") + (dp.branch || "")) + ' ' + esc(dp.hanja || "") + ' 일진</span></div>' +
+      '<div class="jb-dc-mid"><span class="jb-dc-score">' + score + '<small>점</small></span>' +
+        '<span class="jb-dc-stars" aria-label="별점">' + jbDailyStars(score) + '</span>' +
+        '<span class="jb-dc-adv">' + esc(d.advice_label || "") + '</span></div>' +
+      '<p class="jb-dc-line">' + esc(dailyText(score, dayWord)) + '</p>' +
+      '<div class="jb-dc-kw"><span class="jb-dc-tag good">좋은</span>' + kw.good.map(function(w){ return '<span class="jb-chip green">' + esc(w) + '</span>'; }).join("") + '</div>' +
+      '<div class="jb-dc-kw"><span class="jb-dc-tag warn">주의</span>' + kw.warn.map(function(w){ return '<span class="jb-chip red">' + esc(w) + '</span>'; }).join("") + '</div>' +
+    '</div>';
+}
+function jbDailyHoursChart(hours){
+  return '<div class="jb-b12">' + hours.map(function(h){
+    var sc = Math.max(-4, Math.min(4, Number(h.total) || 0));
+    var hh = Math.max(6, Math.round(((sc + 4) / 8) * 100));
+    var col = sc >= 2 ? "#2F8F5B" : (sc <= -2 ? "#C0503A" : "#C9B47A");
+    var vc = sc >= 2 ? "#2F7D52" : (sc <= -2 ? "#B53A22" : "#8B8068");
+    return '<div class="jb-b12c">' +
+      '<span class="jb-b12v" style="color:' + vc + '">' + calFmtScore(sc) + '</span>' +
+      '<span class="jb-b12t"><i style="height:' + hh + '%;background:' + col + '"></i></span>' +
+      '<b class="jb-b12n">' + esc(h.name) + '</b>' +
+      '<em class="jb-b12h">' + esc(String(h.range).split("~")[0]) + '시</em>' +
+    '</div>';
+  }).join("") + '</div>';
+}
+function jbDailyHoursBlock(dayWord, info, dp, hours){
+  return '<div class="jb-b12head"><b>' + dayWord + ' · ' + info.month + '월 ' + info.day + '일 (' + KWD[info.weekday] + ')</b>' +
+    '<span>' + esc((dp.stem || "") + (dp.branch || "")) + ' 日</span></div>' + jbDailyHoursChart(hours);
+}
+function jbDailyDayPage(dayWord, info, d, hours, hs){
+  var dp = d.day_pillar || {}, det = d.detail || {}, score = Number(d.score) || 0;
+  var band = jbDailyBand(score);
+  var dateTxt = info.year + "-" + pad2(info.month) + "-" + pad2(info.day);
+  var h = '<div class="jb-dayhead"><span class="jb-daydate">' + dayWord + ' · ' + dateTxt + ' (' + KWD[info.weekday] + ')</span>' +
+    '<span class="jb-daygz">' + esc((dp.stem || "") + (dp.branch || "") + " " + (dp.hanja || "")) + ' 일진</span>' +
+    '<span class="jb-daybadge ' + band + '">' + score + '점 · ' + esc(d.advice_label || "") + '</span></div>';
+  h += '<div class="jb-chips">' +
+    '<span class="jb-chip gold">천간 ' + esc(det.god_stem || "–") + '</span>' +
+    '<span class="jb-chip gold">지지 ' + esc(det.god_branch || "–") + '</span>' +
+    '<span class="jb-chip">' + esc(jbDailyStars(score)) + '</span></div>';
+  h += '<div class="jb-dtext">' + (det.paras || []).filter(function(x){ return !!x; }).map(function(t){ return '<p>' + esc(t) + '</p>'; }).join("") + '</div>';
+  if (hours && hs){
+    var good = hours.filter(function(x){ return x.total >= 2; }), warn = hours.filter(function(x){ return x.total <= -2; });
+    function pills(arr, cls){
+      return arr.length ? arr.map(function(x){ return '<span class="jb-chip ' + cls + '">' + esc(x.label) + ' ' + esc(x.name) + '시 ' + calFmtScore(x.total) + '</span>'; }).join("") : '<span class="jb-chip">없음</span>';
+    }
+    h += jbCard("時 12시진 요약", "가장 좋은 시간 " + hs.best.label + " " + hs.best.hz + "時 (" + calFmtScore(hs.best.total) + ")",
+      '<div class="jb-dkw"><b>좋은 시간대</b>' + pills(good, "green") + '</div>' +
+      '<div class="jb-dkw"><b>주의할 시간대</b>' + pills(warn, "red") + '</div>' +
+      '<p class="jb-note">' + esc(hs.line) + '</p>');
+  }
+  return h;
+}
+function jbDailyUpsellCard(){
+  var isPay = (typeof PAY_CONFIG !== "undefined");
+  var rows = isPay ? [
+      ["📅 한 달 전체 흐름", "일운 달력 5,000원"],
+      ["💰 관심 주제 깊이 보기", "단건 3,900원"],
+      ["📜 평생 사주", "전체 사주 종합 30,000원"]
+    ] : [
+      ["📅 한 달 전체 흐름", "일운 달력 탭"],
+      ["💰 관심 주제 깊이 보기", "주제별 사주 풀이"],
+      ["📜 평생 사주", "전체 사주 종합"]
+    ];
+  return '<div class="jb-upsell"><b>오늘·내일 너머, 더 깊이 보고 싶다면</b><ul>' +
+    rows.map(function(r){ return '<li><span>' + r[0] + '</span><em>' + esc(r[1]) + '</em></li>'; }).join("") +
+    '</ul><p>오늘·내일의 운세는 무료입니다. 위 리포트는 이 화면의 다른 탭에서 이어서 볼 수 있어요.</p></div>';
+}
+function jbDailyCoverPage(meta, dT, infoT, dM, infoM){
+  function row(cls, dayWord, info, d){
+    var dp = d.day_pillar || {};
+    return '<div class="jb-odayrow"><span class="jb-odw ' + cls + '">' + dayWord + '</span>' +
+      '<span class="jb-oddate"><b>' + info.year + '년 ' + info.month + '월 ' + info.day + '일 (' + KWD[info.weekday] + '요일)</b>' +
+      '<em>' + esc((dp.stem || "") + (dp.branch || "")) + ' ' + esc(dp.hanja || "") + ' 일진</em></span>' +
+      '<span class="jb-odscore">' + (Number(d.score) || 0) + '점</span></div>';
+  }
+  var html = '<div class="jb-cov">' +
+      '<div class="jb-brand">地 溫 · Z I O N</div>' +
+      '<div class="jb-kind">지온사주 · 무료 리포트</div>' +
+      '<div class="jb-onset">NO. ' + meta.no + '</div>' +
+      '<div class="jb-onemoji">' + meta.emoji + '</div>' +
+      '<div class="jb-otitle">' + esc(meta.title) + '</div>' +
+      '<div class="jb-olead">' + esc(meta.lead) + '</div>' +
+      '<div class="jb-orule"></div>' +
+      '<div class="jb-oday2">' + row("today", "오늘", infoT, dT) + row("tom", "내일", infoM, dM) + '</div>' +
+      '<div class="jb-owho">' + esc(meta.who) + '</div>' +
+      '<div class="jb-oseal">地<br>溫</div>' +
+      '<div class="jb-oconfig"><b>이 리포트의 구성</b>표지 · 요약 · 차트 · 대화 · 원국</div>' +
+      '<div class="jb-ofoot">' + meta.no + ' ' + esc(meta.title) + ' · 전체 {IC}쪽 · 1 / {IC}</div>' +
+      '<div class="jb-darknote">☀️ 바탕이 어둡게 보일 때: <em>파일 꾹 누르기 → ‘다른 앱으로 열기’ → ‘크롬’ 선택(가장 확실!)</em> · 삼성 인터넷은 ‘≡’ → ‘다크 모드’ 끄기</div>' +
+      '<button type="button" class="jb-print" data-jbprint="' + meta.no + '">🖨 이 항목만 인쇄·PDF 저장</button>' +
+    '</div>';
+  return {stage: 0, html: html, day: 0};
+}
+function jbBuildDailyFortuneItem(book, dT, infoT, dM, infoM, saju){
+  var dpT = dT.day_pillar || {}, dpM = dM.day_pillar || {};
+  var dm = (saju && saju.day_master) || {};
+  var dmStem = dm.stem || dT.day_master || "";
+  var dmEl = dm.element || STEM_EL[dmStem] || "";
+  var dmH = dm.hanja || STEM_HZ[dmStem] || "";
+  var dmKey = "dm_" + jbDmKeyOfStem(dmStem);
+  var dmNote = dm.note || "";
+  var sT = Number(dT.score) || 0, sM = Number(dM.score) || 0;
+  var dayTxt = function(inf){ return inf.month + "월 " + inf.day + "일 (" + KWD[inf.weekday] + ")"; };
+  var meta = {
+    no: "14", key: "dailyfortune", emoji: "🌞", title: "오늘·내일의 운세",
+    lead: "오늘 " + dayTxt(infoT) + " " + (dpT.stem || "") + (dpT.branch || "") + " 일진, 내일 " + dayTxt(infoM) + " " + (dpM.stem || "") + (dpM.branch || "") + " 일진 — 이틀의 흐름을 표지 · 요약 · 차트 · 대화 · 원국 다섯 단으로 풀었습니다.",
+    who: book.who, date: jbDateLine()
+  };
+  var pages = [];
+  /* 1쪽 표지 */
+  pages.push(jbDailyCoverPage(meta, dT, infoT, dM, infoM));
+
+  /* 2쪽 요약 — 울타리 없는 일간 캐릭터 + 오늘·내일 핵심 카드 */
+  var diff = sM - sT;
+  var summLead = "오늘 " + sT + "점(" + (dT.advice_label || "") + ") · 내일 " + sM + "점(" + (dM.advice_label || "") + ") — " +
+    (diff > 0 ? "내일이 오늘보다 " + diff + "점 높은 흐름입니다." : (diff < 0 ? "내일은 오늘보다 " + Math.abs(diff) + "점 낮은 흐름입니다." : "오늘과 내일 점수가 같은 흐름입니다."));
+  var summ = '<div class="jb-dmhero">' + jbImg(dmKey, dmStem + " 일간 캐릭터") +
+      '<span class="jb-cap">' + esc(dmStem + " 일간" + (dmEl ? " · " + dmEl : "") + (dmNote ? " — " + dmNote : "")) + '</span></div>' +
+    '<div class="jb-leadbox">' + esc(summLead) + '</div>' +
+    jbDailyCoreCard("오늘", infoT, dT) + jbDailyCoreCard("내일", infoM, dM);
+  pages.push({ stage: 1, html: summ });
+
+  /* 3쪽 차트 — 육친 오행 막대 · 육친 오각형 · 오늘/내일 12시진 바이오리듬 막대 */
+  var hoursT = null, hoursM = null, hsT = null, hsM = null, ys = null;
+  var mm = saju ? (saju.manse || {}) : {};
+  if (saju){
+    ys = ysOf(saju);
+    hoursT = calHoursOf(saju, dpT.stem); hsT = calHoursSummary(hoursT);
+    hoursM = calHoursOf(saju, dpM.stem); hsM = calHoursSummary(hoursM);
+    var ch = jbCard("일간 기준 오행 막대", jbYukchinSmall(saju), jbElBars(saju)) +
+      jbCard("육친 오각형 — 다섯 기운의 균형", "내 일간을 맨 위에 두고 시계방향으로 비겁 · 식상 · 재성 · 관성 · 인성", jbPentagonSvg(saju) + '<p class="jb-note">가장 긴 꼭짓점이 넘치는 기운, 가운데로 들어간 꼭짓점이 부족한 기운입니다.</p>') +
+      jbCard("時 12시진 바이오리듬 — 오늘 ↔ 내일", "위=좋음 · 아래=주의 (−4 ~ +4)",
+        jbDailyHoursBlock("오늘", infoT, dpT, hoursT) + jbDailyHoursBlock("내일", infoM, dpM, hoursM) +
+        '<p class="jb-note">' + esc(hsT.line) + '</p><p class="jb-note">' + esc(hsM.line) + '</p>');
+    pages.push({ stage: 2, html: ch });
+  } else {
+    pages.push({ stage: 2, html: jbCard("차트", "", '<p>일간·원국 정보를 불러오지 못해 차트를 담지 못했습니다. 잠시 뒤 ‘오늘·내일의 운세 보기’를 다시 눌러 주세요.</p>') });
+  }
+
+  /* 4쪽 대화 — 실제 계산값 기반 Q&A */
+  var detT = dT.detail || {}, detM = dM.detail || {};
+  var gsT = detT.god_stem || "–", gbT = detT.god_branch || "–";
+  var gsM = detM.god_stem || "–", gbM = detM.god_branch || "–";
+  var diffTxt = diff > 0 ? ("오늘보다 " + diff + "점 높은 " + sM + "점") : (diff < 0 ? ("오늘보다 " + Math.abs(diff) + "점 낮은 " + sM + "점") : ("오늘과 같은 " + sM + "점"));
+  var sameAdv = (dT.advice_label && dT.advice_label === dM.advice_label);
+  var kwT = jbDailyKeywords(dT), kwM = jbDailyKeywords(dM);
+  var uniqJoin = function(a, b){ var out = []; a.concat(b).forEach(function(x){ if (x && out.indexOf(x) < 0) out.push(x); }); return out; };
+  var allGood = uniqJoin(kwT.good, kwM.good), allWarn = uniqJoin(kwT.warn, kwM.warn);
+  var a0 = "오늘 " + dayTxt(infoT) + "은 " + (dpT.stem || "") + (dpT.branch || "") + " 일진입니다. 일간 " + dmStem + "(" + dmEl + ") 기준으로 천간 " + (dpT.stem || "") + "은 " + gsT + ", 지지 " + (dpT.branch || "") + "의 기운은 " + gbT + " — " + sT + "점, ‘" + (dT.advice_label || "") + "’입니다. " + dailyText(sT, "오늘");
+  var a1 = (hoursT && hsT)
+    ? "오늘 가장 좋은 시간은 " + hsT.best.label + " " + hsT.best.hz + "時(" + calFmtScore(hsT.best.total) + "), 조심할 시간은 " + hsT.worst.label + " " + hsT.worst.hz + "時(" + calFmtScore(hsT.worst.total) + ")입니다." + (hsT.good.length ? " 좋은 시간대는 " + hsT.good.map(function(n){ return n + "시"; }).join("·") + "입니다." : "") + (hsT.warn.length ? " 주의할 시간대는 " + hsT.warn.map(function(n){ return n + "시"; }).join("·") + "입니다." : "")
+    : "오늘은 점수가 " + sT + "점으로 ‘" + (dT.advice_label || "") + "’ 흐름입니다." + (kwT.good.length ? " 활용하기 좋은 쪽은 " + kwT.good.join(" · ") + "입니다." : "");
+  var a2 = "내일 " + dayTxt(infoM) + "은 " + (dpM.stem || "") + (dpM.branch || "") + " 일진으로 " + diffTxt + "입니다. " +
+    ((gsT === gsM && gbT === gbM) ? ("천간 " + gsT + "·지지 " + gbT + " 흐름이 그대로 이어집니다. ") : ("천간 " + gsT + "·지지 " + gbT + "에서 천간 " + gsM + "·지지 " + gbM + "으로 바뀝니다. ")) +
+    dailyText(sM, "내일") + ((hoursM && hsM) ? (" 내일 가장 좋은 시간은 " + hsM.best.label + " " + hsM.best.hz + "時(" + calFmtScore(hsM.best.total) + "), 조심할 시간은 " + hsM.worst.label + " " + hsM.worst.hz + "時(" + calFmtScore(hsM.worst.total) + ")입니다.") : "");
+  var keyLine = "오늘 " + sT + "점(" + (dT.advice_label || "") + ") · 내일 " + sM + "점(" + (dM.advice_label || "") + ") — " +
+    (sameAdv ? ("이틀 내내 ‘" + dT.advice_label + "’ 기운이 이어집니다.") : ("오늘 ‘" + (dT.advice_label || "") + "’, 내일 ‘" + (dM.advice_label || "") + "’으로 결이 바뀝니다.")) +
+    (allWarn.length ? " " + josa(allWarn[0], "은", "는") + " 가장 조심할 자리입니다." : "");
+  var a3 = "이틀 동안 챙길 쪽은 " + (allGood.length ? allGood.slice(0, 3).join(" · ") : "무리하지 않기") + ", 조심할 쪽은 " + (allWarn.length ? allWarn.slice(0, 3).join(" · ") : "과음·밤샘") + "입니다." +
+    ((hsT && hsM) ? (" 오늘은 " + hsT.best.name + "시(" + hsT.best.label + "), 내일은 " + hsM.best.name + "시(" + hsM.best.label + ")에 중요한 일을 두면 좋습니다.") : "");
+  pages.push({ stage: 3, html: jbDialogHtml([a0, a1, a2, a3], ["오늘 가장 좋은 시간과 조심할 시간은?", "내일 흐름은 오늘과 어떻게 달라요?", "이틀 동안 챙길 핵심은?"], keyLine) });
+
+  /* 5쪽 원국 1 — 만세력 8글자 오행 단색 타일 + 명식 요약 */
+  if (saju){
+    var p1 = '<div class="jb-sec"><div class="jb-sec-h"><span class="jb-sec-no">1</span><span class="jb-sec-t">사주 명식 — ' + (jbPosWord(saju) === "여섯 자리" ? "여섯 글자" : "여덟 글자") + '</span></div>' + jbPillarsHtml(saju) + '</div>';
+    p1 += jbCard("명식 요약", "KEY FACTS", jbKvRows([
+        ["일간", dmStem + "(" + dmH + ") " + (dm.polarity || "") + (dmEl ? "·" + dmEl : "")],
+        ["오행", jbElStr(saju)],
+        ["용신", [ys.strength ? "일간 " + ys.strength : "", ys.useful ? "용신 " + ys.useful : "", ys.favored ? "희신 " + ys.favored : "", ys.avoid ? "기신 " + ys.avoid : ""].filter(function(x){ return !!x; }).join(" · ")],
+        ["격국", mm.gyeok && mm.gyeok.name ? mm.gyeok.name + (mm.gyeok.hanja ? "(" + mm.gyeok.hanja + ")" : "") + (mm.gyeok.basis ? " — " + mm.gyeok.basis : "") : ""],
+        ["조후", mm.johu ? [mm.johu.season, mm.johu.temp_label, mm.johu.hum_label, mm.johu.need ? "필요한 기운 " + mm.johu.need : ""].filter(function(x){ return !!x; }).join(" · ") : ""],
+        ["공망", mm.gongmang && mm.gongmang.branches ? mm.gongmang.branches.join("·") + ((mm.gongmang.pillars || []).length ? " — " + mm.gongmang.pillars.join("·") + " 해당" : " — 원국에 해당 없음") : ""],
+        ["신살", (saju.shinsal || []).filter(function(s){ return s && s.name; }).map(function(s){ return s.name + (s.position ? "(" + s.position + ")" : ""); }).join(" · ")],
+        ["기둥 관계", (mm.interactions || []).filter(function(x){ return x && x.desc; }).map(function(x){ return x.pos + " " + x.desc; }).join(" · ")]
+      ]));
+    p1 += jbCard("일간 — 나를 세우는 기운", dmStem + "(" + dmH + ")", '<p>' + esc(dmNote) + '</p>' + (ys.desc ? '<p style="margin-top:8px">' + esc(ys.desc) + '</p>' : ""));
+    pages.push({ stage: 4, html: p1 });
+  }
+
+  /* 6·7쪽 원국 2·3 — 오늘 / 내일 풀이 + 12시진 요약 (+ 맨 끝 유료 안내 카드) */
+  pages.push({ stage: 4, html: jbDailyDayPage("오늘", infoT, dT, hoursT, hsT) });
+  pages.push({ stage: 4, html: jbDailyDayPage("내일", infoM, dM, hoursM, hsM) + jbDailyUpsellCard() });
+
+  return jbPushItem(book, meta, pages);
+}
+
 function jbBuildBook(kind){
   var book = jbNewBook();
-  if (kind === "match"){
+  if (kind === "daily"){
+    /* v46 — 무료 ‘오늘·내일의 운세’ 책장 (오늘 · 내일 · 원국) */
+    if (!rpDailyData || !rpDailyTomorrow) return null;
+    book.who = jbDailyWho();
+    jbBuildDailyFortuneItem(book, rpDailyData, rpDailyInfo || dailyDateInfo("today"), rpDailyTomorrow, dailyDateInfo("tomorrow"), rpDailySaju || null);
+  } else if (kind === "match"){
     if (!rpMatchData) return null;
     var pa = rpMatchData.person_a || {}, pb = rpMatchData.person_b || {};
     book.who = (pa.name || "첫 사람") + " 님 × " + (pb.name || "둘째 사람") + " 님";
@@ -16643,7 +16939,7 @@ try {
     jbNativePending = null;
     try { clearTimeout(p.timer); } catch(e){}
     if (ok){
-      try { markReportDownloaded(p.kind || "saju"); } catch(e){}
+      try { if ((p.kind || "saju") !== "daily") markReportDownloaded(p.kind || "saju"); } catch(e){}
       showToast(message || ("책장 파일을 저장했습니다 — 다운로드/" + (fileName || p.fname)));
     } else {
       showToast(message || "책장 파일을 저장하지 못했습니다. 다시 눌러 주세요");
@@ -16710,7 +17006,7 @@ function jbSaveHtmlFile(kind){
         setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 15000);
         /* v42 — 책장 파일(.html) 저장이 실제로 시작되면 1회 결제권을 사용 완료로 표시한다
            (예전 PDF 저장이 하던 markReportDownloaded 를 책장 파일 저장에 연결 → ‘저장 전 리포트’ 배너가 완료로 바뀐다) */
-        try { markReportDownloaded(kind || "saju"); } catch(e){}
+        try { if ((kind || "saju") !== "daily") markReportDownloaded(kind || "saju"); } catch(e){}
         showToast("책장 파일을 저장했습니다 — 카톡 내 미리보기 대신 저장 후 브라우저로 열어 주세요");
       } else {
         showToast("이 화면에서는 파일 저장이 막혀 있습니다");
@@ -16727,7 +17023,7 @@ try { window.JB_VIEWER_INIT = JB_VIEWER_INIT; } catch(e){}
      활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
    · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
      무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
-var PAGE_CACHE = "jiondang-v45";
+var PAGE_CACHE = "jiondang-v46";
 function swReloadFor(target){
   try {
     if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
