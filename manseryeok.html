@@ -4430,10 +4430,10 @@ var MDesc = (function(){
   function v51Uniq(a){ var o = []; a.forEach(function(x){ if (o.indexOf(x) < 0) o.push(x); }); return o; }
   /* v5.2: 기운 흐름 5단계 — 상승(강한 긍정) · 순조(무난한 긍정) · 보통(기복·균형) · 조심(관리 필요) · 각별 주의(큰 변수 주의) */
   function v51Grade(total){
-    if (total >= 15)  return { t:"상승",     cls:"up",   lvl:0, pct:90 };
+    if (total >= 12)  return { t:"상승",     cls:"up",   lvl:0, pct:90 };
     if (total >= 5)   return { t:"순조",     cls:"good", lvl:1, pct:70 };
     if (total >= -8)  return { t:"보통",     cls:"mid",  lvl:2, pct:50 };
-    if (total >= -18) return { t:"조심",     cls:"care", lvl:3, pct:30 };
+    if (total >= -22) return { t:"조심",     cls:"care", lvl:3, pct:30 };
     return { t:"각별 주의", cls:"warn", lvl:4, pct:10 };
   }
   /* 펼친 근거의 항목별 품격 라벨 — 강점 · 도움 · 보통 · 주의 · 강한 주의 */
