@@ -277,8 +277,8 @@
 
   /* 오행 */
   .els{display:grid; gap:7px}
-  .el-row{display:grid; grid-template-columns:26px 1fr 20px; align-items:center; gap:9px; font-size:12.5px}
-  .el-row .nm{font-family:Hahmlet, serif; font-size:14px; color:var(--ink-mid)}
+  .el-row{display:grid; grid-template-columns:62px 1fr 22px; align-items:center; gap:8px; font-size:12.5px}
+  .el-row .nm{font-size:11.5px; font-weight:800; color:var(--ink-mid); white-space:nowrap; letter-spacing:-.02em}
   .el-track{height:9px; background:var(--card-2); border:1px solid var(--line); border-radius:99px; overflow:hidden}
   .el-fill{height:100%; border-radius:99px; transition:width .5s cubic-bezier(.2,.8,.2,1)}
   .el-row .n{text-align:right; color:var(--ink-soft); font-variant-numeric:tabular-nums}
@@ -648,15 +648,16 @@
   .p4 .prow .v{font-weight:700;color:var(--ink);white-space:nowrap}
   .p4 .prow .v.megod{color:#2f6fd0;font-weight:800}
   @media (prefers-color-scheme: dark){ .p4 .prow .v.megod{color:#8fb7f5} }
+  /* v45 — 전통 만세력 스타일: 오행 단색 사각 타일 + 굵은 흰 한자(목 #1F9D3A · 화 #D62828 · 토 #D1940A · 금 #607D8B · 수 #22262E) */
   .p4 .tilebox{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px 3px}
-  .p4 .tile{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:Hahmlet,serif;font-size:23px;line-height:1;color:var(--paper);box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.30), 0 1px 2px rgba(40,25,5,.16)}
-  .p4 .tile.wood{background:var(--wood)}
-  .p4 .tile.fire{background:var(--fire)}
-  .p4 .tile.water{background:var(--water)}
-  .p4 .tile.metal{background:var(--metal)}
-  .p4 .tile.earth{background:#d7a53a;color:#2a1d05}
-  .p4 .tile.unk{background:transparent;border:1.5px dashed var(--line-2);color:var(--ink-soft);box-shadow:none;font-size:18px}
-  .p4 .tsub{font-size:9.5px;font-weight:700;line-height:1.15;white-space:nowrap}
+  .p4 .tile{width:42px;height:42px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:Hahmlet,serif;font-size:26px;font-weight:800;line-height:1;color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.22)}
+  .p4 .tile.wood{background:#1F9D3A;background-image:linear-gradient(#1F9D3A,#1F9D3A)}
+  .p4 .tile.fire{background:#D62828;background-image:linear-gradient(#D62828,#D62828)}
+  .p4 .tile.water{background:#22262E;background-image:linear-gradient(#22262E,#22262E)}
+  .p4 .tile.metal{background:#607D8B;background-image:linear-gradient(#607D8B,#607D8B)}
+  .p4 .tile.earth{background:#D1940A;background-image:linear-gradient(#D1940A,#D1940A);color:#fff}
+  .p4 .tile.unk{background:transparent;border:1.5px dashed var(--line-2);color:var(--ink-soft);box-shadow:none;font-size:18px;font-weight:400}
+  .p4 .tsub{font-size:10px;font-weight:800;line-height:1.15;white-space:nowrap}
   .p4 .tsub.wood{color:var(--wood)} .p4 .tsub.fire{color:var(--fire)} .p4 .tsub.earth{color:var(--earth)} .p4 .tsub.metal{color:var(--metal)} .p4 .tsub.water{color:var(--water)}
   .p4 .jgg2{border-top:1px solid var(--line);padding:3px 5px 4px;background:var(--card);min-height:63px}
   .p4 .jgg2 .jh{font-size:8.5px;font-weight:700;color:var(--ink-soft);letter-spacing:.02em;margin-bottom:1px}
@@ -1364,7 +1365,7 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png?v=2">
 <style id="jb-css">
-/* ===== v39 — 지온사주 책장 넘기기 전자책 (표지 · 요약 · 차트 · 대화 · 원문) ===== */
+/* ===== v39 — 지온사주 책장 넘기기 전자책 (표지 · 요약 · 차트 · 대화 · 원국) ===== */
 /* v41 — 다크 모드·강제 다크(삼성 인터넷 · 크롬 자동 어둡게)에서도 책장은 밝은 한지 크림 고정 */
 .jbmodal{position:fixed;inset:0;z-index:2147483000;background:#F6F1E3;background-image:linear-gradient(#F6F1E3,#F6F1E3);color:#1F2430;color-scheme:light only}
 .jbmodal,.jbmodal *{color-scheme:light only !important}
@@ -1502,10 +1503,12 @@ body.jb-open{overflow:hidden}
 .jb-pil td b{display:block;font-size:21px;font-weight:900;line-height:1.15}
 .jb-pil td.big b{font-size:22px;color:#1F355E}
 .jb-pil td small{display:block;font-size:10px;font-weight:800;color:#6B6352}
-.jb-pil td .jp-lb{font-size:11.5px;font-weight:900;letter-spacing:.1px}
-.jb-pil td .jp-el{display:inline-block;font-size:10px;font-weight:900;border-radius:999px;padding:0 6px;margin-top:2px;line-height:1.6}
+.jb-pil td .jp-tile{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin:0 auto 3px;border-radius:7px;font-family:Hahmlet,"Noto Serif KR",Batang,serif;font-size:25px;font-weight:800;line-height:1;color:#fff !important;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.jb-pil td .jp-tl{display:flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap}
+.jb-pil td .jp-lb{font-size:11px;font-weight:900;letter-spacing:.1px;white-space:nowrap}
+.jb-pil td .jp-el{display:inline-block;font-size:9.5px;font-weight:900;border-radius:999px;padding:0 5px;margin-top:0;line-height:1.7;white-space:nowrap}
 .jb-pil .jp-rowh{font-size:10.5px;font-weight:900;color:#8B8068;background:#FBF4E5;width:58px}
-/* 원문 문단 */
+/* 원국 문단 */
 .jb-dtext{background:#FFFDF7;background-image:linear-gradient(#FFFDF7,#FFFDF7);border:1.5px solid #E6DBC2;border-radius:16px;padding:12px 14px 13px;margin:8px 0;font-size:14.4px;line-height:1.74;font-weight:600;color:#262B33;overflow-wrap:anywhere;word-break:keep-all}
 .jb-dtext p{margin:0}
 .jb-dtext p + p{margin-top:9px}
@@ -2001,6 +2004,17 @@ function elCounts(s){
   });
   return out;
 }
+
+/* v45 — 일간 기준 육친 순서: 내 일간 오행을 첫 줄(비겁)에 두고 식상 → 재성 → 관성 → 인성 */
+var EL_CYCLE = ["목","화","토","금","수"];
+var EL_YUKCHIN = ["비겁","식상","재성","관성","인성"];
+function elYukchinRows(d){
+  var dm = (d && d.day_master) || {};
+  var i0 = EL_CYCLE.indexOf(dm.element || STEM_EL[dm.stem] || "");
+  if (i0 < 0) i0 = 0;
+  return EL_CYCLE.map(function(_, k){ return {el: EL_CYCLE[(i0 + k) % 5], grp: EL_YUKCHIN[k]}; });
+}
+
 function ysOf(s){
   var y = s.yongshin || {};
   return {strength: y.strength || "", useful: y.useful || "", favored: y.favored || "",
@@ -4853,12 +4867,12 @@ function chartHtml(d, m){
   });
   var ELEM_KR = {wood:"목",fire:"화",earth:"토",metal:"금",water:"수"};
   var ELEM_COLOR = {"목":"var(--wood)","화":"var(--fire)","토":"var(--earth)","금":"var(--metal)","수":"var(--water)"};
-  var elRows = ["wood","fire","earth","metal","water"].map(function(k){
-    var kr = ELEM_KR[k], n = counts[k] || 0;
+  var elRows = elYukchinRows(d).map(function(r){
+    var kr = r.el, n = counts[ELEM_KEY[kr]] || 0;
     var w = maxC ? Math.max(3, Math.round(n / maxC * 100)) : 0;
-    return '<div class="el-row"><span class="nm">'+kr+"</span>" +
-      '<div class="el-track"><div class="el-fill" style="width:'+(n ? w : 0)+"%;background:"+ELEM_COLOR[kr]+'"></div></div>' +
-      '<span class="n">'+n+"</span></div>";
+    return '<div class="el-row"><span class="nm">' + kr + '(' + r.grp + ')</span>' +
+      '<div class="el-track"><div class="el-fill" style="width:' + (n ? w : 0) + '%;background:' + ELEM_COLOR[kr] + '"></div></div>' +
+      '<span class="n">' + n + '</span></div>';
   }).join("");
 
   var y = d.yongshin || {}, dm = d.day_master || {};
@@ -4906,7 +4920,7 @@ function chartHtml(d, m){
       '<p class="muted" style="margin-top:9px">기둥마다 위가 천간, 아래가 지지입니다. 지장간은 그 지지 속에 숨어 있는 천간으로, 여기·중기·정기 순이며 괄호 안이 십신입니다.</p>' +
     "</div>" +
     gyeokHtml(m) + johuHtml(m) + gongmangHtml(m) +
-    '<div class="card"><h2 class="sec">오행의 분포</h2><div class="els">'+elRows+"</div>" +
+    '<div class="card"><h2 class="sec">오행의 분포 <span class="hint">일간 기준 육친</span></h2><div class="els">'+elRows+"</div>" +
       '<p class="muted" style="margin-top:10px">가장 많은 오행이 넘치고, 0인 오행이 비어 있는 자리입니다. ' +
       (total ? ("합계 "+total+"자. ") : "") + "용신은 그 빈 곳을 채우는 기운입니다.</p></div>" +
     '<div class="card"><h2 class="sec">일간 — 나를 세우는 기운</h2>' +
@@ -6605,14 +6619,14 @@ function elementsCardHtml(d){
   });
   var ELEM_KR = {wood:"목", fire:"화", earth:"토", metal:"금", water:"수"};
   var ELEM_COLOR = {"목":"var(--wood)","화":"var(--fire)","토":"var(--earth)","금":"var(--metal)","수":"var(--water)"};
-  var elRows = ["wood","fire","earth","metal","water"].map(function(k){
-    var kr = ELEM_KR[k], n = counts[k] || 0;
+  var elRows = elYukchinRows(d).map(function(r){
+    var kr = r.el, n = counts[ELEM_KEY[kr]] || 0;
     var w = maxC ? Math.max(3, Math.round(n / maxC * 100)) : 0;
-    return '<div class="el-row"><span class="nm">' + kr + "</span>" +
-      '<div class="el-track"><div class="el-fill" style="width:' + (n ? w : 0) + "%;background:" + ELEM_COLOR[kr] + '"></div></div>' +
-      '<span class="n">' + n + "</span></div>";
+    return '<div class="el-row"><span class="nm">' + kr + '(' + r.grp + ')</span>' +
+      '<div class="el-track"><div class="el-fill" style="width:' + (n ? w : 0) + '%;background:' + ELEM_COLOR[kr] + '"></div></div>' +
+      '<span class="n">' + n + '</span></div>';
   }).join("");
-  return '<div class="card"><h2 class="sec">오행의 분포</h2><div class="els">' + elRows + "</div>" +
+  return '<div class="card"><h2 class="sec">오행의 분포 <span class="hint">일간 기준 육친</span></h2><div class="els">' + elRows + "</div>" +
     '<p class="muted" style="margin-top:10px">가장 많은 오행이 넘치고, 0인 오행이 비어 있는 자리입니다. ' +
     (total ? ("합계 " + total + "자. ") : "") + "용신은 그 빈 곳을 채우는 기운입니다.</p></div>";
 }
@@ -15230,15 +15244,16 @@ function bindCodeGen(){
 }
 
 
-/* ===== v39 — 지온사주 책장 넘기기 전자책 (표지 · 요약 · 차트 · 대화 · 원문) =====
+/* ===== v39 — 지온사주 책장 넘기기 전자책 (표지 · 요약 · 차트 · 대화 · 원국) =====
    · 13개 항목(주제 10 · 전체 사주 종합 · 궁합 · 일운 달력)을 손님 데이터로 실시간 계산해
-     표지 / 요약 / 차트 / 대화 / 원문 다섯 단으로 책장 넘기듯 보여 준다.
+     표지 / 요약 / 차트 / 대화 / 원국 다섯 단으로 책장 넘기듯 보여 준다.
    · [📖 책장 넘기기로 보기] → 이 모달(#jbModal)에서 바로 연다.
    · [💾 책장 파일 저장 (.html)] → 이미지(base64)·차트(SVG)까지 품은 단독 HTML 한 파일.
    · 기존 PDF 저장(v38 RP 엔진)은 손대지 않는다. */
-var JB_STAGE_LABELS = ["표지", "요약", "차트", "대화", "원문"];
+var JB_STAGE_LABELS = ["표지", "요약", "차트", "대화", "원국"];
 var JB_EL_ORDER = ["목","화","토","금","수"];
 var JB_EL_COL = {"목":"#2E7D32","화":"#C62828","토":"#A87312","금":"#546E7A","수":"#1565C0"};
+var JB_EL_TILE = {"목":"#1F9D3A","화":"#D62828","토":"#D1940A","금":"#607D8B","수":"#22262E"};
 var JB_EL_TINT = {"목":"#EAF4EA","화":"#FBECEA","토":"#F8F1E0","금":"#EDF1F3","수":"#E9F1FB"};
 var JB_DM_KEY = {"甲":"gap","乙":"eul","丙":"byeong","丁":"jeong","戊":"mu","己":"gi","庚":"gyeong","辛":"sin","壬":"im","癸":"gye"};
 var JB_IMG = {
@@ -15257,7 +15272,7 @@ function jbClean(html){
     .replace(/지표입니다/g, "기준입니다")
     .replace(/지표/g, "기준")
     .replace(/대화형/g, "대화")
-    .replace(/상세 풀이/g, "원문")
+    .replace(/상세 풀이/g, "원국")
     .replace(/그림/g, "모습")
     .replace(/[①②③④]/g, "");
 }
@@ -15389,36 +15404,53 @@ function jbSipsinBars(d, hi){
     return {label: k, value: g[k], max: max, color: col[k], text: g[k] + "자리", hi: !!(hi && hi.indexOf(k) >= 0)};
   }));
 }
+/* v45 — 일간 기준 육친표: 내 일간 오행을 맨 위(비겁)에 두고 시계방향으로 식상 → 재성 → 관성 → 인성 */
+var JB_CYCLE = ["목","화","토","금","수"];
+var JB_YUKCHIN = ["비겁","식상","재성","관성","인성"];
+function jbYukchinRot(d){
+  var dm = (d && d.day_master) || {};
+  var el = dm.element || STEM_EL[dm.stem] || "";
+  var i0 = JB_CYCLE.indexOf(el); if (i0 < 0) i0 = 0;
+  return { el: JB_CYCLE[i0], rows: JB_CYCLE.map(function(_, k){
+    var e = JB_CYCLE[(i0 + k) % 5];
+    return { el: e, grp: JB_YUKCHIN[k], label: e + "(" + JB_YUKCHIN[k] + ")" };
+  }) };
+}
+function jbYukchinSmall(d){
+  var dm = (d && d.day_master) || {}, r = jbYukchinRot(d);
+  return "일간 " + (dm.stem ? (dm.stem + "(" + r.el + ")") : r.el) + " 기준 · " + jbPosWord(d) + " · 육친 순";
+}
 function jbElBars(d){
   var c = jbElCounts(d), max = 1;
   JB_EL_ORDER.forEach(function(k){ if ((c[k] || 0) > max) max = c[k]; });
-  return jbBars(JB_EL_ORDER.map(function(k){
-    return {label: k, value: c[k] || 0, max: max, color: JB_EL_COL[k], text: (c[k] || 0) + "자리"};
+  return jbBars(jbYukchinRot(d).rows.map(function(r){
+    return {label: r.label, value: c[r.el] || 0, max: max, color: JB_EL_COL[r.el], text: (c[r.el] || 0) + "자리"};
   }));
 }
+
 function jbPentagonSvg(d){
-  var c = jbElCounts(d), order = ["목","화","토","금","수"];
-  var max = 1; order.forEach(function(k){ if ((c[k] || 0) > max) max = c[k] || 0; });
-  var cx = 130, cy = 104, R = 66;
+  var c = jbElCounts(d), rot = jbYukchinRot(d).rows;
+  var max = 1; rot.forEach(function(r){ if ((c[r.el] || 0) > max) max = c[r.el] || 0; });
+  var cx = 150, cy = 104, R = 66;
   function pt(i, r){ var a = (-90 + i * 72) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
-  var out = ['<svg viewBox="0 0 260 214" role="img" aria-label="오행 오각형 — 다섯 기운의 균형" style="display:block;width:100%;max-width:300px;height:auto;margin:2px auto 0">'];
+  var out = ['<svg viewBox="0 0 300 214" role="img" aria-label="육친 오각형 — 내 일간을 맨 위에 두고 시계방향으로 비겁 · 식상 · 재성 · 관성 · 인성" style="display:block;width:100%;max-width:300px;height:auto;margin:2px auto 0">'];
   for (var ring = 4; ring >= 1; ring--){
-    var pts = order.map(function(_, i){ var q = pt(i, R * ring / 4); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
+    var pts = rot.map(function(_, i){ var q = pt(i, R * ring / 4); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
     out.push('<polygon points="' + pts + '" fill="' + (ring === 4 ? "#FFFBF0" : "none") + '" stroke="#E0D5B9" stroke-width="1"/>');
   }
-  order.forEach(function(k, i){
+  rot.forEach(function(r, i){
     var q = pt(i, R);
     out.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '" stroke="#E6DBC2" stroke-width="1"/>');
   });
-  var v = order.map(function(k, i){ var q = pt(i, R * Math.max(0.04, (c[k] || 0) / max)); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
+  var v = rot.map(function(r, i){ var q = pt(i, R * Math.max(0.04, (c[r.el] || 0) / max)); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
   out.push('<polygon points="' + v + '" fill="rgba(217,162,39,.28)" stroke="#A97C31" stroke-width="2" stroke-linejoin="round"/>');
-  order.forEach(function(k, i){
-    var rv = R * Math.max(0.04, (c[k] || 0) / max);
-    var q = pt(i, rv);
-    out.push('<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.4" fill="' + JB_EL_COL[k] + '"/>');
-    var lq = pt(i, R + 17);
-    var anchor = Math.abs(lq[0] - cx) < 6 ? "middle" : (lq[0] > cx ? "start" : "end");
-    out.push('<text x="' + lq[0].toFixed(1) + '" y="' + (lq[1] + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="13" font-weight="900" fill="' + JB_EL_COL[k] + '">' + k + ' ' + (c[k] || 0) + '</text>');
+  rot.forEach(function(r, i){
+    var rv = R * Math.max(0.04, (c[r.el] || 0) / max);
+    var q = pt(i, rv), col = JB_EL_COL[r.el] || "#1F2430";
+    out.push('<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.6" fill="' + col + '"/>');
+    var lq = pt(i, R + 19);
+    var anchor = (i === 0) ? "middle" : ((lq[0] > cx) ? "start" : "end");
+    out.push('<text x="' + lq[0].toFixed(1) + '" y="' + (lq[1] + 4.5).toFixed(1) + '" text-anchor="' + anchor + '" font-size="12.5" font-weight="900" fill="' + col + '">' + r.label + ' ' + (c[r.el] || 0) + '</text>');
   });
   out.push('</svg>');
   return out.join("");
@@ -15446,19 +15478,24 @@ function jbPillarsHtml(d){
       return '<td' + (bg ? ' style="background:' + bg + '"' : '') + '>' + html + '</td>';
     }).join("") + '</tr>';
   }
+  /* v45 — 전통 만세력 스타일: 오행 단색 사각 타일 + 굵은 흰 한자, 바로 아래 한글·오행 라벨과 용신/희신/기신 배지 */
+  function tile(el, hanja, label, badge){
+    var col = JB_EL_COL[el] || "#1F2430", tcol = JB_EL_TILE[el] || "#607D8B";
+    return '<b class="jp-tile" style="background:' + tcol + ';background-image:linear-gradient(' + tcol + ',' + tcol + ')">' + esc(hanja) + '</b>' +
+      '<span class="jp-tl"><span class="jp-lb" style="color:' + col + '">' + esc(label) + '</span>' +
+      (badge ? '<span class="jp-el" style="background:' + col + ';color:#fff">' + badge + '</span>' : '') + '</span>';
+  }
   var h = '<table class="jb-pil">' + head;
   h += row("천간 십신", function(p, k){ if (!p || p.empty || !p.stem) return "—"; return esc(k === "일주" ? "일간" : (p.god_stem || "—")); });
   h += row("천간", function(p){
     if (!p || p.empty || !p.stem) return '<small>時間未知</small>';
-    var el = p.stem_el || STEM_EL[p.stem] || "", col = JB_EL_COL[el] || "#1F2430", tint = JB_EL_TINT[el] || "#FFFFFF";
-    var r = jbCompareEl(el, ys);
-    return {bg: tint, h: '<b style="color:' + col + '">' + esc(STEM_HZ[p.stem] || "") + '</b><span class="jp-lb" style="color:' + col + '">' + esc(p.stem + "·" + el) + '</span>' + (r ? ' <span class="jp-el" style="background:' + col + ';color:#fff">' + r + '</span>' : "")};
+    var el = p.stem_el || STEM_EL[p.stem] || "";
+    return {h: tile(el, STEM_HZ[p.stem] || "", p.stem + "·" + el, jbCompareEl(el, ys))};
   });
   h += row("지지", function(p){
     if (!p || p.empty || !p.stem) return "—";
-    var el = p.branch_el || BRANCH_EL[p.branch] || "", col = JB_EL_COL[el] || "#1F2430", tint = JB_EL_TINT[el] || "#FFFFFF";
-    var r = jbCompareEl(el, ys);
-    return {bg: tint, h: '<b style="color:' + col + '">' + esc(BRANCH_HZ[p.branch] || "") + '</b><span class="jp-lb" style="color:' + col + '">' + esc(p.branch + "·" + el) + '</span>' + (r ? ' <span class="jp-el" style="background:' + col + ';color:#fff">' + r + '</span>' : "")};
+    var el = p.branch_el || BRANCH_EL[p.branch] || "";
+    return {h: tile(el, BRANCH_HZ[p.branch] || "", p.branch + "·" + el, jbCompareEl(el, ys))};
   });
   h += row("지지 십신", function(p){ if (!p || p.empty || !p.stem) return "—"; return esc(p.god_branch || "—"); });
   h += row("12운성", function(p){ if (!p || p.empty || !p.stem) return "—"; return esc(p.stage || "—"); });
@@ -15521,7 +15558,7 @@ function jbSamjaeHead(sj){
 }
 
 /* =====================================================================
-   원문 부품 (topicPartsFor → 책장 HTML)
+   원국 부품 (topicPartsFor → 책장 HTML)
    ===================================================================== */
 function jbChipsOfPart(part){
   var out = [];
@@ -15575,7 +15612,7 @@ function jbPartHtml(d, p, n){
       }).join("") + '</ul>');
   }
   if (w === "elements"){
-    return jbCard("오행의 분포", jbPosWord(d), jbElBars(d) +
+    return jbCard("오행의 분포", jbYukchinSmall(d), jbElBars(d) +
       '<p class="jb-note">가장 많은 오행이 넘치고, 0인 오행이 비어 있는 자리입니다. 용신은 그 빈 곳을 채우는 기운입니다.</p>');
   }
   if (w === "daymaster"){
@@ -15787,8 +15824,8 @@ var JB_TOPICS = {
     },
     charts: function(d){
       var j = (d.manse || {}).johu, m = d.manse || {};
-      var h = jbCard("오행의 분포", jbPosWord(d), jbElBars(d) + '<p class="jb-note">가장 많은 오행이 넘치고, 비어 있는 오행이 몸이 먼저 지치는 자리입니다.</p>');
-      h += jbCard("오행 오각형 — 다섯 기운의 균형", "많을수록 바깥, 비면 가운데", jbPentagonSvg(d));
+      var h = jbCard("오행의 분포", jbYukchinSmall(d), jbElBars(d) + '<p class="jb-note">가장 많은 오행이 넘치고, 비어 있는 오행이 몸이 먼저 지치는 자리입니다.</p>');
+      h += jbCard("육친 오각형 — 다섯 기운의 균형", "내 일간을 맨 위에 두고 시계방향으로 비겁 · 식상 · 재성 · 관성 · 인성", jbPentagonSvg(d));
       if (j) h += jbCard("조후 — 한난조습", (j.season || "") + (j.month_branch ? "(" + j.month_branch + "월)" : ""),
         jbKvRows([["한난(온도)", (j.temp_label || "") + (j.temp != null ? " (" + j.temp + ")" : "")], ["조습(습도)", (j.hum_label || "") + (j.humidity != null ? " (" + j.humidity + ")" : "")], ["필요한 기운", (j.need || "") + (j.helper ? " · 보조 " + j.helper : "") + (j.why ? " — " + j.why : "")]]));
       h += jbCard("몸을 조심할 해 — 세운 부합도", "", jbSeunCols(d) + '<p class="jb-note">낮은 해에는 무리한 일정·밤샘·과음을 줄이고 몸의 신호를 먼저 보세요.</p>');
@@ -15890,8 +15927,8 @@ var JB_TOPICS = {
       keys.forEach(function(k){ if (g[k] > mx) mx = g[k]; });
       keys.forEach(function(k){ if (g[k] === mx && mx > 0) hi.push(k); });
       var h = jbCard("십신 분포 — " + jbPosWord(d), hi.length ? hi.join("·") + "이 가장 두터운 자리" : "", jbSipsinBars(d, hi));
-      h += jbCard("오행의 분포", jbPosWord(d), jbElBars(d));
-      h += jbCard("오행 오각형 — 다섯 기운의 균형", "많을수록 바깥, 비면 가운데", jbPentagonSvg(d) + '<p class="jb-note">가장 긴 꼭짓점이 넘치는 기운, 가운데로 들어간 꼭짓점이 부족한 기운입니다.</p>');
+      h += jbCard("오행의 분포", jbYukchinSmall(d), jbElBars(d));
+      h += jbCard("육친 오각형 — 다섯 기운의 균형", "내 일간을 맨 위에 두고 시계방향으로 비겁 · 식상 · 재성 · 관성 · 인성", jbPentagonSvg(d) + '<p class="jb-note">가장 긴 꼭짓점이 넘치는 기운, 가운데로 들어간 꼭짓점이 부족한 기운입니다.</p>');
       h += jbChips([
         ys.useful ? {text: "용신 " + ys.useful, cls: "red"} : null,
         ys.favored ? {text: "희신 " + ys.favored, cls: "gold"} : null,
@@ -16038,7 +16075,7 @@ function jbPushItem(book, meta, pages){
   return it;
 }
 function jbCoverPage(book, meta){
-  var oconfig = '<div class="jb-oconfig"><b>이 리포트의 구성</b>표지 · 요약 · 차트 · 대화 · 원문</div>';
+  var oconfig = '<div class="jb-oconfig"><b>이 리포트의 구성</b>표지 · 요약 · 차트 · 대화 · 원국</div>';
   var html =
     '<div class="jb-cov">' +
       '<div class="jb-brand">地 溫 · Z I O N</div>' +
@@ -16111,8 +16148,8 @@ function jbBuildAllItem(book, d){
 
   /* 차트 */
   var ch = "";
-  ch += jbCard("오행의 분포", jbPosWord(d), jbElBars(d));
-  ch += jbCard("오행 오각형 — 다섯 기운의 균형", "많을수록 바깥, 비면 가운데", jbPentagonSvg(d) + '<p class="jb-note">가장 긴 꼭짓점이 넘치는 기운, 가운데로 들어간 꼭짓점이 부족한 기운입니다.</p>');
+  ch += jbCard("오행의 분포", jbYukchinSmall(d), jbElBars(d));
+  ch += jbCard("육친 오각형 — 다섯 기운의 균형", "내 일간을 맨 위에 두고 시계방향으로 비겁 · 식상 · 재성 · 관성 · 인성", jbPentagonSvg(d) + '<p class="jb-note">가장 긴 꼭짓점이 넘치는 기운, 가운데로 들어간 꼭짓점이 부족한 기운입니다.</p>');
   var sc = ys.score || {};
   if (sc["강"] != null || sc["약"] != null){
     ch += jbCard("일간의 힘 — 강약", ys.strength || "", jbBars([
@@ -16130,7 +16167,7 @@ function jbBuildAllItem(book, d){
   jbTopicTexts(d, "year").forEach(function(x){ if (x && texts.indexOf(x) < 0 && texts.length < 5) texts.push(x); });
   pages.push({stage: 3, html: jbDialogHtml(texts, ["제 사주는 어떤 사람이라고 볼 수 있나요?", "지금 흐름은 어떤가요?"], jbClean(dt.headline || ""))});
 
-  /* 원문 1 — 명식과 원국 */
+  /* 원국 1 — 명식과 원국 */
   var p1 = '<div class="jb-sec"><div class="jb-sec-h"><span class="jb-sec-no">1</span><span class="jb-sec-t">사주 명식 — ' + (jbPosWord(d) === "여섯 자리" ? "여섯 글자" : "여덟 글자") + '</span></div>' + jbPillarsHtml(d) + '</div>';
   p1 += jbCard("명식 요약", "KEY FACTS", jbKvRows([
     ["일간", dm.stem + "(" + (dm.hanja || "") + ") " + (dm.polarity || "") + (dm.element || "")],
@@ -16143,10 +16180,10 @@ function jbBuildAllItem(book, d){
     ["기둥 관계", (m.interactions || []).filter(function(x){ return x && x.desc; }).map(function(x){ return x.pos + " " + x.desc; }).join(" · ")]
   ]));
   p1 += jbCard("일간 — 나를 세우는 기운", dm.stem + "(" + (dm.hanja || "") + ")", '<p>' + esc(dm.note || "") + '</p>' + (ys.description ? '<p style="margin-top:8px">' + esc(ys.description) + '</p>' : ""));
-  p1 += jbCard("오행의 분포", jbPosWord(d), jbElBars(d));
+  p1 += jbCard("오행의 분포", jbYukchinSmall(d), jbElBars(d));
   pages.push({stage: 4, html: p1});
 
-  /* 원문 2·3 — 열두 갈래 */
+  /* 원국 2·3 — 열두 갈래 */
   var secs = dt.sections || [];
   function secsHtml(a, b){
     var h = "";
@@ -16159,7 +16196,7 @@ function jbBuildAllItem(book, d){
   pages.push({stage: 4, html: secsHtml(0, 6)});
   if (secs.length > 6) pages.push({stage: 4, html: secsHtml(6, 12)});
 
-  /* 원문 4 — 대운·세운 */
+  /* 원국 4 — 대운·세운 */
   var p4 = "";
   (m.daeun || []).forEach(function(x){
     p4 += jbCard("대운 " + x.ganji + (x.hanja ? " " + x.hanja : ""), x.start_age + "~" + x.end_age + "세 · " + x.start_year + "~" + (Number(x.start_year) + 9) + "년" + (x.now ? " · 지금" : "") + (x.stage ? " · 12운성 " + x.stage : ""),
@@ -16168,7 +16205,7 @@ function jbBuildAllItem(book, d){
   });
   pages.push({stage: 4, html: p4});
 
-  /* 원문 5 — 세운·월운 */
+  /* 원국 5 — 세운·월운 */
   var p5 = "";
   (m.seun || []).forEach(function(y, i){
     p5 += '<div class="jb-card"><h4>' + y.year + '년 ' + esc(y.ganji) + ' <small>' + esc(y.grade_label || "") + ' ' + esc(y.stars || "") + '</small></h4>' +
@@ -16219,7 +16256,7 @@ function jbBuildMatchItem(book, d){
   /* 대화 */
   var paras = (d.detail && d.detail.paras) || [];
   pages.push({stage: 3, html: jbDialogHtml(paras, ["우리는 어떤 사이인가요?", "서로 조심할 점은요?"], score + "점 — " + g[0] + ". " + g[1])});
-  /* 원문 */
+  /* 원국 */
   var det = '<div class="jb-sec"><div class="jb-sec-h"><span class="jb-sec-no">1</span><span class="jb-sec-t">두 사람의 결</span></div>' +
     '<div class="jb-dtext">' + paras.filter(function(x){ return !!x; }).map(function(x){ return '<p>' + esc(x) + '</p>'; }).join("") + '</div></div>';
   det += jbCard("네 가지로 본 궁합", "", jbBars(bd.map(function(b){ var v = Number(b.value) || 0; return {label: b.label || b.key || "", value: v, max: 100, color: v >= 0 ? "#D9A227" : "#C0503A", text: v + "점"}; })) +
@@ -16303,7 +16340,7 @@ function jbBuildDailyItem(book, saju, year, month){
   ], ["조심할 날은 언제인가요?", "토요일 숫자는요?"], "이달의 길일 " + ng + "일 · 주의 " + nw + "일 — 달력에서 날짜를 누르면 그날 쪽으로 바로 갑니다.");
   pages.push({stage: 3, html: dlg});
 
-  /* 원문 — 하루 1쪽 (1일~말일) */
+  /* 원국 — 하루 1쪽 (1일~말일) */
   cm.days.forEach(function(day){
     var paras = calDayDetailParas(saju, day);
     var hours = calHoursOf(saju, day.stem);
@@ -16690,7 +16727,7 @@ try { window.JB_VIEWER_INIT = JB_VIEWER_INIT; } catch(e){}
      활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
    · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
      무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
-var PAGE_CACHE = "jiondang-v44";
+var PAGE_CACHE = "jiondang-v45";
 function swReloadFor(target){
   try {
     if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
