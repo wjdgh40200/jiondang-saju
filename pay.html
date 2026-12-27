@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F1117">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light">
 <title>지온사주 사주 리포트 — 주제별 사주 풀이 · 궁합 · 오늘의 운세 (무료)</title>
 <meta name="description" content="지온사주 사주 리포트 — 주제를 골라 보는 사주 풀이(1개 3,900원 · 최대 30,000원), 궁합 보기 5,000원, 오늘의 운세 무료. 계좌이체, 카카오톡 1:1 상담으로 결제.">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1581,7 +1582,9 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 </style>
 <style id="jb-css">
 /* ===== v39 — 지온사주 책장 넘기기 전자책 (표지 · 요약 · 차트 · 대화 · 원문) ===== */
-.jbmodal{position:fixed;inset:0;z-index:2147483000;background:#F6F1E3}
+/* v41 — 다크 모드·강제 다크(삼성 인터넷 · 크롬 자동 어둡게)에서도 책장은 밝은 한지 크림 고정 */
+.jbmodal{position:fixed;inset:0;z-index:2147483000;background:#F6F1E3;color:#1F2430;color-scheme:light only}
+.jbmodal,.jbmodal *{color-scheme:light only !important}
 .jbmodal[hidden]{display:none}
 body.jb-open{overflow:hidden}
 .jbapp{position:relative;display:flex;flex-direction:column;width:100%;height:100%;background:#F6F1E3;color:#22252B;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:14px;line-height:1.55;overflow:hidden;text-align:left;letter-spacing:0}
@@ -1590,17 +1593,14 @@ body.jb-open{overflow:hidden}
 .jbtop{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#FBF7EC;border-bottom:1px solid #E4D9BF}
 .jbico{width:36px;height:36px;border-radius:999px;border:1.3px solid #DED3B6;background:#FFFDF7;color:#1F355E;font-size:15px;font-weight:900;cursor:pointer;flex:0 0 auto;line-height:1}
 .jbtitle{flex:1;min-width:0;font-size:14px;font-weight:900;color:#1F355E;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jbstage{position:relative;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:10px 12px 14px}
+.jbstage{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:10px 12px calc(96px + env(safe-area-inset-bottom))}
 .jb-page{display:none;max-width:560px;margin:0 auto}
 .jb-page.active{display:block}
 .jb-page.in-right{animation:jbInR .26s ease}
 .jb-page.in-left{animation:jbInL .26s ease}
 @keyframes jbInR{from{opacity:.15;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes jbInL{from{opacity:.15;transform:translateX(-24px)}to{opacity:1;transform:none}}
-.jbedgel,.jbedger{position:absolute;top:50%;width:26px;height:64px;margin-top:-32px;border:0;background:rgba(255,253,247,.72);color:#8B8068;font-size:22px;font-weight:900;cursor:pointer;z-index:5;line-height:1;padding:0}
-.jbedgel{left:0;border-radius:0 12px 12px 0}
-.jbedger{right:0;border-radius:12px 0 0 12px}
-.jbedgel[disabled],.jbedger[disabled]{opacity:.25;cursor:default}
+/* v41 — 좌·우 < > 화살표 버튼 제거(사주 명식 표 '지지' 글자 가림 방지). 좌우 스와이프 + 하단 이전/목차/다음만 사용 */
 .jbnav{flex:0 0 auto;display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#FBF7EC;border-top:1px solid #E4D9BF}
 .jbnav button{height:46px;border-radius:14px;font-size:15px;font-weight:900;cursor:pointer;line-height:1.15}
 .jbprev{background:#FFFDF7;border:1.5px solid #1F355E;color:#1F355E}
@@ -1717,6 +1717,7 @@ body.jb-open{overflow:hidden}
 .jb-pil td b{display:block;font-size:21px;font-weight:900;line-height:1.15}
 .jb-pil td.big b{font-size:22px;color:#1F355E}
 .jb-pil td small{display:block;font-size:10px;font-weight:800;color:#6B6352}
+.jb-pil td .jp-lb{font-size:11.5px;font-weight:900;letter-spacing:.1px}
 .jb-pil td .jp-el{display:inline-block;font-size:10px;font-weight:900;border-radius:999px;padding:0 6px;margin-top:2px;line-height:1.6}
 .jb-pil .jp-rowh{font-size:10.5px;font-weight:900;color:#8B8068;background:#FBF4E5;width:58px}
 /* 원문 문단 */
@@ -1790,10 +1791,24 @@ body.jb-open{overflow:hidden}
 .jb-who-card .dm{font-size:12px;font-weight:900;color:#2A2E35;margin-top:3px}
 .jb-who-card .el{font-size:10.5px;font-weight:800;color:#6B6352;margin-top:2px;line-height:1.4}
 /* 저장 안내 한 줄 */
-.jb-hint{margin:6px 2px 0;font-size:11px;font-weight:700;color:var(--ink-soft,#8B8068);line-height:1.5;text-align:center;word-break:keep-all}
+.jb-hint{margin:6px 2px 0;font-size:11px;font-weight:700;color:#6B6352;line-height:1.5;text-align:center;word-break:keep-all}
 .acts .act.act-book{border-color:var(--gold-2,#d8b878);color:var(--ink,#241f19);background:var(--tint,rgba(169,124,49,.09));font-weight:800}
 .acts .act.act-html{border-color:var(--gold-2,#d8b878);color:var(--ink-mid,#4a4238);background:var(--card-2,#fbf4e5);font-weight:700}
 .acts .act.act-book:active,.acts .act.act-html:active{background:var(--card-2,#fbf4e5)}
+/* ---------- v41: 다크 모드에서도 밝은 한지 크림 · 흰 카드 · 어두운 잉크 고정 ---------- */
+@media (prefers-color-scheme: dark){
+  .jbmodal,.jbapp,.jbstage{background:#F6F1E3 !important;color:#1F2430 !important}
+  .jbtop,.jbnav,.jbtoc{background:#FBF7EC !important;border-color:#E4D9BF !important}
+  .jb-card,.jb-dtext,.jb-bub,.jbico,.jb-rbtn,.jbtoc-st,.jbtoc-item{background-color:#FFFFFF !important}
+  .jb-b.me .jb-bub{background-color:#E7ECF6 !important;color:#1F355E !important}
+  .jb-rbtn.cur{background-color:#1F355E !important;border-color:#1F355E !important;color:#fff !important}
+  .jbtoc-st.cur{background-color:#1E6B3A !important;border-color:#1E6B3A !important;color:#fff !important}
+  .jbtoc-item.cur{background-color:#E7ECF6 !important;color:#1F355E !important}
+  .jb-card p,.jb-dtext,.jb-dtext p,.jb-bub,.jb-bub p,.jb-kvv,.jb-list li,.jb-olead,.jb-leadbox,.jb-key{color:#1F2430 !important}
+  .jb-ptitle,.jb-sec-t,.jbtitle,.jb-clb,.jb-fact span,.jb-toc-head b,.jb-card h4{color:#1F355E !important}
+  .jb-note,.jb-foot,.jb-kvk,.jb-pcount,.jb-odate,.jb-ofoot,.jb-hint{color:#6B6352 !important}
+}
+
 /* ---------- 인쇄: 이 항목만 ---------- */
 @media print{
   html.jb-print body > *:not(#jbModal){display:none !important}
@@ -15833,7 +15848,9 @@ function jbpTable(el, g){
         doc.text(jbpTxt(td), tx + cw / 2, cy + 2.6, 12, 8.2, {font: "B", color: JBC.white, align: "center"});
         continue;
       }
-      doc.rrect(tx, cy, cw, rh, 0, null, C("E2D3B2"), 0.55);
+      var tdst = jbpStyle(td);
+      var tint = tdst.background ? jbpHex(tdst.background, null) : null;
+      doc.rrect(tx, cy, cw, rh, 0, tint, C("E2D3B2"), 0.55);
       var b = td.querySelector("b");
       if (b){
         var hanja = jbpTxt(b);
@@ -15842,12 +15859,16 @@ function jbpTable(el, g){
         var pill = td.querySelector(".jp-el");
         var restTxt = rest.replace(/\s+/g, " ").replace(/^ | $/g, "");
         if (pill) restTxt = restTxt.replace(jbpTxt(pill), "").replace(/\s+/g, " ").replace(/^ | $/g, "");
-        doc.text(hanja, tx + cw / 2, cy + 1.6, 16, 14.5, {font: "B", color: JBC.navy, align: "center"});
+        /* v41 — 오행 색상: 한자 · 라벨 색을 책장 HTML 인라인 style 에서 그대로 읽는다 */
+        var bcol = jbpHex(jbpStyle(b).color || "", JBC.navy);
+        var lblEl = td.querySelector(".jp-lb");
+        var lcol = lblEl ? jbpHex(jbpStyle(lblEl).color || "", JBC.ink) : JBC.ink;
+        doc.text(hanja, tx + cw / 2, cy + 1.1, 17, 15.4, {font: "B", color: bcol, align: "center"});
         var rf = 7.5, rtw = jbpTw(doc, restTxt, rf, "B");
         var ptw = pill ? jbpTw(doc, jbpTxt(pill), 6.8, "B") + 9 : 0;
         var tot = rtw + (pill ? ptw + 3 : 0);
         var sx = tx + cw / 2 - tot / 2;
-        if (restTxt) doc.text(restTxt, sx, cy + 16.2, 10, rf, {font: "B", color: JBC.ink});
+        if (restTxt) doc.text(restTxt, sx, cy + 17.0, 10, rf, {font: "B", color: lcol});
         if (pill){
           var pst = jbpStyle(pill);
           doc.rrect(sx + rtw + 3, cy + 16.4, ptw, 9.6, 4.8, jbpHex(pst.background, JBC.gold2));
@@ -17343,7 +17364,8 @@ function copyMatchText(){
    · 기존 PDF 저장(v38 RP 엔진)은 손대지 않는다. */
 var JB_STAGE_LABELS = ["표지", "요약", "차트", "대화", "원문"];
 var JB_EL_ORDER = ["목","화","토","금","수"];
-var JB_EL_COL = {"목":"#2F8F5B","화":"#D9533A","토":"#D9A227","금":"#7C7C7C","수":"#3A6FB0"};
+var JB_EL_COL = {"목":"#2E7D32","화":"#C62828","토":"#A87312","금":"#546E7A","수":"#1565C0"};
+var JB_EL_TINT = {"목":"#EAF4EA","화":"#FBECEA","토":"#F8F1E0","금":"#EDF1F3","수":"#E9F1FB"};
 var JB_DM_KEY = {"甲":"gap","乙":"eul","丙":"byeong","丁":"jeong","戊":"mu","己":"gi","庚":"gyeong","辛":"sin","壬":"im","癸":"gye"};
 var JB_IMG = {
   dm_gap: "assets/comic/dm_gap.jpg", dm_eul: "assets/comic/dm_eul.jpg", dm_byeong: "assets/comic/dm_byeong.jpg",
@@ -17544,13 +17566,26 @@ function jbPillarsHtml(d){
   }).join("") + '</tr>';
   function row(label, fn){
     return '<tr><th class="jp-rowh">' + label + '</th>' + order.map(function(k){
-      return '<td>' + fn(find(k) || {}, k) + '</td>';
+      var out = fn(find(k) || {}, k);
+      var bg = (out && typeof out === "object") ? (out.bg || "") : "";
+      var html = (out && typeof out === "object") ? out.h : out;
+      return '<td' + (bg ? ' style="background:' + bg + '"' : '') + '>' + html + '</td>';
     }).join("") + '</tr>';
   }
   var h = '<table class="jb-pil">' + head;
   h += row("천간 십신", function(p, k){ if (!p || p.empty || !p.stem) return "—"; return esc(k === "일주" ? "일간" : (p.god_stem || "—")); });
-  h += row("천간", function(p){ if (!p || p.empty || !p.stem) return '<small>時間未知</small>'; var r = jbCompareEl(STEM_EL[p.stem] || "", ys); return '<b>' + esc(STEM_HZ[p.stem] || "") + '</b>' + esc(p.stem + " · " + (p.stem_el || STEM_EL[p.stem] || "")) + (r ? ' <span class="jp-el" style="background:' + JB_EL_COL[p.stem_el || STEM_EL[p.stem]] + ';color:#fff">' + r + '</span>' : ""); });
-  h += row("지지", function(p){ if (!p || p.empty || !p.stem) return "—"; var r = jbCompareEl(BRANCH_EL[p.branch] || "", ys); return '<b>' + esc(BRANCH_HZ[p.branch] || "") + '</b>' + esc(p.branch + " · " + (p.branch_el || BRANCH_EL[p.branch] || "")) + (r ? ' <span class="jp-el" style="background:' + JB_EL_COL[p.branch_el || BRANCH_EL[p.branch]] + ';color:#fff">' + r + '</span>' : ""); });
+  h += row("천간", function(p){
+    if (!p || p.empty || !p.stem) return '<small>時間未知</small>';
+    var el = p.stem_el || STEM_EL[p.stem] || "", col = JB_EL_COL[el] || "#1F2430", tint = JB_EL_TINT[el] || "#FFFFFF";
+    var r = jbCompareEl(el, ys);
+    return {bg: tint, h: '<b style="color:' + col + '">' + esc(STEM_HZ[p.stem] || "") + '</b><span class="jp-lb" style="color:' + col + '">' + esc(p.stem + "·" + el) + '</span>' + (r ? ' <span class="jp-el" style="background:' + col + ';color:#fff">' + r + '</span>' : "")};
+  });
+  h += row("지지", function(p){
+    if (!p || p.empty || !p.stem) return "—";
+    var el = p.branch_el || BRANCH_EL[p.branch] || "", col = JB_EL_COL[el] || "#1F2430", tint = JB_EL_TINT[el] || "#FFFFFF";
+    var r = jbCompareEl(el, ys);
+    return {bg: tint, h: '<b style="color:' + col + '">' + esc(BRANCH_HZ[p.branch] || "") + '</b><span class="jp-lb" style="color:' + col + '">' + esc(p.branch + "·" + el) + '</span>' + (r ? ' <span class="jp-el" style="background:' + col + ';color:#fff">' + r + '</span>' : "")};
+  });
   h += row("지지 십신", function(p){ if (!p || p.empty || !p.stem) return "—"; return esc(p.god_branch || "—"); });
   h += row("12운성", function(p){ if (!p || p.empty || !p.stem) return "—"; return esc(p.stage || "—"); });
   h += '</table>';
@@ -18443,7 +18478,7 @@ function jbBuildBook(kind){
   }
   if (!book.pages.length) return null;
   var first = book.items[0];
-  book.topTitle = first.title + (book.items.length > 1 ? " 외 " + (book.items.length - 1) + "개 항목" : "");
+  book.topTitle = first.title;
   book.title = "지온사주 · " + book.topTitle;
   return book;
 }
@@ -18591,8 +18626,6 @@ function jbAppInner(book, standalone){
       '<button type="button" class="jbico" data-jb="toc" aria-label="목차 열기">☰</button>' +
     '</header>' +
     '<main class="jbstage">' + pagesHtml + '</main>' +
-    '<button type="button" class="jbedgel" data-jb="prev" aria-label="이전 쪽">‹</button>' +
-    '<button type="button" class="jbedger" data-jb="next" aria-label="다음 쪽">›</button>' +
     '<nav class="jbnav" aria-label="쪽 넘기기">' +
       '<button type="button" class="jbprev" data-jb="prev">이전</button>' +
       '<button type="button" class="jbtocbtn" data-jb="toc"><span>목차</span><b class="jb-counter">1 / ' + book.pages.length + '</b></button>' +
@@ -18652,15 +18685,16 @@ function jbAssetUriMap(book){
 }
 function jbStandaloneDoc(book, uriMap){
   var css = jbCssText();
-  var baseCss = "html,body{margin:0;padding:0;background:#F6F1E3;height:100%}" +
-    ".jbmodal{position:fixed;inset:0}" +
+  var baseCss = "html{color-scheme:light only}html,body{margin:0;padding:0;background:#F6F1E3;color:#1F2430;height:100%}" +
+    "@media (prefers-color-scheme: dark){html,body{background-color:#F6F1E3 !important;color:#1F2430 !important}}" +
+    ".jbmodal{position:fixed;inset:0;background:#F6F1E3;color:#1F2430;color-scheme:light only}" +
     "[data-standalone=\"1\"] .jbclose{visibility:hidden}" +
     "[data-standalone=\"1\"] .jbapp{position:fixed;inset:0}";
   var json = {};
   var app = jbAppInner(book, true);
   app = app.replace(/(src=")(assets\/[^"]+)(")/g, function(m, a, path, c){ return uriMap[path] ? (a + uriMap[path] + c) : m; });
   var title = "지온사주 · " + book.topTitle + " — " + String(book.who).split(" · ")[0];
-  return "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"theme-color\" content=\"#F6F1E3\">\n<title>" + esc(title) + "</title>\n<style>" + css + baseCss + "</style>\n</head>\n<body>\n<div id=\"jbModal\" class=\"jbmodal\">" + app + "</div>\n<script>\n(" + JB_VIEWER_INIT.toString() + ")(document.getElementById(\"jbRoot\"));\n</" + "script>\n</body>\n</html>";
+  return "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light only\">\n<meta name=\"supported-color-schemes\" content=\"light\">\n<meta name=\"theme-color\" content=\"#F6F1E3\">\n<title>" + esc(title) + "</title>\n<style>" + css + baseCss + "</style>\n</head>\n<body>\n<div id=\"jbModal\" class=\"jbmodal\">" + app + "</div>\n<script>\n(" + JB_VIEWER_INIT.toString() + ")(document.getElementById(\"jbRoot\"));\n</" + "script>\n</body>\n</html>";
 }
 function jbFileSafe(s){ return String(s == null ? "" : s).replace(/[\\/:*?"<>|\s]+/g, "_").replace(/^_+|_+$/g, "") || "리포트"; }
 function jbSaveHtmlFile(kind){
