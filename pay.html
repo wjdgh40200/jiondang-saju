@@ -16403,6 +16403,33 @@ function jbElBars(d){
     return {label: k, value: c[k] || 0, max: max, color: JB_EL_COL[k], text: (c[k] || 0) + "자리"};
   }));
 }
+function jbPentagonSvg(d){
+  var c = jbElCounts(d), order = ["목","화","토","금","수"];
+  var max = 1; order.forEach(function(k){ if ((c[k] || 0) > max) max = c[k] || 0; });
+  var cx = 130, cy = 104, R = 66;
+  function pt(i, r){ var a = (-90 + i * 72) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }
+  var out = ['<svg viewBox="0 0 260 214" role="img" aria-label="오행 오각형 — 다섯 기운의 균형" style="display:block;width:100%;max-width:300px;height:auto;margin:2px auto 0">'];
+  for (var ring = 4; ring >= 1; ring--){
+    var pts = order.map(function(_, i){ var q = pt(i, R * ring / 4); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
+    out.push('<polygon points="' + pts + '" fill="' + (ring === 4 ? "#FFFBF0" : "none") + '" stroke="#E0D5B9" stroke-width="1"/>');
+  }
+  order.forEach(function(k, i){
+    var q = pt(i, R);
+    out.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '" stroke="#E6DBC2" stroke-width="1"/>');
+  });
+  var v = order.map(function(k, i){ var q = pt(i, R * Math.max(0.04, (c[k] || 0) / max)); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
+  out.push('<polygon points="' + v + '" fill="rgba(217,162,39,.28)" stroke="#A97C31" stroke-width="2" stroke-linejoin="round"/>');
+  order.forEach(function(k, i){
+    var rv = R * Math.max(0.04, (c[k] || 0) / max);
+    var q = pt(i, rv);
+    out.push('<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="3.4" fill="' + JB_EL_COL[k] + '"/>');
+    var lq = pt(i, R + 17);
+    var anchor = Math.abs(lq[0] - cx) < 6 ? "middle" : (lq[0] > cx ? "start" : "end");
+    out.push('<text x="' + lq[0].toFixed(1) + '" y="' + (lq[1] + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="13" font-weight="900" fill="' + JB_EL_COL[k] + '">' + k + ' ' + (c[k] || 0) + '</text>');
+  });
+  out.push('</svg>');
+  return out.join("");
+}
 function jbCompareEl(el, ys){
   if (!el) return "";
   if (el === ys.useful) return "용신";
@@ -16755,6 +16782,7 @@ var JB_TOPICS = {
     charts: function(d){
       var j = (d.manse || {}).johu, m = d.manse || {};
       var h = jbCard("오행의 분포", jbPosWord(d), jbElBars(d) + '<p class="jb-note">가장 많은 오행이 넘치고, 비어 있는 오행이 몸이 먼저 지치는 자리입니다.</p>');
+      h += jbCard("오행 오각형 — 다섯 기운의 균형", "많을수록 바깥, 비면 가운데", jbPentagonSvg(d));
       if (j) h += jbCard("조후 — 한난조습", (j.season || "") + (j.month_branch ? "(" + j.month_branch + "월)" : ""),
         jbKvRows([["한난(온도)", (j.temp_label || "") + (j.temp != null ? " (" + j.temp + ")" : "")], ["조습(습도)", (j.hum_label || "") + (j.humidity != null ? " (" + j.humidity + ")" : "")], ["필요한 기운", (j.need || "") + (j.helper ? " · 보조 " + j.helper : "") + (j.why ? " — " + j.why : "")]]));
       h += jbCard("몸을 조심할 해 — 세운 부합도", "", jbSeunCols(d) + '<p class="jb-note">낮은 해에는 무리한 일정·밤샘·과음을 줄이고 몸의 신호를 먼저 보세요.</p>');
@@ -17060,6 +17088,7 @@ function jbBuildAllItem(book, d){
   /* 차트 */
   var ch = "";
   ch += jbCard("오행의 분포", jbPosWord(d), jbElBars(d));
+  ch += jbCard("오행 오각형 — 다섯 기운의 균형", "많을수록 바깥, 비면 가운데", jbPentagonSvg(d) + '<p class="jb-note">가장 긴 꼭짓점이 넘치는 기운, 가운데로 들어간 꼭짓점이 부족한 기운입니다.</p>');
   var sc = ys.score || {};
   if (sc["강"] != null || sc["약"] != null){
     ch += jbCard("일간의 힘 — 강약", ys.strength || "", jbBars([
