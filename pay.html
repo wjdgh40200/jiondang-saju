@@ -8887,13 +8887,32 @@ function reportNeedsAppUpdate(){
 function reportAppUpdateToast(){
   showToast("새 앱(v1.2)으로 업데이트하면 PDF 저장·카톡 PDF 전송이 됩니다 — 지금은 카톡용 복사로 보내 주세요");
 }
+/* v40 — 📄 PDF 저장도 v39 책장과 같은 5단(표지 · 요약 · 차트 · 대화 · 원문)으로 통일한다.
+   · 유료 리포트(전체 사주 종합·선택 주제·궁합·일운 달력)는 jbBuildBook 의 책장 페이지를
+     RP.bookPdf 로 A4 PDF 에 조판한다(같은 손님 데이터·같은 문구·같은 그림, 4컷 만화 0장).
+   · 오늘의 운세(kind==="daily")는 책장이 없으므로 기존 RP.buildPdf(blocks) 그대로 쓴다. */
+function bookPdfKind(kind){ return kind === "saju" || kind === "match" || kind === "cal"; }
+function bookPdfFootLabel(kind){
+  if(kind === "cal") return "지온사주 일운 달력";
+  if(kind === "match") return "지온사주 궁합 리포트";
+  return "지온사주 사주 리포트";
+}
+function buildSajuPdfBytes(kind, rep){
+  if(bookPdfKind(kind) && typeof jbBuildBook === "function" && RP.bookPdf){
+    var book = jbBuildBook(kind);
+    if(book && book.pages && book.pages.length){
+      return RP.bookPdf(book, {title: rep.title, sub: reportSubTitle(rep), footLabel: bookPdfFootLabel(kind)});
+    }
+  }
+  return RP.buildPdf(rep.blocks, {title: rep.title, sub: reportSubTitle(rep)});
+}
 function saveSajuFile(kind){
   kind = kind || "saju";
   var rep = reportFor(kind);
   if(!rep) return;
   if(reportNeedsAppUpdate()){ reportAppUpdateToast(); return; }
   showToast("PDF 리포트를 만드는 중…");
-  RP.buildPdf(rep.blocks, {title: rep.title, sub: reportSubTitle(rep)}).then(function(res){
+  buildSajuPdfBytes(kind, rep).then(function(res){
     return RP.deliverPdf(res.bytes, rep.filename, "save", rep.title);
   }).then(function(r){
     if(r && r.message) showToast(r.message);
@@ -8910,7 +8929,7 @@ function shareSajuFile(kind){
   if(!rep) return;
   if(reportNeedsAppUpdate()){ reportAppUpdateToast(); return; }
   showToast("PDF 리포트를 만드는 중…");
-  RP.buildPdf(rep.blocks, {title: rep.title, sub: reportSubTitle(rep)}).then(function(res){
+  buildSajuPdfBytes(kind, rep).then(function(res){
     return RP.deliverPdf(res.bytes, rep.filename, "share", rep.title);
   }).then(function(r){
     if(r && r.message) showToast(r.message);
@@ -15499,6 +15518,1083 @@ function rpOnNativeResult(token, ok, message, fileName){
   catch(e){}
 }
 
+/* =====================================================================
+   v40 — 책장 5단 PDF (표지 · 요약 · 차트 · 대화 · 원문)
+   · v39 책장 뷰어(jbBuildBook)가 만든 13개 항목의 페이지 HTML 을 그대로 읽어
+     A4 PDF 로 조판한다. 문구·숫자·손님 사주 데이터는 책장 뷰어와 100% 같은 재료다.
+   · 글자는 RP 내장 한글 글꼴(jd-report-font*.ttf)로 벡터 조판 — 선택·검색 가능, □ 깨짐 0.
+   · 그림은 책장과 같은 수채화 JPEG(assets/comic/dm_*.jpg · guide.jpg, assets/illust/pt_*.jpg)만
+     끼워 넣는다. v38 4컷 만화 이미지 페이지(cp_*)·울타리 그림은 쓰지 않는다.
+   ===================================================================== */
+var JBC = {
+  navy: C("1F355E"), gold: C("A07D1E"), gold2: C("D9A227"), ink: C("2A2E35"), ink2: C("262B33"),
+  sub: C("6B6352"), muted: C("8B8068"), line: C("E6DBC2"), line2: C("E0D5B9"), card: C("FFFDF7"),
+  cream: C("FBF3E0"), cream2: C("FFF9E8"), creamInk: C("5C4A2A"), white: C("FFFFFF"),
+  green: C("2F7D52"), red: C("B53A22"), blue: C("2D5C85"), goldInk: C("876410"),
+  chipBg: C("FFF9E8"), chipBd: C("EADFC5"),
+  chipGoldBg: C("F7EBCB"), chipGoldBd: C("E0C27A"), chipGoldInk: C("876410"),
+  chipRedBg: C("FBE6E0"), chipRedBd: C("E9B7AA"), chipRedInk: C("B53A22"),
+  chipBlueBg: C("E3ECF8"), chipBlueBd: C("B9CEE6"), chipBlueInk: C("2D5C85"),
+  chipGreenBg: C("E3F1E7"), chipGreenBd: C("C5DCC6"), chipGreenInk: C("2F7D52"),
+  navyBg: C("E7ECF6"), navyBd: C("C5D2E8"), track: C("EFE7D2")
+};
+var JBP_STAGES = ["표지", "요약", "차트", "대화", "원문"];
+
+function jbpParse(html){
+  try {
+    var d = new DOMParser().parseFromString("<div id=\"__jbp\">" + String(html == null ? "" : html) + "</div>", "text/html");
+    return d.getElementById("__jbp");
+  } catch (e){ return null; }
+}
+function jbpKids(el){
+  var out = [], n = el ? el.firstChild : null;
+  for (; n; n = n.nextSibling) if (n.nodeType === 1) out.push(n);
+  return out;
+}
+function jbpCls(el){ return " " + ((el && el.getAttribute && el.getAttribute("class")) || "") + " "; }
+function jbpHas(el, c){ return el && el.getAttribute ? jbpCls(el).indexOf(" " + c + " ") >= 0 : false; }
+function jbpTxt(el){ return el ? String(el.textContent || "").replace(/\s+/g, " ").replace(/^ | $/g, "") : ""; }
+function jbpStyle(el){
+  var out = {};
+  var s = (el && el.getAttribute && el.getAttribute("style")) || "";
+  s.split(";").forEach(function(p){
+    var i = p.indexOf(":"); if (i < 0) return;
+    var k = p.slice(0, i).replace(/^\s+|\s+$/g, "").toLowerCase(), v = p.slice(i + 1).replace(/^\s+|\s+$/g, "");
+    if (k) out[k] = v;
+  });
+  return out;
+}
+function jbpHex(str, dflt){
+  var s = String(str == null ? "" : str);
+  var m = /#([0-9a-fA-F]{6})/.exec(s);
+  if (m) return C(m[1].toUpperCase());
+  m = /#([0-9a-fA-F]{3})\b/.exec(s);
+  if (m) return C((m[1].charAt(0) + m[1].charAt(0) + m[1].charAt(1) + m[1].charAt(1) + m[1].charAt(2) + m[1].charAt(2)).toUpperCase());
+  m = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([\d.]+))?\s*\)/.exec(s);
+  if (m){
+    var col = [Number(m[1]) / 255, Number(m[2]) / 255, Number(m[3]) / 255], al = m[4] != null ? Number(m[4]) : 1;
+    if (al < 1) return mixc(JBC.card, col, al);
+    return col;
+  }
+  return dflt || JBC.ink;
+}
+function jbpMt(el, dflt){
+  var st = jbpStyle(el), v;
+  if (st["margin-top"] != null){ v = parseFloat(st["margin-top"]); if (!isNaN(v)) return v * 0.72; }
+  if (st.margin != null){ v = parseFloat(st.margin); if (!isNaN(v)) return v * 0.72; }
+  if (el && el.tagName && el.tagName.toLowerCase() === "p" && jbpHas(el, "jb-note")) return 5;
+  return dflt == null ? 5 : dflt;
+}
+function jbpImgKey(src){
+  var m = /assets\/(comic|illust)\/([A-Za-z0-9_\-]+)\.jpg/.exec(String(src || ""));
+  if (!m) return "";
+  return (m[1] === "comic" ? "cm_" : "") + m[2];
+}
+function jbpBookImgKeys(book){
+  var seen = {}, out = [];
+  (book && book.pages || []).forEach(function(p){
+    var re = /assets\/(?:comic|illust)\/[A-Za-z0-9_\-]+\.jpg/g, m;
+    var h = String(p.html || "");
+    while ((m = re.exec(h))){
+      var key = jbpImgKey(m[0]);
+      if (key && !seen[key]){ seen[key] = 1; out.push(key); }
+    }
+  });
+  return out;
+}
+
+/* ---------------- 글줄 ---------------- */
+function jbpTw(doc, s, size, fk){ return doc.measure(s == null ? "" : String(s), size, fk || "R"); }
+function jbpWrap(doc, text, size, maxW, fk){
+  fk = fk || "R";
+  var out = [], paras = String(text == null ? "" : text).split(/\n/);
+  for (var pi = 0; pi < paras.length; pi++){
+    var par = paras[pi].replace(/[\t\r]+/g, " ").replace(/\s+/g, " ").replace(/^ | $/g, "");
+    if (!par){ out.push(""); continue; }
+    var words = par.split(" "), cur = "", curW = 0;
+    for (var wi = 0; wi < words.length; wi++){
+      var w = words[wi];
+      var spW = cur ? doc.measure(" ", size, fk) : 0;
+      var wW = doc.measure(w, size, fk);
+      if (cur && curW + spW + wW > maxW + 0.01){ out.push(cur); cur = ""; curW = 0; spW = 0; }
+      if (wW <= maxW + 0.01){
+        cur += (cur ? " " : "") + w; curW += spW + wW;
+      } else {
+        for (var ci = 0; ci < w.length; ci++){
+          var ch = w.charAt(ci), cw = doc.measure(ch, size, fk);
+          if (cur && curW + cw > maxW + 0.01){ out.push(cur); cur = ""; curW = 0; }
+          cur += ch; curW += cw;
+        }
+      }
+    }
+    if (cur) out.push(cur);
+  }
+  return out;
+}
+function jbpParaBlock(el, g, size, lh, fk, color, center){
+  var doc = g.doc, t = jbpTxt(el);
+  if (!t) return 0;
+  var lines = jbpWrap(doc, t, size, g.w, fk);
+  for (var i = 0; i < lines.length; i++){
+    doc.text(lines[i], center ? g.x + g.w / 2 : g.x, g.y + i * lh, lh, size, {font: fk, color: color, align: center ? "center" : undefined});
+  }
+  return lines.length * lh;
+}
+/* 지금 그린 것들 '뒤에'(PDF 순서상 앞) 상자를 하나 끼워 넣는다 — 카드 테두리·배경 */
+function jbpBehind(doc, pos, fn){
+  var save = doc.ops;
+  doc.ops = [];
+  fn(doc);
+  var box = doc.ops;
+  doc.ops = save;
+  var args = [pos, 0].concat(box);
+  Array.prototype.splice.apply(doc.ops, args);
+}
+
+/* ---------------- 칩 ---------------- */
+function jbpChipStyle(el){
+  if (jbpHas(el, "gold")) return {bg: JBC.chipGoldBg, bd: JBC.chipGoldBd, ink: JBC.chipGoldInk};
+  if (jbpHas(el, "red")) return {bg: JBC.chipRedBg, bd: JBC.chipRedBd, ink: JBC.chipRedInk};
+  if (jbpHas(el, "blue")) return {bg: JBC.chipBlueBg, bd: JBC.chipBlueBd, ink: JBC.chipBlueInk};
+  if (jbpHas(el, "green")) return {bg: JBC.chipGreenBg, bd: JBC.chipGreenBd, ink: JBC.chipGreenInk};
+  return {bg: JBC.chipBg, bd: JBC.chipBd, ink: JBC.creamInk};
+}
+function jbpChipFlow(doc, items, x, y, w, gapX, gapY){
+  gapX = gapX == null ? 4 : gapX; gapY = gapY == null ? 4 : gapY;
+  var cx = x, cy = y, rowH = 0, used = false;
+  for (var i = 0; i < items.length; i++){
+    var it = items[i]; if (!it || !it.text) continue;
+    var hs = it.small ? 12.6 : 15.4, fs = it.small ? 7.0 : 7.9;
+    var t = it.text, tw_ = jbpTw(doc, t, fs, "B");
+    var cw = Math.min(w, tw_ + 15);
+    if (used && cx + cw > x + w + 0.01){ cy += rowH + gapY; cx = x; rowH = 0; }
+    var st = it.st || {bg: JBC.chipBg, bd: JBC.chipBd, ink: JBC.creamInk};
+    doc.rrect(cx, cy, cw, hs, hs / 2, st.bg, st.bd, 0.55);
+    var tt = t;
+    if (tw_ > cw - 5) tt = ellipsis(doc, t, fs, cw - 5, "B");
+    doc.text(tt, cx + cw / 2, cy + (hs - fs * 1.3) / 2, fs * 1.3, fs, {font: "B", color: st.ink, align: "center"});
+    cx += cw + gapX; rowH = hs; used = true;
+  }
+  if (!used) return 0;
+  return (cy + rowH) - y;
+}
+function jbpChips(el, g){
+  var items = jbpKids(el).filter(function(k){ return jbpHas(k, "jb-chip"); }).map(function(k){
+    return {text: jbpTxt(k), small: jbpHas(k, "small"), st: jbpChipStyle(k)};
+  });
+  return jbpChipFlow(g.doc, items, g.x, g.y, g.w);
+}
+
+/* ---------------- 가로 막대 ---------------- */
+function jbpBars(el, g){
+  var doc = g.doc, cy = g.y, rows = jbpKids(el);
+  for (var i = 0; i < rows.length; i++){
+    var r = rows[i]; if (!jbpHas(r, "jb-brow")) continue;
+    var bn = r.querySelector(".jb-bn"), bt = r.querySelector(".jb-bt"), bv = r.querySelector(".jb-bv");
+    var hi = jbpHas(r, "hi");
+    var lw = 46, vw = 42, gap = 6;
+    var tx = g.x + lw + gap, twd = g.w - lw - gap - vw - gap;
+    if (bn) doc.text(jbpTxt(bn), g.x, cy + 1, 13, 8.0, {font: "B", color: hi ? JBC.red : JBC.ink});
+    doc.rrect(tx, cy + 3.6, twd, 7.4, 3.7, JBC.track);
+    var iEl = bt ? bt.querySelector("i") : null;
+    if (iEl){
+      var ist = jbpStyle(iEl), pct = parseFloat(ist.width || "0");
+      if (isNaN(pct)) pct = 0;
+      if (pct > 0) doc.rrect(tx, cy + 3.6, Math.max(3.5, twd * pct / 100), 7.4, 3.7, jbpHex(ist.background, JBC.gold2));
+    }
+    if (bv) doc.text(jbpTxt(bv), g.x + g.w, cy + 1, 13, 7.9, {font: "B", color: JBC.creamInk, align: "right"});
+    cy += 14.5;
+  }
+  return cy - g.y;
+}
+
+/* ---------------- 세로 기둥 (대운·세운·일운 일진 분포) ---------------- */
+function jbpCols(el, g){
+  var doc = g.doc, cols = jbpKids(el).filter(function(k){ return jbpHas(k, "jb-col"); });
+  if (!cols.length) return 0;
+  var n = cols.length, hasTop = false, hasSub = false, hasVal = false;
+  cols.forEach(function(c){
+    if (c.querySelector(".jb-ctop")) hasTop = true;
+    if (c.querySelector(".jb-cgj")) hasSub = true;
+    if (c.querySelector(".jb-csc")) hasVal = true;
+  });
+  var gap = n > 20 ? 1.2 : (n > 12 ? 2 : 3.5);
+  var colW = (g.w - gap * (n - 1)) / n;
+  var trEl = cols[0].querySelector(".jb-ctrack");
+  var trackH = 62;
+  if (!hasTop){
+    var th = parseFloat((trEl && jbpStyle(trEl).height) || "56");
+    trackH = (isNaN(th) ? 56 : th) * 0.72;
+  }
+  var topH = hasTop ? 10 : 0;
+  var trackTop = g.y + topH, trackBot = trackTop + trackH, cy = trackBot;
+  var i, c, cx, isNow;
+  for (i = 0; i < n; i++){
+    c = cols[i]; cx = g.x + i * (colW + gap); isNow = jbpHas(c, "now");
+    if (isNow && hasTop) doc.rrect(cx + 0.5, trackTop - 1.5, colW - 1, trackH + 2, 3, C("FBF2D9"));
+  }
+  for (i = 0; i < n; i++){
+    c = cols[i]; cx = g.x + i * (colW + gap);
+    var ct = c.querySelector(".jb-ctop");
+    if (ct) doc.text(ellipsis(doc, jbpTxt(ct), 6.6, colW, "B"), cx + colW / 2, g.y, 9.6, 6.6, {font: "B", color: JBC.muted, align: "center"});
+    doc.line(cx + 2, trackBot, cx + colW - 2, trackBot, C("D9C99F"), 0.7);
+    var bar = c.querySelector(".jb-cbar");
+    if (bar){
+      var bs = jbpStyle(bar), pct = parseFloat(bs.height || "0"); if (isNaN(pct)) pct = 0;
+      var bh = Math.max(2.2, trackH * pct / 100), bw = Math.min(colW * 0.66, 22);
+      doc.rrect(cx + (colW - bw) / 2, trackBot - bh, bw, bh, 2.2, jbpHex(bs.background, JBC.gold2));
+    }
+    cy = trackBot + 2;
+    var lb = c.querySelector(".jb-clb");
+    if (lb){
+      var lfs = parseFloat(jbpStyle(lb)["font-size"] || "11"); if (isNaN(lfs)) lfs = 11;
+      lfs = Math.max(6.2, Math.min(8.4, lfs * 0.72));
+      doc.text(ellipsis(doc, jbpTxt(lb), lfs, colW, "B"), cx + colW / 2, cy, lfs * 1.4, lfs, {font: "B", color: jbpHas(c, "now") ? JBC.red : JBC.navy, align: "center"});
+    }
+    cy += 11.2;
+    if (hasSub){
+      var cg = c.querySelector(".jb-cgj");
+      doc.text(ellipsis(doc, jbpTxt(cg), 6.9, colW, "B"), cx + colW / 2, cy, 9.6, 6.9, {font: "B", color: JBC.muted, align: "center"});
+      cy += 9.6;
+    }
+    if (hasVal){
+      var cs = c.querySelector(".jb-csc");
+      doc.text(ellipsis(doc, jbpTxt(cs), 7.4, colW, "B"), cx + colW / 2, cy, 10, 7.4, {font: "B", color: JBC.goldInk, align: "center"});
+      cy += 10;
+    }
+  }
+  return cy - g.y;
+}
+function jbpMcols(el, g){
+  var doc = g.doc, cols = jbpKids(el).filter(function(k){ return jbpHas(k, "jb-mcol"); });
+  if (!cols.length) return 0;
+  var n = cols.length, gap = 2, colW = (g.w - gap * (n - 1)) / n, barH = 34, bottom = g.y + barH;
+  for (var i = 0; i < n; i++){
+    var c = cols[i], cx = g.x + i * (colW + gap);
+    var bar = c.querySelector("i");
+    if (bar){
+      var bs = jbpStyle(bar), pct = parseFloat(bs.height || "0"); if (isNaN(pct)) pct = 0;
+      var bh = Math.max(2, barH * pct / 100), bw = Math.min(colW * 0.62, 14);
+      doc.rrect(cx + (colW - bw) / 2, bottom - bh, bw, bh, 2, jbpHex(bs.background, JBC.gold2));
+    }
+    var sp = c.querySelector("span");
+    if (sp) doc.text(jbpTxt(sp), cx + colW / 2, bottom + 2, 9, 6.9, {font: "B", color: jbpHas(c, "now") ? JBC.red : JBC.creamInk, align: "center"});
+  }
+  return barH + 12;
+}
+
+/* ---------------- 키-값 줄 ---------------- */
+function jbpKv(el, g){
+  var doc = g.doc, rows = jbpKids(el).filter(function(k){ return jbpHas(k, "jb-kvr"); });
+  var cy = g.y, lw = 62;
+  for (var i = 0; i < rows.length; i++){
+    var k = rows[i].querySelector(".jb-kvk"), v = rows[i].querySelector(".jb-kvv");
+    var kt = jbpTxt(k), vt = jbpTxt(v);
+    var lines = jbpWrap(doc, vt, 8.9, g.w - lw, "B");
+    doc.text(kt, g.x, cy + 2.2, 12, 8.0, {font: "B", color: JBC.muted});
+    for (var li = 0; li < lines.length; li++)
+      doc.text(lines[li], g.x + lw, cy + 1.4 + li * 13.2, 13.2, 8.9, {font: "B", color: JBC.ink});
+    cy += Math.max(14, lines.length * 13.2 + 2) + 6;
+    if (i < rows.length - 1) doc.line(g.x, cy - 2, g.x + g.w, cy - 2, JBC.line, 0.5, [2, 2]);
+  }
+  return cy - g.y;
+}
+
+/* ---------------- 명식 4기둥 표 ---------------- */
+function jbpTable(el, g){
+  var doc = g.doc;
+  var trs = el.querySelectorAll("tr");
+  if (!trs.length) return 0;
+  var headRow = trs[0], nCol = Math.max(0, headRow.children.length - 1) || 4;
+  var rowW = 46, cw = (g.w - rowW) / nCol;
+  var cy = g.y, i, j;
+  for (i = 0; i < trs.length; i++){
+    var tr = trs[i], cells = tr.children;
+    var isHead = (i === 0);
+    var rh;
+    if (isHead) rh = 17;
+    else {
+      var hasB = false, hasSmall = false;
+      for (j = 1; j < cells.length; j++){ if (cells[j].querySelector("b")) hasB = true; if (cells[j].querySelector("small")) hasSmall = true; }
+      rh = hasB ? 27 : (hasSmall ? 14 : 13.5);
+    }
+    /* 행 머리 */
+    var rhEl = cells[0];
+    doc.rrect(g.x, cy, rowW, rh, 0, C("FBF4E5"), C("E2D3B2"), 0.55);
+    if (i > 0 && rhEl){
+      var rl = jbpWrap(doc, jbpTxt(rhEl), 7.2, rowW - 4, "B");
+      var ry = cy + (rh - rl.length * 9.6) / 2;
+      for (j = 0; j < rl.length; j++) doc.text(rl[j], g.x + rowW / 2, ry + j * 9.6, 9.6, 7.2, {font: "B", color: JBC.muted, align: "center"});
+    }
+    for (j = 1; j < cells.length && j <= nCol; j++){
+      var td = cells[j], tx = g.x + rowW + (j - 1) * cw;
+      if (isHead){
+        doc.rrect(tx, cy, cw, rh, 0, (j === 2) ? JBC.navy : C("2F5D50"), null, 0);
+        doc.text(jbpTxt(td), tx + cw / 2, cy + 2.6, 12, 8.2, {font: "B", color: JBC.white, align: "center"});
+        continue;
+      }
+      doc.rrect(tx, cy, cw, rh, 0, null, C("E2D3B2"), 0.55);
+      var b = td.querySelector("b");
+      if (b){
+        var hanja = jbpTxt(b);
+        var rest = "";
+        for (var n = td.firstChild; n; n = n.nextSibling){ if (n !== b) rest += (n.textContent || ""); }
+        var pill = td.querySelector(".jp-el");
+        var restTxt = rest.replace(/\s+/g, " ").replace(/^ | $/g, "");
+        if (pill) restTxt = restTxt.replace(jbpTxt(pill), "").replace(/\s+/g, " ").replace(/^ | $/g, "");
+        doc.text(hanja, tx + cw / 2, cy + 1.6, 16, 14.5, {font: "B", color: JBC.navy, align: "center"});
+        var rf = 7.5, rtw = jbpTw(doc, restTxt, rf, "B");
+        var ptw = pill ? jbpTw(doc, jbpTxt(pill), 6.8, "B") + 9 : 0;
+        var tot = rtw + (pill ? ptw + 3 : 0);
+        var sx = tx + cw / 2 - tot / 2;
+        if (restTxt) doc.text(restTxt, sx, cy + 16.2, 10, rf, {font: "B", color: JBC.ink});
+        if (pill){
+          var pst = jbpStyle(pill);
+          doc.rrect(sx + rtw + 3, cy + 16.4, ptw, 9.6, 4.8, jbpHex(pst.background, JBC.gold2));
+          doc.text(jbpTxt(pill), sx + rtw + 3 + ptw / 2, cy + 17.4, 9, 6.8, {font: "B", color: JBC.white, align: "center"});
+        }
+      } else if (td.querySelector("small")){
+        doc.text(jbpTxt(td.querySelector("small")).replace(/時間未知/g, "時 未知"), tx + cw / 2, cy + 2.2, 11, 7.4, {font: "B", color: JBC.sub, align: "center"});
+      } else {
+        doc.text(jbpTxt(td), tx + cw / 2, cy + (rh - 11) / 2, 11, 8.3, {font: "R", color: JBC.ink, align: "center"});
+      }
+    }
+    cy += rh;
+  }
+  return cy - g.y;
+}
+
+/* ---------------- 목록 ---------------- */
+function jbpList(el, g){
+  var doc = g.doc, lis = jbpKids(el).filter(function(k){ return k.tagName && k.tagName.toLowerCase() === "li"; });
+  var cy = g.y;
+  for (var i = 0; i < lis.length; i++){
+    var li = lis[i], b = li.querySelector("b"), sm = li.querySelector("small");
+    var btxt = b ? jbpTxt(b) : "", rest = "";
+    for (var n = li.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) rest += n.textContent;
+    rest = rest.replace(/\s+/g, " ").replace(/^ | $/g, "");
+    cy += 3.2;
+    if (btxt){
+      var bw_ = jbpTw(doc, btxt, 8.7, "B");
+      doc.text(btxt, g.x, cy, 13.4, 8.7, {font: "B", color: JBC.navy});
+      if (rest){
+        var lines = jbpWrap(doc, rest, 8.7, Math.max(60, g.w - bw_ - 3), "R");
+        doc.text(lines[0], g.x + bw_ + 3, cy, 13.4, 8.7, {font: "R", color: JBC.ink});
+        for (var l = 1; l < lines.length; l++) doc.text(lines[l], g.x, cy + l * 13.4, 13.4, 8.7, {font: "R", color: JBC.ink});
+        cy += lines.length * 13.4;
+      } else cy += 13.4;
+    } else if (rest){
+      var rl = jbpWrap(doc, rest, 8.7, g.w, "R");
+      for (var ri = 0; ri < rl.length; ri++) doc.text(rl[ri], g.x, cy + ri * 13.4, 13.4, 8.7, {font: "R", color: JBC.ink});
+      cy += rl.length * 13.4;
+    }
+    if (sm){
+      var sl = jbpWrap(doc, jbpTxt(sm), 7.7, g.w, "R");
+      for (var s = 0; s < sl.length; s++) doc.text(sl[s], g.x, cy + s * 11.6, 11.6, 7.7, {font: "R", color: JBC.muted});
+      cy += sl.length * 11.6;
+    }
+    cy += 3.4;
+    if (i < lis.length - 1) doc.line(g.x, cy, g.x + g.w, cy, JBC.line, 0.5, [2, 2]);
+  }
+  return cy - g.y;
+}
+
+/* ---------------- 대화 (지온 ↔ 나) ---------------- */
+function jbpChatBubble(doc, bEl, x, y, w){
+  var isMe = jbpHas(bEl, "me"), av = 20, avGap = 5;
+  var bub = bEl.querySelector(".jb-bub"), ps = bub ? bub.querySelectorAll("p") : [];
+  var maxBubW = w * 0.86 - av - avGap - 2;
+  var textW = maxBubW - 18;
+  var fk = isMe ? "B" : "R", fs = 9.15, lh = 14.8, pgap = 5;
+  var paras = [], nLines = 0, maxLW = 0;
+  for (var p = 0; p < ps.length; p++){
+    var ls = jbpWrap(doc, jbpTxt(ps[p]), fs, textW, fk);
+    if (!ls.length) continue;
+    paras.push(ls); nLines += ls.length;
+    ls.forEach(function(l){ maxLW = Math.max(maxLW, jbpTw(doc, l, fs, fk)); });
+  }
+  if (!paras.length) return 0;
+  var bubW = Math.min(maxBubW, Math.max(54, maxLW + 20));
+  var bubH = 14 + nLines * lh + (paras.length - 1) * pgap;
+  var bx;
+  if (isMe){
+    var ax = x + w - av;
+    doc.circle(ax + av / 2, y + 1 + av / 2, av, JBC.navy);
+    doc.text("나", ax + av / 2, y + 1 + 6.6, 10, 7.2, {font: "B", color: JBC.white, align: "center"});
+    bx = x + w - av - avGap - bubW;
+    doc.rrect(bx, y, bubW, bubH, 8, JBC.navyBg, JBC.navyBd, 0.6);
+  } else {
+    doc.circle(x + av / 2, y + 1 + av / 2, av, C("1E6B3A"));
+    doc.text("지온", x + av / 2, y + 1 + 7.2, 9, 6.2, {font: "B", color: JBC.white, align: "center"});
+    bx = x + av + avGap;
+    doc.rrect(bx, y, bubW, bubH, 8, JBC.card, JBC.line, 0.6);
+  }
+  var ty = y + 7;
+  for (var q = 0; q < paras.length; q++){
+    for (var li = 0; li < paras[q].length; li++){ doc.text(paras[q][li], bx + 9, ty, lh, fs, {font: fk, color: isMe ? JBC.navy : JBC.ink2}); ty += lh; }
+    if (q < paras.length - 1) ty += pgap;
+  }
+  return bubH;
+}
+function jbpChat(el, g){
+  var doc = g.doc, bs = jbpKids(el).filter(function(k){ return jbpHas(k, "jb-b"); });
+  var cy = g.y, gap = 7;
+  for (var i = 0; i < bs.length; i++){
+    if (i > 0) cy += gap;
+    cy += jbpChatBubble(doc, bs[i], g.x, cy, g.w);
+  }
+  return cy - g.y;
+}
+
+/* ---------------- 핵심 박스 ---------------- */
+function jbpKey(el, g){
+  var doc = g.doc, b = el.querySelector("b"), label = b ? jbpTxt(b) : "핵심", rest = "";
+  for (var n = el.firstChild; n; n = n.nextSibling){ if (n !== b) rest += (n.textContent || ""); }
+  rest = rest.replace(/\s+/g, " ").replace(/^ | $/g, "");
+  var lines = jbpWrap(doc, rest, 9.0, g.w - 22, "B");
+  var h = 7 + 11 + lines.length * 14.2 + 7;
+  doc.rrect(g.x, g.y, g.w, h, 10, JBC.cream2, JBC.chipGoldBd, 0.7);
+  doc.text(label, g.x + 11, g.y + 6, 11, 7.8, {font: "B", color: JBC.gold});
+  for (var i = 0; i < lines.length; i++) doc.text(lines[i], g.x + 11, g.y + 17 + i * 14.2, 14.2, 9.0, {font: "B", color: JBC.creamInk});
+  return h;
+}
+
+/* ---------------- 원문 섹션 · 문단 상자 ---------------- */
+function jbpSec(el, g){
+  var doc = g.doc, cy = g.y;
+  var no = el.querySelector(".jb-sec-no"), tt = el.querySelector(".jb-sec-t");
+  var d = 13, cxm = g.x + d / 2;
+  doc.circle(cxm, cy + d / 2, d, JBC.gold);
+  if (no) doc.text(jbpTxt(no), cxm, cy + 1.4, 11, 7.4, {font: "B", color: JBC.card, align: "center"});
+  var tlines = tt ? jbpWrap(doc, jbpTxt(tt), 11.2, g.w - d - 8, "S") : [];
+  for (var i = 0; i < tlines.length; i++) doc.text(tlines[i], g.x + d + 6, cy + i * 14.6, 14.6, 11.2, {font: "S", color: JBC.navy});
+  cy += Math.max(d, tlines.length * 14.6) + 4;
+  var kids = jbpKids(el).filter(function(k){ return !jbpHas(k, "jb-sec-h"); });
+  for (var k = 0; k < kids.length; k++){
+    if (k > 0) cy += 5;
+    cy += jbpNode(kids[k], {doc: doc, x: g.x, y: cy, w: g.w});
+  }
+  return cy - g.y;
+}
+function jbpDtext(el, g){
+  var doc = g.doc, padX = 11, padY = 9, pos = doc.ops.length, cy = g.y + padY;
+  var kids = jbpKids(el).filter(function(k){ return k.tagName && k.tagName.toLowerCase() === "p"; });
+  if (!kids.length) kids = jbpKids(el);
+  for (var i = 0; i < kids.length; i++){
+    if (i > 0) cy += 5;
+    cy += jbpParaBlock(kids[i], {doc: doc, x: g.x + padX, y: cy, w: g.w - padX * 2}, 9.5, 16.0, "R", JBC.ink2);
+  }
+  var h = (cy + padY) - g.y;
+  jbpBehind(doc, pos, function(dd){ dd.rrect(g.x, g.y, g.w, h, 11, JBC.card, JBC.line, 0.7); });
+  return h;
+}
+
+/* ---------------- 궁합 두 사람 카드 · 점수 ---------------- */
+function jbpWhoCardPlan(doc, card, cw){
+  var b = card.querySelector("b"), dm = card.querySelector(".dm"), els = card.querySelectorAll(".el");
+  var iw = cw - 16, out = {b: [], dm: [], el: []}, h = 14;
+  if (b){ out.b = jbpWrap(doc, jbpTxt(b), 9.6, iw, "B"); h += out.b.length * 13; }
+  if (dm){ out.dm = jbpWrap(doc, jbpTxt(dm), 8.8, iw, "B"); h += 3 + out.dm.length * 12.2; }
+  for (var i = 0; i < els.length; i++){ var ls = jbpWrap(doc, jbpTxt(els[i]), 7.8, iw, "B"); out.el.push(ls); h += 2 + ls.length * 10.8; }
+  out.h = h;
+  return out;
+}
+function jbpWhoCardDraw(doc, card, plan, x, y, w, h){
+  doc.rrect(x, y, w, h, 11, JBC.cream2, JBC.line2, 0.7);
+  var cy = y + 7, i, j;
+  for (i = 0; i < plan.b.length; i++){ doc.text(plan.b[i], x + w / 2, cy, 13, 9.6, {font: "B", color: JBC.navy, align: "center"}); cy += 13; }
+  if (plan.dm.length){
+    cy += 3;
+    for (i = 0; i < plan.dm.length; i++){ doc.text(plan.dm[i], x + w / 2, cy, 12.2, 8.8, {font: "B", color: JBC.ink, align: "center"}); cy += 12.2; }
+  }
+  for (j = 0; j < plan.el.length; j++){
+    cy += 2;
+    for (i = 0; i < plan.el[j].length; i++){ doc.text(plan.el[j][i], x + w / 2, cy, 10.8, 7.8, {font: "B", color: JBC.sub, align: "center"}); cy += 10.8; }
+  }
+}
+function jbpTwo(el, g){
+  var doc = g.doc, cards = jbpKids(el).filter(function(k){ return jbpHas(k, "jb-who-card"); });
+  if (!cards.length) return 0;
+  var gap = 6, cw = (g.w - gap * (cards.length - 1)) / cards.length, i;
+  var plans = cards.map(function(c){ return jbpWhoCardPlan(doc, c, cw); });
+  var maxH = 0; plans.forEach(function(p){ if (p.h > maxH) maxH = p.h; });
+  for (i = 0; i < cards.length; i++) jbpWhoCardDraw(doc, cards[i], plans[i], g.x + i * (cw + gap), g.y, cw, maxH);
+  return maxH;
+}
+function jbpScore(el, g){
+  var doc = g.doc, cy = g.y, i;
+  var num = el.querySelector(".jb-scnum"), gr = el.querySelector(".jb-scgrade"), ds = el.querySelector(".jb-scdesc");
+  if (num){
+    var big = num.firstChild && num.firstChild.nodeType === 3 ? String(num.firstChild.textContent).trim() : jbpTxt(num);
+    var sm = num.querySelector("small"), smT = sm ? jbpTxt(sm) : "";
+    var bigW = jbpTw(doc, big, 25, "S"), smW = smT ? jbpTw(doc, smT, 8.4, "B") : 0;
+    var tot = bigW + (smT ? 4 + smW : 0), sx = g.x + g.w / 2 - tot / 2;
+    doc.text(big, sx, cy, 30, 25, {font: "S", color: C("9C7326")});
+    if (smT) doc.text(smT, sx + bigW + 4, cy + 15, 12, 8.4, {font: "B", color: JBC.muted});
+    cy += 30;
+  }
+  if (gr){
+    var gl = jbpWrap(doc, jbpTxt(gr), 11, g.w, "B");
+    for (i = 0; i < gl.length; i++) doc.text(gl[i], g.x + g.w / 2, cy, 15, 11, {font: "B", color: JBC.navy, align: "center"});
+    cy += gl.length * 15;
+  }
+  if (ds){
+    var dl = jbpWrap(doc, jbpTxt(ds), 8.4, g.w, "B");
+    for (i = 0; i < dl.length; i++) doc.text(dl[i], g.x + g.w / 2, cy + 1, 12.4, 8.4, {font: "B", color: JBC.sub, align: "center"});
+    cy += dl.length * 12.4 + 1;
+  }
+  return cy - g.y;
+}
+
+/* ---------------- 일운 달력 조각 ---------------- */
+function jbpBalls(el, g){
+  var doc = g.doc, balls = jbpKids(el).filter(function(k){ return jbpHas(k, "jb-ball"); });
+  var d = 21, gap = 5, x = g.x, cy = g.y, used = false;
+  for (var i = 0; i < balls.length; i++){
+    if (used && x + d > g.x + g.w + 0.01){ x = g.x; cy += d + gap; }
+    var b = balls[i], col = C("876410");
+    if (jbpHas(b, "c-yellow")) col = C("C99A1E");
+    else if (jbpHas(b, "c-blue")) col = JBC.blue;
+    else if (jbpHas(b, "c-red")) col = JBC.red;
+    else if (jbpHas(b, "c-grey")) col = C("7C7C7C");
+    else if (jbpHas(b, "c-green")) col = JBC.green;
+    doc.circle(x + d / 2, cy + d / 2, d, col);
+    doc.text(jbpTxt(b), x + d / 2, cy + 6.3, 11, 8.0, {font: "B", color: JBC.white, align: "center"});
+    x += d + gap; used = true;
+  }
+  return used ? (cy + d - g.y) : 0;
+}
+function jbpHbar(el, g){
+  var doc = g.doc, cols = jbpKids(el).filter(function(k){ return jbpHas(k, "jb-hcol"); });
+  if (!cols.length) return 0;
+  var n = cols.length, gap = 2, colW = (g.w - gap * (n - 1)) / n, barH = 38, bottom = g.y + barH;
+  for (var i = 0; i < n; i++){
+    var c = cols[i], cx = g.x + i * (colW + gap), bar = c.querySelector("i");
+    if (bar){
+      var bs = jbpStyle(bar), pct = parseFloat(bs.height || "0"); if (isNaN(pct)) pct = 0;
+      var bh = Math.max(2, barH * pct / 100), bw = Math.min(colW * 0.66, 18);
+      doc.rrect(cx + (colW - bw) / 2, bottom - bh, bw, bh, 2, jbpHex(bs.background, JBC.gold2));
+    }
+    var sp = c.querySelector("span");
+    if (sp) doc.text(jbpTxt(sp), cx + colW / 2, bottom + 2, 9, 6.8, {font: "B", color: JBC.sub, align: "center"});
+  }
+  return barH + 12;
+}
+function jbpDayhead(el, g){
+  var doc = g.doc, cy = g.y;
+  var date = jbpTxt(el.querySelector(".jb-daydate")), gz = jbpTxt(el.querySelector(".jb-daygz"));
+  var bd = el.querySelector(".jb-daybadge"), bw = 22;
+  doc.text(date, g.x, cy + 1, 18, 12.4, {font: "S", color: JBC.navy});
+  if (gz){
+    var dw = jbpTw(doc, date, 12.4, "S");
+    doc.text(gz, g.x + dw + 8, cy + 4.5, 14, 9.2, {font: "B", color: JBC.goldInk});
+  }
+  if (bd){
+    var bt = jbpTxt(bd), lvl = jbpHas(bd, "good") ? "good" : (jbpHas(bd, "warn") ? "warn" : "mid");
+    var bg = lvl === "good" ? C("E3F1E7") : (lvl === "warn" ? C("FBE6E0") : C("F1EBDA"));
+    var ink = lvl === "good" ? JBC.green : (lvl === "warn" ? JBC.red : JBC.sub);
+    var bwid = Math.min(g.w * 0.5, jbpTw(doc, bt, 8.0, "B") + 16), bx = g.x + g.w - bwid;
+    doc.rrect(bx, cy + 1.5, bwid, 16, 8, bg);
+    doc.text(ellipsis(doc, bt, 8.0, bwid - 8, "B"), bx + bwid / 2, cy + 3.8, 12, 8.0, {font: "B", color: ink, align: "center"});
+  }
+  return bw + 2;
+}
+function jbpCalW(el, g){
+  var doc = g.doc, spans = jbpKids(el).filter(function(k){ return k.tagName && k.tagName.toLowerCase() === "span"; });
+  if (!spans.length) return 0;
+  var n = spans.length, gap = 2.5, cw = (g.w - gap * (n - 1)) / n;
+  for (var i = 0; i < n; i++){
+    var col = jbpHas(spans[i], "sun") ? JBC.red : (jbpHas(spans[i], "sat") ? JBC.blue : JBC.muted);
+    doc.text(jbpTxt(spans[i]), g.x + i * (cw + gap) + cw / 2, g.y, 11, 7.9, {font: "B", color: col, align: "center"});
+  }
+  return 12;
+}
+function jbpCalG(el, g){
+  var doc = g.doc, cells = jbpKids(el).filter(function(k){ return jbpHas(k, "jb-cel"); });
+  if (!cells.length) return 0;
+  var gap = 2.5, cw = (g.w - gap * 6) / 7, ch = 30, dy = 2.5, cy = g.y;
+  for (var i = 0; i < cells.length; i++){
+    var c = cells[i], col = i % 7, row = Math.floor(i / 7);
+    var cx = g.x + col * (cw + gap), ry = cy + row * (ch + dy);
+    if (jbpHas(c, "blank")){
+      var bb = c.querySelector("b");
+      if (bb) doc.text(jbpTxt(bb), cx + cw / 2, ry + 9, 12, 7.8, {font: "B", color: C("CBC2AD"), align: "center"});
+      continue;
+    }
+    var lvl = jbpHas(c, "good") ? "good" : (jbpHas(c, "warn") ? "warn" : "mid");
+    var bg = lvl === "good" ? C("FBF4DC") : (lvl === "warn" ? C("FBE9E3") : JBC.card);
+    var bd = lvl === "good" ? C("E0C27A") : (lvl === "warn" ? C("E9B7AA") : C("E2D6B8"));
+    var today = jbpHas(c, "today"), sun = jbpHas(c, "sun"), sat = jbpHas(c, "sat");
+    doc.rrect(cx, ry, cw, ch, 5, bg, today ? JBC.navy : bd, today ? 1.1 : 0.6);
+    var b = c.querySelector("b"), em = c.querySelector("em"), u = c.querySelector("u");
+    if (b) doc.text(jbpTxt(b), cx + cw / 2, ry + 1.0, 11, 8.3, {font: "B", color: sun ? JBC.red : (sat ? JBC.blue : JBC.ink), align: "center"});
+    if (em) doc.text(jbpTxt(em), cx + cw / 2, ry + 10.6, 9, 6.5, {font: "B", color: JBC.ink, align: "center"});
+    if (u) doc.text(jbpTxt(u), cx + cw / 2, ry + 19.6, 9, 7.2, {font: "B", color: lvl === "good" ? JBC.green : (lvl === "warn" ? JBC.red : JBC.sub), align: "center"});
+  }
+  var rows = Math.ceil(cells.length / 7);
+  return rows * (ch + dy);
+}
+
+/* ---------------- 오행 오각형 SVG → PDF 벡터 ---------------- */
+function jbpSvg(doc, el, g){
+  var vb = String(el.getAttribute("viewBox") || "0 0 260 214").split(/[\s,]+/).map(Number);
+  var vw = vb[2] || 260, vh = vb[3] || 214;
+  var maxW = Math.min(g.w, 235), s = maxW / vw, ox = g.x + (g.w - maxW) / 2, oy = g.y;
+  function P(p){ return [(ox + p[0] * s).toFixed(2), (doc.H - (oy + p[1] * s)).toFixed(2)]; }
+  var H = doc.H, kids = el.children, i;
+  for (i = 0; i < kids.length; i++){
+    var k = kids[i], tag = (k.tagName || "").toLowerCase();
+    if (tag === "line"){
+      var lx1 = Number(k.getAttribute("x1")), ly1 = Number(k.getAttribute("y1")), lx2 = Number(k.getAttribute("x2")), ly2 = Number(k.getAttribute("y2"));
+      doc.line(ox + lx1 * s, oy + ly1 * s, ox + lx2 * s, oy + ly2 * s, jbpHex(k.getAttribute("stroke"), JBC.line), (Number(k.getAttribute("stroke-width")) || 1) * s * 0.8);
+    } else if (tag === "circle"){
+      var ccx = Number(k.getAttribute("cx")), ccy = Number(k.getAttribute("cy")), cr = Number(k.getAttribute("r")) || 3;
+      doc.circle(ox + ccx * s, oy + ccy * s, 2 * cr * s, jbpHex(k.getAttribute("fill"), JBC.gold2));
+    } else if (tag === "polygon"){
+      var pts = String(k.getAttribute("points") || "").trim().split(/\s+/).map(function(q){ return q.split(",").map(Number); });
+      if (!pts.length || !pts[0].length) continue;
+      var fillA = k.getAttribute("fill") || "none", strokeA = k.getAttribute("stroke") || "none";
+      var op = "q ";
+      if (fillA !== "none"){ var fc = jbpHex(fillA, JBC.card); op += f3(fc[0]) + " " + f3(fc[1]) + " " + f3(fc[2]) + " rg "; }
+      if (strokeA !== "none"){ var sc = jbpHex(strokeA, JBC.line); op += f3(sc[0]) + " " + f3(sc[1]) + " " + f3(sc[2]) + " RG " + ((Number(k.getAttribute("stroke-width")) || 1) * s).toFixed(2) + " w "; }
+      var dstr = "";
+      for (var j = 0; j < pts.length; j++){
+        var q = P(pts[j]); dstr += q[0] + " " + q[1] + (j === 0 ? " m " : " l ");
+      }
+      op += dstr + "h " + (fillA !== "none" && strokeA !== "none" ? "B" : (fillA !== "none" ? "f" : "S")) + " Q";
+      doc.ops.push(op);
+    } else if (tag === "text"){
+      var tx = Number(k.getAttribute("x")), ty = Number(k.getAttribute("y"));
+      var fs = (Number(k.getAttribute("font-size")) || 13) * s;
+      var anc = k.getAttribute("text-anchor") || "start";
+      var al = anc === "middle" ? "center" : (anc === "end" ? "right" : undefined);
+      var top = oy + ty * s - fs * 0.93;
+      doc.text(jbpTxt(k), ox + tx * s, top, fs * 1.1, fs, {font: "B", color: jbpHex(k.getAttribute("fill"), JBC.ink), align: al});
+    }
+  }
+  return vh * s + 4;
+}
+
+/* ---------------- 카드 (금테 상자) ---------------- */
+function jbpCardTitle(doc, h4, x, y, w){
+  var small = h4.querySelector("small"), main = "";
+  for (var n = h4.firstChild; n; n = n.nextSibling){ if (n !== small) main += (n.textContent || ""); }
+  main = main.replace(/\s+/g, " ").replace(/^ | $/g, "");
+  var st = small ? jbpTxt(small) : "";
+  var fs = 10.4, sfs = 8.0;
+  var mw = jbpTw(doc, main, fs, "S"), sw = st ? jbpTw(doc, st, sfs, "B") : 0;
+  if (!st || mw + 7 + sw <= w){
+    if (main) doc.text(main, x, y, 14, fs, {font: "S", color: JBC.navy});
+    if (st) doc.text(st, x + mw + 7, y + 2, 12, sfs, {font: "B", color: JBC.muted});
+    return 14;
+  }
+  /* 제목이 길면: 제목 여러 줄 + 작은 설명 다음 줄 */
+  var ml = jbpWrap(doc, main, fs, w, "S"), cy = y, i;
+  for (i = 0; i < ml.length; i++){ doc.text(ml[i], x, cy, 14, fs, {font: "S", color: JBC.navy}); cy += 14; }
+  var sl = jbpWrap(doc, st, sfs, w, "B");
+  for (i = 0; i < sl.length; i++){ doc.text(sl[i], x, cy + 1, 11.6, sfs, {font: "B", color: JBC.muted}); cy += 11.6; }
+  return (cy + 1) - y;
+}
+function jbpCard(el, g){
+  var doc = g.doc, padX = 10, padT = 9, padB = 10;
+  var h4 = el.querySelector("h4");
+  var innerX = g.x + padX, innerW = g.w - padX * 2, cy = g.y + padT, pos = doc.ops.length;
+  if (h4){ cy += jbpCardTitle(doc, h4, innerX, cy, innerW); cy += 3; }
+  var kids = jbpKids(el).filter(function(k){ return k !== h4; });
+  for (var i = 0; i < kids.length; i++){
+    if (i > 0) cy += jbpMt(kids[i], 5);
+    cy += jbpNode(kids[i], {doc: doc, x: innerX, y: cy, w: innerW});
+  }
+  var h = (cy + padB) - g.y;
+  jbpBehind(doc, pos, function(dd){ dd.rrect(g.x, g.y, g.w, h, 11, JBC.card, JBC.line, 0.7); });
+  return h;
+}
+
+/* ---------------- 요약: 그림 · 한 줄 · 사실 카드 ---------------- */
+function jbpHero(el, g){
+  var doc = g.doc, two = jbpHas(el, "two"), pos = doc.ops.length;
+  var imgs = el.querySelectorAll("img"), cap = el.querySelector(".jb-cap");
+  var padX = 8, padT = 8, padB = 8;
+  var iw = two ? Math.min(148, (g.w - padX * 2 - 10) / 2) : Math.min(212, g.w - padX * 2);
+  var ih = iw, cy = g.y + padT, n = imgs.length, i;
+  var totalW = two ? (n * iw + (n - 1) * 10) : iw, sx = g.x + (g.w - totalW) / 2;
+  for (i = 0; i < n; i++){
+    var key = jbpImgKey(imgs[i].getAttribute("src"));
+    var im = key && doc.imgs ? doc.imgs[key] : null;
+    var dx = sx + i * (iw + 10);
+    if (im) doc.image(key, dx, cy, iw, ih, {round: 9});
+    else doc.rrect(dx, cy, iw, ih, 9, T.cardWarm, JBC.line2, 0.7);
+  }
+  if (n) cy += ih + 5;
+  if (cap){
+    var cl = jbpWrap(doc, jbpTxt(cap), 8.2, g.w - 24, "B");
+    for (var j = 0; j < cl.length; j++) doc.text(cl[j], g.x + g.w / 2, cy + j * 11.8, 11.8, 8.2, {font: "B", color: JBC.sub, align: "center"});
+    cy += cl.length * 11.8;
+  }
+  var h = (cy + padB) - g.y;
+  jbpBehind(doc, pos, function(dd){ dd.rrect(g.x, g.y, g.w, h, 12, JBC.cream, JBC.line2, 0.8); });
+  return h;
+}
+function jbpLeadbox(el, g){
+  var doc = g.doc, padX = 11, padY = 9, pos = doc.ops.length;
+  var lines = jbpWrap(doc, jbpTxt(el), 10.0, g.w - padX * 2, "B");
+  var cy = g.y + padY;
+  for (var i = 0; i < lines.length; i++){ doc.text(lines[i], g.x + padX, cy, 15.6, 10.0, {font: "B", color: JBC.ink}); cy += 15.6; }
+  var h = (cy + padY) - g.y;
+  jbpBehind(doc, pos, function(dd){ dd.rrect(g.x, g.y, g.w, h, 11, JBC.cream2, JBC.chipGoldBd, 0.75); });
+  return h;
+}
+function jbpFactPlan(doc, card, cw){
+  var b = card.querySelector("b"), sp = card.querySelector("span"), em = card.querySelector("em");
+  var iw = cw - 18, out = {
+    b: b ? jbpWrap(doc, jbpTxt(b), 7.8, iw, "B") : [],
+    s: sp ? jbpWrap(doc, jbpTxt(sp), 9.2, iw, "B") : [],
+    e: em ? jbpWrap(doc, jbpTxt(em), 7.8, iw, "B") : []
+  };
+  out.h = 12 + out.b.length * 10.8 + (out.s.length ? 2 + out.s.length * 13.2 : 0) + (out.e.length ? 2 + out.e.length * 10.6 : 0) + 2;
+  return out;
+}
+function jbpFacts(el, g){
+  var doc = g.doc, cards = jbpKids(el).filter(function(k){ return jbpHas(k, "jb-fact"); });
+  if (!cards.length) return 0;
+  var gap = 6, cw = (g.w - gap) / 2, cy = g.y, i, j, col;
+  for (i = 0; i < cards.length; i += 2){
+    var row = cards.slice(i, i + 2), plans = row.map(function(c){ return jbpFactPlan(doc, c, cw); });
+    var rh = Math.max.apply(null, plans.map(function(p){ return p.h; }));
+    for (j = 0; j < row.length; j++){
+      var x = g.x + j * (cw + gap), p = plans[j];
+      doc.rrect(x, cy, cw, rh, 10, C("FFF9EA"), JBC.line2, 0.7);
+      var ty = cy + 6;
+      for (col = 0; col < p.b.length; col++){ doc.text(p.b[col], x + 9, ty, 10.8, 7.8, {font: "B", color: JBC.gold}); ty += 10.8; }
+      if (p.s.length){ ty += 2; for (col = 0; col < p.s.length; col++){ doc.text(p.s[col], x + 9, ty, 13.2, 9.2, {font: "B", color: JBC.navy}); ty += 13.2; } }
+      if (p.e.length){ ty += 2; for (col = 0; col < p.e.length; col++){ doc.text(p.e[col], x + 9, ty, 10.6, 7.8, {font: "B", color: JBC.sub}); ty += 10.6; } }
+    }
+    cy += rh + gap;
+  }
+  return cy - gap - g.y;
+}
+
+/* ---------------- 기타 ---------------- */
+function jbpNote(el, g){
+  var doc = g.doc, st = jbpStyle(el), center = String(st["text-align"] || "") === "center";
+  var lines = jbpWrap(doc, jbpTxt(el), 7.9, g.w, "R");
+  for (var i = 0; i < lines.length; i++) doc.text(lines[i], center ? g.x + g.w / 2 : g.x, g.y + i * 12.4, 12.4, 7.9, {font: "R", color: JBC.muted, align: center ? "center" : undefined});
+  return lines.length * 12.4;
+}
+function jbpFlexRow(el, g){
+  var doc = g.doc, cx = g.x, cy = g.y, rowH = 0, used = false, kids = jbpKids(el);
+  for (var i = 0; i < kids.length; i++){
+    var k = kids[i];
+    if (jbpHas(k, "jb-chip")){
+      var st = jbpChipStyle(k), small = jbpHas(k, "small"), fs = small ? 7.0 : 7.9, hs = small ? 12.6 : 15.4;
+      var t = jbpTxt(k), cw = Math.min(g.w, jbpTw(doc, t, fs, "B") + 15);
+      if (used && cx + cw > g.x + g.w + 0.01){ cy += rowH + 4; cx = g.x; rowH = 0; }
+      doc.rrect(cx, cy, cw, hs, hs / 2, st.bg, st.bd, 0.55);
+      doc.text(ellipsis(doc, t, fs, cw - 5, "B"), cx + cw / 2, cy + (hs - fs * 1.3) / 2, fs * 1.3, fs, {font: "B", color: st.ink, align: "center"});
+      cx += cw + 4; rowH = Math.max(rowH, hs); used = true;
+    } else {
+      var tt = jbpTxt(k); if (!tt) continue;
+      var bs = jbpStyle(k), big = parseFloat(bs["font-size"] || "12.5"); if (isNaN(big)) big = 12.5;
+      big = Math.max(8.2, big * 0.72);
+      var ww = jbpTw(doc, tt, big, "B"), hh = Math.max(15.4, big + 5);
+      if (used && cx + ww > g.x + g.w + 0.01){ cy += rowH + 4; cx = g.x; rowH = 0; }
+      doc.text(tt, cx, cy + (hh - big * 1.32) / 2, big * 1.32, big, {font: "B", color: jbpHex(bs.color, JBC.navy)});
+      cx += ww + 5; rowH = Math.max(rowH, hh); used = true;
+    }
+  }
+  return used ? (cy + rowH - g.y) : 0;
+}
+function jbpGenericDiv(el, g){
+  var doc = g.doc, st = jbpStyle(el), cy = g.y;
+  if (st.display === "flex") return jbpFlexRow(el, g);
+  var padT = st.padding ? (parseFloat(st.padding) || 0) * 0.72 : 0;
+  if (isNaN(padT)) padT = 0;
+  var topGap = padT ? Math.min(6, padT * 0.55) : 0;
+  cy += topGap;
+  var kids = jbpKids(el);
+  for (var i = 0; i < kids.length; i++){
+    if (i > 0) cy += jbpMt(kids[i], 5);
+    cy += jbpNode(kids[i], {doc: doc, x: g.x, y: cy, w: g.w});
+  }
+  cy += topGap * 0.5;
+  if (String(st["border-top"] || "").indexOf("dashed") >= 0) doc.line(g.x, g.y + 0.5, g.x + g.w, g.y + 0.5, JBC.line, 0.55, [2, 2]);
+  return cy - g.y;
+}
+function jbpKidsFlow(el, g, gap){
+  var kids = jbpKids(el), cy = g.y;
+  for (var i = 0; i < kids.length; i++){
+    if (i > 0) cy += (gap == null ? 5 : gap);
+    cy += jbpNode(kids[i], {doc: g.doc, x: g.x, y: cy, w: g.w});
+  }
+  return cy - g.y;
+}
+
+/* ---------------- 노드 하나 → 높이 ---------------- */
+function jbpNode(el, g){
+  var tag = (el.tagName || "").toLowerCase(), c = jbpCls(el);
+  if (tag === "h4") return jbpCardTitle(g.doc, el, g.x, g.y, g.w);
+  if (tag === "p") return jbpHas(el, "jb-note") ? jbpNote(el, g) : jbpParaBlock(el, g, 9.2, 15.4, "R", JBC.ink);
+  if (tag === "ul" || tag === "ol" || c.indexOf("jb-list") >= 0) return jbpList(el, g);
+  if (tag === "table") return jbpTable(el, g);
+  if (tag === "svg") return jbpSvg(g.doc, el, g);
+  if (tag === "img") return 0;
+  if (c.indexOf("jb-card") >= 0) return jbpCard(el, g);
+  if (c.indexOf("jb-chips") >= 0) return jbpChips(el, g);
+  if (c.indexOf("jb-bars") >= 0) return jbpBars(el, g);
+  if (c.indexOf("jb-cols") >= 0) return jbpCols(el, g);
+  if (c.indexOf("jb-mcols") >= 0) return jbpMcols(el, g);
+  if (c.indexOf("jb-kv") >= 0) return jbpKv(el, g);
+  if (c.indexOf("jb-chat") >= 0) return jbpChat(el, g);
+  if (c.indexOf("jb-key") >= 0) return jbpKey(el, g);
+  if (c.indexOf("jb-sec") >= 0) return jbpSec(el, g);
+  if (c.indexOf("jb-dtext") >= 0) return jbpDtext(el, g);
+  if (c.indexOf("jb-two") >= 0) return jbpTwo(el, g);
+  if (c.indexOf("jb-hero") >= 0) return jbpHero(el, g);
+  if (c.indexOf("jb-leadbox") >= 0) return jbpLeadbox(el, g);
+  if (c.indexOf("jb-btns2") >= 0) return jbpFacts(el, g);
+  if (c.indexOf("jb-score") >= 0) return jbpScore(el, g);
+  if (c.indexOf("jb-ballrow") >= 0) return jbpBalls(el, g);
+  if (c.indexOf("jb-hbar") >= 0) return jbpHbar(el, g);
+  if (c.indexOf("jb-dayhead") >= 0) return jbpDayhead(el, g);
+  if (c.indexOf("jb-calw") >= 0) return jbpCalW(el, g);
+  if (c.indexOf("jb-calg") >= 0) return jbpCalG(el, g);
+  if (c.indexOf("jb-note") >= 0) return jbpNote(el, g);
+  if (c.indexOf("jb-print") >= 0) return 0;
+  if (tag === "div" || tag === "section"){
+    if (el.getAttribute("style")) return jbpGenericDiv(el, g);
+    return jbpKidsFlow(el, g, 5);
+  }
+  var t = jbpTxt(el);
+  if (!t) return 0;
+  return jbpParaBlock(el, g, 9.2, 15.4, "R", JBC.ink);
+}
+function jbpGapBefore(el){
+  var c = jbpCls(el);
+  if (c.indexOf("jb-card") >= 0) return 7;
+  if (c.indexOf("jb-sec") >= 0) return 10;
+  if (c.indexOf("jb-dtext") >= 0 || c.indexOf("jb-note") >= 0) return 6;
+  if (c.indexOf("jb-two") >= 0 || c.indexOf("jb-key") >= 0) return 7;
+  if (c.indexOf("jb-leadbox") >= 0 || c.indexOf("jb-btns2") >= 0) return 7;
+  if (c.indexOf("jb-chat") >= 0) return 4;
+  if (c.indexOf("jb-dayhead") >= 0) return 0;
+  return 6;
+}
+
+/* =====================================================================
+   책장 한 권 → PDF 쪽 흐름
+   ===================================================================== */
+function JBBookFlow(doc, book, meta){
+  this.doc = doc; this.book = book; this.meta = meta || {};
+  this.X = 42.52; this.W = 510.24;
+  this.TOP = 82; this.BOT = 782;
+  this.recs = [];
+  this.curMeta = null; this.y = 0;
+  this.scratch = new Doc(doc.fonts, doc.imgs);
+  this.scratch.missing = doc.missing;
+  this.footLabel = this.meta.footLabel || "지온사주 사주 리포트";
+}
+JBBookFlow.prototype.pageH = function(){ return this.BOT - this.TOP; };
+JBBookFlow.prototype.measureEl = function(el){
+  var sc = this.scratch;
+  sc.ops.length = 0;
+  var h = jbpNode(el, {doc: sc, x: this.X, y: 0, w: this.W});
+  sc.ops.length = 0;
+  return h;
+};
+JBBookFlow.prototype._allocPage = function(){
+  /* Doc 생성자가 만들어 둔 빈 첫 쪽(0번)은 첫 페이지(표지)가 그대로 쓴다 */
+  var doc = this.doc;
+  if (!this.recs.length && doc.pages.length === 1 && doc.pages[0].length === 0) return 0;
+  doc.newPage();
+  return doc.pages.length - 1;
+};
+JBBookFlow.prototype.newBodyPage = function(meta){
+  var idx = this._allocPage();
+  var m = meta || this.curMeta || {};
+  this.curMeta = m;
+  var r = {idx: idx, cover: false, itemNo: m.itemNo || "", title: m.title || "", stage: m.stage || 0,
+           ipage: m.ipage || 1, icount: m.icount || 1, dayLabel: m.dayLabel || ""};
+  this.recs.push(r);
+  this.y = this.TOP;
+  return r;
+};
+JBBookFlow.prototype.flowAtom = function(el, first){
+  var h = this.measureEl(el);
+  var gap = jbpGapBefore(el);
+  if (this.y > this.TOP + 0.5 && this.y + gap + h > this.BOT) this.newBodyPage();
+  else if (!first) this.y += gap;
+  if (h > this.pageH() + 1){ this.flowTall(el); return; }
+  var used = jbpNode(el, {doc: this.doc, x: this.X, y: this.y, w: this.W});
+  this.y += used;
+};
+/* 한 덩어리가 A4 한 쪽보다 길 때: 안쪽 조각을 쪽 넘김하며 프레임(테두리 상자)을 쪽마다 다시 그린다 */
+JBBookFlow.prototype.flowTall = function(el){
+  var doc = this.doc, self = this;
+  if (jbpHas(el, "jb-sec")){
+    var sk = jbpKids(el), i;
+    for (i = 0; i < sk.length; i++){
+      var sh = this.measureEl(sk[i]);
+      if (this.y > this.TOP + 0.5 && this.y + sh > this.BOT) this.newBodyPage();
+      this.y += jbpNode(sk[i], {doc: doc, x: this.X, y: this.y, w: this.W});
+    }
+    return;
+  }
+  var isCard = jbpHas(el, "jb-card"), padX = 10, padT = 9, padB = 10;
+  var h4 = isCard ? el.querySelector("h4") : null;
+  var kids = jbpKids(el).filter(function(k){ return k !== h4; });
+  var innerW = this.W - padX * 2, innerX = this.X + padX;
+  var idx = 0, firstSeg = true;
+  while (idx < kids.length || firstSeg){
+    if (this.y > this.TOP + 0.5) this.newBodyPage();
+    var y0 = this.y, pos = doc.ops.length, cy = y0 + padT, any = false;
+    if (firstSeg && h4){ cy += jbpCardTitle(doc, h4, innerX, cy, innerW) + 3; firstSeg = false; }
+    while (idx < kids.length){
+      var k = kids[idx], kh = jbpNode(k, {doc: this.scratch, x: 0, y: 0, w: innerW});
+      var mt = any ? jbpMt(k, 5) : 0;
+      if (any && cy + mt + kh > this.BOT - padB) break;
+      cy += mt;
+      cy += jbpNode(k, {doc: doc, x: innerX, y: cy, w: innerW});
+      idx++; any = true;
+    }
+    var segH = cy + padB - y0;
+    jbpBehind(doc, pos, function(dd){ dd.rrect(self.X, y0, self.W, segH, 11, isCard ? JBC.card : JBC.card, JBC.line, 0.7); });
+    this.y = y0 + segH;
+    if (!any && idx < kids.length) break;
+  }
+};
+JBBookFlow.prototype.build = function(){
+  var book = this.book, pages = (book && book.pages) || [], items = (book && book.items) || [];
+  for (var i = 0; i < pages.length; i++){
+    var p = pages[i]; if (!p) continue;
+    var it = items[p.itIndex] || {};
+    var meta = {itemNo: it.no || p.item || "", title: it.title || "", stage: p.stage || 0, ipage: p.ipage || 1, icount: p.icount || 1};
+    if (p.day) meta.dayLabel = (p.day) + "일";
+    var html = jbClean(p.html || "").replace(/<button[^>]*class="jb-print"[^>]*>[\s\S]*?<\/button>/g, "");
+    var root = jbpParse(html);
+    if (!root) continue;
+    if (p.stage === 0){ this.drawCover(root, meta); continue; }
+    this.newBodyPage(meta);
+    var kids = jbpKids(root);
+    for (var k = 0; k < kids.length; k++){
+      var el = kids[k];
+      if (el.tagName === "BUTTON" && jbpHas(el, "jb-print")) continue;
+      this.flowAtom(el, k === 0 || this.y <= this.TOP + 0.5);
+    }
+    this.y = this.BOT;
+  }
+  return this.recs.length;
+};
+/* ---------- 표지 (1쪽) ---------- */
+JBBookFlow.prototype.drawCover = function(root, meta){
+  var doc = this.doc, self = this;
+  var cidx = this._allocPage();
+  var rec = {idx: cidx, cover: true, itemNo: meta.itemNo, title: meta.title, stage: 0, ipage: meta.ipage, icount: meta.icount, dayLabel: ""};
+  this.recs.push(rec);
+  var cx = this.X + this.W / 2, W = this.W, i;
+  function Q(sel){ return root.querySelector(sel); }
+  var brand = jbpTxt(Q(".jb-brand")) || "地 溫 · Z I O N";
+  var kind = jbpTxt(Q(".jb-kind")) || "지온사주 · 항목 리포트";
+  var onset = jbpTxt(Q(".jb-onset")) || ("NO. " + meta.itemNo);
+  var otitle = jbpTxt(Q(".jb-otitle")) || meta.title;
+  var olead = jbpTxt(Q(".jb-olead"));
+  var owho = jbpTxt(Q(".jb-owho"));
+  var odate = jbpTxt(Q(".jb-odate"));
+  var oc = Q(".jb-oconfig");
+  var cfgB = oc && oc.querySelector("b") ? jbpTxt(oc.querySelector("b")) : "이 리포트의 구성";
+  var cfgRest = oc ? jbpTxt(oc).replace(cfgB, "").replace(/^\s+/, "") : "표지 · 요약 · 차트 · 대화 · 원문";
+  var otitle2 = jbClean(otitle), olead2 = jbClean(olead);
+  var titleSize = 23, titleLines = jbpWrap(doc, otitle2, titleSize, W - 40, "S");
+  var leadLines = olead2 ? jbpWrap(doc, olead2, 10.4, W - 110, "B") : [];
+  var whoLines = owho ? jbpWrap(doc, owho, 11.2, W - 70, "B") : [];
+  var cfgW = jbpTw(doc, cfgB, 9.0, "B") + 5 + jbpTw(doc, cfgRest, 9.2, "B") + 34;
+
+  var bands = [];
+  bands.push({h: 14, fn: function(y){ doc.text(brand, cx, y, 14, 10.0, {font: "B", color: JBC.gold, align: "center", sp: 2.6}); }});
+  bands.push({gap: 2, h: 14, fn: function(y){ doc.text(kind, cx, y, 14, 8.8, {font: "B", color: C("6B5A3A"), align: "center"}); }});
+  bands.push({gap: 16, h: 17, fn: function(y){ var ww = jbpTw(doc, onset, 8.6, "B") + 28; doc.rrect(cx - ww / 2, y, ww, 17, 8.5, JBC.navy); doc.text(onset, cx, y + 3.2, 12, 8.6, {font: "B", color: JBC.white, align: "center"}); }});
+  bands.push({gap: 18, h: titleLines.length * 30, fn: function(y){ for (var j = 0; j < titleLines.length; j++) doc.text(titleLines[j], cx, y + j * 30, 30, titleSize, {font: "S", color: JBC.navy, align: "center"}); }});
+  if (leadLines.length) bands.push({gap: 10, h: leadLines.length * 16.4, fn: function(y){ for (var j = 0; j < leadLines.length; j++) doc.text(leadLines[j], cx, y + j * 16.4, 16.4, 10.4, {font: "B", color: C("3B3F47"), align: "center"}); }});
+  bands.push({gap: 14, h: 2.4, fn: function(y){ doc.rrect(cx - 20, y, 40, 2.4, 1.2, JBC.gold2); }});
+  if (whoLines.length) bands.push({gap: 14, h: whoLines.length * 16, fn: function(y){ for (var j = 0; j < whoLines.length; j++) doc.text(whoLines[j], cx, y + j * 16, 16, 11.2, {font: "B", color: JBC.ink, align: "center"}); }});
+  if (odate) bands.push({gap: 3, h: 11, fn: function(y){ doc.text(odate, cx, y, 11, 8.4, {font: "R", color: JBC.muted, align: "center"}); }});
+  bands.push({gap: 16, h: 44, fn: function(y){ drawSeal(doc, cx - 22, y, 1); }});
+  bands.push({gap: 18, h: 24, fn: function(y){ var bx = cx - cfgW / 2; doc.rrect(bx, y, cfgW, 24, 9, JBC.cream2, JBC.chipGoldBd, 0.75); var b1w = jbpTw(doc, cfgB, 9.0, "B"); doc.text(cfgB, bx + 14, y + 5.6, 13, 9.0, {font: "B", color: JBC.gold}); doc.text(cfgRest, bx + 14 + b1w + 5, y + 5.4, 13, 9.2, {font: "B", color: JBC.navy}); }});
+  bands.push({gap: 12, h: 11, fn: function(y){ doc.text(meta.itemNo + " " + jbClean(meta.title || "") + " · 표지 · 전체 " + meta.icount + "쪽", cx, y, 11, 8.2, {font: "B", color: JBC.muted, align: "center"}); }});
+  var total = 0;
+  bands.forEach(function(b, bi){ total += (bi ? (b.gap || 0) : 0) + b.h; });
+  var y = Math.max(100, Math.round((doc.H - total) / 2 - 10));
+  /* 매화 가지 장식 — 표지 위쪽 좌우 */
+  try { drawPlumMotif(doc, cx - 150, y - 8, 0.72, true); drawPlumMotif(doc, cx + 150, y - 8, 0.72, false); } catch(e){}
+  for (i = 0; i < bands.length; i++){
+    if (i) y += bands[i].gap || 0;
+    bands[i].fn(y);
+    y += bands[i].h;
+  }
+};
+JBBookFlow.prototype.drawHeader = function(rec){
+  var doc = this.doc, x = this.X, w = this.W, i;
+  doc.text(rec.itemNo, x, 25, 14, 9.6, {font: "B", color: JBC.gold});
+  var nx = x + jbpTw(doc, rec.itemNo, 9.6, "B") + 8;
+  var rightW = 74;
+  var title = ellipsis(doc, jbClean(rec.title || ""), 12.4, w - (nx - x) - rightW, "S");
+  doc.text(title, nx, 22, 18, 12.4, {font: "S", color: JBC.navy});
+  if (rec.dayLabel){
+    var dlw = jbpTw(doc, rec.dayLabel, 8.4, "B");
+    doc.text(rec.dayLabel, x + w - rightW - dlw - 6, 25.4, 13, 8.4, {font: "B", color: JBC.goldInk, align: "right"});
+  }
+  doc.text(rec.ipage + " / " + rec.icount + "쪽", x + w, 25.6, 13, 8.0, {font: "B", color: JBC.muted, align: "right"});
+  var gap = 4, bw = (w - gap * 4) / 5, by = 44, bh = 14;
+  for (i = 0; i < 5; i++){
+    var bx = x + i * (bw + gap);
+    if (i === rec.stage){
+      doc.rrect(bx, by, bw, bh, 4, JBC.navy);
+      doc.text(JBP_STAGES[i], bx + bw / 2, by + 2.0, 10, 7.4, {font: "B", color: JBC.white, align: "center"});
+    } else {
+      doc.rrect(bx, by, bw, bh, 4, JBC.card, C("DED3B6"), 0.55);
+      doc.text(JBP_STAGES[i], bx + bw / 2, by + 2.0, 10, 7.4, {font: "B", color: JBC.sub, align: "center"});
+    }
+  }
+  doc.line(x, 63, x + w, 63, JBC.line, 0.6);
+};
+JBBookFlow.prototype.finish = function(){
+  var doc = this.doc, total = doc.pages.length, i;
+  for (i = 0; i < this.recs.length; i++){
+    var rec = this.recs[i], ops = doc.pages[rec.idx];
+    var save = doc.ops, bg = [];
+    doc.ops = bg;
+    paintPaper(doc, !!rec.cover);
+    paintPaperFiber(doc, 11 + i * 5);
+    doc.ops = save;
+    for (var b = bg.length - 1; b >= 0; b--) ops.unshift(bg[b]);
+    doc.ops = ops;
+    if (!rec.cover) this.drawHeader(rec);
+    doc.line(this.X, 790, this.X + this.W, 790, C("E2D4B8"), 0.55);
+    var fl = "地溫 · " + this.footLabel + " — " + String(this.book.who || "") + " · 만세력으로 본 풀이(참고용)";
+    doc.text(ellipsis(doc, fl, 7.0, this.W - 58, "R"), this.X, 795.5, 10, 7.0, {font: "R", color: C("8E816C")});
+    doc.text(padNum(i + 1) + " / " + padNum(total), this.X + this.W, 794.5, 12, 8.2, {font: "S", color: C("4D3F2C"), align: "right"});
+  }
+  doc.ops = doc.pages[doc.pages.length - 1];
+  return total;
+};
+
+function rpBookPdf(book, meta){
+  meta = meta || {};
+  if (!book || !book.pages || !book.pages.length) return Promise.reject(new Error("no_book"));
+  var keys = jbpBookImgKeys(book);
+  return Promise.all([loadFonts(), loadIllusts(keys)]).then(function(arr){
+    var fonts = arr[0], imgs = arr[1];
+    var doc = new Doc(fonts, imgs);
+    doc._comicImgPages = [];
+    var flow = new JBBookFlow(doc, book, meta);
+    flow.build();
+    var pages = flow.finish();
+    return rpFinalizeDoc(doc, {title: meta.title || book.title || "지온사주 리포트"}).then(function(res){
+      try { rpApi._debug.lastBookBuild = {missing: res.missing, pages: res.pages, bytes: res.bytes.length}; } catch(e){}
+      return {bytes: res.bytes, pages: res.pages, missing: res.missing};
+    });
+  });
+}
+
 var rpApi = {
   version: 4,
   fontUrl: FONT_URLS.R,
@@ -15506,13 +16602,14 @@ var rpApi = {
   compatReport: rpCompatReport,
   dailyReport: rpDailyReport,
   buildPdf: rpBuildPdf,
+  bookPdf: rpBookPdf,
   deliverPdf: rpDeliver,
   blocksToHtml: rpBlocksHtml,
   printFallback: rpPrintFallback,
   onNativeResult: rpOnNativeResult,
   bytesToBase64: rpBytesToBase64,
   _debug: { parseTTF: parseTTF, layoutText: layoutText, coverInfoOf: coverInfoOf, analyzeBlocks: analyzeBlocks,
-            illustKeysForBlocks: illustKeysForBlocks, loadIllusts: loadIllusts, buildPdf: rpBuildPdf }
+            illustKeysForBlocks: illustKeysForBlocks, loadIllusts: loadIllusts, buildPdf: rpBuildPdf, bookPdf: rpBookPdf }
 };
 try { if (typeof window !== "undefined") window.JDReport = rpApi; } catch(e){}
 try { if (typeof reportFor === "function") rpApi._currentReport = reportFor; } catch(e){}
