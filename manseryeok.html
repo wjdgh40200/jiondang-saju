@@ -3376,7 +3376,7 @@ var MDesc = (function(){
       var tgW = [];
       if (runRels.some(function(e){ return e.bLab === "월주"; })) tgW.push("월지");
       if (runRels.some(function(e){ return e.bLab === "일주"; })) tgW.push("일지");
-      riskTxt += (riskTxt ? " " : "") + negRun.slice(0, 2).join("·") + "이 " + (tgW.length ? tgW.join("·") + "에 " : "") + "걸려 지출·계약 변동을 부릅니다.";
+      riskTxt += (riskTxt ? " " : "") + korP(negRun.slice(0, 2).join("·"), "s") + " " + (tgW.length ? tgW.join("·") + "에 " : "") + "걸려 지출·계약 변동을 부릅니다.";
     } else riskTxt += (riskTxt ? " 해입니다." : "해입니다.");
     var total = base + ", " + posTxt + " " + riskTxt;
     if (F.pre) total = total.replace(/해입니다\.$/, "해입니다(대운 들기 전·세운 단독 기준).");
@@ -3467,7 +3467,7 @@ var MDesc = (function(){
     if (rels.length) s += "·" + rels[0].replace(" 직격", "");
     var jc = a.fac.filter(function(x){ return x.indexOf("한습") >= 0 || x.indexOf("조열") >= 0 || x.indexOf("과열") >= 0 || x.indexOf("고갈") >= 0; });
     if (jc.length) s += "·" + jc[0].replace("·火 과열", "");
-    return ELH[a.e] + "는 " + s;
+    return ELH[a.e] + korP(ELK[a.e], "n").slice(-1) + " " + s;
   }
   var V41_STORE_E = [7, 10, -1, 1, 4]; /* 木未 火戌 土- 金丑 水辰 */
   var V41_STORE_NM = ["목고(木庫) 未", "화고(火庫) 戌", "", "금고(金庫) 丑", "수고(水庫) 辰"];
@@ -3483,7 +3483,7 @@ var MDesc = (function(){
         if (!rel.rs.some(function(x){ return x.t === "충"; })) return;
         if (rel.aBr === sb || rel.bBr === sb) hit = v4RelPair(rel) + "충";
       });
-      if (hit) out.push({ e:e, txt: hit + "으로 " + V41_STORE_NM[e] + " 파손 → " + (F.c[e] === 0 ? "0개이던 " : F.c[e] + "개뿐인 ") + ELH[e] + "가 겉뿐 아니라 뿌리까지 흔들림" });
+      if (hit) out.push({ e:e, txt: hit + "으로 " + V41_STORE_NM[e] + " 파손 → " + (F.c[e] === 0 ? "0개이던 " : F.c[e] + "개뿐인 ") + ELH[e] + korP(ELK[e], "s").slice(-1) + " 겉뿐 아니라 뿌리까지 흔들림" });
     }
     return out;
   }
@@ -3991,7 +3991,7 @@ var MDesc = (function(){
     if (spCnt === 0) spTxt += "원국에 배우자 자리가 비어 있어 인연이 늦거나 스스로 챙겨야 자리가 채워집니다.";
     else if (jCnt > 0 && pCnt === 0) spTxt += jT + " 중심의 반듯한 인연 — 결혼·가정을 중심에 둔 관계가 맞습니다.";
     else if (pCnt > 0 && jCnt === 0) spTxt += pT + " 중심이라 만남·설렘이 먼저 오지만 정착까지 시간이 걸립니다.";
-    else if (jCnt && pCnt) spTxt += jT + "과 " + pT + "이 함께 있어 안정과 설렘이 번갈아 오며, 관계의 기준을 분명히 해야 합니다.";
+    else if (jCnt && pCnt) spTxt += korP(jT, "w") + " " + korP(pT, "s") + " 함께 있어 안정과 설렘이 번갈아 오며, 관계의 기준을 분명히 해야 합니다.";
     else spTxt += "배우자성이 자리 잡아 관계 흐름이 무난합니다.";
     if (F.strength === "신약" && spCnt >= 3) spTxt += " 다만 신약에 배우자성이 과해 상대에게 기대고 지치기 쉬우니 내 생활 기반을 먼저 챙기세요.";
     b1.push(v4B("배우자성", spTxt));
@@ -4054,7 +4054,7 @@ var MDesc = (function(){
     var tips = [];
     if (rBad.length) tips.push("일지 충·형 시기 — 큰 약속·결정은 미루고 말끝을 부드럽게");
     if (spCnt === 0 || F.strength === "신약") tips.push("내 생활·경제 기반을 먼저 다진 뒤 관계를 따라오게");
-    if (pCnt > 0 && jCnt === 0) tips.push(pT + "은 설렘과 불안이 같이 오니 관계의 기준을 분명히");
+    if (pCnt > 0 && jCnt === 0) tips.push(korP(pT, "n") + " 설렘과 불안이 같이 오니 관계의 기준을 분명히");
     if (sxLove.length && (sxLove.some(function(x){ return x.nm === "도화살" || x.nm === "홍염살"; }))) tips.push("도화·홍염의 매력이 있으나 가정에서는 절제와 표현의 균형");
     if (sxLove.some(function(x){ return x.nm === "화개살"; })) tips.push("화개 — 혼자만의 시간이 필요하니 침묵을 오해로 키우지 않기");
     if (rHap.length) tips.push("합이 들어오는 시기 — 소개·모임·함께하는 자리를 늘리기");
