@@ -17,6 +17,11 @@
   - 안드로이드 앱(APK): `AndroidBridge.pdfBegin/pdfChunk/pdfEnd` 로 PDF 바이트를 넘겨
     다운로드 폴더에 저장하거나 `ACTION_SEND`(application/pdf) 공유 시트로 카카오톡에 전송.
   - 모바일 브라우저: Web Share(파일) → 안 되면 파일 내려받기 → 인쇄(PDF로 저장) 순으로 동작.
+- **[💾 책장 파일 저장 (.html)]** 버튼은 이미지(base64)·차트(SVG)까지 담은 단독 오프라인 .html 파일을 만듭니다.
+  - 안드로이드 앱(APK v1.5+): `AndroidBridge.htmlBegin/htmlChunk/htmlEnd` 로 html 문자열을 64K 조각으로 넘겨
+    폰 `Download/` 폴더에 `text/html` 로 저장하고, 저장 위치 안내와 **[바로 열기]** 창을 띄웁니다
+    (끝나면 `window.JBSave.onNativeResult(token, ok, message, fileName)` 호출 · 한 번에 `saveHtml(이름, 내용)` 도 가능).
+  - 일반 브라우저: `<a download>` 로 내려받기.
 - 한글 글꼴은 `jd-report-font.ttf`(본문) · `jd-report-font-b.ttf`(굵은 글씨) · `jd-report-font-serif.ttf`(제목, Noto Serif KR 부분 집합, OFL)를 PDF 만들 때 내장해 깨지지 않습니다.
 - 리포트 PDF 는 2026-12-21 **한지·수채화 에디션**으로 조판됩니다 — 한지 크림 톤 바탕, 매화·초승달·금선 장식, 2단 편집,
   한난조습·일간의 힘 게이지, 오행 오각형·막대, 핵심 포인트 박스, 대운 표·세운 띠·월운 달력 카드.

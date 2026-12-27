@@ -55,6 +55,9 @@ public class ReportFileProvider extends ContentProvider {
 
     @Override
     public String getType(Uri uri) {
+        // v1.5 — 책장 .html 파일을 '바로 열기'로 브라우저에 넘길 때는 text/html 로 알려 준다.
+        String name = uri == null ? "" : String.valueOf(uri.getLastPathSegment()).toLowerCase(java.util.Locale.ROOT);
+        if (name.endsWith(".html") || name.endsWith(".htm")) return "text/html";
         return "application/pdf";
     }
 

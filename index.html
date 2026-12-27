@@ -16590,6 +16590,66 @@ function jbStandaloneDoc(book, uriMap){
   return "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n<meta name=\"color-scheme\" content=\"light only\">\n<meta name=\"supported-color-schemes\" content=\"light\">\n<meta name=\"theme-color\" content=\"#F6F1E3\">\n<title>" + esc(title) + "</title>\n<style>" + css + baseCss + "</style>\n</head>\n<body>\n<div id=\"jbModal\" class=\"jbmodal\">" + app + "</div>\n<script>\n(" + JB_VIEWER_INIT.toString() + ")(document.getElementById(\"jbRoot\"));\n</" + "script>\n</body>\n</html>";
 }
 function jbFileSafe(s){ return String(s == null ? "" : s).replace(/[\\/:*?"<>|\s]+/g, "_").replace(/^_+|_+$/g, "") || "리포트"; }
+/* v1.5 — 앱(APK) 안에서는 책장 파일(.html)을 네이티브 저장 다리로 저장한다.
+   AndroidBridge.htmlBegin(파일이름, token) → htmlChunk(html 조각)* → htmlEnd(token)
+   → 네이티브가 Download/ 에 저장한 뒤 window.JBSave.onNativeResult(token, ok, message, fileName) 를 부른다.
+   (v1.4 APK 는 blob: 내려받기를 외부 앱에 넘겨 저장이 실패했고, pdf 브리지는 %PDF 헤더만 허용해 .html 을 저장하지 못했다.)
+   브리지가 없으면(일반 브라우저) 예전처럼 <a download> 로 저장한다. */
+var jbNativeSeq = 0;
+var jbNativePending = null;
+try {
+  window.JBSave = window.JBSave || {};
+  window.JBSave.onNativeResult = function(token, ok, message, fileName){
+    var p = jbNativePending;
+    if (!p) return;
+    if (token && p.token && token !== p.token) return;
+    jbNativePending = null;
+    try { clearTimeout(p.timer); } catch(e){}
+    if (ok){
+      try { markReportDownloaded(p.kind || "saju"); } catch(e){}
+      showToast(message || ("책장 파일을 저장했습니다 — 다운로드/" + (fileName || p.fname)));
+    } else {
+      showToast(message || "책장 파일을 저장하지 못했습니다. 다시 눌러 주세요");
+    }
+  };
+} catch(e){}
+function jbNativeHtmlBridge(){
+  try{
+    var ab = (typeof window !== "undefined" && window) ? window.AndroidBridge : null;
+    return !!(ab && typeof ab.htmlBegin === "function" && typeof ab.htmlChunk === "function" && typeof ab.htmlEnd === "function");
+  }catch(e){ return false; }
+}
+function jbSaveHtmlNative(fname, html, kind){
+  var ab = window.AndroidBridge;
+  var token = "jb" + (++jbNativeSeq) + "_" + Date.now();
+  jbNativePending = {token: token, kind: kind || "saju", fname: fname, timer: setTimeout(function(){
+    if (jbNativePending && jbNativePending.token === token){
+      jbNativePending = null;
+      showToast("저장이 오래 걸려 멈췄습니다. 다시 눌러 주세요");
+    }
+  }, 90000)};
+  try {
+    ab.htmlBegin(fname, token);
+    var CH = 64 * 1024, i = 0, n = html.length;
+    while (i < n){
+      var end = Math.min(n, i + CH);
+      if (end < n){
+        var cc = html.charCodeAt(end - 1);
+        if (cc >= 0xD800 && cc <= 0xDBFF) end++;   /* 서로게이트 짝을 조각 경계에서 자르지 않는다 */
+      }
+      ab.htmlChunk(html.substring(i, end));
+      i = end;
+    }
+    ab.htmlEnd(token);
+    return true;
+  } catch(e){
+    if (jbNativePending && jbNativePending.token === token){
+      try { clearTimeout(jbNativePending.timer); } catch(e2){}
+      jbNativePending = null;
+    }
+    return false;
+  }
+}
 function jbSaveHtmlFile(kind){
   var book = jbBuildBook(kind || "saju");
   if (!book){ showToast("먼저 리포트를 열어 주세요"); return; }
@@ -16601,6 +16661,8 @@ function jbSaveHtmlFile(kind){
     var first = book.items[0] || {};
     var shortLbl = (book.items.length > 1) ? (first.title + "_외" + (book.items.length - 1)) : (first.title || "리포트");
     var fname = "지온사주_책장_" + jbFileSafe(nm) + "_" + jbFileSafe(shortLbl) + "_" + t.year + pad2(t.month) + pad2(t.day) + ".html";
+    /* v1.5 — 앱(APK) 안이면 네이티브 저장 다리로 Download/ 에 저장(대용량도 64K 조각으로 전송) */
+    if (jbNativeHtmlBridge() && jbSaveHtmlNative(fname, html, kind || "saju")) return;
     try {
       var blob = new Blob([html], {type: "text/html;charset=utf-8"});
       if (typeof URL !== "undefined" && URL.createObjectURL){
@@ -16628,7 +16690,7 @@ try { window.JB_VIEWER_INIT = JB_VIEWER_INIT; } catch(e){}
      활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
    · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
      무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
-var PAGE_CACHE = "jiondang-v43";
+var PAGE_CACHE = "jiondang-v44";
 function swReloadFor(target){
   try {
     if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
