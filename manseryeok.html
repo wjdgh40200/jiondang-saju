@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#f5f0e6">
+<meta name="theme-color" content="#E6DFD0">
 <title>만세력 · 지온사주</title>
 <style>
 :root{
   color-scheme: light only;
-  --bg:#f4efe4; --bg2:#efe8d8; --paper:#fffdf8; --card:#ffffff;
+  --bg:#E6DFD0; --bg2:#E0D8C5; --paper:#fffdf8; --card:#ffffff;
   --ink:#1b2333; --ink2:#46506a; --mute:#7b8497; --faint:#a6adba;
   --line:#e7e0d0; --line2:#d9d0bb; --soft:#faf7ef;
   --blue:#2563eb; --blue-d:#1f4fbf; --blue-bg:#eaf1ff; --navy1:#33448f; --navy2:#26327a;
@@ -23,9 +23,9 @@ html,body{margin:0;padding:0}
 html{background:var(--bg);color-scheme:light only}
 body{
   background:
-    radial-gradient(1200px 500px at 50% -180px, #fffdf6 0%, rgba(255,253,246,0) 70%),
-    repeating-linear-gradient(0deg, rgba(140,110,50,.025) 0 1px, rgba(0,0,0,0) 1px 5px),
-    linear-gradient(180deg, #f6f1e6 0%, #f2ecdf 100%);
+    radial-gradient(1100px 460px at 50% -160px, #f3ede1 0%, rgba(243,237,225,0) 70%),
+    repeating-linear-gradient(0deg, rgba(120,95,45,.022) 0 1px, rgba(0,0,0,0) 1px 5px),
+    #E6DFD0;
   color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","NanumGothic",sans-serif;
   font-size:15px; line-height:1.5;
@@ -42,8 +42,8 @@ button{cursor:pointer}
   position:sticky;top:0;z-index:40;
   display:flex;align-items:center;justify-content:space-between;
   margin:0 -10px 10px;padding:9px 14px 8px;
-  background:rgba(255,252,244,.94);
-  border-bottom:1px solid var(--line);
+  background:rgba(255,253,249,.95);
+  border-bottom:1px solid #CCC2AC;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
 }
 .brand{display:flex;align-items:center;gap:8px}
@@ -57,8 +57,8 @@ button{cursor:pointer}
 
 /* ── 카드 공통 ── */
 .card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
-  box-shadow:var(--sh);margin:10px 0;overflow:hidden;
+  background:var(--card);border:2px solid #C6BBA5;border-radius:14px;
+  box-shadow:0 4px 12px rgba(24,38,76,.08);margin:10px 0;overflow:hidden;
 }
 .card-h{display:flex;align-items:baseline;gap:8px;padding:11px 13px 8px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .card-h h2{margin:0;font-size:16px;font-weight:800;letter-spacing:.01em}
@@ -152,27 +152,51 @@ input::placeholder{color:#a6b0c9;font-weight:500}
 .toggles{
   position:sticky;top:46px;z-index:30;
   display:flex;gap:0;justify-content:space-between;
-  background:rgba(255,253,247,.96);border:1px solid var(--line);border-radius:12px;
-  padding:6px 4px;margin:8px 0 4px;box-shadow:var(--sh);
+  background:rgba(255,255,255,.95);border:1px solid #C9BEA9;border-radius:12px;
+  padding:6px 4px;margin:8px 0 10px;box-shadow:var(--sh);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
 }
 .tg{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;font-weight:700;color:var(--ink2);padding:4px 0;cursor:pointer;white-space:nowrap}
 .tg input{width:18px;height:18px;accent-color:#2563eb;margin:0}
 
-/* ── 섹션 공통 ── */
-.sec{margin:10px 0}
-.sec-h{display:flex;align-items:center;gap:7px;padding:9px 12px 7px;border-bottom:1px solid var(--line)}
+/* ── 섹션(표) 공통 — v3.2 표별 카드 분리 강화 ── */
+.sec{
+  --pc:#1F356B; --pt:#EBF0FA; --pbd:#BFCEEA;
+  background:#FFFFFF;border:2px solid #C6BBA5;border-top:3.5px solid var(--pc);
+  border-radius:14px;box-shadow:0 4px 12px rgba(24,38,76,.08);
+  margin:0 0 14px;overflow:hidden;
+}
+.sec:first-of-type{margin-top:8px}
+#sec-wonguk{--pc:#1F356B; --pt:#EBF0FA; --pbd:#BFCEEA}
+#sec-sinsal{--pc:#1B6B6B; --pt:#E8F5F4; --pbd:#B7DCD8}
+#sec-daeun {--pc:#2352A6; --pt:#EAF1FC; --pbd:#C0D4F3}
+#sec-seun  {--pc:#8C2F39; --pt:#FBF0F1; --pbd:#EAC5C9}
+#sec-wolun {--pc:#1F6A43; --pt:#EAF5EF; --pbd:#BCDFC9}
+.sec-h{display:flex;align-items:center;gap:7px;padding:10px 12px 9px 15px;border-bottom:1px solid var(--line)}
+.sec > .sec-h{background:var(--pt);border-bottom:1.5px solid var(--pbd);box-shadow:inset 4px 0 0 var(--pc)}
 .sec-num{
   flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:var(--gold-bg);border:1px solid #ead9a2;
   color:var(--gold);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
 }
+.sec > .sec-h .sec-num{background:var(--pc);border-color:var(--pc);color:#fff}
 .sec-h h3{margin:0;font-size:15px;font-weight:800;letter-spacing:.01em}
+.sec > .sec-h h3{color:var(--pc)}
 .sec-h .sec-sub{font-size:11.5px;color:var(--mute);font-weight:600;margin-left:auto;text-align:right}
+.sec > .sec-h .sec-sub{color:var(--pc);opacity:.74}
 .sec-h .qr{
   flex:0 0 auto;border:1px solid var(--line2);background:var(--soft);color:var(--ink2);
   width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;
 }
+.sec > .sec-h .qr{background:#fff;border-color:var(--pbd);color:var(--pc)}
 .sec-tip{font-size:11px;color:var(--faint);padding:5px 12px 0;line-height:1.35}
+.sec > .sec-tip{padding-bottom:9px}
+.sec > .mini-note{padding-bottom:9px}
+/* 원국표·신살표 내부 행 구분선 또렷하게 */
+#sec-wonguk .wlab,#sec-sinsal .wlab{border-right:1.5px solid #CBC1AB;color:#55607A;background:#F8F6F0}
+#sec-wonguk .wrow + .wrow > .wcell,#sec-wonguk .wrow + .wrow > .wlab,
+#sec-sinsal .wrow + .wrow > .wcell,#sec-sinsal .wrow + .wrow > .wlab{border-top:1.5px solid #D8D0BF}
+#sec-wonguk .whead .wcell{background:#F1F5FB}
+#sec-wonguk .whead .wcell.ju{color:var(--pc)}
 
 /* ── 원국표 그리드 ── */
 .wgrid{display:grid;grid-template-columns:34px repeat(4,minmax(0,1fr));align-items:stretch}
@@ -409,7 +433,7 @@ button.scell:active{background:#eef3ff}
   .tg input{width:16px;height:16px}
 }
 @media (prefers-color-scheme: dark){
-  html,body{background:#f4efe4 !important;color:#1b2333 !important}
+  html,body{background:#E6DFD0 !important;color:#1b2333 !important}
 }
 </style>
 </head>
