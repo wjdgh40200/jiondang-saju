@@ -2585,19 +2585,19 @@ var MDesc = (function(){
     var organItems = [], seen = {};
     control.forEach(function(x){
       if (seen[x.t]) return; seen[x.t] = 1;
-      organItems.push(ELH[x.t] + "(" + EL_ORG[x.t].organ + ") — 원국에 " + c[x.t] + "개" + (c[x.t] === 0 ? "(없음)" : "(약)") + "인데 세운 " + ELH[x.e] + "가 克해 " + EL_ORG[x.t].sym + "이 오르기 쉽습니다");
+      organItems.push(ELH[x.t] + "(" + EL_ORG[x.t].organ + ") — 원국에 " + c[x.t] + "개" + (c[x.t] === 0 ? "(없음)" : "(약)") + "인데 세운 " + ELH[x.e] + "가 克해 " + korP(EL_ORG[x.t].sym, "s") + " 오르기 쉽습니다");
     });
     overList.forEach(function(o){
       if (seen[o.e]) return; seen[o.e] = 1;
-      organItems.push(ELH[o.e] + "(" + EL_ORG[o.e].organ + ") — 원국 " + c[o.e] + "개 + 세운 " + (c2[o.e] - c[o.e]) + "개 = " + c2[o.e] + "개로 과다해 " + EL_ORG[o.e].sym + "을 조심");
+      organItems.push(ELH[o.e] + "(" + EL_ORG[o.e].organ + ") — 원국 " + c[o.e] + "개 + 세운 " + (c2[o.e] - c[o.e]) + "개 = " + c2[o.e] + "개로 과다해 " + korP(EL_ORG[o.e].sym, "r") + " 조심");
     });
     hitChung.forEach(function(r){
       if (seen[r.el]) return; seen[r.el] = 1;
-      organItems.push(ELH[r.el] + "(" + EL_ORG[r.el].organ + ") — " + r.label + " " + BH[r.branch] + "와 충해 " + EL_ORG[r.el].sym + "이 흔들리기 쉽습니다");
+      organItems.push(ELH[r.el] + "(" + EL_ORG[r.el].organ + ") — " + r.label + " " + BH[r.branch] + "와 충해 " + korP(EL_ORG[r.el].sym, "s") + " 흔들리기 쉽습니다");
     });
     zeroEls.concat(weakEls).forEach(function(e2){
       if (seen[e2]) return; seen[e2] = 1;
-      organItems.push(ELH[e2] + "(" + EL_ORG[e2].organ + ") — 원국 " + c[e2] + "개로 " + (c[e2] === 0 ? "아예 없어" : "약해") + " " + EL_ORG[e2].sym + "이 누적되기 쉽습니다");
+      organItems.push(ELH[e2] + "(" + EL_ORG[e2].organ + ") — 원국 " + c[e2] + "개로 " + (c[e2] === 0 ? "아예 없어" : "약해") + " " + korP(EL_ORG[e2].sym, "s") + " 누적되기 쉽습니다");
     });
     manyEls.forEach(function(e2){
       if (seen[e2]) return; seen[e2] = 1;
@@ -3345,7 +3345,7 @@ var MDesc = (function(){
     });
     var sGeuk2 = "상극: ";
     if (hurtKeys.length){
-      sGeuk2 += hurtKeys.slice(0, 2).map(function(k){ return v4FlowTxt(fl.geuk[k].first) + " <b>" + V4_GEOK_NOTE[k] + "</b> → " + ELH[fl.geuk[k].first.b.el] + " 취약 장기(" + V4_ORGAN[fl.geuk[k].first.b.el] + ")"; }).join(" / ") + ".";
+      sGeuk2 += hurtKeys.slice(0, 2).map(function(k){ return v4FlowTxt(fl.geuk[k].first) + " → " + ELH[fl.geuk[k].first.b.el] + " 취약 장기(" + V4_ORGAN[fl.geuk[k].first.b.el] + ")"; }).join(" / ") + ".";
     } else if (Object.keys(fl.geuk).length){
       var gk = Object.keys(fl.geuk)[0];
       sGeuk2 += v4FlowTxt(fl.geuk[gk].first) + " " + (V4_GEOK_NOTE[gk] || "") + ".";
