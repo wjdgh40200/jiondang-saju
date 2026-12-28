@@ -702,6 +702,8 @@ button.scell:active{background:#eef3ff}
 .v60-wrap[hidden]{display:none}
 /* v6.3: 💑 궁합 보기 단독 화면 — 궁합 열림 동안 본 만세력 영역(입력 폼·6버튼·기운 흐름·체크박스 바·원국표/신살/대운/세운/월운 카드·열려 있던 진단 패널)을 CSS 로만 숨김. hidden 속성·innerHTML·S.v4 는 그대로 보존 → 닫으면 즉시 100% 복귀 */
 body.compat-solo #formCard,body.compat-solo #v4btns,body.compat-solo #v4panel,body.compat-solo #v56ov,body.compat-solo #toggleBar,body.compat-solo #result>.sec{display:none !important}
+/* v6.4: 6개 종합 진단 단독 화면 — 진단 하나를 열면 요약 카드·기준 연도 바·6버튼·'기운 흐름 한눈에'·해당 진단 페이지·하단 안내문만 고정 표시. 입력 폼·궁합 버튼/패널·체크박스 바·원국표/신살/대운/세운/월운 카드는 CSS 로만 숨김. hidden 속성·체크박스 상태·S.v4 는 그대로 보존 → 닫으면 즉시 100% 복귀 */
+body.v4-solo #formCard,body.v4-solo #v60btn,body.v4-solo #v60wrap,body.v4-solo #v60res,body.v4-solo #toggleBar,body.v4-solo #result>.sec{display:none !important}
 #v60res{scroll-margin-top:64px}
 .v60-panel{border:2px solid #e0a1bb;border-radius:13px;background:linear-gradient(180deg,#fffafc,#fdf2f7);overflow:hidden;margin:0 0 8px}
 .v60-p-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:8px 11px 7px;background:linear-gradient(180deg,#fdeef4,#fadbe7);border-bottom:1.5px solid #eabfd2;font-size:13.5px;font-weight:900;color:#7a1f45;flex-wrap:wrap}
@@ -6395,13 +6397,23 @@ var V60 = (function(){
     var box = $("v60res"); if (box) box.innerHTML = "";
   }
   /* v6.3: 💑 궁합 보기 단독 화면 — body.compat-solo 클래스로 본 만세력 영역을 CSS 로만 숨긴다.
-     hidden 속성·innerHTML·S.v4(열려 있던 진단 패널)는 건드리지 않으므로 닫으면 100% 그대로 복귀한다. */
-  function applyCompatSolo(){
-    var on = !!S.compatOpen && !!S.chart;
-    if (document.body) document.body.classList.toggle("compat-solo", on);
+     hidden 속성·innerHTML·S.v4(열려 있던 진단 패널)는 건드리지 않으므로 닫으면 100% 그대로 복귀한다.
+     v6.4: 6개 종합 진단 단독 화면(body.v4-solo)도 함께 관리 — 궁합 열림이 우선이며 두 클래스는 절대 동시에 켜지지 않는다.
+       · compatOpen === true                → compat-solo ON,  v4-solo OFF (v6.3 그대로)
+       · compatOpen === false && S.v4 있음  → compat-solo OFF, v4-solo ON
+       · compatOpen === false && !S.v4      → 둘 다 OFF (본 만세력 전체) */
+  function applySoloClasses(){
+    var has = !!S.chart;
+    var compatOn = has && !!S.compatOpen;
+    var v4On = has && !S.compatOpen && !!S.v4;
+    if (document.body){
+      document.body.classList.toggle("compat-solo", compatOn);
+      document.body.classList.toggle("v4-solo", v4On);
+    }
   }
-  /* v6.3: 열림·닫힘 모두 결과 맨 위(본인 요약 카드)를 고정 상단바 바로 아래로 — 열면 요약·궁합버튼·궁합 패널이 한 화면에, 닫으면 만세력 첫 화면이 그대로 */
-  function scrollCompatTop(){
+  /* v6.3: 열림·닫힘 모두 결과 맨 위(본인 요약 카드)를 고정 상단바 바로 아래로 — 열면 요약·궁합버튼·궁합 패널이 한 화면에, 닫으면 만세력 첫 화면이 그대로.
+     v6.4: 진단 단독 화면 진입·복귀에도 같은 스크롤 정리를 쓴다 */
+  function scrollResultTop(){
     try {
       var tb = document.querySelector(".topbar");
       var off = (tb ? tb.getBoundingClientRect().height : 0) + 6;
@@ -6409,6 +6421,21 @@ var V60 = (function(){
       if (!target) return;
       var top = target.getBoundingClientRect().top + (window.pageYOffset || 0) - off;
       window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    } catch(e){}
+  }
+  /* v6.4: 이미 진단 단독 화면에서 다른 항목으로 바꿀 때는 과하게 점프하지 않고, 열린 상세 카드(#v4panel) 첫머리가 보이는 만큼만 부드럽게 정리 */
+  function ensureV4PanelVisible(){
+    try {
+      var panel = $("v4panel"); if (!panel) return;
+      var tb = document.querySelector(".topbar");
+      var off = (tb ? tb.getBoundingClientRect().height : 0) + 6;
+      var r = panel.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      if (r.top < off || r.top > vh - 72){
+        var anchor = (r.top < off) ? ($("v4btns") || panel) : ($("v56ov") || panel);
+        var top = anchor.getBoundingClientRect().top + (window.pageYOffset || 0) - off;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
     } catch(e){}
   }
   function setCompatOpen(open){
@@ -6420,9 +6447,9 @@ var V60 = (function(){
       btn.setAttribute("aria-expanded", S.compatOpen ? "true" : "false");
       var ar = btn.querySelector(".v60-btn-ar"); if (ar) ar.textContent = S.compatOpen ? "▲" : "▼";
     }
-    applyCompatSolo();   /* v6.3: 열림 → 본 만세력 숨기고 궁합만 단독 / 닫힘 → 그대로 복귀 */
+    applySoloClasses();   /* v6.3: 열림 → 본 만세력 숨기고 궁합만 단독 / 닫힘 → 그대로 복귀. v6.4: 닫을 때 열려 있던 진단이 있으면 진단 단독 화면(v4-solo)으로 복원 */
     if (S.compatOpen && S.chartB) refreshCompat();
-    if (S.chart) scrollCompatTop();
+    if (S.chart) scrollResultTop();
   }
   function runCompat(){
     var err = $("cErr"); if (err) err.textContent = "";
@@ -6517,7 +6544,7 @@ var V60 = (function(){
     var res = $("result");
     res.innerHTML = h;
     res.hidden = false;
-    applyCompatSolo();   /* v6.3: 새 사주 계산(compatOpen=false) 시 단독 화면 클래스 정리 */
+    applySoloClasses();   /* v6.3/v6.4: 새 사주 계산(compatOpen=false, S.v4=null) 시 단독 화면 클래스 정리 */
     applyToggles();
     /* 가로 스크롤 가운데 정렬 */
     setTimeout(function(){
@@ -6643,6 +6670,7 @@ var V60 = (function(){
   function toggleV4(kind){
     if (!S.chart) return;
     if (S.v4 === kind){ closeV4Panel(); return; }
+    var wasSolo = document.body.classList.contains("v4-solo");   /* v6.4: 닫힘→열림(진입)인지, 단독 화면 안에서 항목 전환인지 구분 */
     S.v4 = kind;
     var bs = document.querySelectorAll("#v4btns [data-v4], #v56ov [data-v4]");
     for (var i = 0; i < bs.length; i++){
@@ -6656,8 +6684,13 @@ var V60 = (function(){
     if (!panel) return;
     panel.hidden = false;
     panel.innerHTML = MDesc.overviewHtml(S.chart, S.v4, S.selYear);
+    applySoloClasses();   /* v6.4: 진단이 열려 있으면 v4-solo ON(궁합 열림 중이면 compat-solo 우선, v4-solo 는 OFF) */
+    if (!document.body.classList.contains("v4-solo")) return;   /* 궁합 단독 화면 중에는 스크롤을 건드리지 않음 */
+    if (!wasSolo) scrollResultTop();          /* 진입: 요약 카드가 상단바 바로 아래로 → 6버튼·기운 흐름 한눈에·상세 첫머리가 한눈에 */
+    else ensureV4PanelVisible();              /* 전환: v4-solo 유지, 내용만 교체 — 상세 카드가 안 보일 때만 최소한으로 정리 */
   }
   function closeV4Panel(){
+    var wasSolo = document.body.classList.contains("v4-solo");   /* v6.4: 단독 화면에서 닫는 경우 */
     S.v4 = null;
     var bs = document.querySelectorAll("#v4btns [data-v4], #v56ov [data-v4]");
     for (var i = 0; i < bs.length; i++){
@@ -6668,6 +6701,8 @@ var V60 = (function(){
     }
     var panel = $("v4panel");
     if (panel){ panel.hidden = true; panel.innerHTML = ""; }
+    applySoloClasses();   /* v6.4: v4-solo 해제 → 숨겼던 입력 폼·궁합 버튼·체크박스 바·원국표/대운/세운/월운 즉시 100% 복귀(상태 무손실) */
+    if (wasSolo && S.chart) scrollResultTop();   /* 복귀 직후 요약 카드가 상단바 바로 아래에 오도록 */
   }
 
   function renderToggles(){
