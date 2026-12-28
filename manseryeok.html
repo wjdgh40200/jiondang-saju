@@ -690,6 +690,128 @@ button.scell:active{background:#eef3ff}
 .v51-note{margin-top:5px;padding-top:4px;border-top:1px solid #e3dcc9;font-size:10px;line-height:1.45;color:#6b6352;word-break:keep-all}
 .whead .wcell small.gmh{display:block;margin-top:1px;font-size:10px;font-weight:900;color:#b3261e;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
 
+/* ── v6.0: 💑 궁합 보기 버튼 · 상대 선택 패널 · 정밀 궁합 진단 카드 ── */
+.v60-btn{display:flex;align-items:center;gap:6px;width:100%;margin:0 0 8px;padding:10px 12px;border-radius:12px;border:2px solid #d98aae;background:linear-gradient(180deg,#fff7fb,#fde6f0);color:#7a1f45;font-family:inherit;font-weight:900;font-size:14.5px;letter-spacing:-.02em;box-shadow:0 2px 8px rgba(168,58,104,.14);cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left;line-height:1.25}
+.v60-btn:active{transform:translateY(1px)}
+.v60-btn.on{background:linear-gradient(180deg,#e08aaf,#c9658e);border-color:#a83a68;color:#fff;box-shadow:0 3px 10px rgba(168,58,104,.35)}
+.v60-btn-l{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap}
+.v60-btn-ic{font-size:16px;line-height:1}
+.v60-btn-sub{flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:800;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.04em}
+.v60-btn-ar{flex:0 0 auto;font-size:9px;font-weight:800;opacity:.75}
+.v60-wrap{margin:0 0 8px}
+.v60-wrap[hidden]{display:none}
+.v60-panel{border:2px solid #e0a1bb;border-radius:13px;background:linear-gradient(180deg,#fffafc,#fdf2f7);overflow:hidden;margin:0 0 8px}
+.v60-p-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:8px 11px 7px;background:linear-gradient(180deg,#fdeef4,#fadbe7);border-bottom:1.5px solid #eabfd2;font-size:13.5px;font-weight:900;color:#7a1f45;flex-wrap:wrap}
+.v60-p-a{font-size:11px;font-weight:800;color:#8a3f5c;white-space:nowrap}
+.v60-sub-h{display:flex;align-items:center;gap:5px;padding:7px 11px 0;font-size:12px;font-weight:900;color:#7a1f45}
+.v60-rec{display:flex;flex-wrap:wrap;gap:5px;padding:6px 11px 4px}
+.v60-recchip{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:4px 9px 4px;border-radius:9px;border:1.5px solid #e0a1bb;background:#fff;color:#7a1f45;font-family:inherit;line-height:1.3;text-align:left;-webkit-tap-highlight-color:transparent}
+.v60-recchip b{font-size:12px;font-weight:900}
+.v60-recchip span{font-size:9.5px;font-weight:700;color:#9a6a80;white-space:nowrap}
+.v60-recchip.on{background:#c9658e;color:#fff;border-color:#a83a68}
+.v60-recchip.on span{color:#ffe3ef}
+.v60-recchip:active{transform:translateY(1px)}
+.v60-rec-empty{font-size:11px;font-weight:700;color:#9a6a80;padding:2px 0}
+.c-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 11px;border-bottom:1px dashed #f0cddd}
+.c-row .c-lbl{width:64px;flex:0 0 64px;font-size:12.5px;font-weight:800;color:#8a3f5c;line-height:1.25;margin:0}
+.c-row .c-lbl small{display:block;font-weight:600;color:#b07690;font-size:9.5px}
+.v60-panel input[type=text],.v60-panel select{border-color:#d98aae;box-shadow:inset 0 0 0 .5px #d98aae;padding:7px 7px;font-size:14px}
+.v60-panel input[type=text]:focus,.v60-panel select:focus{border-color:#a83a68;box-shadow:0 0 0 3px rgba(200,101,142,.16)}
+.v60-panel input::placeholder{color:#c79bb0}
+.v60-panel .seg{background:#fdf2f7;border-color:#d98aae;box-shadow:inset 0 0 0 .5px #d98aae}
+.v60-panel .seg-b{color:#8a3f5c;padding:6px 11px}
+.v60-panel .seg-b.on{background:#c9658e}
+.v60-panel .chk{border-color:#d98aae;color:#8a3f5c;box-shadow:inset 0 0 0 .5px #d98aae}
+.v60-panel .chk input{accent-color:#c9658e}
+.v60-panel .ymd input{width:100%;text-align:center;padding:7px 2px}
+.v60-panel .hm input{width:48px;text-align:center;padding:7px 2px}
+.v60-panel .ymd span,.v60-panel .hm span{color:#8a3f5c}
+.v60-panel #cName{flex:1 1 130px;min-width:0}
+.v60-panel #cRegion{flex:1 1 150px;min-width:0}
+.v60-err{margin:4px 11px 0}
+.v60-go{display:block;width:calc(100% - 22px);margin:8px 11px 10px;padding:12px 8px;border-radius:12px;border:2px solid #a83a68;background:linear-gradient(180deg,#e08aaf,#c9658e);color:#fff;font-family:inherit;font-weight:900;font-size:15px;letter-spacing:.01em;box-shadow:0 4px 12px rgba(168,58,104,.30);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v60-go:active{transform:translateY(1px)}
+.v60-card{border:2px solid #d98aae;border-radius:14px;background:#fffafc;overflow:hidden;box-shadow:0 4px 14px rgba(168,58,104,.10);margin:0 0 10px}
+.v60-top{padding:9px 11px 10px;background:linear-gradient(180deg,#fdeef4,#fadbe7);border-bottom:1.5px solid #eabfd2}
+.v60-top-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:14px;font-weight:900;color:#7a1f45;line-height:1.35}
+.v60-yr{display:inline-block;font-size:10.5px;font-weight:900;color:#7a1f45;background:#fff;border:1px solid #e0a1bb;border-radius:999px;padding:0 7px;line-height:1.65;white-space:nowrap}
+.v60-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px;align-items:stretch;margin:7px 0 0}
+.v60-pp{background:#fff;border:1.5px solid #eabfd2;border-radius:10px;padding:5px 7px 6px;min-width:0}
+.v60-pp-b{font-size:12px;font-weight:900;color:#7a1f45;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v60-pb{display:inline-block;font-size:10px;font-weight:900;color:#fff;background:#b0436f;border-radius:6px;padding:0 5px;line-height:1.6;flex:0 0 auto}
+.v60-pb.b{background:#3b6f9e}
+.v60-pp-l{font-size:10px;font-weight:800;color:#5e2840;line-height:1.5;word-break:keep-all;margin-top:2px}
+.v60-vs{display:flex;align-items:center;font-size:15px;line-height:1}
+.v60-key1{margin:8px 0 0;padding:7px 9px;border-radius:10px;background:#fff;border:1.5px solid #e0a1bb;border-left:5px solid #b0436f;font-size:12.5px;font-weight:900;color:#6b1b3d;line-height:1.5;word-break:keep-all}
+.v60-key1.sm{font-size:12px;margin:0 0 2px}
+.v60-body{padding:8px}
+.v60-sec{border:1.5px solid #f0cddd;border-radius:12px;background:#fff;padding:7px 8px 8px;margin:0 0 8px}
+.v60-sec:last-of-type{margin-bottom:6px}
+.v60-sec-h{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;font-size:13px;font-weight:900;color:#7a1f45;margin:0 0 6px;line-height:1.35}
+.v60-no{display:inline-block;font-size:12px;font-weight:900;color:#b0436f}
+.v60-no.g{color:#2a8f83}
+.v60-flow{border:1px solid #f0cddd;border-radius:11px;background:#fff;overflow:hidden}
+.v60-row{padding:6px 8px 7px;border-top:1px solid #f5e1ea}
+.v60-row:first-child{border-top:0}
+.v60-r-l{display:grid;grid-template-columns:82px minmax(0,1fr) 56px;align-items:center;column-gap:6px}
+.v60-r-nm{font-size:12px;font-weight:900;color:#4a2438;white-space:nowrap;letter-spacing:-.03em}
+.v60-r-g{padding:0 5px;min-width:0}
+.v60-r-g .v52-gauge{display:block;height:9px;margin:0}
+.v60-r-g .v52-gauge b{width:12px;height:12px;margin:-6px 0 0 -6px;border-width:2.5px}
+.v60-r-lv{font-size:11.5px;font-weight:900;text-align:right;white-space:nowrap;letter-spacing:-.03em}
+.v60-r-lv.up{color:#1d6fd0}.v60-r-lv.good{color:#1f8563}.v60-r-lv.mid{color:#96771f}.v60-r-lv.care{color:#c26a12}.v60-r-lv.warn{color:#c22a2a}
+.v60-r-k{margin:4px 0 0;font-size:11.8px;font-weight:800;color:#3b2230;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.v60-r-d{margin:2px 0 0;font-size:11px;color:#5a4552;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.v60-wg{border:1px solid #f0cddd;border-radius:11px;background:#fffafc;padding:5px 5px 4px;margin:0 0 4px}
+.v60-wr{display:grid;grid-template-columns:24px repeat(4,minmax(0,1fr));align-items:center;gap:2px}
+.v60-wh{font-size:10.5px;font-weight:900;color:#8a3f5c;text-align:center;line-height:1.6}
+.v60-wl{font-size:11px;font-weight:900;color:#fff;border-radius:6px;text-align:center;line-height:1.7}
+.v60-wl.a{background:#b0436f}.v60-wl.b{background:#3b6f9e}
+.v60-wc{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.v60-wtile{width:30px;height:31px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:#fff;line-height:1;font-family:"Nanum Myeongjo","Noto Serif KR","Batang","AppleMyungjo",serif;border:1.5px solid rgba(20,20,25,.28);text-shadow:0 1px 0 rgba(0,0,0,.28)}
+.v60-wtile.blank{background:#f1eee6;color:#b8b3a5;border:1.5px dashed #cfc8b6;text-shadow:none}
+.v60-wc small{font-size:8px;font-weight:800;color:#8a3f5c;line-height:1.25;white-space:nowrap}
+.v60-wcap{display:flex;flex-wrap:wrap;gap:2px 8px;margin:0 1px 6px;font-size:10px;font-weight:800;color:#7a3d59;line-height:1.4}
+.v60-wc2.a::before{content:"● ";color:#b0436f}
+.v60-wc2.b::before{content:"● ";color:#3b6f9e}
+.v60-it{border:1px solid #f0cddd;border-radius:10px;background:#fff;padding:6px 8px 7px;margin:0 0 6px}
+.v60-it-h{display:flex;align-items:center;flex-wrap:wrap;gap:3px 4px;font-size:12px;font-weight:900;color:#7a1f45;line-height:1.4}
+.v60-it-t{font-size:10.5px;font-weight:900;color:#fff;background:#b0436f;border-radius:5px;padding:0 5px;line-height:1.7;white-space:nowrap}
+.v60-bd{font-size:10px;font-weight:900;border-radius:999px;padding:0 6px;line-height:1.65;white-space:nowrap;border:1px solid}
+.v60-bd.b3{background:#fde3de;color:#a32618;border-color:#f0b1a5}
+.v60-bd.b2{background:#fdf0cc;color:#7a5200;border-color:#e9c46a}
+.v60-bd.b1{background:#dcf1ea;color:#145c4f;border-color:#9cd3c5}
+.v60-bd.b0{background:#f1f3ef;color:#4f5b53;border-color:#d5dbd3}
+.v60-it-k{margin:4px 0 0;font-size:11.8px;font-weight:800;color:#3b2230;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.v60-it-d{margin:2px 0 0;font-size:11px;color:#5a4552;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.v60-oh-lg{display:flex;flex-wrap:wrap;gap:3px 10px;margin:5px 0 2px;font-size:10px;font-weight:800;color:#5a4552}
+.v60-oh-lg span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.v60-oh-lg i,.v60-oh-bars i{display:inline-block;border-radius:3px}
+.v60-oh-lg i{width:10px;height:7px}
+.v60-oh-lg i.a,.v60-oh-bars i.a{background:#b0436f}
+.v60-oh-lg i.b,.v60-oh-bars i.b{background:#3b6f9e}
+.v60-oh{display:flex;flex-direction:column;gap:3px;margin:3px 0 0}
+.v60-oh-row{display:grid;grid-template-columns:18px minmax(0,1fr) 70px;align-items:center;column-gap:5px}
+.v60-oh-e{font-size:11px;font-weight:900;text-align:center}
+.v60-e0{color:#1F9D3A}.v60-e1{color:#D62828}.v60-e2{color:#a97400}.v60-e3{color:#607D8B}.v60-e4{color:#22262E}
+.v60-oh-bars{display:flex;flex-direction:column;gap:2px;min-width:0}
+.v60-oh-bars i{display:block;height:6px;max-width:100%}
+.v60-oh-tag{font-size:9.5px;font-weight:900;color:#145c4f;white-space:nowrap;text-align:right}
+.v60-oh-tag.warn{color:#8a3f5c}
+.v60-son-m{font-size:11.5px;font-weight:900;color:#7a1f45;margin:7px 0 2px}
+.v60-son-grp{margin:3px 0 0}
+.v60-son-lab{display:inline-block;font-size:10px;font-weight:900;border-radius:5px;padding:0 5px;line-height:1.65}
+.v60-son-lab.good{background:#dcf1ea;color:#145c4f;border:1px solid #9cd3c5}
+.v60-son-lab.ref{background:#fdf0cc;color:#7a5200;border:1px solid #e9c46a}
+.v60-chips{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 0}
+.v60-date{display:inline-flex;flex-direction:column;align-items:center;padding:2px 6px 3px;border-radius:8px;font-size:11px;font-weight:900;line-height:1.3;white-space:nowrap;border:1px solid}
+.v60-date.good{background:#f2fbf7;border-color:#b7dfd1;color:#145c4f}
+.v60-date.ref{background:#fffaf0;border-color:#e9c46a;color:#7a5200}
+.v60-date small{font-size:9px;font-weight:700;color:#5c6f66}
+.v60-son-empty{font-size:10.5px;font-weight:700;color:#9a6a80;padding:2px 0}
+.v60-sec-g{padding:0;overflow:hidden;border-color:#9cc4a4}
+.v60-sec-g .v59-key{background:#fbfdf9}
+
 /* ── 토글 숨김 ── */
 .hide-sipsung .r-sipsung{display:none !important}
 .hide-sinsal .r-sinsal{display:none !important}
@@ -5205,7 +5327,710 @@ var MDesc = (function(){
     contract: { ic:"🏠", nm:"이사·계약운", cls:"v5-contract" }
   };
 
-  return { describe: describe, extrasOf: extrasOf, tgPrinciple: tgPrinciple, overviewHtml: overviewHtml, overviewOf: overviewOf, v56Flow: v56Flow, v51Score: v51Score, v51Grade: v51Grade };
+  return { describe: describe, extrasOf: extrasOf, tgPrinciple: tgPrinciple, overviewHtml: overviewHtml, overviewOf: overviewOf, v56Flow: v56Flow, v51Score: v51Score, v51Grade: v51Grade,
+           v59DirInfo: v59DirInfo, v59SonDays: v59SonDays, v59Polar: v59Polar, v59ArcPath: v59ArcPath, v59N1: v59N1 };
+})();
+
+/* ══════════════════════════════════════════════════════════════════
+   v6.0: 💑 정밀 궁합 — 천을귀인 기준 원국 대조 + 혼인·결혼 길일 + 신혼집 방위
+   · ① 궁합 기운 흐름 5단계(숫자 점수 숨김)  ② 원국(년·월·일·시) 대조
+   · ③ 손 없는 날 + 양측 일지·띠 무충 결혼 길일  ④ v5.9 나침반식 + 두 사람 반안·천살 중첩
+   ══════════════════════════════════════════════════════════════════ */
+var V60 = (function(){
+  "use strict";
+  var H = MR.STEM_H, K = MR.STEM_K, BH = MR.BR_H, BK = MR.BR_K, ELH = MR.EL_H, ELK = MR.EL_K, ANIMAL = MR.ANIMAL;
+  var DIRS = ["북","동북","동","동남","남","남서","서","북서"];
+  var DJ_BR = ["子","","卯","","午","","酉",""];
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function pad2(n){ return MR.pad2(n); }
+  function elKo(e){ return ELH[e] + "(" + ELK[e] + ")"; }
+
+  var TG_SC = { "정재":5, "정관":5, "정인":4, "식신":4, "편재":3, "편관":2, "편인":2, "비견":1, "겁재":-2, "상관":-3 };
+  var TG_MEAN = {
+    "비견":"친구처럼 대등한 동료 기운",
+    "겁재":"자존심·경쟁심이 섞인 라이벌 기운",
+    "식신":"내가 아껴 주고 표현하게 되는 기운",
+    "상관":"끌리지만 말이 세게 부딪히기 쉬운 기운",
+    "편재":"어울리며 활력을 주는 기운",
+    "정재":"차분히 살림을 함께 꾸리는 배우자 기운",
+    "편관":"긴장과 책임을 주는 기운",
+    "정관":"절제와 예의로 서로를 바로잡는 배우자 기운",
+    "편인":"생각과 직관으로 채워 주는 기운",
+    "정인":"따뜻하게 감싸고 지지해 주는 기운"
+  };
+  var BR_NEG = [["충",-9],["형",-5],["원진",-5],["귀문",-4],["파",-3],["해",-3],["지망",-2]];
+  var BR_POS = [["육합",8],["삼합",7],["방합",6],["반합",3]];
+  var BR_MEAN = {
+    "육합":"서로 끌리고 맞춰 주는 짝",
+    "삼합":"같은 목표로 힘을 모으는 짝",
+    "방합":"같은 편·같은 결의 동맹",
+    "반합":"한쪽만 있어도 결이 통하는 인연",
+    "충":"정반대라 부딪히기 쉽고 거리 조절이 필요한 사이",
+    "형":"서로 예민한 지점을 긁기 쉬운 사이",
+    "파":"작은 오해로 틀어지기 쉬운 사이",
+    "해":"은근한 서운함이 쌓이기 쉬운 사이",
+    "원진":"이유 없이 밉살스러워지기 쉬운 감정",
+    "귀문":"예민해지고 생각이 많아지는 사이",
+    "지망":"마음이 잘 닿지 않는 각자 세계"
+  };
+  var BR_SENT = {
+    "육합":"서로 끌리고 잘 맞춰 주는 관계",
+    "삼합":"같은 목표로 힘을 모으는 관계",
+    "방합":"같은 편·같은 결로 뭉치는 관계",
+    "반합":"한쪽만 있어도 결이 통하는 인연",
+    "충":"정반대 기운이라 부딪히기 쉽고 거리 조절이 필요한 관계",
+    "형":"서로 예민한 지점을 긁기 쉬운 관계",
+    "파":"작은 오해로 틀어지기 쉬운 관계",
+    "해":"은근한 서운함이 쌓이기 쉬운 관계",
+    "원진":"이유 없이 밉살스러워지기 쉬운 감정의 관계",
+    "귀문":"예민해지고 생각이 많아지는 관계",
+    "지망":"마음이 잘 닿지 않는 각자 세계의 관계"
+  };
+  function brMean(t){ return BR_MEAN[t] || ""; }
+
+  /* 두 지지 사이 대표 관계 1개 + 점수 (강한 흉 > 약한 흉 > 강한 길 > 약한 길) */
+  function brPair(x, y){
+    if (x == null || y == null) return { na:true, same:false, names:[], main:"", score:0 };
+    if (x === y) return { na:false, same:true, names:[], main:"", score:0 };
+    var raw = MR.branchRels(x, y, [x, y]);
+    var names = [];
+    raw.forEach(function(r){
+      var t = (r.t === "형" && r.s === "자형") ? "자형" : r.t;
+      if (names.indexOf(t) < 0) names.push(t);
+    });
+    var main = "", score = 0, i;
+    for (i = 0; i < BR_NEG.length; i++){ if (names.indexOf(BR_NEG[i][0]) >= 0){ main = BR_NEG[i][0]; score = BR_NEG[i][1]; break; } }
+    if (!main){ for (i = 0; i < BR_POS.length; i++){ if (names.indexOf(BR_POS[i][0]) >= 0){ main = BR_POS[i][0]; score = BR_POS[i][1]; break; } } }
+    return { na:false, same:false, names:names, main:main, score:score };
+  }
+
+  /* 오행 상생·상극: e가 낳는 오행 / e가 극하는 오행 / e를 극하는 오행 */
+  function saengOf(e){ return (e + 1) % 5; }
+  function keOf(e){ return (e + 2) % 5; }
+  function keOn(e){ return (e + 3) % 5; }
+
+  function ohInfo(a, b){
+    var lackA = [], lackB = [], coverAB = [], coverBA = [], atk = [], e;
+    for (e = 0; e < 5; e++){
+      if (a.counts[e] === 0) lackA.push(e);
+      if (b.counts[e] === 0) lackB.push(e);
+    }
+    lackA.forEach(function(x){ if (b.counts[x] > 0) coverAB.push(x); });
+    lackB.forEach(function(x){ if (a.counts[x] > 0) coverBA.push(x); });
+    for (e = 0; e < 5; e++){
+      if (a.counts[e] >= 3 && b.counts[keOn(e)] >= 1) atk.push({ side:"A", own:e, from:keOn(e) });
+      if (b.counts[e] >= 3 && a.counts[keOn(e)] >= 1) atk.push({ side:"B", own:e, from:keOn(e) });
+    }
+    var score = Math.min(8, 4 * (coverAB.length + coverBA.length)) - 2 * atk.length;
+    return { lackA:lackA, lackB:lackB, coverAB:coverAB, coverBA:coverBA, atk:atk, score:score };
+  }
+
+  /* 천을귀인 상호 해당 — A 일간의 천을귀인 지지가 B 원국에 있는지, 반대도 */
+  function ceInfo(a, b){
+    function hit(src, tgt){
+      var out = [];
+      tgt.pillars.forEach(function(p){
+        if (!p.hollow && src.cheoneulAll.indexOf(p.branch) >= 0 && out.indexOf(p.branch) < 0) out.push(p.branch);
+      });
+      return out;
+    }
+    var aToB = hit(a, b), bToA = hit(b, a);
+    return { aToB:aToB, bToA:bToA, score:(aToB.length ? 5 : 0) + (bToA.length ? 5 : 0) };
+  }
+
+  /* ── 궁합 분석: 내부 점수는 숨기고 5단계 등급 + 1줄 핵심 + 부연설명만 ── */
+  function analyze(a, b){
+    var aN = nameOf(a), bN = nameOf(b);
+    var sa = a.dayStem, sb = b.dayStem;
+    var hap = MR.stemHap(sa, sb), chung = MR.stemChung4(sa, sb);
+    var tgAB = MR.tenGod(sa, sb), tgBA = MR.tenGod(sb, sa);
+    var stemScore = hap ? 7 : (chung ? -7 : Math.round((TG_SC[tgAB] + TG_SC[tgBA]) / 2));
+    var dElA = MR.STEM_EL[sa], dElB = MR.STEM_EL[sb];
+    var wA = keOf(dElA), wB = keOf(dElB);        /* A의 재성 오행 · B의 재성 오행 */
+    var chA = saengOf(dElA), chB = saengOf(dElB); /* A의 자녀성(식상) · B의 자녀성 */
+
+    var dayRel = brPair(a.dayBranch, b.dayBranch);
+    var yearRel = brPair(a.yearBranch, b.yearBranch);
+    var monthRel = brPair(a.monthBranch, b.monthBranch);
+    var siA = a.pillars[0].hollow ? null : a.pillars[0].branch;
+    var siB = b.pillars[0].hollow ? null : b.pillars[0].branch;
+    var siRel = brPair(siA, siB);
+
+    var daySc = dayRel.same ? 3 : dayRel.score;
+    var yearSc = yearRel.same ? 2 : yearRel.score;
+    var siSc = siRel.na ? 0 : (siRel.same ? 2 : siRel.score);
+    var monthSc = monthRel.same ? 1 : monthRel.score;
+
+    var oh = ohInfo(a, b), ce = ceInfo(a, b);
+    var cwAB = b.counts[wA], cwBA = a.counts[wB];
+
+    /* ① 성격/속마음 */
+    var stemLead = hap ? ("일간 " + H[sa] + "·" + H[sb] + " " + hap[2] + " 5합 — 서로 끌리는 천간합")
+      : (chung ? ("일간 " + H[sa] + "·" + H[sb] + " 4충 — 생각과 표현이 정반대")
+               : ("일간 " + H[sa] + "↔" + H[sb] + " 합충 없음 · A→B " + tgAB + " · B→A " + tgBA));
+    var dayLead = dayRel.same ? ("일지 " + BH[a.dayBranch] + "·" + BH[b.dayBranch] + " 같은 지지 — 속마음 결이 닮음")
+      : (dayRel.main ? ("일지 " + BH[a.dayBranch] + "·" + BH[b.dayBranch] + " " + dayRel.main + " — " + brMean(dayRel.main))
+                     : ("일지 " + BH[a.dayBranch] + "·" + BH[b.dayBranch] + " 합충 없음 — 무난한 동반자"));
+    var dayDetail = dayRel.same
+      ? "배우자궁인 일지가 같아 동질감과 공감대가 큽니다. 생활 리듬도 비슷하지만 같은 고집이 겹치면 양보가 늦어질 수 있습니다."
+      : (dayRel.main ? BR_SENT[dayRel.main] + "입니다." + (dayRel.names.length > 1 ? " (" + dayRel.names.join("·") + " 관계가 함께 있습니다)" : "")
+                     : "일지에 특별한 합·충이 없어 무난한 동반자 관계입니다.");
+    var ohTxt = "";
+    if (oh.coverAB.length) ohTxt += " B의 원국이 A에게 부족한 " + oh.coverAB.map(elKo).join("·") + " 기운을 채워 줍니다.";
+    if (oh.coverBA.length) ohTxt += " A의 원국이 B에게 부족한 " + oh.coverBA.map(elKo).join("·") + " 기운을 채워 줍니다.";
+    if (!ohTxt) ohTxt = " 두 사람의 오행이 서로 크게 부족하지 않아 보완 필요는 크지 않습니다.";
+    var personK = stemLead + " · " + dayLead;
+    var personD = "A " + H[sa] + "일간이 보는 B " + H[sb] + "는 " + tgAB + "(" + TG_MEAN[tgAB] + "), B가 보는 A는 " + tgBA + "(" + TG_MEAN[tgBA] + ")입니다. " + dayDetail + ohTxt;
+
+    /* ② 재물/현실 */
+    var spouseStar = (tgAB === "정재" || tgAB === "편재") ? ("B 일간 " + H[sb] + "가 A의 재성(배우자성)")
+      : ((tgBA === "정재" || tgBA === "편재") ? ("A 일간 " + H[sa] + "가 B의 재성(배우자성)") : "");
+    var wealthK = "A의 재성 " + ELH[wA] + " — B 원국 " + (cwAB > 0 ? "있음 · 보완" : "없음") + " / B의 재성 " + ELH[wB] + " — A 원국 " + (cwBA > 0 ? "있음 · 보완" : "없음") + (spouseStar ? " · " + spouseStar : "");
+    var wealthD = "재성은 살림·돈·현실 감각을 보는 자리입니다. " +
+      (cwAB > 0 ? "B의 원국에 A의 재성 " + ELH[wA] + "가 있어 현실 감각과 살림을 B가 거들어 줍니다. " : "B의 원국에 A의 재성 " + ELH[wA] + "가 없어 돈·살림은 A가 챙길 일이 많습니다. ") +
+      (cwBA > 0 ? "A의 원국에 B의 재성 " + ELH[wB] + "가 있어 A가 B의 살림을 받쳐 줍니다. " : "A의 원국에 B의 재성 " + ELH[wB] + "가 없어 B 쪽 살림 부담은 약한 편입니다. ") +
+      (monthRel.same ? "생활 터전인 월지가 같아 생활 방식도 비슷합니다." : (monthRel.main ? "생활 터전인 월지가 " + BH[a.monthBranch] + "·" + BH[b.monthBranch] + " " + monthRel.main + " — " + brMean(monthRel.main) + "입니다." : "생활 터전인 월지에는 특별한 합·충이 없습니다.")) +
+      ((dayRel.score > 0 && !dayRel.same) ? " 배우자궁 일지의 " + dayRel.main + "도 살림에 힘을 더합니다." : "");
+
+    /* ③ 가정/자녀 */
+    var yearLead = yearRel.same ? ("띠 " + BH[a.yearBranch] + "·" + BH[b.yearBranch] + " 같은 띠 — 친구처럼 편안")
+      : (yearRel.main ? ("띠 " + BH[a.yearBranch] + "·" + BH[b.yearBranch] + " " + yearRel.main) : ("띠 " + BH[a.yearBranch] + "·" + BH[b.yearBranch] + " 합충 없음"));
+    var siLead = siRel.na ? "시지 모름" : (siRel.same ? ("시지 " + BH[siA] + "·" + BH[siB] + " 같은 지지") : ("시지 " + BH[siA] + "·" + BH[siB] + " " + (siRel.main || "합충 없음")));
+    var ceLead = (ce.aToB.length || ce.bToA.length)
+      ? "천을귀인 " + (ce.aToB.length ? "B가 A의 귀인" : "") + (ce.aToB.length && ce.bToA.length ? "·" : "") + (ce.bToA.length ? "A가 B의 귀인" : "")
+      : "천을귀인 상호 해당 없음";
+    var childTxt = "";
+    if (b.counts[chA] > 0) childTxt += " A의 자녀성 " + ELH[chA] + "가 B의 원국에 있고";
+    if (a.counts[chB] > 0) childTxt += " B의 자녀성 " + ELH[chB] + "가 A의 원국에 있어";
+    childTxt = childTxt ? (childTxt + " 자녀 인연을 잇습니다.") : " 서로의 자녀성(식상)이 상대 원국에 뚜렷하지 않아 자녀 문제는 대화로 맞춰야 합니다.";
+    var familyK = yearLead + " · " + siLead + " · " + ceLead;
+    var familyD = "띠(년지)는 집안 배경과 생활 리듬을 봅니다. " +
+      (yearRel.same ? "같은 띠라 친구처럼 편하지만 같은 시기에 같은 고민이 겹칠 수 있습니다." : (yearRel.main ? BR_SENT[yearRel.main] + "입니다." : "무난합니다.")) +
+      " 시주는 자녀궁으로 " +
+      (siRel.na ? "한쪽 시각을 몰라 확인이 어렵습니다." : (siRel.same ? "두 사람 시지가 같아 자녀 교육관이 비슷합니다." : (siRel.main ? BR_SENT[siRel.main] + "입니다." : "특별한 변수는 없습니다."))) +
+      (childTxt) +
+      (ce.bToA.length ? " B의 천을귀인 " + ce.bToA.map(function(x){ return BH[x]; }).join("·") + "을 A가 가지고 있어 A가 B에게 귀인이 됩니다." : "") +
+      (ce.aToB.length ? " A의 천을귀인 " + ce.aToB.map(function(x){ return BH[x]; }).join("·") + "을 B가 가지고 있어 B가 A에게 귀인이 됩니다." : "") +
+      ((!ce.aToB.length && !ce.bToA.length) ? " 천을귀인은 상대 원국에 없어 귀인 도움은 밖에서 찾는 편이 좋습니다." : "");
+
+    /* ④ 갈등 주의 — 높을수록 부딪힘이 적음 */
+    var confItems = [];
+    if (chung) confItems.push("일간 " + H[sa] + H[sb] + " 4충");
+    if (dayRel.score < 0) confItems.push("일지 " + BH[a.dayBranch] + BH[b.dayBranch] + " " + dayRel.names.join("·"));
+    if (yearRel.score < 0) confItems.push("띠 " + BH[a.yearBranch] + BH[b.yearBranch] + " " + yearRel.names.join("·"));
+    if (monthRel.score < 0) confItems.push("월지 " + BH[a.monthBranch] + BH[b.monthBranch] + " " + monthRel.names.join("·"));
+    if (siRel.score < 0) confItems.push("시지 " + BH[siA] + BH[siB] + " " + siRel.names.join("·"));
+    oh.atk.forEach(function(x){
+      confItems.push((x.side === "A" ? "A " : "B ") + ELH[x.own] + " 과다를 " + (x.side === "A" ? "B " : "A ") + ELH[x.from] + "이 극함");
+    });
+    var tgHarsh = [];
+    if (!chung && !hap){
+      if (tgAB === "상관" || tgAB === "겁재") tgHarsh.push("A가 보는 B " + tgAB);
+      if (tgBA === "상관" || tgBA === "겁재") tgHarsh.push("B가 보는 A " + tgBA);
+    }
+    var confK = confItems.length
+      ? ("가장 큰 변수: " + confItems[0] + (confItems.length > 1 ? " 외 " + (confItems.length - 1) + "건" : "") + (dayRel.same ? " · 일지 " + BH[a.dayBranch] + "·" + BH[b.dayBranch] + "는 같아 정면충돌은 적음" : ""))
+      : "부딪히는 합·충 없음 — 큰 갈등 변수는 적은 편";
+    var confD = "갈등 주의는 위쪽(상승·순조)일수록 부딪힘이 적다는 뜻입니다. " +
+      (confItems.length ? "걸리는 지점은 " + confItems.join(", ") + "입니다. " : "합·충·형으로 걸리는 지점이 없습니다. ") +
+      (tgHarsh.length ? tgHarsh.join(", ") + " — 말투가 세지지 않게 주의하면 좋습니다. " : "") +
+      (dayRel.score > 0 && !dayRel.same ? "일지의 " + dayRel.main + "이 완충 역할을 합니다." : (dayRel.same ? "일지가 같아 큰 틀에서는 결이 맞습니다." : "결정이 첨예하면 하루 뒤에 다시 이야기하는 편이 좋습니다."));
+
+    var tPerson = stemScore + daySc + (oh.score - 4) * 0.5;
+    var tWealth = (cwAB > 0 ? 4 : 0) + (cwBA > 0 ? 4 : 0)
+      + ((tgAB === "정재" || tgAB === "편재") ? 3 : 0) + ((tgBA === "정재" || tgBA === "편재") ? 3 : 0)
+      + daySc * 0.5 + monthSc * 0.4 + (oh.score - 4) * 0.5;
+    var tFamily = yearSc * 0.8 + siSc * 0.5 + daySc * 0.6 + (ce.score - 5) * 0.8
+      + (b.counts[chA] > 0 ? 2 : 0) + (a.counts[chB] > 0 ? 2 : 0) + monthSc * 0.3;
+    var tConflict = 6;
+    if (chung) tConflict -= 8;
+    else if (hap) tConflict += 4;
+    else {
+      if (tgAB === "상관" || tgAB === "겁재") tConflict -= 2;
+      if (tgBA === "상관" || tgBA === "겁재") tConflict -= 2;
+    }
+    if (dayRel.same) tConflict += 2;
+    else if (dayRel.score < 0) tConflict += dayRel.score;
+    else if (dayRel.score >= 6) tConflict += 3;
+    if (yearRel.score < 0) tConflict += yearRel.score * 0.7; else if (yearSc > 0) tConflict += 1;
+    if (monthRel.score < 0) tConflict += monthRel.score * 0.5;
+    if (siRel.score < 0) tConflict += siRel.score * 0.3;
+    tConflict -= oh.atk.length * 2;
+    var tOverall = (tPerson + tWealth + tFamily + tConflict) / 4 + (ce.score >= 5 ? 2 : 0) + (oh.score >= 6 ? 1 : 0);
+
+    function dim(key, nm, t, k, d){ return { key:key, nm:nm, t:t, g:MDesc.v51Grade(t), k:k, d:d }; }
+    var overall = dim("overall", "전체 조화", tOverall,
+      (tOverall >= 5 ? "서로의 빈 곳을 채워 주는 좋은 조합" : (tOverall >= -8 ? "무난하되 부딪히는 지점은 조율이 필요한 조합" : "부딪히는 기운이 커서 서로 다른 점을 인정하는 노력이 필요한 조합")),
+      "다섯 항목(성격·재물·가정·갈등·귀인)을 합쳐 본 전체 흐름입니다. " +
+      (oh.coverAB.length || oh.coverBA.length ? "오행 보완이 있고" : "오행 보완은 크지 않고") +
+      (ce.score >= 5 ? ", 천을귀인으로 서로를 돕는 자리가 있습니다." : ", 천을귀인 연결은 약한 편입니다.") +
+      (confItems.length ? " 갈등 변수는 " + confItems[0] + "이니 그 지점만 미리 맞춰 두면 좋습니다." : " 큰 갈등 변수는 적습니다."));
+    var person = dim("person", "성격/속마음", tPerson, personK, personD);
+    var wealth = dim("wealth", "재물/현실", tWealth, wealthK, wealthD);
+    var family = dim("family", "가정/자녀", tFamily, familyK, familyD);
+    var conflict = dim("conflict", "갈등 주의", tConflict, confK, confD);
+
+    return { aN:aN, bN:bN, hap:hap, chung:chung, tgAB:tgAB, tgBA:tgBA, dayRel:dayRel, yearRel:yearRel, monthRel:monthRel,
+             siRel:siRel, siA:siA, siB:siB, oh:oh, ce:ce, wA:wA, wB:wB, cwAB:cwAB, cwBA:cwBA,
+             confItems:confItems, tgHarsh:tgHarsh,
+             dims:{ overall:overall, person:person, wealth:wealth, family:family, conflict:conflict },
+             order:[overall, person, wealth, family, conflict] };
+  }
+
+  function nameOf(ch){ var n = (ch.input && ch.input.name || "").trim(); return n || "이름 없음"; }
+
+  /* ══════════ ① 기운 흐름 5행 ══════════ */
+  function flowRowHtml(dim){
+    var g = dim.g;
+    return '<div class="v60-row" data-dim="' + dim.key + '">' +
+      '<div class="v60-r-l"><span class="v60-r-nm">' + dim.nm + '</span>' +
+        '<span class="v60-r-g" aria-hidden="true"><span class="v52-gauge ' + g.cls + '"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><b style="left:' + g.pct + '%"></b></span></span>' +
+        '<span class="v60-r-lv ' + g.cls + '">' + g.t + '</span></div>' +
+      '<div class="v60-r-k">' + dim.k + '</div>' +
+      '<div class="v60-r-d">' + dim.d + '</div>' +
+    '</div>';
+  }
+
+  /* ══════════ ② 천을귀인 기준 원국 대조 ══════════ */
+  function pillarOrder(ch){ /* 시·일·월·년 저장 순서 → 연·월·일·시로 */
+    var P = ch.pillars;
+    return [P[3], P[2], P[1], P[0]];
+  }
+  function wongukCompareHtml(an, a, b){
+    var aN = an.aN, bN = an.bN;
+    var h = '<div class="v60-wg" id="v60wg">';
+    h += '<div class="v60-wr v60-wh"><div class="v60-wl">&nbsp;</div><div>년주</div><div>월주</div><div>일주</div><div>시주</div></div>';
+    function row(ch, cls, tag){
+      var P = pillarOrder(ch);
+      var r = '<div class="v60-wr"><div class="v60-wl ' + cls + '">' + tag + '</div>';
+      P.forEach(function(p){
+        if (p.hollow){
+          r += '<div class="v60-wc"><div class="tile blank">?</div><div class="tile blank">?</div><small>시 모름</small></div>';
+        } else {
+          var ce = ch.cheoneulAll.indexOf(p.branch) >= 0;
+          r += '<div class="v60-wc"><div class="v60-wtile el-' + MR.STEM_EL[p.stem] + '">' + H[p.stem] + '</div>' +
+               '<div class="v60-wtile el-' + MR.BR_EL[p.branch] + '">' + BH[p.branch] + '</div>' +
+               '<small>' + (p.key === "il" ? "일간·일지" : (ce ? "천을귀인" : "&nbsp;")) + '</small></div>';
+        }
+      });
+      return r + '</div>';
+    }
+    h += row(a, "a", "A");
+    h += row(b, "b", "B");
+    h += '</div>';
+    h += '<div class="v60-wcap"><span class="v60-wc2 a">A ' + esc(aN) + ' ' + H[a.yearStem] + BH[a.yearBranch] + '년 · ' + H[a.dayStem] + BH[a.dayBranch] + '일주</span>' +
+         '<span class="v60-wc2 b">B ' + esc(bN) + ' ' + H[b.yearStem] + BH[b.yearBranch] + '년 · ' + H[b.dayStem] + BH[b.dayBranch] + '일주</span></div>';
+
+    /* ㉠ 일간 */
+    var sa = a.dayStem, sb = b.dayStem;
+    var stB1 = an.hap ? ('<span class="v60-bd b1">천간 ' + an.hap[2] + ' 5합</span>') : (an.chung ? '<span class="v60-bd b3">천간 4충</span>' : '<span class="v60-bd b0">합충 없음</span>');
+    var stK, stD;
+    if (an.hap){
+      stK = "일간 " + H[sa] + " ↔ " + H[sb] + " — " + an.hap[2] + " 5합: 서로 끌려 빠르게 가까워지는 천간합";
+      stD = "천간 5합은 두 사람의 중심 기운이 하나로 합해지는 가장 강한 끌림입니다. 합으로 바뀌는 기운이 " + elKo(an.hap[2]) + "이니, 그 기운을 살리는 방향(취미·목표)이 있으면 인연이 오래갑니다.";
+    } else if (an.chung){
+      stK = "일간 " + H[sa] + " ↔ " + H[sb] + " — 천간 4충: 생각 방향이 정반대, 말투 조절 필요";
+      stD = "천간 4충은 두 사람의 중심 기운이 맞부딪히는 자리입니다. 맞는 말도 세게 들릴 수 있어 결론을 서두르지 않고 상대 말을 한 번 더 확인하는 습관이 약이 됩니다.";
+    } else {
+      stK = "일간 " + H[sa] + " ↔ " + H[sb] + " — 합충 없음 · A는 B를 " + an.tgAB + ", B는 A를 " + an.tgBA + "으로 봄";
+      stD = "A " + H[sa] + "일간 기준으로 B " + H[sb] + "는 " + an.tgAB + "(" + TG_MEAN[an.tgAB] + "), B " + H[sb] + "일간 기준으로 A " + H[sa] + "는 " + an.tgBA + "(" + TG_MEAN[an.tgBA] + ")입니다. 천간 5합·4충은 없어 강한 끌림보다 편안한 관계에 가깝습니다.";
+    }
+    h += '<div class="v60-it" id="v60it-stem"><div class="v60-it-h"><span class="v60-it-t">일간</span>' + stB1 +
+      '<span class="v60-bd b0">A→B ' + an.tgAB + '</span><span class="v60-bd b0">B→A ' + an.tgBA + '</span></div>' +
+      '<div class="v60-it-k">' + stK + '</div><p class="v60-it-d">' + stD + '</p></div>';
+
+    /* ㉡ 일지 */
+    var dR = an.dayRel, db1, db2 = '', dK, dD;
+    if (dR.same){
+      db1 = '<span class="v60-bd b1">같은 지지</span>';
+      dK = "일지 " + BH[a.dayBranch] + " ↔ " + BH[b.dayBranch] + " — 같은 지지: 배우자궁이 닮아 속마음이 통하는 편";
+      dD = "일지는 배우자궁이자 속마음 자리입니다. 같은 지지끼리라 동질감과 공감대가 크고 생활 리듬도 비슷합니다. 다만 같은 고집이 겹치면 양보가 늦어지니 한 번 정한 규칙을 유연하게 바꿔 주는 것이 좋습니다.";
+    } else if (dR.main){
+      var good = (dR.score > 0);
+      db1 = '<span class="v60-bd ' + (good ? "b1" : "b3") + '">' + dR.main + '</span>';
+      db2 = (dR.names.length > 1 ? '<span class="v60-bd b2">' + dR.names.join("·") + '</span>' : '');
+      dK = "일지 " + BH[a.dayBranch] + " ↔ " + BH[b.dayBranch] + " — " + dR.main + ": " + brMean(dR.main);
+      dD = "일지는 배우자궁이자 속마음 자리입니다. " + BR_SENT[dR.main] + "입니다." + (good ? " 같은 결이어서 함께 있는 시간이 편안하고, 서로의 장단점을 자연스럽게 메워 줍니다." : " 이 지점이 부딪히면 화제를 돌리기보다 한 발 물러나 상대 속도를 맞춰 주는 것이 좋습니다.");
+    } else {
+      db1 = '<span class="v60-bd b0">합충 없음</span>';
+      db2 = '';
+      dK = "일지 " + BH[a.dayBranch] + " ↔ " + BH[b.dayBranch] + " — 특별한 합·충 없음: 무난한 동반자";
+      dD = "일지는 배우자궁이자 속마음 자리입니다. 합·충이 없어 서로 부딪히지 않는 무난한 동반자 관계로, 케미는 함께 보내는 시간이 쌓이면서 만들어집니다.";
+    }
+    h += '<div class="v60-it" id="v60it-day"><div class="v60-it-h"><span class="v60-it-t">일지</span>' + db1 + db2 + '</div>' +
+      '<div class="v60-it-k">' + dK + '</div><p class="v60-it-d">' + dD + '</p></div>';
+
+    /* ㉢ 년지(띠) */
+    var yR = an.yearRel, yK, yD, yb;
+    if (yR.same){
+      yb = '<span class="v60-bd b1">같은 띠</span>';
+      yK = "띠 " + BH[a.yearBranch] + "·" + BH[b.yearBranch] + " — 같은 띠(" + ANIMAL[a.yearBranch] + "): 친구처럼 편한 사이";
+      yD = "띠(년지)는 집안 배경과 어릴 적 환경을 봅니다. 같은 띠라 친구처럼 편하고 공감대가 큽니다. 다만 같은 시기에 같은 고민이 겹칠 수 있어 기대는 곳은 서로 다르게 두는 것이 좋습니다.";
+    } else if (yR.main){
+      var ygood = (yR.score > 0);
+      yb = '<span class="v60-bd ' + (ygood ? "b1" : "b3") + '">' + yR.names.join("·") + '</span>';
+      yK = "띠 " + BH[a.yearBranch] + "(" + ANIMAL[a.yearBranch] + ") ↔ " + BH[b.yearBranch] + "(" + ANIMAL[b.yearBranch] + ") — " + yR.names.join("·") + ": " + brMean(yR.main) + (ygood ? "" : " (생활 리듬·집안 배경 주의)");
+      yD = "년지는 띠·집안 배경·생활 리듬을 봅니다. " + BH[a.yearBranch] + "과 " + BH[b.yearBranch] + "은 " + yR.main + " 관계입니다. " +
+        (ygood ? "서로를 돕는 방향이라 집안·친인척 사이도 무난합니다." : (yR.main === "충" ? "정반대 기운이라 생활 속도와 고집에서 부딪히기 쉽습니다. 같은 일정·생활 규칙을 미리 정해 두면 완화됩니다." : "은근히 부딪히는 지점이라 중요한 결정은 서로 여유를 두고 맞추는 것이 좋습니다."));
+    } else {
+      yb = '<span class="v60-bd b0">합충 없음</span>';
+      yK = "띠 " + BH[a.yearBranch] + "(" + ANIMAL[a.yearBranch] + ") ↔ " + BH[b.yearBranch] + "(" + ANIMAL[b.yearBranch] + ") — 특별한 합·충 없음";
+      yD = "년지는 띠·집안 배경·생활 리듬을 봅니다. 두 띠 사이에 특별한 합·충이 없어 무난합니다.";
+    }
+    h += '<div class="v60-it" id="v60it-year"><div class="v60-it-h"><span class="v60-it-t">년지(띠)</span>' + yb + '</div>' +
+      '<div class="v60-it-k">' + yK + '</div><p class="v60-it-d">' + yD + '</p></div>';
+
+    /* ㉣ 천을귀인 상호 */
+    var ce = an.ce;
+    var ceA = a.cheoneulAll.map(function(x){ return BH[x]; }).join("·");
+    var ceB = b.cheoneulAll.map(function(x){ return BH[x]; }).join("·");
+    var ceBd1 = ce.aToB.length ? '<span class="v60-bd b1">B가 A의 귀인 ' + ce.aToB.map(function(x){ return BH[x]; }).join("·") + '</span>' : '<span class="v60-bd b0">B→A 해당 없음</span>';
+    var ceBd2 = ce.bToA.length ? '<span class="v60-bd b1">A가 B의 귀인 ' + ce.bToA.map(function(x){ return BH[x]; }).join("·") + '</span>' : '<span class="v60-bd b0">A→B 해당 없음</span>';
+    var ceK = "A(" + H[sa] + ")의 천을귀인 " + ceA + " → B 원국 " + (ce.aToB.length ? ("있음(" + ce.aToB.map(function(x){ return BH[x]; }).join("·") + ")") : "없음") +
+      " · B(" + H[sb] + ")의 천을귀인 " + ceB + " → A 원국 " + (ce.bToA.length ? ("있음(" + ce.bToA.map(function(x){ return BH[x]; }).join("·") + ")") : "없음");
+    var ceD = "천을귀인은 어려울 때 돕는 사람·귀인 자리입니다. " +
+      (ce.aToB.length ? "B의 원국에 A의 천을귀인 " + ce.aToB.map(function(x){ return BH[x]; }).join("·") + "이 있어 B가 A에게 귀인 역할을 합니다. " : "") +
+      (ce.bToA.length ? "A의 원국에 B의 천을귀인 " + ce.bToA.map(function(x){ return BH[x]; }).join("·") + "이 있어 A가 B에게 귀인 역할을 합니다. " : "") +
+      ((!ce.aToB.length && !ce.bToA.length) ? "두 사람의 천을귀인 지지가 상대 원국에 없어, 귀인 도움은 밖에서 찾는 편이 좋습니다." :
+        (ce.aToB.length && ce.bToA.length ? "서로가 서로의 귀인이 되어 어려울 때 힘이 되어 줍니다." : "한쪽이 귀인이 되어 주는 관계로, 받는 쪽은 고마움을 표현하고 주는 쪽은 지치지 않게 조절하는 것이 좋습니다."));
+    h += '<div class="v60-it" id="v60it-ce"><div class="v60-it-h"><span class="v60-it-t">천을귀인</span>' + ceBd1 + ceBd2 + '</div>' +
+      '<div class="v60-it-k">' + ceK + '</div><p class="v60-it-d">' + ceD + '</p></div>';
+
+    /* ㉤ 오행 상호 보완 */
+    var oh = an.oh;
+    var maxC = 1;
+    for (var e = 0; e < 5; e++){ maxC = Math.max(maxC, a.counts[e], b.counts[e]); }
+    var ok = [];
+    if (oh.coverAB.length) ok.push("A의 부족한 " + oh.coverAB.map(elKo).join("·") + "을 B가 채움");
+    if (oh.coverBA.length) ok.push("B의 부족한 " + oh.coverBA.map(elKo).join("·") + "을 A가 채움");
+    var ohK = ok.length ? ok.join(" · ") + " — 서로의 빈 곳을 맞바꿔 채우는 조합" : "두 사람 모두 오행이 고르게 있어 보완 필요는 크지 않음";
+    var ohD = "오행 막대는 두 사람 원국의 목·화·토·금·수 개수를 비교한 것입니다(위 A " + esc(aN) + ", 아래 B " + esc(bN) + "). " +
+      oh.lackA.map(function(x){ return "A는 " + ELH[x] + "이 없음"; }).concat(oh.lackB.map(function(x){ return "B는 " + ELH[x] + "이 없음"; })).join(", ") +
+      (oh.lackA.length || oh.lackB.length ? " — 상대가 그 기운을 가지고 있으면 자연스럽게 채워 줍니다." : " — 두 사람 모두 다섯 오행을 갖추고 있습니다.") +
+      (oh.atk.length ? " 다만 " + oh.atk.map(function(x){ return (x.side === "A" ? "A " : "B ") + ELH[x.own] + " 과다를 상대 " + ELH[x.from] + "이 극하는 구간"; }).join(", ") + "이 있어 그 분야는 조율이 필요합니다." : "");
+    h += '<div class="v60-it" id="v60it-oh"><div class="v60-it-h"><span class="v60-it-t">오행 보완</span>' +
+      (oh.coverAB.length ? '<span class="v60-bd b1">B→A ' + oh.coverAB.map(function(x){ return ELH[x]; }).join("·") + '</span>' : '') +
+      (oh.coverBA.length ? '<span class="v60-bd b1">A→B ' + oh.coverBA.map(function(x){ return ELH[x]; }).join("·") + '</span>' : '') +
+      (!oh.coverAB.length && !oh.coverBA.length ? '<span class="v60-bd b0">보완 작음</span>' : '') + '</div>' +
+      '<div class="v60-it-k">' + ohK + '</div>' +
+      '<div class="v60-oh-lg"><span><i class="a"></i>A ' + esc(aN) + '</span><span><i class="b"></i>B ' + esc(bN) + '</span></div>' +
+      '<div class="v60-oh">';
+    for (var e2 = 0; e2 < 5; e2++){
+      var ca = a.counts[e2], cb = b.counts[e2];
+      var tag = "", tcls = "";
+      var covA = (oh.lackA.indexOf(e2) >= 0 && cb > 0), covB = (oh.lackB.indexOf(e2) >= 0 && ca > 0);
+      if (covA && covB) tag = "서로 보완";
+      else if (covA) tag = "B가 A 보완";
+      else if (covB) tag = "A가 B 보완";
+      else if (oh.lackA.indexOf(e2) >= 0) { tag = "A 부족"; tcls = " warn"; }
+      else if (oh.lackB.indexOf(e2) >= 0) { tag = "B 부족"; tcls = " warn"; }
+      h += '<div class="v60-oh-row"><span class="v60-oh-e v60-e' + e2 + '">' + ELH[e2] + '</span>' +
+        '<span class="v60-oh-bars"><i class="a" style="width:' + Math.round(ca / maxC * 100) + '%"></i><i class="b" style="width:' + Math.round(cb / maxC * 100) + '%"></i></span>' +
+        '<span class="v60-oh-tag' + tcls + '">' + tag + '</span></div>';
+    }
+    h += '</div><p class="v60-it-d">' + ohD + '</p></div>';
+
+    return h;
+  }
+
+  /* ══════════ ③ 혼인·결혼 길일 ══════════ */
+  function weddingInfo(a, b, year){
+    var now = MR.kstNow();
+    var months = [], k;
+    if (year === a.curYear){
+      for (k = 0; k < 3; k++){
+        var mm = a.curMonth + k, yy = year + Math.floor((mm - 1) / 12);
+        months.push({ y:yy, m:((mm - 1) % 12) + 1 });
+      }
+    } else {
+      months = [{ y:year, m:1 }, { y:year, m:2 }, { y:year, m:3 }];
+    }
+    var watches = [
+      { lab:"A일지", br:a.dayBranch }, { lab:"A띠", br:a.yearBranch },
+      { lab:"B일지", br:b.dayBranch }, { lab:"B띠", br:b.yearBranch }
+    ];
+    var out = [];
+    months.forEach(function(mo){
+      var days = MDesc.v59SonDays(mo.y, mo.m);
+      days.forEach(function(x){
+        x.y = mo.y;
+        x.idx = MR.dayIdx60(mo.y, mo.m, x.d);
+        x.gz = H[x.idx % 10] + BH[x.idx % 12];
+        var br = x.idx % 12, cl = [];
+        watches.forEach(function(p){ if ((br - p.br + 12) % 12 === 6 && cl.indexOf(p.lab) < 0) cl.push(p.lab); });
+        x.clash = cl;
+        x.past = (mo.y < now.y) || (mo.y === now.y && mo.m < now.m) || (mo.y === now.y && mo.m === now.m && x.d < now.d);
+      });
+      out.push({ y:mo.y, m:mo.m, days:days.filter(function(x){ return !x.past; }) });
+    });
+    var good = [], ref = [];
+    out.forEach(function(mo){ mo.days.forEach(function(x){ if (x.clash.length) ref.push(x); else good.push(x); }); });
+    return { months:out, good:good, ref:ref };
+  }
+  function dateChip(x, cls){
+    var cl = x.clash && x.clash.length ? ('<small>음 ' + (x.leap ? "윤" : "") + x.lm + '.' + x.ld + ' · ' + x.gz + ' · ' + x.clash.join("·") + '충</small>')
+      : ('<small>음 ' + (x.leap ? "윤" : "") + x.lm + '.' + x.ld + ' · ' + x.gz + '</small>');
+    return '<span class="v60-date ' + cls + '"><b>' + x.m + '/' + x.d + ' (' + x.wd + ')</b>' + cl + '</span>';
+  }
+  function datesHtml(a, b, year){
+    var w = weddingInfo(a, b, year);
+    var mLab = w.months.map(function(mo){ return mo.y + "년 " + mo.m + "월"; }).join(" ~ ");
+    var fg = w.good[0];
+    var key = w.good.length
+      ? ("추천 길일 " + w.good.length + "일 · 참고 " + w.ref.length + "일 — 가장 빠른 추천 " + fg.y + "." + fg.m + "." + fg.d + "(" + fg.wd + ") " + fg.gz + "일")
+      : ("추천 길일 없음 · 참고 " + w.ref.length + "일 — 이 시기엔 충이 겹치지 않는 손 없는 날이 드뭅니다");
+    var h = '<div class="v60-sec" id="v60dates" data-year="' + year + '">';
+    h += '<div class="v60-sec-h"><span class="v60-no">③</span>혼인·결혼 길일 <span class="v60-yr">' + mLab + '</span></div>';
+    h += '<div class="v60-key1 sm" id="v60dateskey">' + key + '</div>';
+    h += '<p class="v60-it-d">손 없는 날(음력 9·10·19·20·29·30일) 가운데 두 사람의 일지·띠와 沖(반대 지지)이 겹치지 않는 날을 추립니다. 충이 하나라도 있으면 참고로 내렸습니다.</p>';
+    w.months.forEach(function(mo){
+      h += '<div class="v60-son-m">' + mo.y + '년 ' + mo.m + '월</div>';
+      if (!mo.days.length){ h += '<div class="v60-son-empty">이 달에는 남은 손 없는 날이 없습니다.</div>'; return; }
+      var g = mo.days.filter(function(x){ return !x.clash.length; });
+      var r = mo.days.filter(function(x){ return x.clash.length; });
+      if (g.length){
+        h += '<div class="v60-son-grp"><span class="v60-son-lab good">추천 길일</span><div class="v60-chips">' + g.map(function(x){ return dateChip(x, "good"); }).join("") + '</div></div>';
+      }
+      if (r.length){
+        h += '<div class="v60-son-grp"><span class="v60-son-lab ref">참고 · 충 주의</span><div class="v60-chips">' + r.map(function(x){ return dateChip(x, "ref"); }).join("") + '</div></div>';
+      }
+    });
+    h += '</div>';
+    return h;
+  }
+
+  /* ══════════ ④ 신혼집 방위 나침반 (v5.9 식 + 두 사람 반안·천살 중첩) ══════════ */
+  function dirInfo(a, b, year){
+    var ia = MDesc.v59DirInfo(a, year), ib = MDesc.v59DirInfo(b, year);
+    var dj = ia.dj, ss = ia.ss, oh = ia.oh, ak = ia.oh.ak;
+    var aBan = ia.tt.ban, aCheon = ia.tt.cheon, bBan = ib.tt.ban, bCheon = ib.tt.cheon;
+    var secs = [], i;
+    for (i = 0; i < 8; i++){
+      var bad = [];
+      if (dj === i) bad.push("대장군");
+      if (ss === i) bad.push("삼살");
+      if (oh.sec === i) bad.push("오황살");
+      var aB = (aBan === i), aC = (aCheon === i), bB = (bBan === i), bC = (bCheon === i);
+      var sev = bad.length ? 3 : ((aC || bC) ? 2 : ((aB || bB) ? 1 : 0));
+      var st = sev === 3 ? "피함" : (sev === 2 ? "주의" : (sev === 1 ? ((aB && bB) ? "쌍길 추천" : "추천") : "보통"));
+      var t1 = "";
+      if (bad.length) t1 = bad.join("·");
+      else if (aB && bB) t1 = "A·B 반안";
+      else if (i === ak) t1 = "암검";
+      var tok = [];
+      if (aB && bB) tok = [];
+      else {
+        if (aC) tok.push("A천살"); else if (aB) tok.push("A반안");
+        if (bC) tok.push("B천살"); else if (bB) tok.push("B반안");
+      }
+      var t2 = tok.join("·");
+      secs.push({ i:i, name:DIRS[i], sev:sev, st:st, t1:t1, t2:t2, bad:bad, aB:aB, aC:aC, bB:bB, bC:bC, ak:(i === ak) });
+    }
+    /* 핵심 1줄 요약 재료 */
+    var badGroups = [], used = {};
+    [dj, ss, oh.sec].forEach(function(sec, idx){
+      if (sec < 0) return;
+      var nm = ["대장군", "삼살", "오황살"][idx];
+      if (used[sec] == null){ used[sec] = []; badGroups.push(sec); }
+      used[sec].push(nm);
+    });
+    var keyBad = badGroups.map(function(s){ return DIRS[s] + "(" + used[s].join("·") + ")"; }).join("·");
+    if (oh.sec < 0) keyBad += (keyBad ? " · " : "") + "오황살 중궁(전방위 주의)";
+    if (ak >= 0 && !badGroups.some(function(s){ return s === ak; })) keyBad += " · 암검 " + DIRS[ak];
+    var goodList = [], cautionList = [];
+    for (i = 0; i < 8; i++){
+      var sc = secs[i];
+      if (sc.aB || sc.bB){
+        var parts = [];
+        if (sc.aB) parts.push("A 반안"); else if (sc.aC) parts.push("A 천살");
+        if (sc.bB) parts.push("B 반안"); else if (sc.bC) parts.push("B 천살");
+        var caution = (sc.aB && sc.bC) || (sc.bB && sc.aC) || sc.bad.length > 0;
+        var dbl = sc.aB && sc.bB;
+        goodList.push({ i:i, dir:DIRS[i], label:DIRS[i] + "(" + (dbl ? "쌍길 " : "") + parts.join("·") + (caution ? " 신중" : "") + ")", caution:caution, dbl:dbl });
+      } else if (sc.aC || sc.bC){
+        var parts2 = [];
+        if (sc.aC) parts2.push("A 천살");
+        if (sc.bC) parts2.push("B 천살");
+        cautionList.push({ i:i, dir:DIRS[i], label:DIRS[i] + "(" + parts2.join("·") + ")" });
+      }
+    }
+    var warnList = [];
+    for (i = 0; i < 8; i++){
+      var sw = secs[i];
+      var hasC = sw.aC || sw.bC, hasB = sw.aB || sw.bB;
+      if (!hasC && !(hasB && sw.bad.length)) continue;
+      var cp = [];
+      if (sw.aC) cp.push("A 천살");
+      if (sw.bC) cp.push("B 천살");
+      var bp = [];
+      if (sw.aB) bp.push("A 반안");
+      if (sw.bB) bp.push("B 반안");
+      if (bp.length) bp = bp.concat(sw.bad);
+      var wl;
+      if (hasC && bp.length) wl = DIRS[i] + "(" + cp.join("·") + " ↔ " + bp.join("·") + " 신중)";
+      else if (hasC) wl = DIRS[i] + "(" + cp.join("·") + ")";
+      else wl = DIRS[i] + "(" + bp.join("·") + " 신중)";
+      warnList.push(wl);
+    }
+    var keyGood = goodList.length ? goodList.map(function(x){ return x.label; }).join("·") : "없음";
+    var goodDirs = goodList.map(function(x){ return x.dir; });
+    var anyCaution = goodList.some(function(x){ return x.caution; });
+    var keyShort = goodDirs.length ? ("신혼집 추천 " + goodDirs.join("·") + (anyCaution ? "(신중)" : "")) : "신혼집 추천 방위 없음(신중)";
+    return { year:year, stem:ia.stem, branch:ia.branch, gz:ia.gz, dj:dj, ss:ss, oh:oh, ak:ak,
+             secs:secs, ia:ia, ib:ib, aBan:aBan, aCheon:aCheon, bBan:bBan, bCheon:bCheon,
+             badGroups:badGroups, used:used, keyBad:keyBad, keyGood:keyGood, goodList:goodList, cautionList:cautionList,
+             goodDirs:goodDirs, anyCaution:anyCaution, keyShort:keyShort, warnList:warnList };
+  }
+  function compassSvg(d, year){
+    var cx = 160, cy = 160, r0 = 54, r1 = 148;
+    var fill = ["#edf0eb", "#2a8f83", "#f3b843", "#d9483b"];
+    var txt  = ["#59636f", "#ffffff", "#4a2d00", "#ffffff"];
+    var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
+    var s = '<svg class="v59-svg" id="v60svg" viewBox="0 0 320 320" role="img" aria-label="' + year + '년 신혼집 방위 나침반" xmlns="http://www.w3.org/2000/svg">';
+    s += '<circle cx="160" cy="160" r="152" fill="#f2f8f3"/>';
+    d.secs.forEach(function(sc){
+      s += '<path class="v60-sec-p" data-i="' + sc.i + '" d="' + MDesc.v59ArcPath(cx, cy, r0, r1, sc.i * 45 - 22.5, sc.i * 45 + 22.5) + '" fill="' + fill[sc.sev] + '" stroke="#ffffff" stroke-width="2"/>';
+    });
+    d.secs.forEach(function(sc){
+      var p = MDesc.v59Polar(cx, cy, 101, sc.i * 45);
+      var x = MDesc.v59N1(p[0]), yb = p[1];
+      s += '<text class="v60-t-nm" data-i="' + sc.i + '" x="' + x + '" y="' + MDesc.v59N1(yb - 10) + '" text-anchor="middle" font-size="13" font-weight="900" fill="' + txt[sc.sev] + '">' + sc.name + '</text>';
+      s += '<text class="v60-t-st" data-i="' + sc.i + '" x="' + x + '" y="' + MDesc.v59N1(yb + 3) + '" text-anchor="middle" font-size="' + (sc.st.length > 3 ? "9.5" : "11") + '" font-weight="900" fill="' + txt[sc.sev] + '">' + sc.st + '</text>';
+      var yy = 15;
+      if (sc.t1){
+        s += '<text class="v60-t-t1" data-i="' + sc.i + '" x="' + x + '" y="' + MDesc.v59N1(yb + yy) + '" text-anchor="middle" font-size="8" font-weight="800" fill="' + sub[sc.sev] + '">' + sc.t1 + '</text>';
+        yy += 9.5;
+      }
+      if (sc.t2){
+        s += '<text class="v60-t-t2" data-i="' + sc.i + '" x="' + x + '" y="' + MDesc.v59N1(yb + yy) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="' + sub[sc.sev] + '">' + sc.t2 + '</text>';
+      }
+    });
+    s += '<circle cx="160" cy="160" r="50" fill="#fffdf8" stroke="#8dbfa0" stroke-width="2"/>';
+    s += '<text x="160" y="146" text-anchor="middle" font-size="15" font-weight="900" fill="#1f4a2a">' + year + '년</text>';
+    s += '<text x="160" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#1f4a2a">' + H[d.stem] + BH[d.branch] + ' 세운</text>';
+    s += '<text x="160" y="177" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5b7265">신혼집 기준</text>';
+    s += '</svg>';
+    return s;
+  }
+  function dirHtml(an, a, b, year){
+    var d = dirInfo(a, b, year);
+    var aN = esc(an.aN), bN = esc(an.bN);
+    var h = '<div class="v60-sec v60-sec-g" id="v60dir" data-year="' + year + '" data-c="' + d.oh.c + '" data-p="' + d.oh.p + '" data-dj="' + d.dj + '" data-ss="' + d.ss + '" data-oh="' + d.oh.sec + '" data-ak="' + d.ak + '" data-aban="' + d.aBan + '" data-acheon="' + d.aCheon + '" data-bban="' + d.bBan + '" data-bcheon="' + d.bCheon + '">';
+    h += '<div class="v59-head"><div class="v59-title"><span class="v60-no g">④</span>🏠 신혼집 방위 나침반 <span class="v59-yr">' + year + '년 ' + d.gz + ' 세운</span></div></div>';
+    h += '<div class="v59-key" id="v60dirkey"><span class="v59-kg"><span class="v59-kpill bad">피함</span><span class="k-t">' + d.keyBad + '</span></span><span class="k-dot">|</span><span class="v59-kg"><span class="v59-kpill good">' + (d.goodList.length ? "추천" : "추천 없음") + '</span><span class="k-t">' + d.keyGood + '</span></span></div>';
+    h += '<div class="v59-compass">' + compassSvg(d, year) + '</div>';
+    h += '<div class="v59-legend">' +
+      '<span class="v59-lg"><i class="v59-sw s3"></i>피함(대장군·삼살·오황살)</span>' +
+      '<span class="v59-lg"><i class="v59-sw s2"></i>주의(천살)</span>' +
+      '<span class="v59-lg"><i class="v59-sw s1"></i>추천(반안살)</span>' +
+      '<span class="v59-lg"><i class="v59-sw s0"></i>보통</span></div>';
+    /* 요약 줄 */
+    var badTxt = ["대장군(" + DIRS[d.dj] + ")", "삼살(" + DIRS[d.ss] + ")"];
+    if (d.oh.sec >= 0) badTxt.push("오황살(" + DIRS[d.oh.sec] + ")"); else badTxt.push("오황살(중궁 전방위)");
+    if (d.ak >= 0) badTxt.push("암검(" + DIRS[d.ak] + ")");
+    var cautTxt = d.warnList.join(" · ");
+    var goodTxt = d.goodList.length ? d.goodList.map(function(x){ return x.label; }).join(" · ") : "없음";
+    h += '<div class="v59-sum">' +
+      '<div class="v59-sum-r"><span class="v59-k bad">피할 방위</span>' + badTxt.join(" · ") + '</div>' +
+      '<div class="v59-sum-r"><span class="v59-k bad">주의(천살·겹침)</span>' + (cautTxt || "없음") + '</div>' +
+      '<div class="v59-sum-r"><span class="v59-k good">추천(반안)</span>' + goodTxt + '</div>' +
+      '<div class="v59-note">※ 신혼집·현 거주지 중심 기준이며, 전통 참고 자료입니다.</div></div>';
+    /* 상세 ①~⑤ */
+    h += '<div class="v59-dets">';
+    h += '<div class="v59-det"><div class="v59-det-h"><span class="v59-no n1">①</span>대장군방(大將軍)<span class="v59-bd b3">' + DIRS[d.dj] + '(' + DJ_BR[d.dj] + ')</span></div>' +
+      '<p>세운 <b>' + d.gz + '</b>는 <b>' + d.ia.group + '</b> 세 지지 묶음이라 대장군이 <b>' + DIRS[d.dj] + '(' + DJ_BR[d.dj] + ')</b>에 머뭅니다. 3년마다 한 번 옮기며, 이 방향으로 신혼집 자리·이사·수리·땅 파기를 피한다고 봅니다.</p></div>';
+    h += '<div class="v59-det"><div class="v59-det-h"><span class="v59-no n1">②</span>삼살방(三殺)<span class="v59-bd b3">' + DIRS[d.ss] + '(' + d.ia.samsal3 + ')</span></div>' +
+      '<p>세운 <b>' + d.gz + '</b>는 <b>' + d.ia.samhap + '</b> 삼합이라 맞은편 <b>' + d.ia.samsal3 + '</b> 세 자리에 겁살·재살·세살이 모입니다. 이 방향의 신혼집·집짓기·수리를 꺼립니다.</p></div>';
+    var oh = d.oh, ohBd, ohTxt;
+    if (oh.sec >= 0){
+      ohBd = DIRS[oh.sec];
+      ohTxt = '<p>' + d.gz + '년 중궁에 <b>' + ["", "일백수성(一白)", "이흑토성(二黑)", "삼벽목성(三碧)", "사록목성(四綠)", "오황토성(五黃)", "육백금성(六白)", "칠적금성(七赤)", "팔백토성(八白)", "구자화성(九紫)"][oh.c] + '</b>이 들어와 오황(5)은 <b>' + DIRS[oh.sec] + '</b>에 놓입니다. 공사·수리·이사를 피하고 조용히 두는 자리로 봅니다.<br>' +
+        '<span class="v59-sub2">암검살(暗劍殺) — 오황살의 정반대인 <b>' + DIRS[oh.ak] + '</b>도 함께 피하는 참고 방위입니다.</span></p>';
+    } else {
+      ohBd = "중궁(전방위 주의)";
+      ohTxt = '<p>' + d.gz + '년 중궁에 <b>' + ["", "일백수성(一白)", "이흑토성(二黑)", "삼벽목성(三碧)", "사록목성(四綠)", "오황토성(五黃)", "육백금성(六白)", "칠적금성(七赤)", "팔백토성(八白)", "구자화성(九紫)"][oh.c] + '</b>이 들어와 오황(5)이 중궁에 놓입니다. 특정 방향이 아니라 <b>모든 방위</b>를 조심하는 해로 봅니다.</p>';
+    }
+    h += '<div class="v59-det"><div class="v59-det-h"><span class="v59-no n1">③</span>오황살(五黃殺)<span class="v59-bd b3">' + ohBd + '</span></div>' + ohTxt + '</div>';
+    /* ④ A 띠, ⑤ B 띠 */
+    function ttiBlock(fig, tag, name, tt, otherBan, otherCheon){
+      var banSec = d.secs[tt.ban];
+      var banOver = (banSec.sev === 3);
+      var samhap = ["申子辰", "巳酉丑", "寅午戌", "亥卯未"][fig.yearBranch % 4];
+      var txt = '년지 <b>' + BH[fig.yearBranch] + '(' + ANIMAL[fig.yearBranch] + '띠)</b>는 ' + samhap + ' 삼합 — 12신살 계산으로 반안살은 <b>' + BH[tt.banBr] + ' ' + DIRS[tt.ban] + '</b>(길), 천살은 <b>' + BH[tt.cheonBr] + ' ' + DIRS[tt.cheon] + '</b>(흉)입니다. ';
+      if (banOver) txt += '<b>반안 자리(' + DIRS[tt.ban] + ')에 ' + banSec.bad.join("·") + '이 겹쳐 신중</b>해야 합니다. ';
+      else if (otherCheon === tt.ban) txt += '반안 자리(' + DIRS[tt.ban] + ')에 상대의 천살이 겹쳐, 두 사람 모두에게 좋은 자리는 아니어서 신중해야 합니다. ';
+      else txt += '반안 자리는 대장군·삼살·오황살과 겹치지 않습니다. ';
+      if (otherBan === tt.cheon) txt += '천살 자리(' + DIRS[tt.cheon] + ')는 상대의 반안 자리와 같아, 한 사람에게는 길하고 한 사람에게는 흉한 엇갈림이 있습니다.';
+      if (otherBan === tt.ban) txt += '두 사람의 반안 자리가 같아 <b>쌍길</b>로 봅니다.';
+      var bd1 = '<span class="v59-bd ' + (banOver ? "b2" : "b1") + '">반안 ' + BH[tt.banBr] + ' ' + DIRS[tt.ban] + '</span>';
+      var bd2 = '<span class="v59-bd b2">천살 ' + BH[tt.cheonBr] + ' ' + DIRS[tt.cheon] + '</span>';
+      return '<div class="v59-det"><div class="v59-det-h"><span class="v59-no n1">' + tag + '</span>' + name + ' 님 띠 반안·천살' + bd1 + bd2 + '</div><p>' + txt + '</p></div>';
+    }
+    var ia = d.ia, ib = d.ib;
+    h += ttiBlock(a, "④", aN, ia.tt, d.bBan, d.bCheon);
+    h += ttiBlock(b, "⑤", bN, ib.tt, d.aBan, d.aCheon);
+    h += '<div class="v59-det"><div class="v59-det-h"><span class="v59-no n1">안내</span>신혼집 방위는?</div><p>신혼집(또는 지금 사는 집)을 중심으로 동·서·남·북 8방향을 봅니다. 세운의 대장군·삼살·오황살은 해마다 옮겨 가고, 띠별 반안살·천살은 사람마다 고정입니다. 두 사람의 반안이 겹치면 <b>쌍길</b>, 천살·대장군 등과 겹치면 <b>신중</b>으로 표시했습니다.</p></div>';
+    h += '</div>';
+    h += '</div>';
+    return { html:h, d:d };
+  }
+
+  /* ══════════ 전체 궁합 카드 조립 ══════════ */
+  function compatHtml(a, b, year){
+    var an = analyze(a, b);
+    var dir = dirHtml(an, a, b, year);
+    var d = dir.d;
+    var aN = esc(an.aN), bN = esc(an.bN);
+    function pLine(ch){
+      var yr = H[ch.yearStem] + BH[ch.yearBranch], dr = H[ch.dayStem] + BH[ch.dayBranch];
+      var hr = ch.pillars[0].hollow ? "시 모름" : (H[ch.pillars[0].stem] + BH[ch.pillars[0].branch] + "시");
+      return { yr: yr + "년(" + ANIMAL[ch.yearBranch] + "띠)", dr: dr + "일주", hr: hr };
+    }
+    var pa = pLine(a), pb = pLine(b);
+    var key1 = "성격·속마음 " + an.dims.person.g.t + " · 재물 " + an.dims.wealth.g.t + " · 가정 " + an.dims.family.g.t + " · 갈등 " + an.dims.conflict.g.t + " | " + d.keyShort;
+
+    var h = '<div class="v60-card" id="v60card" data-year="' + year + '">';
+    /* 상단 요약 카드 */
+    h += '<div class="v60-top">';
+    h += '<div class="v60-top-h">💑 정밀 궁합 진단 <span class="v60-yr">' + year + '년 ' + d.gz + ' 세운 기준</span></div>';
+    h += '<div class="v60-pair">' +
+      '<div class="v60-pp"><div class="v60-pp-b"><span class="v60-pb">A</span>' + aN + '</div><div class="v60-pp-l">' + pa.yr + '<br>' + pa.dr + ' · ' + pa.hr + '</div></div>' +
+      '<div class="v60-vs" aria-hidden="true">💞</div>' +
+      '<div class="v60-pp"><div class="v60-pp-b"><span class="v60-pb b">B</span>' + bN + '</div><div class="v60-pp-l">' + pb.yr + '<br>' + pb.dr + ' · ' + pb.hr + '</div></div>' +
+    '</div>';
+    h += '<div class="v60-key1" id="v60key1">' + key1 + '</div>';
+    h += '</div>';
+
+    h += '<div class="v60-body">';
+    /* ① 궁합 기운 흐름 한눈에 */
+    h += '<div class="v60-sec" id="v60flow">';
+    h += '<div class="v60-sec-h"><span class="v60-no">①</span>궁합 기운 흐름 한눈에 <span class="v60-yr">5단계</span></div>';
+    h += '<div class="v60-flow">' + an.order.map(flowRowHtml).join("") + '</div>';
+    h += '</div>';
+
+    /* ② 원국 대조 */
+    h += '<div class="v60-sec" id="v60compare">';
+    h += '<div class="v60-sec-h"><span class="v60-no">②</span>천을귀인 기준 원국 대조</div>';
+    h += wongukCompareHtml(an, a, b);
+    h += '</div>';
+
+    /* ③ 결혼 길일 */
+    h += datesHtml(a, b, year);
+
+    /* ④ 신혼집 방위 */
+    h += dir.html;
+
+    h += '<p class="v4-disc">※ 궁합·길일·방위는 명리학 전통 계산을 참고용으로 풀이한 것입니다. 결과로 인한 결정은 두 분의 판단으로 하세요.</p>';
+    h += '</div></div>';
+    return h;
+  }
+
+  return { compatHtml: compatHtml, analyze: analyze, dirInfo: dirInfo, weddingInfo: weddingInfo };
 })();
 
 /* ══════════════════════════════════════════════════════════════════
@@ -5218,7 +6043,8 @@ var MDesc = (function(){
 
   var F = { gender:"M", cal:"S", dst:"auto", jasi:"jo", region:"none" };
   var S = { chart:null, extras:null, selDaeun:0, selYear:0, selMonth:1,
-            seunList:[], seunPast:[], seunMode:"daeun", wolunList:[], ohMode:"el", open:{}, selEl:{}, v4:null };
+            seunList:[], seunPast:[], seunMode:"daeun", wolunList:[], ohMode:"el", open:{}, selEl:{}, v4:null,
+            chartB:null, compatOpen:false, inp:null };
 
   var RECENT_KEY = "jiondang_manseryeok_recent_v1";
   /* v5.7: 최근 본 사주 접힘/펼침 상태 — 초기·조회·보기 클릭 뒤에는 항상 접힘 */
@@ -5336,6 +6162,9 @@ var MDesc = (function(){
     $("formErr").textContent = "";
     /* 펼쳐져 있던 6개 종합 진단 패널 접기 (초기 상태) */
     closeV4Panel();
+    /* v6.0: 궁합 패널·결과 닫기 */
+    if ($("v60res")) $("v60res").innerHTML = "";
+    setCompatOpen(false);
     /* v5: 선택 연도·대운을 현재(2026) 기준으로 복귀 */
     if (S.chart){
       initSelection(S.chart);
@@ -5449,6 +6278,7 @@ var MDesc = (function(){
   function initSelection(ch){
     S.ohMode = "el";
     S.open = {}; S.selEl = {}; S.v4 = null;
+    S.chartB = null; S.compatOpen = false;
     var di = ch.curDaeun >= 0 ? ch.curDaeun : (ch.curAge < ch.daeun.number ? 0 : 9);
     S.selDaeun = di;
     S.selYear = ch.curYear;                 /* v5: 기본값 = 현재 연도 (2026) */
@@ -5495,6 +6325,7 @@ var MDesc = (function(){
     var ch = MR.buildChart(inp);
     if (ch.error){ err.textContent = ch.error; return; }
     S.chart = ch;
+    S.inp = inp;
     S.extras = MDesc.extrasOf(ch);
     initSelection(ch);
 
@@ -5502,6 +6333,138 @@ var MDesc = (function(){
     setRecentOpen(false);
     renderAll();
     try { $("result").scrollIntoView({ behavior:"smooth", block:"start" }); } catch(e){}
+  }
+
+  /* ══════════ v6.0: 💑 궁합 상대 선택 패널 + 정밀 궁합 결과 ══════════ */
+  var CF = { gender:"F", cal:"S", region:"none" };
+  function inpToRec(inp){
+    return { name: inp.name || "", gender: inp.gender, cal: inp.cal, leap: !!inp.leap,
+             y: inp.y, m: inp.m, d: inp.d, hh: inp.unknownTime ? null : inp.hh,
+             mi: inp.unknownTime ? null : inp.mi, unknown: !!inp.unknownTime,
+             regionKey: inp.regionKey || "none" };
+  }
+  function compatRecentList(){
+    var me = S.inp ? recId(inpToRec(S.inp)) : "";
+    return loadRecent().filter(function(x){ return x.id !== me; });
+  }
+  function compatChipSub(r){
+    var reg = r.regionKey && r.regionKey !== "none" ? MR.REGIONS.filter(function(x){ return x.k === r.regionKey; })[0] : null;
+    return (r.cal === "L" ? "음 " : "양 ") + r.y + "." + pad2(r.m) + "." + pad2(r.d) +
+      (r.unknown ? " · 시간 모름" : " " + pad2(r.hh) + ":" + pad2(r.mi || 0)) +
+      (reg ? " · " + reg.n.replace(/\s*\(.*\)/, "") : "") + " · " + (r.gender === "M" ? "남" : "여");
+  }
+  function compatRecentHtml(){
+    var list = compatRecentList();
+    if (!list.length) return '<span class="v60-rec-empty">최근 본 사주가 없어요 — 아래에서 직접 입력하세요</span>';
+    return list.map(function(r){
+      return '<button type="button" class="v60-recchip" data-crec="' + esc(r.id) + '"><b>' + esc(r.name || "이름 없음") + '</b><span>' + esc(compatChipSub(r)) + '</span></button>';
+    }).join("");
+  }
+  function markCompatChip(id){
+    var box = $("cRecList"); if (!box) return;
+    var bs = box.querySelectorAll(".v60-recchip");
+    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-crec") === id);
+  }
+  function compatPanelHtml(){
+    var ch = S.chart;
+    var nm = (ch.input.name || "이름 없음");
+    var regs = MR.REGIONS.map(function(r){ return '<option value="' + esc(r.k) + '">' + esc(r.n) + '</option>'; }).join("");
+    var h = '<div class="v60-panel" id="v60panel">';
+    h += '<div class="v60-p-h"><span>💑 궁합 상대 선택</span><span class="v60-p-a">A: ' + esc(nm) + ' · ' + H[ch.dayStem] + BH[ch.dayBranch] + '일주</span></div>';
+    h += '<div class="v60-sub-h">① 최근 본 사주에서 원탭 선택</div><div class="v60-rec" id="cRecList">' + compatRecentHtml() + '</div>';
+    h += '<div class="v60-sub-h">② 직접 입력</div>';
+    h += '<div class="c-row"><label class="c-lbl" for="cName">이름 <small>선택</small></label><input id="cName" type="text" maxlength="16" placeholder="예) 홍길동" autocomplete="off" enterkeyhint="next"></div>';
+    h += '<div class="c-row"><span class="c-lbl">성별</span><div class="seg" id="cGender" role="group" aria-label="상대 성별"><button type="button" class="seg-b" data-v="M">남</button><button type="button" class="seg-b on" data-v="F">여</button></div></div>';
+    h += '<div class="c-row"><span class="c-lbl">달력</span><div class="seg" id="cCal" role="group" aria-label="상대 달력"><button type="button" class="seg-b on" data-v="S">양력</button><button type="button" class="seg-b" data-v="L">음력</button></div><label class="chk off" id="cLeapWrap"><input type="checkbox" id="cLeap"><span>윤달</span></label></div>';
+    h += '<div class="c-row"><label class="c-lbl" for="cY">생년월일</label><div class="ymd"><div class="num y"><input id="cY" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="상대 생년"></div><span>년</span><div class="num m"><input id="cM" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="상대 생월"></div><span>월</span><div class="num d"><input id="cD" type="text" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="상대 생일"></div><span>일</span></div></div>';
+    h += '<div class="c-row"><label class="c-lbl" for="cH">태어난 시각</label><div class="hm"><input id="cH" type="text" inputmode="numeric" maxlength="2" placeholder="HH" aria-label="상대 시"><span>시</span><input id="cMin" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="상대 분"><span>분</span></div><label class="chk" id="cUnknownWrap"><input type="checkbox" id="cUnknown"><span>시간 모름</span></label></div>';
+    h += '<div class="c-row"><label class="c-lbl" for="cRegion">출생 지역 <small>진태양시 보정</small></label><select id="cRegion" aria-label="상대 출생 지역">' + regs + '</select></div>';
+    h += '<div class="form-err v60-err" id="cErr"></div>';
+    h += '<button type="button" class="v60-go" id="cGo">💑 궁합 보기</button>';
+    h += '</div>';
+    return h;
+  }
+  function fillCompatForm(r){
+    $("cName").value = r.name || "";
+    CF.gender = r.gender || "M"; setSeg("cGender", CF.gender);
+    CF.cal = r.cal || "S"; setSeg("cCal", CF.cal);
+    $("cLeap").disabled = (CF.cal !== "L");
+    $("cLeap").checked = !!r.leap;
+    $("cLeapWrap").classList.toggle("off", CF.cal !== "L");
+    $("cY").value = r.y; $("cM").value = pad2(r.m); $("cD").value = pad2(r.d);
+    $("cUnknown").checked = !!r.unknown;
+    $("cH").disabled = !!r.unknown; $("cMin").disabled = !!r.unknown;
+    $("cH").value = r.unknown ? "" : (r.hh == null ? "" : pad2(r.hh));
+    $("cMin").value = r.unknown ? "" : (r.mi ? pad2(r.mi) : "");
+    var rk = (r.regionKey && MR.REGIONS.some(function(x){ return x.k === r.regionKey; })) ? r.regionKey : "none";
+    CF.region = rk;
+    if ($("cRegion")) $("cRegion").value = rk;
+  }
+  function setCompatOpen(open){
+    S.compatOpen = !!open;
+    var wrap = $("v60wrap"), btn = $("v60btn");
+    if (wrap) wrap.hidden = !S.compatOpen;
+    if (btn){
+      btn.classList.toggle("on", S.compatOpen);
+      btn.setAttribute("aria-expanded", S.compatOpen ? "true" : "false");
+      var ar = btn.querySelector(".v60-btn-ar"); if (ar) ar.textContent = S.compatOpen ? "▲" : "▼";
+    }
+    if (S.compatOpen && S.chartB) refreshCompat();
+  }
+  function runCompat(){
+    var err = $("cErr"); if (err) err.textContent = "";
+    if (!S.chart || !$("cY")) return;
+    var y = parseInt($("cY").value, 10), m = parseInt($("cM").value, 10), d = parseInt($("cD").value, 10);
+    if (!y || !m || !d){ err.textContent = "상대 생년월일(년·월·일)을 모두 입력해 주세요."; return; }
+    if (y < 1900 || y > 2050){ err.textContent = "연도는 1900 ~ 2050년 사이로 입력해 주세요."; return; }
+    if (m < 1 || m > 12 || d < 1 || d > 31){ err.textContent = "월·일이 올바르지 않습니다."; return; }
+    var unknown = $("cUnknown").checked;
+    var hh = parseInt($("cH").value, 10);
+    var minRaw = ($("cMin").value || "").trim();
+    var mi = minRaw === "" ? 0 : parseInt(minRaw, 10);
+    if (!unknown){
+      if (isNaN(hh)){ err.textContent = "상대 태어난 시각(시)을 입력하거나 '시간 모름'을 체크해 주세요."; return; }
+      if (hh < 0 || hh > 23){ err.textContent = "시는 0~23 사이로 입력해 주세요."; return; }
+      if (isNaN(mi) || mi < 0 || mi > 59){ err.textContent = "분은 0~59 사이로 입력해 주세요."; return; }
+    } else { mi = 0; }
+    var reg = MR.REGIONS.filter(function(x){ return x.k === CF.region; })[0];
+    var inp = { name: ($("cName").value || "").trim(), gender: CF.gender, cal: CF.cal,
+      leap: CF.cal === "L" && $("cLeap").checked, y:y, m:m, d:d, hh:hh, mi:mi, unknownTime: unknown,
+      regionOff: reg && typeof reg.off === "number" ? reg.off : 0, regionKey: CF.region, dst:"auto", jasi:"jo" };
+    if (inp.cal === "L" && inp.leap){
+      var lm = MR.lunarLeapMonth(y);
+      if (lm !== m){ err.textContent = y + "년 음력에는 " + (lm ? "윤" + lm + "월만 윤달입니다" : "윤달이 없습니다") + ". '윤달' 체크를 풀어 주세요."; return; }
+    }
+    var chB = MR.buildChart(inp);
+    if (chB.error){ err.textContent = chB.error; return; }
+    S.chartB = chB;
+    addRecent(inp, chB);
+    var cl = $("cRecList"); if (cl){ cl.innerHTML = compatRecentHtml(); markCompatChip(recId(inpToRec(inp))); }
+    refreshCompat();
+    var res = $("v60res");
+    if (res){ try { res.scrollIntoView({ behavior:"smooth", block:"start" }); } catch(e){} }
+  }
+  function refreshCompat(){
+    if (!S.chart || !S.chartB) return;
+    var box = $("v60res"); if (!box) return;
+    box.innerHTML = V60.compatHtml(S.chart, S.chartB, S.selYear);
+  }
+  function onCompatInput(e){
+    var t = e.target; if (!t || !t.id) return;
+    if (t.id === "cY" || t.id === "cM" || t.id === "cD" || t.id === "cH" || t.id === "cMin"){
+      var v = t.value.replace(/[^0-9]/g, "");
+      var max = +t.getAttribute("maxlength") || 4;
+      if (v.length > max) v = v.slice(0, max);
+      t.value = v;
+      return;
+    }
+    if (t.id === "cRegion"){ CF.region = t.value; return; }
+    if (t.id === "cLeap"){ if (t.checked && CF.cal !== "L") t.checked = false; return; }
+    if (t.id === "cUnknown"){
+      var on = t.checked;
+      $("cH").disabled = on; $("cMin").disabled = on;
+      if (on){ $("cH").value = ""; $("cMin").value = ""; }
+    }
   }
 
   /* ══════════ 결과 렌더 ══════════ */
@@ -5592,6 +6555,7 @@ var MDesc = (function(){
       var panel = $("v4panel");
       if (panel) panel.innerHTML = MDesc.overviewHtml(S.chart, S.v4, S.selYear);
     }
+    refreshCompat();   /* v6.0: 기준 연도 전환 시 궁합·결혼 길일·신혼집 방위 실시간 재계산 */
   }
   /* ── v5.6: 기운 흐름 한눈에 (6개 버튼 바로 밑 · 개별 상세 패널 바로 위) ── */
   var V56_META = {
@@ -5630,7 +6594,15 @@ var MDesc = (function(){
     return '<div class="v5-bar" id="v5yearBar">' + yearBarInner() + '</div>' +
       '<div class="v4-btns v5-grid" id="v4btns" role="group" aria-label="6개 종합 진단">' +
       V5_BTNS.map(btn).join("") +
-      '</div>' + renderFlowOverview() + '<div class="v4-panel" id="v4panel"' + (S.v4 ? '' : ' hidden') + '>' + (S.v4 ? MDesc.overviewHtml(S.chart, S.v4, S.selYear) : '') + '</div>';
+      '</div>' +
+      /* v6.0: 3×2 그리드 바로 아래 가로 1줄 💑 궁합 보기 버튼 + 상대 선택 패널/결과 */
+      '<button type="button" class="v60-btn" id="v60btn" aria-expanded="false" aria-controls="v60wrap">' +
+        '<span class="v60-btn-l"><span class="v60-btn-ic" aria-hidden="true">💑</span><span class="v60-btn-t">궁합 보기</span></span>' +
+        '<span class="v60-btn-sub">두 사람 대조 · 결혼 길일 · 신혼집 방위</span>' +
+        '<span class="v60-btn-ar" aria-hidden="true">▼</span>' +
+      '</button>' +
+      '<div class="v60-wrap" id="v60wrap" hidden>' + compatPanelHtml() + '<div class="v60-res" id="v60res"></div></div>' +
+      renderFlowOverview() + '<div class="v4-panel" id="v4panel"' + (S.v4 ? '' : ' hidden') + '>' + (S.v4 ? MDesc.overviewHtml(S.chart, S.v4, S.selYear) : '') + '</div>';
   }
   function toggleV4(kind){
     if (!S.chart) return;
@@ -6134,6 +7106,28 @@ var MDesc = (function(){
   /* ══════════ 결과 영역 이벤트 위임 ══════════ */
   function onResultClick(e){
     if (!S.chart) return;
+    /* v6.0: 💑 궁합 보기 버튼 토글 */
+    if (e.target.closest("#v60btn")){ setCompatOpen(!S.compatOpen); return; }
+    /* v6.0: 궁합 상대 성별·달력 seg */
+    var cg = e.target.closest("#cGender .seg-b");
+    if (cg){ CF.gender = cg.getAttribute("data-v"); setSeg("cGender", CF.gender); return; }
+    var cc = e.target.closest("#cCal .seg-b");
+    if (cc){
+      CF.cal = cc.getAttribute("data-v"); setSeg("cCal", CF.cal);
+      var lc = $("cLeap"), lw = $("cLeapWrap");
+      if (lc){ lc.disabled = (CF.cal !== "L"); if (CF.cal !== "L") lc.checked = false; }
+      if (lw) lw.classList.toggle("off", CF.cal !== "L");
+      return;
+    }
+    /* v6.0: 최근 본 사주 칩 원탭 선택 → 상대 채우고 바로 궁합 */
+    var crc = e.target.closest("[data-crec]");
+    if (crc){
+      var rid = crc.getAttribute("data-crec");
+      var rec = loadRecent().filter(function(x){ return x.id === rid; })[0];
+      if (rec){ fillCompatForm(rec); markCompatChip(rid); runCompat(); }
+      return;
+    }
+    if (e.target.closest("#cGo")){ runCompat(); return; }
     /* 닫기 */
     var cl = e.target.closest("[data-close]");
     if (cl){ closeDetail(cl.getAttribute("data-close")); return; }
@@ -6177,6 +7171,9 @@ var MDesc = (function(){
     if ((e.key === "Enter" || e.key === " ") && e.target && e.target.id === "ohangCell"){
       e.preventDefault(); openDetail("wonguk", "oh|el", e.target);
     }
+    if (e.key === "Enter" && e.target && e.target.id && /^c(Y|M|D|H|Min|Name)$/.test(e.target.id)){
+      e.preventDefault(); runCompat();
+    }
   }
 
   document.addEventListener("DOMContentLoaded", function(){
@@ -6185,6 +7182,8 @@ var MDesc = (function(){
     $("result").addEventListener("click", onResultClick);
     $("result").addEventListener("change", onResultChange);
     $("result").addEventListener("keydown", onResultKey);
+    $("result").addEventListener("input", onCompatInput);
+    $("result").addEventListener("change", onCompatInput);
   });
 
   /* 테스트용 노출 (화면에는 영향 없음) */
