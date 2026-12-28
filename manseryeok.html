@@ -1155,6 +1155,8 @@ var MR = (function(){
   }
   function stemHap(a,b){ return inList(a,b,STEM_HAP); }
   function stemChung(a,b){ return inList(a,b,STEM_CHUNG4) || inList(a,b,STEM_CHUNG10); }
+  /* v5.8: 원국표 합충 밴드용 — 순수 천간 4충(甲庚·乙辛·丙壬·丁癸)만. 10충설은 다른 분석 엔진(stemChung)에만 남긴다. */
+  function stemChung4(a,b){ return inList(a,b,STEM_CHUNG4); }
 
   /* ── 서머타임 판정 ── */
   function dstOfClock(clockMin){
@@ -1380,23 +1382,25 @@ var MR = (function(){
       }
     }
 
-    /* 천간 합충 (다른 기둥의 천간 + 지장간의 숨은 천간까지) */
+    /* 천간 합충 밴드 (v5.8 · 천을귀인 앱 기준)
+       ① 다른 기둥의 표면 천간 3글자와 순수 천간 5합(甲己·乙庚·丙辛·丁壬·戊癸) / 천간 4충(甲庚·乙辛·丙壬·丁癸)
+       ② 자기 기둥 지지가 품은 지장간(자좌 지장간)과의 천간 5합(암합) — 예: 癸亥의 癸는 亥 속 戊와 戊癸합
+       · 다른 기둥의 지장간은 대조하지 않음, 10충설(STEM_CHUNG10) 제외, 연속 같은 토큰도 축약하지 않음
+       · 예) 癸丑·戊申·癸亥·戊申 → 시 합합 · 일 합합 · 월 합합합 · 년 합합 */
     var stemBand = [];
     for (var i2 = 0; i2 < 4; i2++){
-      var toks = [], prevTok = "";
+      var toks = [];
       if (!pillars[i2].hollow){
+        var stB = pillars[i2].stem;
         for (var j2 = 0; j2 < 4; j2++){
           if (j2 === i2 || pillars[j2].hollow) continue;
-          var cands = [pillars[j2].stem];
-          JJG[pillars[j2].branch].forEach(function(s){ if (s != null) cands.push(s); });
-          var hasC = false, hasH = false;
-          for (var c = 0; c < cands.length; c++){
-            if (stemChung(pillars[i2].stem, cands[c])) hasC = true;
-            if (stemHap(pillars[i2].stem, cands[c])) hasH = true;
-          }
-          if (hasC && prevTok !== "충"){ toks.push("충"); prevTok = "충"; }
-          if (hasH && prevTok !== "합"){ toks.push("합"); prevTok = "합"; }
+          var stO = pillars[j2].stem;
+          if (stemHap(stB, stO)) toks.push("합");
+          else if (stemChung4(stB, stO)) toks.push("충");
         }
+        JJG[pillars[i2].branch].forEach(function(hs){
+          if (hs != null && stemHap(stB, hs)) toks.push("합");   /* 자좌 지장간과의 천간합(암합) — 충는 보지 않음 */
+        });
       }
       stemBand.push(toks);
     }
@@ -1505,7 +1509,7 @@ var MR = (function(){
     prevTermBefore:prevTermBefore,
     jdnOf:jdnOf, dayIdx60:dayIdx60, ganjiIdx60:ganjiIdx60, yearIdx60:yearIdx60,
     tenGod:tenGod, jeonggi:jeonggi, unsungOf:unsungOf, s12BaseOfStem:s12BaseOfStem, sinsal12:sinsal12,
-    branchRels:branchRels, stemHap:stemHap, stemChung:stemChung, STEM_HAP:STEM_HAP,
+    branchRels:branchRels, stemHap:stemHap, stemChung:stemChung, stemChung4:stemChung4, STEM_HAP:STEM_HAP,
     STEM_CHUNG4:STEM_CHUNG4, STEM_CHUNG10:STEM_CHUNG10,
     dstOfClock:dstOfClock,
     buildChart:buildChart, seunList:seunList, seunAt:seunAt, seunRange:seunRange, daeunIdxAtYear:daeunIdxAtYear, wolunList:wolunList
@@ -1905,42 +1909,45 @@ var MDesc = (function(){
   }
   function stemRelSentences(ch, pi){
     var p = ch.pillars[pi], out = [];
+    /* v5.8: 천을귀인 기준 — 다른 기둥의 표면 천간 + 자기 지지의 지장간(자좌)만 대조, 5합·4충만 */
     ch.pillars.forEach(function(q, qi){
       if (qi === pi || q.hollow) return;
-      var cands = [{s:q.stem, where:"천간"}];
-      MR.JJG[q.branch].forEach(function(s, si){ if (s != null) cands.push({s:s, where:"지장간 " + MR.JJG_ROLE[si]}); });
-      var seen = {};
-      cands.forEach(function(c){
-        if (MR.stemChung(p.stem, c.s)){
-          var k = "충-" + c.s; if (seen[k]) return; seen[k] = 1;
-          out.push({t:"충", text:"<b>충</b> — " + q.label + " " + c.where + " " + stHan(c.s) + " (" + H[p.stem] + H[c.s] + " 충)"});
-        }
-        if (MR.stemHap(p.stem, c.s)){
-          var hp = MR.stemHap(p.stem, c.s);
-          var k2 = "합-" + c.s; if (seen[k2]) return; seen[k2] = 1;
-          out.push({t:"합", text:"<b>합</b> — " + q.label + " " + c.where + " " + stHan(c.s) + " (" + H[p.stem] + H[c.s] + " 합화 " + hp[2] + ")"});
-        }
-      });
+      if (MR.stemHap(p.stem, q.stem)){
+        var hp = MR.stemHap(p.stem, q.stem);
+        out.push({t:"합", text:"<b>합</b> — " + q.label + " 천간 " + stHan(q.stem) + " (" + H[p.stem] + H[q.stem] + " 합화 " + hp[2] + ")"});
+      } else if (MR.stemChung4(p.stem, q.stem)){
+        out.push({t:"충", text:"<b>충</b> — " + q.label + " 천간 " + stHan(q.stem) + " (" + H[p.stem] + H[q.stem] + " 충)"});
+      }
+    });
+    MR.JJG[p.branch].forEach(function(hs, si){
+      if (hs == null) return;
+      if (MR.stemHap(p.stem, hs)){
+        var hp2 = MR.stemHap(p.stem, hs);
+        out.push({t:"합", text:"<b>합</b> — 자기 지지 " + brHan(p.branch) + " 지장간 " + MR.JJG_ROLE[si] + " " + stHan(hs) + " (" + H[p.stem] + H[hs] + " 합화 " + hp2[2] + " · 자좌 지장간)"});
+      }
     });
     return out;
   }
   function stemBandDetail(ch, pi){
-    var p = ch.pillars[pi], out = ["충", "합"];
-    var chips = {충:[], 합:[]}, seen = {};
+    var p = ch.pillars[pi];
+    var chips = {충:[], 합:[]};
     if (!p.hollow){
       for (var qj = 0; qj < 4; qj++){
         if (qj === pi || ch.pillars[qj].hollow) continue;
         var q = ch.pillars[qj];
-        var cands = [{s:q.stem, w:"천간"}];
-        MR.JJG[q.branch].forEach(function(s, si){ if (s != null) cands.push({s:s, w:MR.JJG_ROLE[si]}); });
-        cands.forEach(function(c){
-          if (MR.stemChung(p.stem, c.s)){
-            var k = "c" + c.s; if (!seen[k]){ seen[k] = 1; chips.충.push(q.label + " " + c.w + " " + H[c.s] + " (" + H[p.stem] + H[c.s] + ")"); }
-          }
-          if (MR.stemHap(p.stem, c.s)){
-            var k2 = "h" + c.s; if (!seen[k2]){ seen[k2] = 1; chips.합.push(q.label + " " + c.w + " " + H[c.s] + " (" + H[p.stem] + H[c.s] + " 합화 " + MR.stemHap(p.stem, c.s)[2] + ")"); }
-          }
-        });
+        if (MR.stemHap(p.stem, q.stem)){
+          chips.합.push(q.label + " 천간 " + H[q.stem] + " (" + H[p.stem] + H[q.stem] + " 합화 " + MR.stemHap(p.stem, q.stem)[2] + ")");
+        } else if (MR.stemChung4(p.stem, q.stem)){
+          chips.충.push(q.label + " 천간 " + H[q.stem] + " (" + H[p.stem] + H[q.stem] + " 충)");
+        }
+      }
+      var selfJ = MR.JJG[p.branch];
+      for (var sj = 0; sj < 3; sj++){
+        var hs = selfJ[sj];
+        if (hs == null) continue;
+        if (MR.stemHap(p.stem, hs)){
+          chips.합.push(p.label + " 지지 " + BH[p.branch] + " 지장간 " + MR.JJG_ROLE[sj] + " " + H[hs] + " (" + H[p.stem] + H[hs] + " 합화 " + MR.stemHap(p.stem, hs)[2] + " · 자좌 지장간)");
+        }
       }
     }
     var toks = ch.stemBand[pi].join("");
@@ -1987,7 +1994,7 @@ var MDesc = (function(){
       var srs = stemRelSentences(ch, pi);
       body += '<span class="k">다른 글자와의 천간 합충</span>';
       if (srs.length) body += '<ul>' + srs.map(function(r){ return '<li>' + r.text + '</li>'; }).join("") + '</ul>';
-      else body += '<p>다른 천간·숨은 천간과 천간 합(合)·충(沖)을 이루지 않습니다.</p>';
+      else body += '<p>다른 천간이나 자기 지지의 지장간과 천간 합(合)·충(沖)을 이루지 않습니다.</p>';
       body += '<p style="color:var(--mute);font-size:12px">천간은 겉으로 드러난 생각과 의지를 뜻합니다. ' + roleOf(pl).where + '을 상징하는 자리입니다.</p>';
       return { title: pl.label + " 천간 · " + stHan(s), badges: [{t:elTag(MR.STEM_EL[s]), c:"el" + MR.STEM_EL[s]}, {t: s % 2 ? "음(陰)" : "양(陽)"}, {t: pl.key === "il" ? "일간(나)" : tg, c:"now"}], body: body };
     }
@@ -2096,11 +2103,11 @@ var MDesc = (function(){
       var sb = stemBandDetail(ch, pi7);
       var body7 = "";
       body7 += '<p class="q">' + (sb.toks ? sb.toks : "합·충 없음") + '</p>';
-      body7 += '<span class="k">천간의 합과 충이란</span><p>천간끼리 서로 묶이면 <b>천간합</b>(甲己·乙庚·丙辛·丁壬·戊癸), 부딪히면 <b>천간충</b>(甲庚·乙辛·丙壬·丁癸)이라 합니다. 이 만세력은 음양이 같은 극(甲戊·乙己·丙庚·丁辛·戊壬·己癸)까지 충으로 함께 찾고, 다른 기둥의 천간뿐 아니라 지지 속 지장간의 숨은 천간도 대조합니다. 여러 관계가 이어지면 충·합을 차례로 적습니다.</p>';
+      body7 += '<span class="k">천간의 합과 충이란</span><p>천간끼리 서로 묶이면 <b>천간합</b>(甲己·乙庚·丙辛·丁壬·戊癸), 부딪히면 <b>천간충</b>(甲庚·乙辛·丙壬·丁癸)이라 합니다. 이 만세력은 다른 기둥의 천간과 천간합·천간충을 보고, 제 기둥의 지지가 품은 지장간과도 천간합이 되는지(자좌 지장간의 암합) 함께 봅니다 — 예: 癸亥는 癸와 亥 속 戊가 戊癸합. 합이나 충이 이어지는 만큼 하나씩 차례로 적습니다.</p>';
       body7 += '<span class="k">' + pl7.label + ' ' + stHan(pl7.stem) + '의 관계</span>';
       if (sb.chips.충.length) body7 += '<p><b>충</b> — ' + sb.chips.충.join(", ") + '</p>';
       if (sb.chips.합.length) body7 += '<p><b>합</b> — ' + sb.chips.합.join(", ") + '</p>';
-      if (!sb.chips.충.length && !sb.chips.합.length) body7 += '<p>다른 천간·숨은 천간과 합이나 충을 이루지 않습니다.</p>';
+      if (!sb.chips.충.length && !sb.chips.합.length) body7 += '<p>다른 기둥의 천간이나 자기 지지의 지장간과 합·충을 이루지 않습니다.</p>';
       body7 += '<p>' + MD.SS[ch.derived[pi7].stemTG || "비견"].line + (pl7.key !== "il" ? " (천간 십성: " + ch.derived[pi7].stemTG + ")" : "") + '</p>';
       return { title: pl7.label + " 천간 합충 · " + stHan(pl7.stem) + " — " + (sb.toks || "없음"), badges: [{t:"천간", c:"now"}], body: body7 };
     }
@@ -2308,7 +2315,7 @@ var MDesc = (function(){
         return { title:"형충회합 표 읽는 법", badges:[], body: bR };
       }
       if (what === "sb"){
-        bR = '<p class="q">천간의 합과 충 — 겉으로 드러난 생각과 의지가 묶이고 부딪히는 자리</p><p>천간합(甲己·乙庚·丙辛·丁壬·戊癸)과 천간충(甲庚·乙辛·丙壬·丁癸, 나아가 음양이 같은 극 甲戊·乙己·丙庚·丁辛·戊壬·己癸)을 다른 천간과 지장간의 숨은 천간까지 대조해 찾습니다.</p>';
+        bR = '<p class="q">천간의 합과 충 — 겉으로 드러난 생각과 의지가 묶이고 부딪히는 자리</p><p>천간합(甲己·乙庚·丙辛·丁壬·戊癸)과 천간충(甲庚·乙辛·丙壬·丁癸)을 다른 기둥의 천간과, 제 기둥 지지가 품은 지장간(자좌 지장간의 암합)까지 대조해 찾습니다. 같은 관계가 여러 개면 그 수만큼 합·충을 차례로 적습니다.</p>';
         return { title:"천간 합충 읽는 법", badges:[], body: bR };
       }
     }
