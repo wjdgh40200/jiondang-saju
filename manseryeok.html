@@ -703,15 +703,7 @@ button.scell:active{background:#eef3ff}
 .v60-panel{border:2px solid #e0a1bb;border-radius:13px;background:linear-gradient(180deg,#fffafc,#fdf2f7);overflow:hidden;margin:0 0 8px}
 .v60-p-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:8px 11px 7px;background:linear-gradient(180deg,#fdeef4,#fadbe7);border-bottom:1.5px solid #eabfd2;font-size:13.5px;font-weight:900;color:#7a1f45;flex-wrap:wrap}
 .v60-p-a{font-size:11px;font-weight:800;color:#8a3f5c;white-space:nowrap}
-.v60-sub-h{display:flex;align-items:center;gap:5px;padding:7px 11px 0;font-size:12px;font-weight:900;color:#7a1f45}
-.v60-rec{display:flex;flex-wrap:wrap;gap:5px;padding:6px 11px 4px}
-.v60-recchip{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:4px 9px 4px;border-radius:9px;border:1.5px solid #e0a1bb;background:#fff;color:#7a1f45;font-family:inherit;line-height:1.3;text-align:left;-webkit-tap-highlight-color:transparent}
-.v60-recchip b{font-size:12px;font-weight:900}
-.v60-recchip span{font-size:9.5px;font-weight:700;color:#9a6a80;white-space:nowrap}
-.v60-recchip.on{background:#c9658e;color:#fff;border-color:#a83a68}
-.v60-recchip.on span{color:#ffe3ef}
-.v60-recchip:active{transform:translateY(1px)}
-.v60-rec-empty{font-size:11px;font-weight:700;color:#9a6a80;padding:2px 0}
+.v60-sub-h{display:flex;align-items:center;gap:5px;padding:8px 11px 2px;font-size:12px;font-weight:900;color:#7a1f45}
 .c-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 11px;border-bottom:1px dashed #f0cddd}
 .c-row .c-lbl{width:64px;flex:0 0 64px;font-size:12.5px;font-weight:800;color:#8a3f5c;line-height:1.25;margin:0}
 .c-row .c-lbl small{display:block;font-weight:600;color:#b07690;font-size:9.5px}
@@ -729,8 +721,11 @@ button.scell:active{background:#eef3ff}
 .v60-panel #cName{flex:1 1 130px;min-width:0}
 .v60-panel #cRegion{flex:1 1 150px;min-width:0}
 .v60-err{margin:4px 11px 0}
-.v60-go{display:block;width:calc(100% - 22px);margin:8px 11px 10px;padding:12px 8px;border-radius:12px;border:2px solid #a83a68;background:linear-gradient(180deg,#e08aaf,#c9658e);color:#fff;font-family:inherit;font-weight:900;font-size:15px;letter-spacing:.01em;box-shadow:0 4px 12px rgba(168,58,104,.30);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v60-acts{display:flex;align-items:stretch;gap:6px;margin:8px 11px 10px}
+.v60-go{flex:1 1 auto;min-width:0;padding:12px 8px;border-radius:12px;border:2px solid #a83a68;background:linear-gradient(180deg,#e08aaf,#c9658e);color:#fff;font-family:inherit;font-weight:900;font-size:15px;letter-spacing:.01em;box-shadow:0 4px 12px rgba(168,58,104,.30);cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
 .v60-go:active{transform:translateY(1px)}
+.v60-reset{flex:0 0 auto;padding:12px 11px;border-radius:12px;border:2px solid #d98aae;background:linear-gradient(180deg,#fffafc,#fbe6f0);color:#8a3f5c;font-family:inherit;font-weight:900;font-size:13.5px;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.v60-reset:active{transform:translateY(1px)}
 .v60-card{border:2px solid #d98aae;border-radius:14px;background:#fffafc;overflow:hidden;box-shadow:0 4px 14px rgba(168,58,104,.10);margin:0 0 10px}
 .v60-top{padding:9px 11px 10px;background:linear-gradient(180deg,#fdeef4,#fadbe7);border-bottom:1.5px solid #eabfd2}
 .v60-top-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;font-size:14px;font-weight:900;color:#7a1f45;line-height:1.35}
@@ -6335,44 +6330,15 @@ var V60 = (function(){
     try { $("result").scrollIntoView({ behavior:"smooth", block:"start" }); } catch(e){}
   }
 
-  /* ══════════ v6.0: 💑 궁합 상대 선택 패널 + 정밀 궁합 결과 ══════════ */
+  /* ══════════ v6.0~v6.1: 💑 궁합 상대 선택 패널(직접 입력 + 🔄 초기화) + 정밀 궁합 결과 ══════════ */
   var CF = { gender:"F", cal:"S", region:"none" };
-  function inpToRec(inp){
-    return { name: inp.name || "", gender: inp.gender, cal: inp.cal, leap: !!inp.leap,
-             y: inp.y, m: inp.m, d: inp.d, hh: inp.unknownTime ? null : inp.hh,
-             mi: inp.unknownTime ? null : inp.mi, unknown: !!inp.unknownTime,
-             regionKey: inp.regionKey || "none" };
-  }
-  function compatRecentList(){
-    var me = S.inp ? recId(inpToRec(S.inp)) : "";
-    return loadRecent().filter(function(x){ return x.id !== me; });
-  }
-  function compatChipSub(r){
-    var reg = r.regionKey && r.regionKey !== "none" ? MR.REGIONS.filter(function(x){ return x.k === r.regionKey; })[0] : null;
-    return (r.cal === "L" ? "음 " : "양 ") + r.y + "." + pad2(r.m) + "." + pad2(r.d) +
-      (r.unknown ? " · 시간 모름" : " " + pad2(r.hh) + ":" + pad2(r.mi || 0)) +
-      (reg ? " · " + reg.n.replace(/\s*\(.*\)/, "") : "") + " · " + (r.gender === "M" ? "남" : "여");
-  }
-  function compatRecentHtml(){
-    var list = compatRecentList();
-    if (!list.length) return '<span class="v60-rec-empty">최근 본 사주가 없어요 — 아래에서 직접 입력하세요</span>';
-    return list.map(function(r){
-      return '<button type="button" class="v60-recchip" data-crec="' + esc(r.id) + '"><b>' + esc(r.name || "이름 없음") + '</b><span>' + esc(compatChipSub(r)) + '</span></button>';
-    }).join("");
-  }
-  function markCompatChip(id){
-    var box = $("cRecList"); if (!box) return;
-    var bs = box.querySelectorAll(".v60-recchip");
-    for (var i = 0; i < bs.length; i++) bs[i].classList.toggle("on", bs[i].getAttribute("data-crec") === id);
-  }
   function compatPanelHtml(){
     var ch = S.chart;
     var nm = (ch.input.name || "이름 없음");
     var regs = MR.REGIONS.map(function(r){ return '<option value="' + esc(r.k) + '">' + esc(r.n) + '</option>'; }).join("");
     var h = '<div class="v60-panel" id="v60panel">';
     h += '<div class="v60-p-h"><span>💑 궁합 상대 선택</span><span class="v60-p-a">A: ' + esc(nm) + ' · ' + H[ch.dayStem] + BH[ch.dayBranch] + '일주</span></div>';
-    h += '<div class="v60-sub-h">① 최근 본 사주에서 원탭 선택</div><div class="v60-rec" id="cRecList">' + compatRecentHtml() + '</div>';
-    h += '<div class="v60-sub-h">② 직접 입력</div>';
+    h += '<div class="v60-sub-h">상대 사주 입력</div>';
     h += '<div class="c-row"><label class="c-lbl" for="cName">이름 <small>선택</small></label><input id="cName" type="text" maxlength="16" placeholder="예) 홍길동" autocomplete="off" enterkeyhint="next"></div>';
     h += '<div class="c-row"><span class="c-lbl">성별</span><div class="seg" id="cGender" role="group" aria-label="상대 성별"><button type="button" class="seg-b" data-v="M">남</button><button type="button" class="seg-b on" data-v="F">여</button></div></div>';
     h += '<div class="c-row"><span class="c-lbl">달력</span><div class="seg" id="cCal" role="group" aria-label="상대 달력"><button type="button" class="seg-b on" data-v="S">양력</button><button type="button" class="seg-b" data-v="L">음력</button></div><label class="chk off" id="cLeapWrap"><input type="checkbox" id="cLeap"><span>윤달</span></label></div>';
@@ -6380,25 +6346,28 @@ var V60 = (function(){
     h += '<div class="c-row"><label class="c-lbl" for="cH">태어난 시각</label><div class="hm"><input id="cH" type="text" inputmode="numeric" maxlength="2" placeholder="HH" aria-label="상대 시"><span>시</span><input id="cMin" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="상대 분"><span>분</span></div><label class="chk" id="cUnknownWrap"><input type="checkbox" id="cUnknown"><span>시간 모름</span></label></div>';
     h += '<div class="c-row"><label class="c-lbl" for="cRegion">출생 지역 <small>진태양시 보정</small></label><select id="cRegion" aria-label="상대 출생 지역">' + regs + '</select></div>';
     h += '<div class="form-err v60-err" id="cErr"></div>';
-    h += '<button type="button" class="v60-go" id="cGo">💑 궁합 보기</button>';
+    h += '<div class="v60-acts"><button type="button" class="v60-go" id="cGo">💑 궁합 보기</button><button type="button" class="v60-reset" id="cReset" aria-label="궁합 입력 초기화">🔄 초기화</button></div>';
     h += '</div>';
     return h;
   }
-  function fillCompatForm(r){
-    $("cName").value = r.name || "";
-    CF.gender = r.gender || "M"; setSeg("cGender", CF.gender);
-    CF.cal = r.cal || "S"; setSeg("cCal", CF.cal);
-    $("cLeap").disabled = (CF.cal !== "L");
-    $("cLeap").checked = !!r.leap;
-    $("cLeapWrap").classList.toggle("off", CF.cal !== "L");
-    $("cY").value = r.y; $("cM").value = pad2(r.m); $("cD").value = pad2(r.d);
-    $("cUnknown").checked = !!r.unknown;
-    $("cH").disabled = !!r.unknown; $("cMin").disabled = !!r.unknown;
-    $("cH").value = r.unknown ? "" : (r.hh == null ? "" : pad2(r.hh));
-    $("cMin").value = r.unknown ? "" : (r.mi ? pad2(r.mi) : "");
-    var rk = (r.regionKey && MR.REGIONS.some(function(x){ return x.k === r.regionKey; })) ? r.regionKey : "none";
-    CF.region = rk;
-    if ($("cRegion")) $("cRegion").value = rk;
+  /* v6.1: 🔄 초기화 — 궁합 패널 입력·오류·결과만 기본값으로 되돌린다. 본인 사주·최근 본 사주·기준 연도는 건드리지 않는다. */
+  function resetCompatForm(){
+    if ($("cName")) $("cName").value = "";
+    CF.gender = "F"; setSeg("cGender", "F");
+    CF.cal = "S"; setSeg("cCal", "S");
+    if ($("cLeap")){ $("cLeap").disabled = true; $("cLeap").checked = false; }
+    if ($("cLeapWrap")) $("cLeapWrap").classList.add("off");
+    if ($("cY")) $("cY").value = "";
+    if ($("cM")) $("cM").value = "";
+    if ($("cD")) $("cD").value = "";
+    if ($("cUnknown")) $("cUnknown").checked = false;
+    if ($("cH")){ $("cH").disabled = false; $("cH").value = ""; }
+    if ($("cMin")){ $("cMin").disabled = false; $("cMin").value = ""; }
+    CF.region = "none";
+    if ($("cRegion")) $("cRegion").value = "none";
+    if ($("cErr")) $("cErr").textContent = "";
+    S.chartB = null;
+    var box = $("v60res"); if (box) box.innerHTML = "";
   }
   function setCompatOpen(open){
     S.compatOpen = !!open;
@@ -6439,7 +6408,6 @@ var V60 = (function(){
     if (chB.error){ err.textContent = chB.error; return; }
     S.chartB = chB;
     addRecent(inp, chB);
-    var cl = $("cRecList"); if (cl){ cl.innerHTML = compatRecentHtml(); markCompatChip(recId(inpToRec(inp))); }
     refreshCompat();
     var res = $("v60res");
     if (res){ try { res.scrollIntoView({ behavior:"smooth", block:"start" }); } catch(e){} }
@@ -7119,14 +7087,8 @@ var V60 = (function(){
       if (lw) lw.classList.toggle("off", CF.cal !== "L");
       return;
     }
-    /* v6.0: 최근 본 사주 칩 원탭 선택 → 상대 채우고 바로 궁합 */
-    var crc = e.target.closest("[data-crec]");
-    if (crc){
-      var rid = crc.getAttribute("data-crec");
-      var rec = loadRecent().filter(function(x){ return x.id === rid; })[0];
-      if (rec){ fillCompatForm(rec); markCompatChip(rid); runCompat(); }
-      return;
-    }
+    /* v6.1: 🔄 초기화 — 궁합 입력·결과만 초기화 */
+    if (e.target.closest("#cReset")){ resetCompatForm(); return; }
     if (e.target.closest("#cGo")){ runCompat(); return; }
     /* 닫기 */
     var cl = e.target.closest("[data-close]");
