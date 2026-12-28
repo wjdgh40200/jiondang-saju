@@ -745,17 +745,24 @@ button.scell:active{background:#eef3ff}
 .v60-sec-h{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;font-size:13px;font-weight:900;color:#7a1f45;margin:0 0 6px;line-height:1.35}
 .v60-no{display:inline-block;font-size:12px;font-weight:900;color:#b0436f}
 .v60-no.g{color:#2a8f83}
-.v60-flow{border:1px solid #f0cddd;border-radius:11px;background:#fff;overflow:hidden}
-.v60-row{padding:6px 8px 7px;border-top:1px solid #f5e1ea}
+/* v6.2: ① 궁합 기운 흐름 한눈에 — 5행 컴팩트 게이지 + 행 탭 아코디언(한 번에 한 행) */
+.v60-flow{border:1px solid #e0a1bb;border-radius:11px;background:#fff;overflow:hidden}
+.v60-row{border-top:1px solid #f5e1ea}
 .v60-row:first-child{border-top:0}
-.v60-r-l{display:grid;grid-template-columns:82px minmax(0,1fr) 56px;align-items:center;column-gap:6px}
-.v60-r-nm{font-size:12px;font-weight:900;color:#4a2438;white-space:nowrap;letter-spacing:-.03em}
-.v60-r-g{padding:0 5px;min-width:0}
+.v60-row.on{background:#fdf2f7}
+.v60-r-l{display:grid;grid-template-columns:11px 78px minmax(0,1fr) 52px;align-items:center;column-gap:4px;width:100%;margin:0;padding:7px 7px 7px 5px;border:0;background:transparent;font-family:inherit;color:#4a2438;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v60-r-l:active{background:#fdeef4}
+.v60-r-ar{font-size:8px;line-height:1;color:#c98ca5;text-align:center}
+.v60-row.on .v60-r-ar{color:#b0436f}
+.v60-r-nm{font-size:12px;font-weight:900;color:#4a2438;white-space:nowrap;letter-spacing:-.03em;line-height:1.35}
+.v60-r-g{padding:0 4px;min-width:0}
 .v60-r-g .v52-gauge{display:block;height:9px;margin:0}
 .v60-r-g .v52-gauge b{width:12px;height:12px;margin:-6px 0 0 -6px;border-width:2.5px}
-.v60-r-lv{font-size:11.5px;font-weight:900;text-align:right;white-space:nowrap;letter-spacing:-.03em}
+.v60-r-lv{font-size:11.5px;font-weight:900;text-align:right;white-space:nowrap;letter-spacing:-.03em;line-height:1.35}
 .v60-r-lv.up{color:#1d6fd0}.v60-r-lv.good{color:#1f8563}.v60-r-lv.mid{color:#96771f}.v60-r-lv.care{color:#c26a12}.v60-r-lv.warn{color:#c22a2a}
-.v60-r-k{margin:4px 0 0;font-size:11.8px;font-weight:800;color:#3b2230;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.v60-r-det{padding:2px 9px 8px 20px;border-top:1px dashed #f0cddd}
+.v60-r-det[hidden]{display:none}
+.v60-r-k{margin:5px 0 0;font-size:11.8px;font-weight:900;color:#6b1b3d;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .v60-r-d{margin:2px 0 0;font-size:11px;color:#5a4552;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .v60-wg{border:1px solid #f0cddd;border-radius:11px;background:#fffafc;padding:5px 5px 4px;margin:0 0 4px}
 .v60-wr{display:grid;grid-template-columns:24px repeat(4,minmax(0,1fr));align-items:center;gap:2px}
@@ -833,6 +840,10 @@ button.scell:active{background:#eef3ff}
   .v56-nm{font-size:11.5px}
   .v56-lv{font-size:11.5px}
   .v56-gage{padding:0 6px}
+  .v60-r-l{grid-template-columns:10px 72px minmax(0,1fr) 48px;column-gap:3px;padding:7px 5px 7px 3px}
+  .v60-r-nm{font-size:11.5px}
+  .v60-r-lv{font-size:11px}
+  .v60-r-det{padding:2px 7px 8px 16px}
   .rec-toggle{padding:9px 10px}
   .rec-tg-l b{font-size:12px}
   .rec-tg-sub{font-size:10px}
@@ -5579,15 +5590,20 @@ var V60 = (function(){
 
   function nameOf(ch){ var n = (ch.input && ch.input.name || "").trim(); return n || "이름 없음"; }
 
-  /* ══════════ ① 기운 흐름 5행 ══════════ */
-  function flowRowHtml(dim){
-    var g = dim.g;
-    return '<div class="v60-row" data-dim="' + dim.key + '">' +
-      '<div class="v60-r-l"><span class="v60-r-nm">' + dim.nm + '</span>' +
+  /* ══════════ ① 기운 흐름 5행 (v6.2: 컴팩트 게이지 행 + 탭 아코디언) ══════════ */
+  function flowRowHtml(dim, openDim){
+    var g = dim.g, on = (openDim === dim.key);
+    return '<div class="v60-row' + (on ? " on" : "") + '" data-dim="' + dim.key + '">' +
+      '<button type="button" class="v60-r-l" data-cflow="' + dim.key + '" aria-expanded="' + (on ? "true" : "false") + '" aria-controls="v60fd-' + dim.key + '" aria-label="' + dim.nm + ' ' + g.t + ' — 자세히 ' + (on ? "접기" : "보기") + '">' +
+        '<span class="v60-r-ar" aria-hidden="true">' + (on ? "▲" : "▼") + '</span>' +
+        '<span class="v60-r-nm">' + dim.nm + '</span>' +
         '<span class="v60-r-g" aria-hidden="true"><span class="v52-gauge ' + g.cls + '"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><b style="left:' + g.pct + '%"></b></span></span>' +
-        '<span class="v60-r-lv ' + g.cls + '">' + g.t + '</span></div>' +
-      '<div class="v60-r-k">' + dim.k + '</div>' +
-      '<div class="v60-r-d">' + dim.d + '</div>' +
+        '<span class="v60-r-lv ' + g.cls + '">' + g.t + '</span>' +
+      '</button>' +
+      '<div class="v60-r-det" id="v60fd-' + dim.key + '"' + (on ? '' : ' hidden') + '>' +
+        '<p class="v60-r-k">' + dim.k + '</p>' +
+        '<p class="v60-r-d">' + dim.d + '</p>' +
+      '</div>' +
     '</div>';
   }
 
@@ -5976,7 +5992,7 @@ var V60 = (function(){
   }
 
   /* ══════════ 전체 궁합 카드 조립 ══════════ */
-  function compatHtml(a, b, year){
+  function compatHtml(a, b, year, openDim){
     var an = analyze(a, b);
     var dir = dirHtml(an, a, b, year);
     var d = dir.d;
@@ -6005,7 +6021,7 @@ var V60 = (function(){
     /* ① 궁합 기운 흐름 한눈에 */
     h += '<div class="v60-sec" id="v60flow">';
     h += '<div class="v60-sec-h"><span class="v60-no">①</span>궁합 기운 흐름 한눈에 <span class="v60-yr">5단계</span></div>';
-    h += '<div class="v60-flow">' + an.order.map(flowRowHtml).join("") + '</div>';
+    h += '<div class="v60-flow" role="group" aria-label="궁합 기운 흐름 5항목 — 행을 누르면 자세히">' + an.order.map(function(dim){ return flowRowHtml(dim, openDim || null); }).join("") + '</div>';
     h += '</div>';
 
     /* ② 원국 대조 */
@@ -6039,7 +6055,7 @@ var V60 = (function(){
   var F = { gender:"M", cal:"S", dst:"auto", jasi:"jo", region:"none" };
   var S = { chart:null, extras:null, selDaeun:0, selYear:0, selMonth:1,
             seunList:[], seunPast:[], seunMode:"daeun", wolunList:[], ohMode:"el", open:{}, selEl:{}, v4:null,
-            chartB:null, compatOpen:false, inp:null };
+            chartB:null, compatOpen:false, inp:null, compatDim:null };
 
   var RECENT_KEY = "jiondang_manseryeok_recent_v1";
   /* v5.7: 최근 본 사주 접힘/펼침 상태 — 초기·조회·보기 클릭 뒤에는 항상 접힘 */
@@ -6330,8 +6346,8 @@ var V60 = (function(){
     try { $("result").scrollIntoView({ behavior:"smooth", block:"start" }); } catch(e){}
   }
 
-  /* ══════════ v6.0~v6.1: 💑 궁합 상대 선택 패널(직접 입력 + 🔄 초기화) + 정밀 궁합 결과 ══════════ */
-  var CF = { gender:"F", cal:"S", region:"none" };
+  /* ══════════ v6.0~v6.2: 💑 궁합 상대 선택 패널(직접 입력 + 🔄 초기화) + 정밀 궁합 결과 ══════════ */
+  var CF = { gender:"F", cal:"S", region:"none", dst:"auto", jasi:"jo" };
   function compatPanelHtml(){
     var ch = S.chart;
     var nm = (ch.input.name || "이름 없음");
@@ -6345,6 +6361,9 @@ var V60 = (function(){
     h += '<div class="c-row"><label class="c-lbl" for="cY">생년월일</label><div class="ymd"><div class="num y"><input id="cY" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="상대 생년"></div><span>년</span><div class="num m"><input id="cM" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="상대 생월"></div><span>월</span><div class="num d"><input id="cD" type="text" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="상대 생일"></div><span>일</span></div></div>';
     h += '<div class="c-row"><label class="c-lbl" for="cH">태어난 시각</label><div class="hm"><input id="cH" type="text" inputmode="numeric" maxlength="2" placeholder="HH" aria-label="상대 시"><span>시</span><input id="cMin" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="상대 분"><span>분</span></div><label class="chk" id="cUnknownWrap"><input type="checkbox" id="cUnknown"><span>시간 모름</span></label></div>';
     h += '<div class="c-row"><label class="c-lbl" for="cRegion">출생 지역 <small>진태양시 보정</small></label><select id="cRegion" aria-label="상대 출생 지역">' + regs + '</select></div>';
+    /* v6.2: 본화면 입력 항목 전부 — 서머타임·자시(라벨+버튼만, 간단하게) */
+    h += '<div class="c-row"><span class="c-lbl">서머타임</span><div class="seg" id="cDst" role="group" aria-label="상대 서머타임 보정"><button type="button" class="seg-b on" data-v="auto">자동 적용</button><button type="button" class="seg-b" data-v="off">적용 안 함</button></div></div>';
+    h += '<div class="c-row"><span class="c-lbl">자시(子時)</span><div class="seg" id="cJasi" role="group" aria-label="상대 야자시 조자시"><button type="button" class="seg-b on" data-v="jo">조자시(다음 날)</button><button type="button" class="seg-b" data-v="ya">야자시(당일 유지)</button></div></div>';
     h += '<div class="form-err v60-err" id="cErr"></div>';
     h += '<div class="v60-acts"><button type="button" class="v60-go" id="cGo">💑 궁합 보기</button><button type="button" class="v60-reset" id="cReset" aria-label="궁합 입력 초기화">🔄 초기화</button></div>';
     h += '</div>';
@@ -6365,8 +6384,11 @@ var V60 = (function(){
     if ($("cMin")){ $("cMin").disabled = false; $("cMin").value = ""; }
     CF.region = "none";
     if ($("cRegion")) $("cRegion").value = "none";
+    CF.dst = "auto"; setSeg("cDst", "auto");
+    CF.jasi = "jo"; setSeg("cJasi", "jo");
     if ($("cErr")) $("cErr").textContent = "";
     S.chartB = null;
+    S.compatDim = null;
     var box = $("v60res"); if (box) box.innerHTML = "";
   }
   function setCompatOpen(open){
@@ -6399,7 +6421,7 @@ var V60 = (function(){
     var reg = MR.REGIONS.filter(function(x){ return x.k === CF.region; })[0];
     var inp = { name: ($("cName").value || "").trim(), gender: CF.gender, cal: CF.cal,
       leap: CF.cal === "L" && $("cLeap").checked, y:y, m:m, d:d, hh:hh, mi:mi, unknownTime: unknown,
-      regionOff: reg && typeof reg.off === "number" ? reg.off : 0, regionKey: CF.region, dst:"auto", jasi:"jo" };
+      regionOff: reg && typeof reg.off === "number" ? reg.off : 0, regionKey: CF.region, dst:CF.dst, jasi:CF.jasi };
     if (inp.cal === "L" && inp.leap){
       var lm = MR.lunarLeapMonth(y);
       if (lm !== m){ err.textContent = y + "년 음력에는 " + (lm ? "윤" + lm + "월만 윤달입니다" : "윤달이 없습니다") + ". '윤달' 체크를 풀어 주세요."; return; }
@@ -6407,6 +6429,7 @@ var V60 = (function(){
     var chB = MR.buildChart(inp);
     if (chB.error){ err.textContent = chB.error; return; }
     S.chartB = chB;
+    S.compatDim = null;   /* v6.2: 새 궁합 계산 시 ① 아코디언 전부 접힘 */
     addRecent(inp, chB);
     refreshCompat();
     var res = $("v60res");
@@ -6415,7 +6438,20 @@ var V60 = (function(){
   function refreshCompat(){
     if (!S.chart || !S.chartB) return;
     var box = $("v60res"); if (!box) return;
-    box.innerHTML = V60.compatHtml(S.chart, S.chartB, S.selYear);
+    box.innerHTML = V60.compatHtml(S.chart, S.chartB, S.selYear, S.compatDim);
+  }
+  /* v6.2: ① 궁합 기운 흐름 아코디언 — 한 번에 한 행만, 열린 행 다시 탭하면 닫힘 */
+  function syncCompatFlow(){
+    var box = $("v60flow"); if (!box) return;
+    var rows = box.querySelectorAll(".v60-row");
+    for (var i = 0; i < rows.length; i++){
+      var row = rows[i], on = (S.compatDim === row.getAttribute("data-dim"));
+      row.classList.toggle("on", on);
+      var btn = row.querySelector("[data-cflow]");
+      if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
+      var ar = row.querySelector(".v60-r-ar"); if (ar) ar.textContent = on ? "▲" : "▼";
+      var det = row.querySelector(".v60-r-det"); if (det) det.hidden = !on;
+    }
   }
   function onCompatInput(e){
     var t = e.target; if (!t || !t.id) return;
@@ -6424,6 +6460,15 @@ var V60 = (function(){
       var max = +t.getAttribute("maxlength") || 4;
       if (v.length > max) v = v.slice(0, max);
       t.value = v;
+      /* v6.2: 본화면과 동일한 자동 탭 이동 (cY→cM→cD→cH→cMin). '시간 모름' 체크 시 시·분으로는 넘어가지 않음 */
+      if (e.type === "input"){
+        var ord = ["cY","cM","cD","cH","cMin"], lens = [4,2,2,2,2];
+        var i = ord.indexOf(t.id);
+        if (i >= 0 && i < ord.length - 1 && v.length === lens[i] && !(i === 2 && $("cUnknown") && $("cUnknown").checked)){
+          var nx = $(ord[i + 1]);
+          if (nx && !nx.disabled) nx.focus();
+        }
+      }
       return;
     }
     if (t.id === "cRegion"){ CF.region = t.value; return; }
@@ -7090,6 +7135,19 @@ var V60 = (function(){
     /* v6.1: 🔄 초기화 — 궁합 입력·결과만 초기화 */
     if (e.target.closest("#cReset")){ resetCompatForm(); return; }
     if (e.target.closest("#cGo")){ runCompat(); return; }
+    /* v6.2: 궁합 상대 서머타임·자시 seg */
+    var cd = e.target.closest("#cDst .seg-b");
+    if (cd){ CF.dst = cd.getAttribute("data-v"); setSeg("cDst", CF.dst); return; }
+    var cj = e.target.closest("#cJasi .seg-b");
+    if (cj){ CF.jasi = cj.getAttribute("data-v"); setSeg("cJasi", CF.jasi); return; }
+    /* v6.2: ① 궁합 기운 흐름 아코디언 — 한 번에 한 행만 열림 */
+    var cf = e.target.closest("[data-cflow]");
+    if (cf && cf.closest("#v60flow")){
+      var ck = cf.getAttribute("data-cflow");
+      S.compatDim = (S.compatDim === ck) ? null : ck;
+      syncCompatFlow();
+      return;
+    }
     /* 닫기 */
     var cl = e.target.closest("[data-close]");
     if (cl){ closeDetail(cl.getAttribute("data-close")); return; }
