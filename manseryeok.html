@@ -104,6 +104,15 @@ input[type=text],input[type=number]{
   border:1.5px solid #0D9488;border-radius:8px;background:#fff;padding:8px 8px;font-size:15px;font-weight:600;
   color:var(--ink);outline:none;min-width:0;box-shadow:inset 0 0 0 .5px #0D9488;
 }
+select{
+  border:1.5px solid #0D9488;border-radius:8px;background:#fff;padding:8px 28px 8px 10px;font-size:14px;font-weight:700;
+  color:var(--ink);outline:none;min-width:0;box-shadow:inset 0 0 0 .5px #0D9488;
+  appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' fill='none' stroke='%230F766E' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 9px center;
+  max-width:100%;
+}
+#fRegion{flex:1 1 160px;min-width:0}
 input[type=text]:focus,input[type=number]:focus,select:focus{border-color:#0F766E;box-shadow:0 0 0 3px rgba(13,148,136,.18)}
 input::placeholder{color:#7FB5AE;font-weight:500}
 #fName{flex:1 1 150px;min-width:0}
@@ -114,8 +123,8 @@ input::placeholder{color:#7FB5AE;font-weight:500}
 .ymd .m{flex:0 0 50px}
 .ymd .d{flex:0 0 50px}
 .ymd span{font-size:12px;color:#3F7C75;font-weight:700;flex:0 0 auto}
-.hm{display:flex;gap:5px;align-items:center}
-.hm input{width:62px;text-align:center;padding:8px 2px}
+.hm{display:flex;gap:4px;align-items:center}
+.hm input{width:52px;text-align:center;padding:8px 2px}
 .hm span{font-size:12px;color:#3F7C75;font-weight:700}
 .note{font-size:11.5px;color:#476865;line-height:1.45;padding:0 12px 4px}
 .note b{color:#0F766E}
@@ -620,6 +629,9 @@ button.scell:active{background:#eef3ff}
 
 @media (max-width:374px){
   .f-lbl{width:62px;flex-basis:62px;font-size:12px}
+  .f-lbl small{font-size:9.5px}
+  .hm input{width:46px}
+  #fUnknownWrap{padding:5px 6px}
   .vcol{flex-basis:58px;width:58px}
   .vcol .tile{width:44px;height:44px;font-size:25px}
   .wgrid{grid-template-columns:28px repeat(4,minmax(0,1fr))}
@@ -655,7 +667,7 @@ button.scell:active{background:#eef3ff}
   <main>
   <!-- ═════════ 사주 입력 ═════════ -->
   <section class="card" id="formCard">
-    <div class="card-h"><h2>사주 입력</h2><span class="hint">양력·음력 · 서머타임 · 자시</span></div>
+    <div class="card-h"><h2>사주 입력</h2><span class="hint">양력·음력 · 진태양시 · 서머타임</span></div>
 
     <div class="f-row">
       <label class="f-lbl" for="fName">이름 <small>선택</small></label>
@@ -690,14 +702,22 @@ button.scell:active{background:#eef3ff}
       </div>
     </div>
 
-    <div class="f-row">
+    <div class="f-row" id="timeRow">
       <label class="f-lbl" for="fH">태어난 시각</label>
       <div class="hm">
         <input id="fH" type="text" inputmode="numeric" maxlength="2" placeholder="HH" aria-label="시">
         <span>시</span>
+        <input id="fMin" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="분">
+        <span>분</span>
       </div>
       <label class="chk" id="fUnknownWrap"><input type="checkbox" id="fUnknown"><span>시간 모름</span></label>
     </div>
+
+    <div class="f-row" id="regionRow">
+      <label class="f-lbl" for="fRegion">출생 지역 <small>진태양시 보정</small></label>
+      <select id="fRegion" aria-label="출생 지역"></select>
+    </div>
+    <div class="note" id="regionNote">한국 표준시(135°)와 실제 태양(127.5°)은 약 30분 차이가 나므로, 경계 시간대(예: 홀수 시 25~35분)에는 보정 옵션을 선택하세요.</div>
 
     <div class="f-row">
       <span class="f-lbl">서머타임 <small>1948~1988</small></span>
@@ -735,7 +755,7 @@ button.scell:active{background:#eef3ff}
   <footer class="foot">
     <p class="disc">※ 이 만세력은 명리 공부와 참고용입니다. 결과로 인한 결정은 본인의 판단으로 하세요.</p>
     <p>입력한 정보는 서버로 보내지 않고 이 브라우저(기기) 안에만 계산·저장됩니다.</p>
-    <p>절입시각(1900~2050, KST) · 음양력 변환 · 서머타임 보정 · 순수 자바스크립트 계산</p>
+    <p>절입시각(1900~2050, KST) · 음양력 변환 · 진태양시·서머타임 보정 · 순수 자바스크립트 계산</p>
   </footer>
   </main>
 </div>
@@ -820,16 +840,19 @@ var MR = (function(){
     ["1988-05-08 02:00","1988-10-09 03:00"]
   ];
 
+  /* 출생 지역별 진태양시(동경시) 보정 — 표준시 기준 동경 135°, 실제 태양 기준 127.5°
+     보정 분 = (지역 경도 - 135) × 4분/°. 기본값은 보정 없음(0분). */
   var REGIONS = [
-    {k:"seoul",   n:"서울·수도권",  off:-32, sub:"경도 126.98°"},
-    {k:"daegu",   n:"대구·경북",    off:-26, sub:"경도 128.6°"},
-    {k:"busan",   n:"부산·경남",    off:-24, sub:"경도 129.1°"},
-    {k:"gwangju", n:"광주·전남",    off:-32, sub:"경도 126.9°"},
-    {k:"daejeon", n:"대전·충청",    off:-30, sub:"경도 127.4°"},
-    {k:"jeju",    n:"제주",         off:-34, sub:"경도 126.5°"},
-    {k:"korea",   n:"한국 표준 (-30분)", off:-30, sub:"동경 135° 기준 -30분"},
-    {k:"none",    n:"보정 없음 (0분)",   off:0,   sub:"시계 시각 그대로"},
-    {k:"custom",  n:"직접 입력",     off:null,  sub:"-60 ~ +60분"}
+    {k:"none",    n:"보정 없음 (0분)",          off:0,   sub:"시계 시각 그대로"},
+    {k:"korea",   n:"한국 표준 동경시 (-30분)",  off:-30, sub:"동경 135° 기준"},
+    {k:"seoul",   n:"서울 (-32분)",              off:-32, sub:"경도 126.98°"},
+    {k:"incheon", n:"인천 (-33분)",              off:-33, sub:"경도 126.7°"},
+    {k:"daejeon", n:"대전 (-30분)",              off:-30, sub:"경도 127.4°"},
+    {k:"daegu",   n:"대구 (-26분)",              off:-26, sub:"경도 128.6°"},
+    {k:"busan",   n:"부산 (-24분)",              off:-24, sub:"경도 129.1°"},
+    {k:"gwangju", n:"광주 (-33분)",              off:-33, sub:"경도 126.9°"},
+    {k:"ulsan",   n:"울산 (-23분)",              off:-23, sub:"경도 129.3°"},
+    {k:"jeju",    n:"제주 (-34분)",              off:-34, sub:"경도 126.5°"}
   ];
 
   /* 24절기 중 12절 (월을 여는 절입) — 연도별 12개, 1월 소한부터 12월 대설 순
@@ -1103,7 +1126,7 @@ var MR = (function(){
 
   /* ══════════════════════ 사주 계산 ══════════════════════ */
   /* inp: {name, gender:'M'|'F', cal:'S'|'L', leap:bool, y,m,d, hh, mi, unknownTime:bool,
-           regionOff:number, dst:'auto'|'off', jasi:'jo'|'ya'} */
+           regionOff:number, regionKey:string, dst:'auto'|'off', jasi:'jo'|'ya'} */
   function buildChart(inp, opts){
     opts = opts || {};
     var now = opts.now || kstNow();
@@ -4880,7 +4903,7 @@ var MDesc = (function(){
   var $ = function(id){ return document.getElementById(id); };
   var H = MR.STEM_H, K = MR.STEM_K, BH = MR.BR_H, BK = MR.BR_K, ELH = MR.EL_H, ELK = MR.EL_K;
 
-  var F = { gender:"M", cal:"S", dst:"auto", jasi:"jo" };
+  var F = { gender:"M", cal:"S", dst:"auto", jasi:"jo", region:"none" };
   var S = { chart:null, extras:null, selDaeun:0, selYear:0, selMonth:1,
             seunList:[], seunPast:[], seunMode:"daeun", wolunList:[], ohMode:"el", open:{}, selEl:{}, v4:null };
 
@@ -4926,9 +4949,19 @@ var MDesc = (function(){
     });
     bindSeg("fDst", "dst");
     bindSeg("fJasi", "jasi");
-    ["fY","fM","fD","fH"].forEach(function(id){ digits($(id)); });
+    /* v5.5: 출생 지역(진태양시 보정) 드롭다운 — 기본값은 첫 항목(보정 없음 0분) */
+    var regSel = $("fRegion");
+    if (regSel){
+      var regOpts = "";
+      MR.REGIONS.forEach(function(r){ regOpts += '<option value="' + esc(r.k) + '">' + esc(r.n) + '</option>'; });
+      regSel.innerHTML = regOpts;
+      F.region = MR.REGIONS[0].k;
+      regSel.value = F.region;
+      regSel.addEventListener("change", function(){ F.region = this.value; });
+    }
+    ["fY","fM","fD","fH","fMin"].forEach(function(id){ digits($(id)); });
     /* 자동 탭 이동 */
-    var order = ["fY","fM","fD","fH"], lens = [4,2,2,2];
+    var order = ["fY","fM","fD","fH","fMin"], lens = [4,2,2,2,2];
     order.forEach(function(id, i){
       $(id).addEventListener("input", function(){
         if (this.value.length === lens[i] && i < order.length - 1 && !$("fUnknown").checked){
@@ -4938,12 +4971,12 @@ var MDesc = (function(){
     });
     $("fUnknown").addEventListener("change", function(){
       var on = this.checked;
-      $("fH").disabled = on;
-      if (on){ $("fH").value = ""; }
+      $("fH").disabled = on; $("fMin").disabled = on;
+      if (on){ $("fH").value = ""; $("fMin").value = ""; }
       $("fUnknownWrap").classList.toggle("off", false);
     });
     /* 엔터 → 계산 */
-    ["fName","fY","fM","fD","fH"].forEach(function(id){
+    ["fName","fY","fM","fD","fH","fMin"].forEach(function(id){
       $(id).addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); go(); } });
     });
     $("btnGo").addEventListener("click", go);
@@ -4968,14 +5001,17 @@ var MDesc = (function(){
   /* ══════════ v4.2: 🔄 새로 입력 (원클릭 초기화) ══════════ */
   function resetForm(){
     $("fName").value = "";
-    $("fY").value = ""; $("fM").value = ""; $("fD").value = ""; $("fH").value = "";
-    $("fH").disabled = false;
+    $("fY").value = ""; $("fM").value = ""; $("fD").value = ""; $("fH").value = ""; $("fMin").value = "";
+    $("fH").disabled = false; $("fMin").disabled = false;
     $("fLeap").checked = false; $("fLeap").disabled = true; $("fLeapWrap").classList.add("off");
     $("fUnknown").checked = false; $("fUnknownWrap").classList.remove("off");
     F.gender = "M"; setSeg("fGender", "M");
     F.cal = "S"; setSeg("fCal", "S");
     F.dst = "auto"; setSeg("fDst", "auto");
     F.jasi = "jo"; setSeg("fJasi", "jo");
+    /* v5.5: 출생 지역(진태양시 보정)도 기본값 '보정 없음 (0분)'으로 복귀 */
+    F.region = MR.REGIONS[0].k;
+    if ($("fRegion")) $("fRegion").value = F.region;
     $("formErr").textContent = "";
     /* 펼쳐져 있던 6개 종합 진단 패널 접기 (초기 상태) */
     closeV4Panel();
@@ -5005,16 +5041,23 @@ var MDesc = (function(){
     $("fLeapWrap").classList.toggle("off", r.cal !== "L");
     $("fY").value = r.y; $("fM").value = pad2(r.m); $("fD").value = pad2(r.d);
     $("fUnknown").checked = !!r.unknown;
-    $("fH").disabled = !!r.unknown;
+    $("fH").disabled = !!r.unknown; $("fMin").disabled = !!r.unknown;
     $("fH").value = r.unknown ? "" : (r.hh == null ? "" : pad2(r.hh));
+    $("fMin").value = r.unknown ? "" : (r.mi == null || r.mi === 0 ? "" : pad2(r.mi));
+    /* v5.5: 출생 지역(진태양시 보정) 복원 — 저장된 항목에 없으면 보정 없음 */
+    var rk = r.regionKey;
+    if (!rk || !MR.REGIONS.some(function(x){ return x.k === rk; })) rk = MR.REGIONS[0].k;
+    F.region = rk;
+    if ($("fRegion")) $("fRegion").value = rk;
     F.dst = r.dst || "auto"; setSeg("fDst", F.dst);
     F.jasi = r.jasi || "jo"; setSeg("fJasi", F.jasi);
   }
 
   /* ══════════ 최근 본 사주 (localStorage) ══════════ */
-  /* v4.2: 같은 사람 키 = 이름+성별+달력+윤달+YYYY-MM-DD+HH/모름 */
+  /* v4.2: 같은 사람 키 = 이름+성별+달력+윤달+YYYY-MM-DD+HH:MM/모름+출생 지역 */
   function recId(r){
-    return [r.name||"", r.gender, r.cal, r.leap?1:0, r.y, r.m, r.d, r.unknown?1:(r.hh)].join("|");
+    return [r.name||"", r.gender, r.cal, r.leap?1:0, r.y, r.m, r.d,
+            r.unknown?1:(r.hh + ":" + (r.mi || 0)), r.regionKey || "none"].join("|");
   }
   /* 로드 시 중복 정리(dedupe) — 최신 순(앞쪽) 유지, 정리된 목록은 즉시 저장 */
   function loadRecent(){
@@ -5042,7 +5085,9 @@ var MDesc = (function(){
     var r = {
       name: inp.name || "", gender: inp.gender, cal: inp.cal, leap: !!inp.leap,
       y: inp.y, m: inp.m, d: inp.d, hh: inp.unknownTime ? null : inp.hh,
+      mi: inp.unknownTime ? null : inp.mi,
       unknown: !!inp.unknownTime,
+      regionKey: inp.regionKey || "none", regionOff: inp.regionOff || 0,
       dst: inp.dst, jasi: inp.jasi, ts: Date.now()
     };
     r.id = recId(r);
@@ -5056,8 +5101,10 @@ var MDesc = (function(){
     if (!list.length){ wrap.hidden = true; box.innerHTML = ""; return; }
     wrap.hidden = false;
     box.innerHTML = list.map(function(r){
+      var reg = r.regionKey && r.regionKey !== "none" ? MR.REGIONS.filter(function(x){ return x.k === r.regionKey; })[0] : null;
       var t = (r.cal === "L" ? "음력 " : "양력 ") + r.y + "." + pad2(r.m) + "." + pad2(r.d) +
-        (r.unknown ? " · 시간 모름" : " " + pad2(r.hh) + "시") +
+        (r.unknown ? " · 시간 모름" : " " + pad2(r.hh) + "시" + (r.mi ? " " + pad2(r.mi) + "분" : "")) +
+        (reg ? " · " + reg.n.replace(/\s*\(.*\)/, "").replace(/^한국 표준 동경시$/, "한국 표준") : "") +
         " · " + (r.gender === "M" ? "남" : "여");
       return '<div class="rec-item"><div class="rec-main"><div class="rec-nm">' + esc(r.name || "이름 없음") +
         '</div><div class="rec-sub">' + esc(t) + '</div></div>' +
@@ -5081,6 +5128,12 @@ var MDesc = (function(){
     S.selMonth = ch.curMonth;
   }
 
+  /* v5.5: 현재 선택한 출생 지역의 진태양시 보정 분 */
+  function curRegionOff(){
+    var r = MR.REGIONS.filter(function(x){ return x.k === F.region; })[0];
+    return r && typeof r.off === "number" ? r.off : 0;
+  }
+
   /* ══════════ 입력 읽기 → 계산 ══════════ */
   function go(){
     var err = $("formErr"); err.textContent = "";
@@ -5090,15 +5143,18 @@ var MDesc = (function(){
     if (m < 1 || m > 12 || d < 1 || d > 31){ err.textContent = "월·일이 올바르지 않습니다."; return; }
     var unknown = $("fUnknown").checked;
     var hh = parseInt($("fH").value, 10);
+    var minRaw = ($("fMin").value || "").trim();
+    var mi = minRaw === "" ? 0 : parseInt(minRaw, 10);
     if (!unknown){
       if (isNaN(hh)){ err.textContent = "태어난 시각(시)을 입력하거나 '시간 모름'을 체크해 주세요."; return; }
       if (hh < 0 || hh > 23){ err.textContent = "시는 0~23 사이로 입력해 주세요."; return; }
-    }
+      if (isNaN(mi) || mi < 0 || mi > 59){ err.textContent = "분은 0~59 사이로 입력해 주세요."; return; }
+    } else { mi = 0; }
     var inp = {
       name: ($("fName").value || "").trim(), gender: F.gender, cal: F.cal,
       leap: F.cal === "L" && $("fLeap").checked,
-      y: y, m: m, d: d, hh: hh, mi: 0, unknownTime: unknown,
-      regionOff: 0, dst: F.dst, jasi: F.jasi
+      y: y, m: m, d: d, hh: hh, mi: mi, unknownTime: unknown,
+      regionOff: curRegionOff(), regionKey: F.region, dst: F.dst, jasi: F.jasi
     };
     if (inp.cal === "L" && inp.leap){
       var lm = MR.lunarLeapMonth(y);
