@@ -528,6 +528,24 @@ button.scell:active{background:#eef3ff}
 .v5-grid .v4-btn.v5-love.on{background:linear-gradient(180deg,#e08aaf,#c9658e);border-color:#a83a68;color:#fff;box-shadow:0 3px 10px rgba(168,58,104,.35)}
 .v5-grid .v4-btn.v5-samjae.on{background:linear-gradient(180deg,#f0b153,#de8e28);border-color:#b45309;color:#fff;box-shadow:0 3px 10px rgba(180,83,9,.35)}
 .v5-grid .v4-btn.v5-contract.on{background:linear-gradient(180deg,#86bf93,#5fa170);border-color:#3f7a4e;color:#fff;box-shadow:0 3px 10px rgba(63,122,78,.35)}
+/* ── v5.6: 기운 흐름 한눈에 — 6개 버튼 바로 밑 일괄 막대 그래프(그래프만) ── */
+.v56-ov{margin:0 0 8px;padding:8px 9px 5px;border-radius:12px;border:1.5px solid #0F766E;background:linear-gradient(180deg,#FFFEFB 0%,#FAF8F0 100%);box-shadow:0 3px 10px rgba(15,118,110,.10)}
+.v56-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:0 1px 3px}
+.v56-t{font-size:12.5px;font-weight:900;color:#0F766E;letter-spacing:-.02em;white-space:nowrap}
+.v56-y{font-size:11px;font-weight:800;color:#5b6b6b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v56-row{display:grid;grid-template-columns:84px minmax(0,1fr) 56px;align-items:center;column-gap:6px;width:100%;margin:0;padding:5px 2px;border:0;border-top:1px solid #ece6d8;border-radius:8px;background:transparent;font-family:inherit;color:#2a3448;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}
+.v56-row:first-of-type{border-top:0}
+.v56-row:active{background:#f1faf7}
+.v56-row.on{background:#E8F6F3}
+.v56-row.on + .v56-row{border-top-color:transparent}
+.v56-lab{display:flex;align-items:center;gap:3px;min-width:0;white-space:nowrap}
+.v56-ic{flex:0 0 auto;font-size:13px;line-height:1}
+.v56-nm{font-size:12.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35;white-space:nowrap}
+.v56-gage{display:block;min-width:0;padding:0 7px}
+.v56-gage .v52-gauge{display:block;height:9px;margin:0}
+.v56-gage .v52-gauge b{width:12px;height:12px;margin:-6px 0 0 -6px;border-width:2.5px}
+.v56-lv{font-size:12px;font-weight:900;text-align:right;white-space:nowrap;letter-spacing:-.03em;line-height:1.35}
+.v56-lv.up{color:#1d6fd0}.v56-lv.good{color:#1f8563}.v56-lv.mid{color:#96771f}.v56-lv.care{color:#c26a12}.v56-lv.warn{color:#c22a2a}
 /* v5 4종 카드 색 테마 */
 .v4-card.v5-career{border-color:#8b9bd0;background:#fbfcff}
 .v4-card.v5-career .v4-head{background:linear-gradient(180deg,#e9edf8,#d9e1f5);border-bottom-color:#b9c4e2}
@@ -641,6 +659,12 @@ button.scell:active{background:#eef3ff}
   .v4-btn .v4-ic{font-size:16px}
   .v5-grid .v4-btn{font-size:12.5px;min-height:43px;padding:7px 1px;gap:1px}
   .v5-grid .v4-btn .v4-ic{font-size:13px}
+  .v56-ov{padding:7px 7px 4px}
+  .v56-row{grid-template-columns:78px minmax(0,1fr) 54px;column-gap:4px;padding:5px 1px}
+  .v56-ic{font-size:12px}
+  .v56-nm{font-size:11.5px}
+  .v56-lv{font-size:11.5px}
+  .v56-gage{padding:0 6px}
   .v5-bar{font-size:11.5px;padding:5px 8px}
   .v4-total{font-size:13.5px;padding:9px 10px}
   .v4-ul li{font-size:12.5px}
@@ -4883,6 +4907,17 @@ var MDesc = (function(){
   function overviewHtml(ch, kind, year){ return overviewCard(ch, kind, year).html; }
   function overviewOf(ch, kind, year){ var o = overviewCard(ch, kind, year); return { total:o.total, header:o.header, score:o.score, grade:o.grade, scoreEntries:o.scoreEntries }; }
 
+  /* v5.6: 기운 흐름 한눈에 — 6개 항목을 개별 카드와 같은 v51Score 엔진·같은 5단계(상승·순조·보통·조심·각별 주의)로 일괄 산출 */
+  var V56_ORDER = ["wealth", "health", "career", "love", "samjae", "contract"];
+  function v56Flow(ch, year){
+    var yr = (year == null) ? ch.curYear : year;
+    var F = v4Facts(ch, yr);
+    return V56_ORDER.map(function(kind){
+      var sc = v51Score(ch, F, kind);
+      return { kind: kind, grade: sc.grade };
+    });
+  }
+
   var V5_KINDS = {
     wealth:   { ic:"💰", nm:"재물운",     cls:"v4-w" },
     health:   { ic:"🩺", nm:"건강운",     cls:"v4-h" },
@@ -4892,7 +4927,7 @@ var MDesc = (function(){
     contract: { ic:"🏠", nm:"이사·계약운", cls:"v5-contract" }
   };
 
-  return { describe: describe, extrasOf: extrasOf, tgPrinciple: tgPrinciple, overviewHtml: overviewHtml, overviewOf: overviewOf, v51Score: v51Score, v51Grade: v51Grade };
+  return { describe: describe, extrasOf: extrasOf, tgPrinciple: tgPrinciple, overviewHtml: overviewHtml, overviewOf: overviewOf, v56Flow: v56Flow, v51Score: v51Score, v51Grade: v51Grade };
 })();
 
 /* ══════════════════════════════════════════════════════════════════
@@ -5022,6 +5057,7 @@ var MDesc = (function(){
       if ($("sec-seun")) rerenderSection("sec-seun", seunCardInner());
       if ($("sec-wolun")) rerenderSection("sec-wolun", wolunCardInner());
       updateYearBar();
+      refreshFlowOverview();
     }
     /* 입력 폼 상단으로 부드럽게 스크롤(고정 상단바 높이만큼 띄움) + 이름 칸 자동 포커스 */
     try {
@@ -5254,10 +5290,38 @@ var MDesc = (function(){
   /* v5: 선택 연도가 바뀌면 기준 바 갱신 + 펼쳐진 카드 즉시 재계산 */
   function refreshV4(){
     updateYearBar();
+    refreshFlowOverview();
     if (S.v4){
       var panel = $("v4panel");
       if (panel) panel.innerHTML = MDesc.overviewHtml(S.chart, S.v4, S.selYear);
     }
+  }
+  /* ── v5.6: 기운 흐름 한눈에 (6개 버튼 바로 밑 · 개별 상세 패널 바로 위) ── */
+  var V56_META = {
+    wealth:["💰","재물운"], health:["🩺","건강운"], career:["💼","사업·직장"],
+    love:["❤️","애정·부부"], samjae:["⚠️","삼재·사고"], contract:["🏠","이사·계약"]
+  };
+  function flowRowsHtml(){
+    if (!S.chart) return "";
+    var rows = MDesc.v56Flow(S.chart, S.selYear);
+    var h = '<div class="v56-h"><span class="v56-t">기운 흐름 한눈에</span><span class="v56-y">' + S.selYear + '년</span></div>';
+    rows.forEach(function(r){
+      var m = V56_META[r.kind], g = r.grade, on = (S.v4 === r.kind);
+      h += '<button type="button" class="v56-row' + (on ? " on" : "") + '" data-v4="' + r.kind + '" aria-expanded="' + (on ? "true" : "false") + '" aria-label="' + m[1] + ' ' + g.t + '">' +
+        '<span class="v56-lab"><span class="v56-ic" aria-hidden="true">' + m[0] + '</span><span class="v56-nm">' + m[1] + '</span></span>' +
+        '<span class="v56-gage" aria-hidden="true"><span class="v52-gauge ' + g.cls + '"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><b style="left:' + g.pct + '%"></b></span></span>' +
+        '<span class="v56-lv ' + g.cls + '">' + g.t + '</span>' +
+      '</button>';
+    });
+    return h;
+  }
+  function renderFlowOverview(){
+    return '<div class="v56-ov" id="v56ov" role="group" aria-label="기운 흐름 한눈에">' + flowRowsHtml() + '</div>';
+  }
+  function refreshFlowOverview(){
+    var ov = $("v56ov");
+    if (!ov || !S.chart) return;
+    ov.innerHTML = flowRowsHtml();
   }
   function renderV4Btns(){
     function btn(it){
@@ -5269,13 +5333,13 @@ var MDesc = (function(){
     return '<div class="v5-bar" id="v5yearBar">' + yearBarInner() + '</div>' +
       '<div class="v4-btns v5-grid" id="v4btns" role="group" aria-label="6개 종합 진단">' +
       V5_BTNS.map(btn).join("") +
-      '</div><div class="v4-panel" id="v4panel"' + (S.v4 ? '' : ' hidden') + '>' + (S.v4 ? MDesc.overviewHtml(S.chart, S.v4, S.selYear) : '') + '</div>';
+      '</div>' + renderFlowOverview() + '<div class="v4-panel" id="v4panel"' + (S.v4 ? '' : ' hidden') + '>' + (S.v4 ? MDesc.overviewHtml(S.chart, S.v4, S.selYear) : '') + '</div>';
   }
   function toggleV4(kind){
     if (!S.chart) return;
     if (S.v4 === kind){ closeV4Panel(); return; }
     S.v4 = kind;
-    var bs = document.querySelectorAll("#v4btns [data-v4]");
+    var bs = document.querySelectorAll("#v4btns [data-v4], #v56ov [data-v4]");
     for (var i = 0; i < bs.length; i++){
       var on = bs[i].getAttribute("data-v4") === S.v4;
       bs[i].classList.toggle("on", on);
@@ -5290,7 +5354,7 @@ var MDesc = (function(){
   }
   function closeV4Panel(){
     S.v4 = null;
-    var bs = document.querySelectorAll("#v4btns [data-v4]");
+    var bs = document.querySelectorAll("#v4btns [data-v4], #v56ov [data-v4]");
     for (var i = 0; i < bs.length; i++){
       bs[i].classList.remove("on");
       bs[i].setAttribute("aria-expanded", "false");
