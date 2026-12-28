@@ -138,11 +138,20 @@ input::placeholder{color:#7FB5AE;font-weight:500}
 .form-err{margin:4px 12px 0;font-size:12.5px;color:var(--err);font-weight:700;min-height:0}
 .form-err:empty{display:none}
 
-/* 최근 본 사주 */
-.recent{border-top:1px solid var(--line);margin-top:6px;padding:8px 12px 10px;background:var(--soft)}
-.recent-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
-.recent-h b{font-size:12.5px;color:var(--ink2)}
-.recent-h button{border:0;background:none;color:var(--mute);font-size:11.5px;font-weight:600;text-decoration:underline;padding:2px 0}
+/* v5.7: 최근 본 사주 — 기본 접힘 1줄 토글 바(약 40px) + 펼침 내부 스크롤(240px) */
+.recent{border-top:1.5px solid #BCE5DE;margin-top:6px;padding:0;background:#F0FAF8}
+.rec-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:9px 12px;border:0;background:transparent;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rec-toggle:active{background:#E1F5F1}
+.rec-tg-l{display:flex;align-items:baseline;gap:4px;min-width:0;overflow:hidden;white-space:nowrap}
+.rec-tg-l b{font-size:12.5px;font-weight:900;color:#115E59;letter-spacing:-.02em;white-space:nowrap}
+.rec-tg-sub{font-size:10.5px;font-weight:600;color:#6B8F8A;white-space:nowrap}
+.rec-arrow{flex:0 0 auto;font-size:13px;line-height:1;font-weight:900;color:#0F766E}
+.rec-body{border-top:1px dashed #BCE5DE}
+.rec-body[hidden]{display:none}
+.rec-body-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px 1px}
+.rec-hint{font-size:11px;font-weight:600;color:#6B8F8A;white-space:nowrap}
+.rec-body-h button{border:0;background:none;color:var(--mute);font-size:11.5px;font-weight:700;text-decoration:underline;padding:2px 0;flex:0 0 auto}
+#recList{max-height:240px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 12px 10px}
 .rec-item{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-top:5px}
 .rec-main{flex:1 1 auto;min-width:0}
 .rec-nm{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -665,6 +674,12 @@ button.scell:active{background:#eef3ff}
   .v56-nm{font-size:11.5px}
   .v56-lv{font-size:11.5px}
   .v56-gage{padding:0 6px}
+  .rec-toggle{padding:9px 10px}
+  .rec-tg-l b{font-size:12px}
+  .rec-tg-sub{font-size:10px}
+  .rec-body-h{padding:7px 10px 1px}
+  .rec-hint{font-size:10.5px}
+  #recList{padding:0 10px 9px}
   .v5-bar{font-size:11.5px;padding:5px 8px}
   .v4-total{font-size:13.5px;padding:9px 10px}
   .v4-ul li{font-size:12.5px}
@@ -767,9 +782,16 @@ button.scell:active{background:#eef3ff}
     </div>
     <div class="form-err" id="formErr"></div>
 
+    <!-- v5.7: 최근 본 사주 — 기본 접힘 1줄 토글 바 + 펼치면 240px 내부 스크롤 -->
     <div class="recent" id="recentWrap" hidden>
-      <div class="recent-h"><b>최근 본 사주 <small style="font-weight:500;color:var(--faint)">· 이 기기에만 저장</small></b><button type="button" id="recClear">전체 삭제</button></div>
-      <div id="recList"></div>
+      <button type="button" class="rec-toggle" id="recToggle" aria-expanded="false" aria-controls="recBody">
+        <span class="rec-tg-l"><b>최근 본 사주 <span id="recCount">(0명)</span></b><span class="rec-tg-sub">· 이 기기에만 저장</span></span>
+        <span class="rec-arrow" id="recArrow" aria-hidden="true">▾</span>
+      </button>
+      <div class="rec-body" id="recBody" hidden>
+        <div class="rec-body-h"><span class="rec-hint">최신 순 · 최대 12명</span><button type="button" id="recClear">전체 삭제</button></div>
+        <div id="recList"></div>
+      </div>
     </div>
   </section>
 
@@ -4943,6 +4965,8 @@ var MDesc = (function(){
             seunList:[], seunPast:[], seunMode:"daeun", wolunList:[], ohMode:"el", open:{}, selEl:{}, v4:null };
 
   var RECENT_KEY = "jiondang_manseryeok_recent_v1";
+  /* v5.7: 최근 본 사주 접힘/펼침 상태 — 초기·조회·보기 클릭 뒤에는 항상 접힘 */
+  var recOpen = false;
 
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -5016,7 +5040,12 @@ var MDesc = (function(){
     });
     $("btnGo").addEventListener("click", go);
     $("btnReset").addEventListener("click", resetForm);
-    $("recClear").addEventListener("click", function(){
+    $("recToggle").addEventListener("click", function(){
+      if ($("recentWrap").hidden) return;
+      setRecentOpen(!recOpen);
+    });
+    $("recClear").addEventListener("click", function(e){
+      e.stopPropagation();
       if (!confirm("최근 본 사주 목록을 모두 지울까요?")) return;
       try { localStorage.removeItem(RECENT_KEY); } catch(e){}
       renderRecent();
@@ -5030,6 +5059,7 @@ var MDesc = (function(){
         list = list.filter(function(x){ return x.id !== id; });
         saveRecent(list); renderRecent(); return;
       }
+      setRecentOpen(false);
       fillForm(rec); go();
     });
   }
@@ -5132,9 +5162,19 @@ var MDesc = (function(){
     saveRecent(list);
     renderRecent();
   }
+  /* v5.7: 접힘(1줄 바)/펼침(내부 스크롤 목록) 전환 — 화살표 ▾/▴ 동기화 */
+  function setRecentOpen(open){
+    recOpen = !!open;
+    var body = $("recBody"), tg = $("recToggle"), ar = $("recArrow"), wrap = $("recentWrap");
+    if (body) body.hidden = !recOpen;
+    if (tg) tg.setAttribute("aria-expanded", recOpen ? "true" : "false");
+    if (ar) ar.textContent = recOpen ? "▴" : "▾";
+    if (wrap) wrap.classList.toggle("open", recOpen);
+  }
   function renderRecent(){
-    var list = loadRecent(), wrap = $("recentWrap"), box = $("recList");
-    if (!list.length){ wrap.hidden = true; box.innerHTML = ""; return; }
+    var list = loadRecent(), wrap = $("recentWrap"), box = $("recList"), cnt = $("recCount");
+    if (cnt) cnt.textContent = "(" + list.length + "명)";
+    if (!list.length){ wrap.hidden = true; box.innerHTML = ""; setRecentOpen(false); return; }
     wrap.hidden = false;
     box.innerHTML = list.map(function(r){
       var reg = r.regionKey && r.regionKey !== "none" ? MR.REGIONS.filter(function(x){ return x.k === r.regionKey; })[0] : null;
@@ -5203,6 +5243,7 @@ var MDesc = (function(){
     initSelection(ch);
 
     addRecent(inp, ch);
+    setRecentOpen(false);
     renderAll();
     try { $("result").scrollIntoView({ behavior:"smooth", block:"start" }); } catch(e){}
   }
