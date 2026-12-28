@@ -700,6 +700,9 @@ button.scell:active{background:#eef3ff}
 .v60-btn-ar{flex:0 0 auto;font-size:9px;font-weight:800;opacity:.75}
 .v60-wrap{margin:0 0 8px}
 .v60-wrap[hidden]{display:none}
+/* v6.3: 💑 궁합 보기 단독 화면 — 궁합 열림 동안 본 만세력 영역(입력 폼·6버튼·기운 흐름·체크박스 바·원국표/신살/대운/세운/월운 카드·열려 있던 진단 패널)을 CSS 로만 숨김. hidden 속성·innerHTML·S.v4 는 그대로 보존 → 닫으면 즉시 100% 복귀 */
+body.compat-solo #formCard,body.compat-solo #v4btns,body.compat-solo #v4panel,body.compat-solo #v56ov,body.compat-solo #toggleBar,body.compat-solo #result>.sec{display:none !important}
+#v60res{scroll-margin-top:64px}
 .v60-panel{border:2px solid #e0a1bb;border-radius:13px;background:linear-gradient(180deg,#fffafc,#fdf2f7);overflow:hidden;margin:0 0 8px}
 .v60-p-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:8px 11px 7px;background:linear-gradient(180deg,#fdeef4,#fadbe7);border-bottom:1.5px solid #eabfd2;font-size:13.5px;font-weight:900;color:#7a1f45;flex-wrap:wrap}
 .v60-p-a{font-size:11px;font-weight:800;color:#8a3f5c;white-space:nowrap}
@@ -6391,6 +6394,23 @@ var V60 = (function(){
     S.compatDim = null;
     var box = $("v60res"); if (box) box.innerHTML = "";
   }
+  /* v6.3: 💑 궁합 보기 단독 화면 — body.compat-solo 클래스로 본 만세력 영역을 CSS 로만 숨긴다.
+     hidden 속성·innerHTML·S.v4(열려 있던 진단 패널)는 건드리지 않으므로 닫으면 100% 그대로 복귀한다. */
+  function applyCompatSolo(){
+    var on = !!S.compatOpen && !!S.chart;
+    if (document.body) document.body.classList.toggle("compat-solo", on);
+  }
+  /* v6.3: 열림·닫힘 모두 결과 맨 위(본인 요약 카드)를 고정 상단바 바로 아래로 — 열면 요약·궁합버튼·궁합 패널이 한 화면에, 닫으면 만세력 첫 화면이 그대로 */
+  function scrollCompatTop(){
+    try {
+      var tb = document.querySelector(".topbar");
+      var off = (tb ? tb.getBoundingClientRect().height : 0) + 6;
+      var target = $("result");
+      if (!target) return;
+      var top = target.getBoundingClientRect().top + (window.pageYOffset || 0) - off;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    } catch(e){}
+  }
   function setCompatOpen(open){
     S.compatOpen = !!open;
     var wrap = $("v60wrap"), btn = $("v60btn");
@@ -6400,7 +6420,9 @@ var V60 = (function(){
       btn.setAttribute("aria-expanded", S.compatOpen ? "true" : "false");
       var ar = btn.querySelector(".v60-btn-ar"); if (ar) ar.textContent = S.compatOpen ? "▲" : "▼";
     }
+    applyCompatSolo();   /* v6.3: 열림 → 본 만세력 숨기고 궁합만 단독 / 닫힘 → 그대로 복귀 */
     if (S.compatOpen && S.chartB) refreshCompat();
+    if (S.chart) scrollCompatTop();
   }
   function runCompat(){
     var err = $("cErr"); if (err) err.textContent = "";
@@ -6495,6 +6517,7 @@ var V60 = (function(){
     var res = $("result");
     res.innerHTML = h;
     res.hidden = false;
+    applyCompatSolo();   /* v6.3: 새 사주 계산(compatOpen=false) 시 단독 화면 클래스 정리 */
     applyToggles();
     /* 가로 스크롤 가운데 정렬 */
     setTimeout(function(){
