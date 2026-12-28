@@ -866,6 +866,99 @@ body.v4-solo #formCard,body.v4-solo #v60btn,body.v4-solo #v60wrap,body.v4-solo #
 @media (prefers-color-scheme: dark){
   html,body{background:#E6DFD0 !important;color:#1b2333 !important}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   v6.5 — 원국표·신살표 바탕색 (1 핵심 포인트 강조 + 3 행별 아주 연한 파스텔)
+   고급 한지·차분한 전통 톤 · 한문 오행 타일의 진한 색과 조화
+   · 왼쪽 행 라벨(.wlab)은 각 행 바탕보다 딱 한 단계 더 진한 연파스텔로 짝 맞춤
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── ① 원국표 ───────────────────────────────────────────────────── */
+/* 헤더(시주·일주·월주·년주) 왼쪽 빈 모서리 라벨도 헤더 톤에 짝 맞춤 */
+#sec-wonguk .wrow.whead > .wlab{background:#e7edf8}
+
+/* 천간 합충 (기타 계열 소프트그레이) */
+#sec-wonguk .wrow.r-hapchung > .wcell{background:#f5f6f8}
+#sec-wonguk .wrow.r-hapchung > .wlab{background:#e8eaef}
+
+/* 십성 (천간 십성·지지 십성) — 아주 연한 웜아이보리 */
+#sec-wonguk .wrow.r-sipsung > .wcell{background:#fcfaf5}
+#sec-wonguk .wrow.r-sipsung > .wlab{background:#f5efe1}
+
+/* 간지(한문 오행 타일) 행 — 타일 색이 또렷하게 살도록 중립 웜화이트 */
+#sec-wonguk .wrow.r-ganji > .wcell{background:#fffdf9}
+#sec-wonguk .wrow.r-ganji > .wlab{background:#f5efe1}
+
+/* 지장간 — 아주 연한 세이지/민트 */
+#sec-wonguk .wrow.r-jijanggan > .wcell{background:#f4faf7}
+#sec-wonguk .wrow.r-jijanggan > .wlab{background:#e4f2ec}
+
+/* 운성 — 아주 연한 스카이 */
+#sec-wonguk .wrow.r-unsung > .wcell{background:#f4f8fc}
+#sec-wonguk .wrow.r-unsung > .wlab{background:#e3eef9}
+
+/* 납음 — 아주 연한 라벤더/그레이 */
+#sec-wonguk .wrow.r-nabeum > .wcell{background:#f7f6fb}
+#sec-wonguk .wrow.r-nabeum > .wlab{background:#eae7f5}
+
+/* 형충회합 4×4 — 기본 아주 연한 중립 크림 */
+#sec-wonguk .wrow.r-hyeongchung > .wcell.hch{background:#faf9f6}
+#sec-wonguk .wrow.r-hyeongchung > .wlab{background:#f0ece1}
+/* 블록 첫 줄(‘형충회합’ 글자가 있는 라벨)은 한 단계 더 진하게 */
+#sec-wonguk .wrow.r-hyeongchung:not(.wrow.r-hyeongchung + .wrow.r-hyeongchung) > .wlab{background:#ebe4d3}
+
+/* 자기 기준 대각선 ← (X) → : 은은한 그레이베이지 */
+#sec-wonguk .wrow.r-hyeongchung > .wcell.hch.diag{background:#f2efe9}
+
+/* 핵심 포인트 — 합(방합·삼합·반합·육합): 연한 블루
+   (기존 has-bh 오행별 배경 규칙은 배지 색으로 남기고 칸 바탕만 통일) */
+#sec-wonguk .wrow.r-hyeongchung > .wcell.hch.hsum{background:#ebf3ff}
+
+/* 핵심 포인트 — 충·형·파·해·원진·귀문·지망: 연한 로즈/코랄 */
+#sec-wonguk .wrow.r-hyeongchung > .wcell.hch.hbad{background:#fdf0f0}
+
+/* 한 칸에 합과 충형류가 함께 있을 때: 좌상 블루 · 우하 로즈 반반 */
+#sec-wonguk .wrow.r-hyeongchung > .wcell.hch.hsum.hbad{background:linear-gradient(135deg,#ebf3ff 0 50%,#fdf0f0 50% 100%)}
+
+/* 빈 칸(-)은 기본 크림 그대로 */
+#sec-wonguk .wrow.r-hyeongchung > .wcell.hch.hnone{background:#faf9f6}
+
+/* 오행 요약 — 아주 연한 웜샌드 */
+#sec-wonguk .wrow.r-ohang > .wcell{background:#faf7f0}
+#sec-wonguk .wrow.r-ohang > .wlab{background:#f1e9d7}
+#sec-wonguk .wrow.r-ohang .ohmode{background:#fffdf8;border-color:#e3d9c1}
+
+/* 기타(공망·천을귀인·월령) — 아주 연한 소프트그레이 */
+#sec-wonguk .wrow.r-misc > .wcell{background:#f5f6f8}
+#sec-wonguk .wrow.r-misc > .wlab{background:#e8eaef}
+
+/* ── ② 신살표 ───────────────────────────────────────────────────── */
+/* 공망 — 기본 연로즈크림 / 공망 글자 있는 칸은 또렷한 연로즈 / 빈 칸은 중립 */
+#sec-sinsal .wrow.r-gongmang > .wcell{background:#fdf5f3}
+#sec-sinsal .wrow.r-gongmang > .wcell.gmfill{background:#fceee9}
+#sec-sinsal .wrow.r-gongmang > .wcell.gmempty{background:#f8f8f8}
+#sec-sinsal .wrow.r-gongmang > .wlab{background:#f7e7e3}
+
+/* 년신살 — 아주 연한 웜아이보리 */
+#sec-sinsal .wrow.r-nyeon > .wcell{background:#fcfaf4}
+#sec-sinsal .wrow.r-nyeon > .wlab{background:#f4eee0}
+
+/* 일신살 — 아주 연한 세이지 */
+#sec-sinsal .wrow.r-il > .wcell{background:#f4faf6}
+#sec-sinsal .wrow.r-il > .wlab{background:#e4f2ec}
+
+/* 일간신살 — 아주 연한 스카이 */
+#sec-sinsal .wrow.r-ilgan > .wcell{background:#f3f8fc}
+#sec-sinsal .wrow.r-ilgan > .wlab{background:#e2edf9}
+
+/* 신살(귀인/길신·흉살) — 기본 아주 연한 라벤더크림 */
+#sec-sinsal .wrow.r-ex > .wcell{background:#f8f6fc}
+#sec-sinsal .wrow.r-ex > .wlab{background:#ebe7f6}
+/* 길신이 흉살보다 많거나 같은 칸: 은은한 연금 → 연청록 */
+#sec-sinsal .wrow.r-ex > .wcell.ex-good{background:linear-gradient(180deg,#fdfbf4 0%,#f4faf7 100%)}
+/* 길신이 더 많은 칸: 조금 더 또렷한 연금 → 연청록 */
+#sec-sinsal .wrow.r-ex > .wcell.ex-good.ex-strong{background:linear-gradient(180deg,#fcf8ec 0%,#eff9f5 100%)}
+
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="assets/manseryeok-icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="192x192" href="assets/manseryeok-icon-192.png?v=2">
@@ -6753,7 +6846,7 @@ var V60 = (function(){
     });
     h += '</div>';
     /* 천간 합충 band */
-    h += '<div class="wrow"><button type="button" class="wlab" data-d="rov|sb">합충</button>';
+    h += '<div class="wrow r-hapchung"><button type="button" class="wlab" data-d="rov|sb">합충</button>';
     for (var i = 0; i < 4; i++){
       var toks = ch.stemBand[i].join("");
       h += '<button type="button" class="wcell chung band" data-d="sb|' + i + '">' + (toks || "-") + '</button>';
@@ -6769,7 +6862,7 @@ var V60 = (function(){
     }
     h += '</div>';
     /* 타일 */
-    h += '<div class="wrow"><div class="wlab">간지</div>';
+    h += '<div class="wrow r-ganji"><div class="wlab">간지</div>';
     for (var i3 = 0; i3 < 4; i3++){
       var p3 = P[i3];
       if (p3.hollow){
@@ -6790,7 +6883,7 @@ var V60 = (function(){
     }
     h += '</div>';
     /* 지장간 */
-    h += '<div class="wrow"><button type="button" class="wlab" data-d="rov|jjg">지장간</button>';
+    h += '<div class="wrow r-jijanggan"><button type="button" class="wlab" data-d="rov|jjg">지장간</button>';
     for (var i5 = 0; i5 < 4; i5++){
       var dd5 = d[i5];
       if (dd5.hollow){ h += '<div class="wcell jjgcol"><span class="none">-</span><span class="none">-</span><span class="none">-</span></div>'; continue; }
@@ -6812,7 +6905,7 @@ var V60 = (function(){
     }
     h += '</div>';
     /* 납음 */
-    h += '<div class="wrow"><button type="button" class="wlab" data-d="rov|nb">납음</button>';
+    h += '<div class="wrow r-nabeum"><button type="button" class="wlab" data-d="rov|nb">납음</button>';
     for (var i7 = 0; i7 < 4; i7++){
       var dd7 = d[i7];
       if (dd7.hollow) h += '<div class="wcell nb">-</div>';
@@ -6831,25 +6924,29 @@ var V60 = (function(){
         } else {
           var rs = ch.hch[r][c];
           if (!rs.length){
-            h += '<button type="button" class="wcell hch band" data-d="hc|' + r + '|' + c + '">-</button>';
+            h += '<button type="button" class="wcell hch band hnone" data-d="hc|' + r + '|' + c + '">-</button>';
           } else {
-            var bhEl = -1;
-            for (var q = 0; q < rs.length; q++){ if (rs[q].t === "방합") bhEl = rs[q].e; }
+            var bhEl = -1, hSum = false, hBad = false;
+            for (var q = 0; q < rs.length; q++){
+              if (rs[q].t === "방합") bhEl = rs[q].e;
+              if (rs[q].t === "방합" || rs[q].t === "삼합" || rs[q].t === "반합" || rs[q].t === "육합") hSum = true;
+              else hBad = true;
+            }
             var inner = rs.map(function(x){ return hchRelHtml(x); }).join('<span class="hsep">,</span>');
-            h += '<button type="button" class="wcell hch band' + (bhEl >= 0 ? ' has-bh bh-e' + bhEl : '') + '" data-d="hc|' + r + '|' + c + '"><span class="hch-in">' + inner + '</span></button>';
+            h += '<button type="button" class="wcell hch band' + (bhEl >= 0 ? ' has-bh bh-e' + bhEl : '') + (hSum ? ' hsum' : '') + (hBad ? ' hbad' : '') + '" data-d="hc|' + r + '|' + c + '"><span class="hch-in">' + inner + '</span></button>';
           }
         }
       }
       h += '</div>';
     }
     /* 오행 개수 */
-    h += '<div class="wrow"><button type="button" class="wlab" data-d="oh|el">오행</button>';
+    h += '<div class="wrow r-ohang"><button type="button" class="wlab" data-d="oh|el">오행</button>';
     h += '<div class="wcell span4 ohang" data-d="oh|el" role="button" tabindex="0" id="ohangCell">' + ohangHtml() + '</div>';
     h += '</div>';
     /* 공망 · 천을귀인 · 월령 */
     var gmY = ch.gongmang.year.map(function(b){ return BH[b]; }).join("");
     var gmD = ch.gongmang.day.map(function(b){ return BH[b]; }).join("");
-    h += '<div class="wrow"><button type="button" class="wlab" data-d="rov|wonguk">기타</button>';
+    h += '<div class="wrow r-misc"><button type="button" class="wlab" data-d="rov|wonguk">기타</button>';
     h += '<div class="wcell span4 misc" id="miscCell">' +
       '<span>空亡 <button type="button" class="misc-b" data-d="gm|year">[년]' + gmY + '</button> <button type="button" class="misc-b" data-d="gm|day">[일]' + gmD + '</button></span>' +
       '<span><button type="button" class="misc-b ce" data-d="ce">天乙貴人 ' + (ch.cheoneul.length ? ch.cheoneul.map(function(b){ return BH[b]; }).join("") : "-") + '</button></span>' +
@@ -6876,13 +6973,13 @@ var V60 = (function(){
     var h = cardHead(2, "신살표", "공망 · 12신살 · 귀인/신살", "ov|sinsal");
     h += '<div class="wgrid" id="sgrid">';
     /* 공망 */
-    h += '<div class="wrow"><button type="button" class="wlab" data-d="rov|sinsal">공망</button>';
+    h += '<div class="wrow r-gongmang"><button type="button" class="wlab" data-d="rov|sinsal">공망</button>';
     for (var i = 0; i < 4; i++){
       var p = P[i];
-      if (p.hollow){ h += '<div class="wcell scell none">-</div>'; continue; }
+      if (p.hollow){ h += '<div class="wcell scell none gmempty">-</div>'; continue; }
       var isY = ch.gongmang.year.indexOf(p.branch) >= 0, isD = ch.gongmang.day.indexOf(p.branch) >= 0;
-      if (!isY && !isD){ h += '<div class="wcell scell none">-</div>'; continue; }
-      h += '<div class="wcell">';
+      if (!isY && !isD){ h += '<div class="wcell scell none gmempty">-</div>'; continue; }
+      h += '<div class="wcell gmfill">';
       if (isY) h += '<button type="button" class="scell gmb" data-d="gm|year">[년]공망</button>';
       if (isD) h += '<button type="button" class="scell gmb" data-d="gm|day">[일]공망</button>';
       h += '</div>';
@@ -6890,8 +6987,9 @@ var V60 = (function(){
     h += '</div>';
     /* 12신살 3줄 */
     var lab = ["년신살", "일신살", "일간신살"];
+    var labCls = ["r-nyeon", "r-il", "r-ilgan"];
     for (var b = 0; b < 3; b++){
-      h += '<div class="wrow r-sinsal"><button type="button" class="wlab" data-d="rov|sinsal">' + lab[b] + '</button>';
+      h += '<div class="wrow r-sinsal ' + labCls[b] + '"><button type="button" class="wlab" data-d="rov|sinsal">' + lab[b] + '</button>';
       for (var j = 0; j < 4; j++){
         if (P[j].hollow) h += '<div class="wcell scell none">-</div>';
         else h += '<button type="button" class="wcell scell" data-d="s12|' + j + '|' + b + '">' + MR.SINSAL12[ch.derived[j].ss12[b]] + '</button>';
@@ -6899,10 +6997,14 @@ var V60 = (function(){
       h += '</div>';
     }
     /* 기타 신살 */
-    h += '<div class="wrow r-sinsal"><button type="button" class="wlab" data-d="rov|sinsal">신살</button>';
+    var SX_GOOD = {"천을귀인":1,"태극귀인":1,"문창귀인":1,"문곡귀인":1,"천복귀인":1,"복성귀인":1,"천주귀인":1,"학당귀인":1,"관귀학관":1,"금여":1,"암록":1,"협록":1,"건록":1,"천덕귀인":1,"월덕귀인":1};
+    h += '<div class="wrow r-sinsal r-ex"><button type="button" class="wlab" data-d="rov|sinsal">신살</button>';
     for (var k = 0; k < 4; k++){
       var ex = S.extras[k] || [];
-      h += '<div class="wcell excol">';
+      var exG = 0, exB = 0;
+      ex.forEach(function(nm){ if (SX_GOOD[nm]) exG++; else exB++; });
+      var exCls = (exG > 0 && exG >= exB) ? (' ex-good' + (exG > exB ? ' ex-strong' : '')) : '';
+      h += '<div class="wcell excol' + exCls + '">';
       if (!ex.length) h += '<span class="scell none">-</span>';
       else ex.forEach(function(nm){
         h += '<button type="button" class="scell blue" data-d="sx|' + k + '|' + nm + '">' + nm + '</button>';
