@@ -1079,6 +1079,292 @@ body.v4-solo #formCard,body.v4-solo #v60btn,body.v4-solo #v60wrap,body.v4-solo #
 <link rel="icon" type="image/png" sizes="192x192" href="assets/manseryeok-icon-192.png?v=2">
 <link rel="apple-touch-icon" sizes="192x192" href="assets/manseryeok-icon-192.png?v=2">
 <link rel="manifest" href="manifest-manseryeok.json">
+<style id="v68css">
+/* ── v6.8 v2: 💑 궁합 보기 | ✍️ 작명 반반 버튼 · 작명 패널(대상 사주 · 인명 새 이름/이름 풀이 · 상호) ── */
+.v68-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch;margin:0 0 8px}
+.v68-split .v60-btn.v68-half{margin:0;padding:10px 6px;gap:5px;justify-content:center;width:100%;min-width:0;height:100%;min-height:45px;font-size:14.5px;text-align:center}
+.v68-half .v60-btn-l{gap:4px;min-width:0;justify-content:center}
+.v68-half .v60-btn-ar{font-size:9px}
+.v68-naming{border-color:#a99bd9;background:linear-gradient(180deg,#f8f5ff,#ebe5fb);color:#3b2e78;box-shadow:0 2px 8px rgba(76,59,143,.14)}
+.v68-naming.on{background:linear-gradient(180deg,#8c7bd0,#6250ae);border-color:#463a8e;color:#fff;box-shadow:0 3px 10px rgba(70,58,142,.35)}
+/* 작명 열림 동안 본 만세력(요약 카드·기준 바·반반 버튼·원국 등) 숨김 — 궁합 단독 화면(v6.3)과 같은 규칙 */
+body.naming-solo #formCard,body.naming-solo #v4btns,body.naming-solo #v4panel,body.naming-solo #v56ov,body.naming-solo #toggleBar,body.naming-solo #result>.sec,
+body.naming-solo #result>.summary,body.naming-solo #v5yearBar,body.naming-solo #v68split{display:none !important}
+body.v4-solo #v68split{display:none !important}
+body.naming-solo .foot{display:none !important}
+#v68wrap{scroll-margin-top:60px}
+.v68-wrap{margin:0 0 8px}
+.v68-panel{border:2px solid #b3a5dd;border-radius:13px;background:linear-gradient(180deg,#fbfaff,#f3f0fc);overflow:hidden;margin:0 0 8px}
+.v68-panel [hidden]{display:none !important}
+
+/* 헤더 */
+.v68-p-h{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 7px 4px 11px;background:linear-gradient(180deg,#efeafd,#e2daf7);border-bottom:1.5px solid #cfc4ec;line-height:1.3}
+.v68-p-t{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:900;color:#33276e;white-space:nowrap}
+.v68-p-r{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.v68-p-a{font-size:11px;font-weight:800;color:#5c4f9e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v68-close{flex:0 0 auto;width:22px;height:22px;padding:0;border-radius:6px;border:1.5px solid #b3a5dd;background:#fff;color:#5c4f9e;font-family:inherit;font-size:10px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+/* 대상 사주 */
+.v68-target{padding:5px 11px 4px;border-bottom:1.5px solid #e0d8f5;background:#f7f4fe}
+.v68-tgt-seg{display:flex;width:100%;background:#eae4fa;border:1.5px solid #a99bd9;box-shadow:inset 0 0 0 .5px #a99bd9;border-radius:9px;padding:2px;gap:2px}
+.v68-tgt-seg .seg-b{flex:1 1 0;min-width:0;padding:4px 4px;border-radius:6px;font-family:inherit;font-size:12px;font-weight:800;color:#4f438f;white-space:nowrap;letter-spacing:-.02em;line-height:1.45}
+.v68-tgt-seg .seg-b.on{background:linear-gradient(180deg,#8c7bd0,#6250ae);color:#fff;box-shadow:0 1px 4px rgba(70,58,142,.3)}
+.v68-tsum{display:flex;align-items:center;gap:2px 5px;flex-wrap:wrap;padding:4px 1px 0;font-size:11px;line-height:1.35}
+.v68-ts-nm{font-size:12px;font-weight:900;color:#2b2160}
+.v68-ts-meta{font-weight:700;color:#5a5088}
+.v68-ts-lk{margin-left:auto;display:inline-flex;align-items:center;gap:3px;flex-wrap:wrap}
+.v68-ts-lb{font-size:10px;font-weight:800;color:#7f74b5;white-space:nowrap}
+.v68-el{display:inline-flex;align-items:center;gap:2px;font-size:11px;font-weight:900;padding:1px 6px;border-radius:999px;border:1px solid;line-height:1.55;white-space:nowrap}
+.v68-el b{font-weight:900}
+.v68-el.fire{color:#b21f1f;background:#fdeeee;border-color:#efbfbf}
+.v68-el.metal{color:#3f5360;background:#eef2f5;border-color:#c3d0d8}
+.v68-el.water{color:#1f2a45;background:#e8edf7;border-color:#b9c6e0}
+.v68-el.wood{color:#156b2a;background:#e8f6ec;border-color:#a9d6b6}
+.v68-el.earth{color:#8a5a00;background:#fbf3dc;border-color:#e3cc93}
+
+/* 다른 사람 직접 입력 폼 — 만세력 기본 입력(청록)과 같은 톤 */
+.v68-direct{margin:5px -4px 0;border:1.5px solid #8FD4C9;border-radius:11px;background:#fff;overflow:hidden;box-shadow:0 2px 8px rgba(13,148,136,.10)}
+.v68-d-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:5px 10px 5px;background:linear-gradient(180deg,#ECFEFA,#E6F7F4);border-bottom:1.5px solid #BCE5DE}
+.v68-d-t{font-size:12.5px;font-weight:900;color:#0F766E}
+.v68-d-s{font-size:10px;font-weight:700;color:#476865;white-space:nowrap}
+.v68-direct .f-row{padding:3px 10px;gap:8px;border-bottom:1px dashed #BCE5DE;flex-wrap:nowrap}
+.v68-direct .f-row:last-of-type{border-bottom:0}
+.v68-direct .f-lbl{width:62px;flex:0 0 62px;font-size:12px;line-height:1.2}
+.v68-direct .f-lbl small{font-size:9.5px}
+.v68-direct input[type=text]{border:1.5px solid #0D9488;border-radius:7px;padding:5px 6px;font-size:14px;font-weight:800;height:31px;color:#1b2333;box-shadow:inset 0 0 0 .5px #0D9488;text-align:left}
+.v68-direct input[type=text]:focus{border-color:#0F766E;box-shadow:0 0 0 3px rgba(13,148,136,.18)}
+.v68-direct #dName{flex:1 1 90px;min-width:0}
+.v68-direct .seg{background:#EFFAF8;border:1.5px solid #0D9488;border-radius:8px;padding:2px;gap:2px}
+.v68-direct .seg .seg-b{padding:4px 10px;border-radius:5px;font-size:12.5px;font-weight:800;color:#115E59;font-family:inherit;line-height:1.3}
+.v68-direct .seg .seg-b.on{background:#0D9488;color:#fff}
+.v68-direct .seg.v68-d-seg2{margin-left:auto}
+.v68-direct .ymd{gap:4px}
+.v68-direct .ymd .num{flex:0 1 auto}
+.v68-direct .ymd input{padding:5px 2px;text-align:center;width:100%;min-width:0}
+.v68-direct .ymd .y{flex:0 0 58px}
+.v68-direct .ymd .m{flex:0 0 44px}
+.v68-direct .ymd .d{flex:0 0 44px}
+.v68-direct .ymd span{font-size:11.5px;color:#3F7C75;font-weight:800}
+.v68-direct .hm{gap:4px}
+.v68-direct .hm input{width:44px;text-align:center;padding:5px 2px}
+.v68-direct .hm span{font-size:11.5px;color:#3F7C75;font-weight:800}
+.v68-direct .chk{margin-left:auto;font-size:11.5px;padding:4px 6px;font-weight:800;gap:4px;border-radius:7px}
+.v68-direct .chk input{width:15px;height:15px}
+.v68-d-acts{display:flex;gap:6px;padding:4px 10px 2px;align-items:stretch}
+.v68-d-go{flex:1 1 auto;min-width:0;margin:0;padding:9px 8px;border:0;border-radius:10px;background:linear-gradient(180deg,#0D9488,#0F766E);color:#fff;font-family:inherit;font-weight:900;font-size:14px;letter-spacing:.01em;box-shadow:0 3px 8px rgba(13,148,136,.28);cursor:pointer;white-space:nowrap}
+.v68-d-go.on{background:linear-gradient(180deg,#34a79a,#0f766e)}
+.v68-d-cancel{flex:0 0 auto;padding:9px 12px;border:1.5px solid #8FD4C9;border-radius:10px;background:#F0FDFA;color:#0F766E;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}
+.v68-d-note{padding:3px 10px 4px;font-size:10px;font-weight:700;color:#476865;line-height:1.4;word-break:keep-all}
+.v68-dprev{margin:0;padding:6px 10px 6px;border-top:1.5px solid #BCE5DE;background:linear-gradient(180deg,#F3FCFA,#EAF7F4)}
+.v68-dp-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:0 0 4px}
+.v68-dp-t{font-size:11px;font-weight:900;color:#0F766E}
+.v68-dp-s{font-size:10px;font-weight:700;color:#476865}
+.v68-pil-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.v68-pil{display:flex;flex-direction:column;align-items:center;border:1.5px solid #BCE5DE;border-radius:8px;background:#fff;padding:2px 0 3px;line-height:1.15}
+.v68-pil .pl{font-size:9.5px;font-weight:800;color:#476865}
+.v68-pil .pg{display:flex;gap:2px;align-items:center}
+.v68-pil .ps,.v68-pil .pb{font-size:17px;font-weight:900;line-height:1.2}
+.v68-pil .e-wood{color:#1F9D3A}.v68-pil .e-fire{color:#D62828}.v68-pil .e-earth{color:#B07A06}.v68-pil .e-metal{color:#526876}.v68-pil .e-water{color:#22262E}
+.v68-dp-lk{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:5px 0 0;font-size:10.5px;font-weight:800;color:#115E59}
+.v68-dp-lk .v68-el{font-size:10px;padding:0 5px;line-height:1.6}
+
+/* 인명 | 상호 탭 */
+.v68-tabs{display:grid;grid-template-columns:1fr 1fr;width:calc(100% - 22px);margin:5px 11px 0;padding:2px;background:#ede7fa;border:1.5px solid #a99bd9;border-radius:9px;box-shadow:inset 0 0 0 .5px #a99bd9;gap:2px}
+.v68-tabs .seg-b{display:flex;align-items:baseline;justify-content:center;gap:4px;padding:4px 4px;border-radius:6px;color:#4f438f;line-height:1.3;font-family:inherit;white-space:nowrap}
+.v68-tabs .seg-b .v68-tab-t{font-size:13px;font-weight:900;letter-spacing:-.01em}
+.v68-tabs .seg-b .v68-tab-s{font-size:9.5px;font-weight:700;opacity:.82;letter-spacing:-.02em}
+.v68-tabs .seg-b.on{background:linear-gradient(180deg,#8c7bd0,#6250ae);color:#fff;box-shadow:0 2px 6px rgba(70,58,142,.28)}
+
+.v68-pane{padding:0 0 2px}
+/* 인명 모드 세그먼트 */
+.v68-mode{display:grid;grid-template-columns:1fr 1fr;width:calc(100% - 22px);margin:4px 11px 0;padding:2px;background:#f4f1fd;border:1.5px solid #b3a5dd;border-radius:9px;gap:2px}
+.v68-mode .seg-b{padding:4px 4px;border-radius:6px;font-family:inherit;font-size:12.5px;font-weight:900;color:#4f438f;line-height:1.35;white-space:nowrap;letter-spacing:-.02em}
+.v68-mode .seg-b.on{background:linear-gradient(180deg,#a294dc,#7a68c2);color:#fff;box-shadow:0 1px 4px rgba(70,58,142,.25)}
+
+/* 입력 줄 */
+.v68-frow{display:flex;align-items:center;gap:6px;padding:4px 11px 0;flex-wrap:wrap}
+.v68-frow.v68-frow-b{border-bottom:1px dashed #d9d1ee;padding-bottom:6px}
+.v68-lbl{flex:0 0 auto;font-size:12px;font-weight:800;color:#4f438f;line-height:1.25;margin:0;white-space:nowrap}
+.v68-lbl small{display:block;font-weight:600;color:#8f84c2;font-size:9px;line-height:1.15}
+.v68-lbl.v68-lbl2{margin-left:6px}
+.v68-panel input.v68-in{border:1.5px solid #a99bd9;border-radius:8px;background:#fff;padding:4px 6px;font-size:14px;font-weight:800;color:#2b2160;text-align:center;height:30px;box-shadow:inset 0 0 0 .5px #a99bd9;outline:none;min-width:0;box-sizing:border-box}
+.v68-panel input.v68-in:focus{border-color:#6250ae;box-shadow:0 0 0 3px rgba(98,80,174,.16)}
+.v68-panel input.v68-in::placeholder{color:#b3a9d6;font-weight:600;font-size:12.5px}
+.v68-in-sur{width:58px;font-size:15px !important}
+.v68-in-han{width:64px;font-family:"Nanum Myeongjo","Noto Serif KR","Batang","AppleMyungjo",serif}
+.v68-in-dol{width:56px}
+.v68-rare{flex:0 0 auto;margin-left:auto;border-style:dashed !important;border-color:#b3a5dd !important;background:#fbfaff !important;color:#6f63ad !important;font-size:10px !important;padding:3px 7px !important}
+.v68-hint{margin:3px 11px 0;font-size:10px;font-weight:700;color:#8479b8;line-height:1.4;word-break:keep-all}
+.v68-hint b{color:#5c4f9e}
+
+/* 한자 후보 버튼 */
+.v68-cand{display:flex;flex-wrap:wrap;gap:4px;padding:3px 11px 0}
+.v68-hanja{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border:1.5px solid #b3a5dd;border-radius:9px;background:#fff;color:#4f438f;font-family:inherit;font-size:11px;font-weight:800;line-height:1.3;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v68-hanja .hj-char{font-family:"Nanum Myeongjo","Noto Serif KR","Batang","AppleMyungjo",serif;font-size:15px;font-weight:900;color:#2b2160;line-height:1.1}
+.v68-hanja .hj-read{font-size:10.5px;font-weight:800}
+.v68-hanja .hj-st{font-size:10px;font-weight:900;color:#6f63ad;background:#f1edfb;border-radius:5px;padding:1px 4px;line-height:1.35}
+.v68-hanja.on{border-color:#463a8e;background:linear-gradient(180deg,#8c7bd0,#6250ae);color:#fff;box-shadow:0 2px 6px rgba(70,58,142,.28)}
+.v68-hanja.on .hj-char{color:#fff}
+.v68-hanja.on .hj-st{color:#fff;background:rgba(255,255,255,.22)}
+
+/* 세그먼트(성별·글자수·돌림자) */
+.v68-panel .v68-seg{background:#f4f1fd;border:1.5px solid #a99bd9;box-shadow:inset 0 0 0 .5px #a99bd9;padding:2px;border-radius:8px;gap:2px;display:inline-flex}
+.v68-panel .v68-seg .seg-b{padding:4px 9px;font-family:inherit;font-size:12px;font-weight:800;color:#4f438f;border-radius:6px;line-height:1.35;white-space:nowrap}
+.v68-panel .v68-seg .seg-b.on{background:#6250ae;color:#fff;box-shadow:0 1px 3px rgba(70,58,142,.28)}
+
+/* 느낌·업종·스타일 칩 */
+.v68-chips{display:flex;flex-wrap:wrap;gap:4px}
+.v68-chip{border:1.5px solid #b3a5dd;background:#fff;color:#4f438f;border-radius:999px;padding:3px 10px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1.5;white-space:nowrap;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v68-chip.on{background:linear-gradient(180deg,#8c7bd0,#6250ae);border-color:#463a8e;color:#fff;box-shadow:0 2px 5px rgba(70,58,142,.25)}
+.v68-chips-h{display:flex;align-items:baseline;gap:6px;padding:6px 11px 3px}
+.v68-chip-hint{font-size:10.5px;font-weight:700;color:#7f74b5}
+.v68-ind{padding:0 11px 6px;border-bottom:1px dashed #d9d1ee}
+.v68-ind .v68-chip{padding:3px 9px;font-size:11.5px}
+
+/* 실행 버튼 */
+.v68-go{display:block;width:calc(100% - 22px);margin:5px 11px 5px;padding:8px 8px;border-radius:11px;border:2px solid #463a8e;background:linear-gradient(180deg,#8c7bd0,#6250ae);color:#fff;font-family:inherit;font-weight:900;font-size:14.5px;letter-spacing:.01em;box-shadow:0 3px 10px rgba(70,58,142,.28);cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.v68-go:active{transform:translateY(1px)}
+
+/* 결과 */
+.v68-res{padding:0 11px 2px}
+.v68-panel.v68-tg-new .v68-res{display:none !important}
+.v68-res-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:0 0 4px;font-size:12px;font-weight:900;color:#3b2e78}
+.v68-res-h b{color:#6250ae}
+.v68-res-sub{font-size:10.5px;font-weight:800;color:#7f74b5;white-space:nowrap}
+.v68-card{border:1.5px solid #cfc4ec;border-radius:11px;background:#fff;padding:4px 8px 4px;margin:0 0 5px;box-shadow:0 1px 4px rgba(70,58,142,.06)}
+.v68-card-h{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;min-width:0}
+.v68-rk{flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:#6250ae;color:#fff;font-size:10.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.v68-nm{font-size:15px;font-weight:900;color:#2b2160;letter-spacing:-.01em;line-height:1.25;white-space:nowrap}
+.v68-han{font-size:14.5px;font-weight:700;color:#4a3d8f;line-height:1.25;letter-spacing:.01em;white-space:nowrap}
+.v68-badge{flex:0 0 auto;margin-left:auto;font-size:10.5px;font-weight:900;border-radius:999px;padding:1px 7px;line-height:1.55;white-space:nowrap;border:1px solid}
+.v68-badge.b-dae{color:#fff;background:linear-gradient(180deg,#8c7bd0,#6250ae);border-color:#463a8e}
+.v68-badge.b-gil{color:#156b2a;background:#e8f6ec;border-color:#a9d6b6}
+.v68-badge.b-hung{color:#b21f1f;background:#fdeeee;border-color:#efbfbf}
+.v68-badge.b-style{color:#4f438f;background:#f1edfb;border-color:#c4b8e6;font-weight:800}
+.v68-fit{flex:0 0 auto;margin-left:auto;font-size:10px;font-weight:900;color:#fff;background:linear-gradient(180deg,#8c7bd0,#6250ae);border-radius:6px;padding:1px 6px;line-height:1.55;white-space:nowrap}
+
+/* 4격 미니 그리드 */
+.v68-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:3px 0 0}
+.v68-gc{display:flex;align-items:baseline;justify-content:center;gap:2px;padding:1px 0 2px;border-radius:6px;background:#f5f2fd;border:1px solid #e2dbf7;white-space:nowrap;line-height:1.35}
+.v68-gc .gk{font-size:9.5px;font-weight:800;color:#7f74b5}
+.v68-gc .gv{font-size:12px;font-weight:900;color:#2b2160}
+.v68-gc .gg{font-size:9.5px;font-weight:900;color:#156b2a}
+.v68-gc.dae{background:#ece6fb;border-color:#c4b8e6}
+.v68-gc.dae .gg{color:#5b3fa8}
+.v68-gc.hung{background:#fdeeee;border-color:#efbfbf}
+.v68-gc.hung .gg{color:#b21f1f}
+.v68-gc.hung .gv{color:#b21f1f}
+
+/* 오행 배지 한 줄 */
+.v68-obs{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin:2px 0 0}
+.v68-obs .v68-el{font-size:10px;padding:0 5px;line-height:1.65}
+.v68-ob{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#4f438f;background:#f7f5fe;border:1px solid #d9d1ee;border-radius:999px;padding:0 6px;line-height:1.65;white-space:nowrap}
+.v68-ob b{font-weight:900;color:#3b2e78}
+.v68-ob i{font-style:normal;font-weight:900;color:#156b2a}
+.v68-me{margin:1px 0 0;font-size:11px;font-weight:700;color:#5a5088;line-height:1.4;word-break:keep-all}
+
+/* 기존 이름 풀이 */
+.v68-drow{display:flex;align-items:center;gap:5px;padding:4px 11px 0;flex-wrap:wrap}
+.v68-dsum{display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:4px 9px;border-radius:10px;border:1.5px solid #e3cc93;background:linear-gradient(180deg,#fffbf0,#fbf3dc)}
+.v68-dsum.good{border-color:#a9d6b6;background:linear-gradient(180deg,#f4fbf6,#e8f6ec)}
+.v68-dsum-k{font-size:10.5px;font-weight:800;color:#8a6a1c;white-space:nowrap}
+.v68-dsum.good .v68-dsum-k{color:#156b2a}
+.v68-dsum-v{font-size:15px;font-weight:900;color:#8a5a00;white-space:nowrap;letter-spacing:-.01em}
+.v68-dsum.good .v68-dsum-v{color:#156b2a}
+.v68-dsum-s{margin-left:auto;font-size:11px;font-weight:900;color:#5a5088;white-space:nowrap}
+.v68-dline{margin:0 0 5px;font-size:10.5px;font-weight:700;color:#5a5088;line-height:1.4;word-break:keep-all}
+
+.v68-tb{border:1.5px solid #cfc4ec;border-radius:10px;background:#fff;overflow:hidden;margin:0 0 6px}
+.v68-tb-h,.v68-tb-r{display:grid;grid-template-columns:62px 76px minmax(0,1fr) 38px;align-items:center;column-gap:3px;padding:0 6px}
+.v68-tb-h{background:#efeafd;border-bottom:1.5px solid #cfc4ec;font-size:9.5px;font-weight:900;color:#5c4f9e;line-height:1.7;letter-spacing:.02em}
+.v68-tb-r{border-bottom:1px dashed #e0d9f6;padding-top:2px;padding-bottom:2px;line-height:1.3}
+.v68-tb-r:last-child{border-bottom:0}
+.v68-tb-g{font-size:11px;font-weight:900;color:#3b2e78;white-space:nowrap}
+.v68-tb-g small{display:block;font-size:9px;font-weight:700;color:#8f84c2;line-height:1.1}
+.v68-tb-c{font-size:10px;font-weight:700;color:#6f63ad;white-space:nowrap}
+.v68-tb-n{font-size:10.5px;font-weight:800;color:#4f438f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v68-tb-n b{font-size:12.5px;font-weight:900;color:#2b2160;margin-right:2px}
+.v68-tb-j{justify-self:end;font-size:10px;font-weight:900;border-radius:5px;padding:0 5px;line-height:1.65;white-space:nowrap;border:1px solid}
+.v68-tb-j.dae{color:#fff;background:#6250ae;border-color:#463a8e}
+.v68-tb-j.gil{color:#156b2a;background:#e8f6ec;border-color:#a9d6b6}
+.v68-tb-j.hung{color:#b21f1f;background:#fdeeee;border-color:#efbfbf}
+.v68-tb-r.is-hung .v68-tb-n b{color:#b21f1f}
+
+.v68-ohr{border:1.5px solid #cfc4ec;border-radius:10px;background:#fff;padding:3px 8px;margin:0 0 4px}
+.v68-ohr-h{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
+.v68-ohr-k{flex:0 0 auto;font-size:11px;font-weight:900;color:#3b2e78}
+.v68-ohr-v{font-size:11.5px;font-weight:900;color:#5c4f9e;letter-spacing:.01em;white-space:nowrap}
+.v68-ohr-j{margin-left:auto;font-size:10px;font-weight:900;border-radius:5px;padding:0 5px;line-height:1.65;white-space:nowrap;border:1px solid}
+.v68-ohr-j.ok{color:#156b2a;background:#e8f6ec;border-color:#a9d6b6}
+.v68-ohr-j.warn{color:#b21f1f;background:#fdeeee;border-color:#efbfbf}
+.v68-ohr-d{margin:2px 0 0;font-size:10.5px;font-weight:700;color:#5a5088;line-height:1.4;word-break:keep-all}
+.v68-adv{border:1.5px solid #a99bd9;border-radius:10px;background:linear-gradient(180deg,#faf8ff,#f1edfb);padding:4px 8px;margin:0 0 3px;font-size:10.5px;font-weight:700;color:#4f438f;line-height:1.45;word-break:keep-all}
+.v68-adv b{display:block;font-size:11px;font-weight:900;color:#3b2e78;margin-bottom:1px}
+.v68-adv i{font-style:normal;font-weight:900;color:#5b3fa8}
+.v68-adv .v68-adv-l{display:block;margin-top:1px}
+.v68-adv .v68-adv-l::before{content:"· ";font-weight:900;color:#8c7bd0}
+
+/* 상호 카드 */
+.v68-sh-h{display:flex;align-items:baseline;gap:6px;padding:6px 11px 0}
+.v68-style-row{display:flex;align-items:center;gap:6px;padding:5px 11px 0;flex-wrap:wrap}
+.v68-style-row .v68-chips{flex:1 1 auto;min-width:0}
+
+.v68-note{padding:4px 11px 4px;font-size:10px;line-height:1.45;color:#6d6398;border-top:1px solid #e3dcf5;background:#faf8ff;word-break:keep-all}
+
+@media (max-width:374px){
+  .v68-split .v60-btn.v68-half{font-size:13.5px;gap:4px;padding:9px 4px}
+  .v68-panel input.v68-in{font-size:13px}
+  .v68-in-sur{width:52px}
+  .v68-in-han{width:58px}
+  .v68-panel .v68-seg .seg-b{padding:4px 7px;font-size:11.5px}
+  .v68-nm{font-size:14px}
+  .v68-han{font-size:13.5px}
+  .v68-gc .gv{font-size:11px}
+  .v68-gc .gk,.v68-gc .gg{font-size:9px}
+  .v68-tb-h,.v68-tb-r{grid-template-columns:56px 70px minmax(0,1fr) 36px}
+}
+
+/* 상호 탭은 내용이 적어 여백을 조금 더 준다 */
+#v68pane-shop .v68-sh-h{padding:7px 11px 0}
+#v68pane-shop .v68-ind{padding:0 11px 7px}
+#v68pane-shop .v68-ind .v68-chip{padding:4px 10px}
+#v68pane-shop .v68-style-row{padding:6px 11px 0}
+#v68pane-shop .v68-frow{padding-top:6px}
+#v68pane-shop .v68-go{margin:7px 11px 6px;padding:10px 8px}
+#v68pane-shop .v68-res-h{margin-bottom:6px}
+#v68pane-shop .v68-card{padding:5px 9px;margin-bottom:6px}
+
+/* ── v6.8 실엔진 추가분: 희귀 성씨 · 한자 조회 · 직접 입력 보정 · 수동 원획 ── */
+.v68-rarebox{margin:5px 11px 3px;border:1.5px solid #a99bd9;border-radius:11px;background:#fbfaff;overflow:hidden;box-shadow:0 2px 8px rgba(76,59,143,.10)}
+.v68-rarebox .v68-d-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:5px 10px;background:linear-gradient(180deg,#efeafd,#e2daf7);border-bottom:1.5px solid #cfc4ec}
+.v68-rarebox .v68-d-t{font-size:12.5px;font-weight:900;color:#33276e}
+.v68-rarebox .v68-d-s{font-size:10px;font-weight:700;color:#7f74b5;white-space:nowrap}
+.v68-rrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:5px 10px 4px}
+.v68-rok{border-color:#463a8e !important;background:linear-gradient(180deg,#8c7bd0,#6250ae) !important;color:#fff !important}
+.v68-rarebox .v68-hint{margin:0;padding:0 10px 4px}
+.v68-look{display:flex;flex-wrap:wrap;gap:3px 5px;padding:3px 11px 0;min-height:0}
+.v68-look-it{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#4f438f;background:#f7f5fe;border:1px solid #d9d1ee;border-radius:999px;padding:0 6px;line-height:1.65;white-space:nowrap}
+.v68-look-it b{font-size:12px;font-weight:900;color:#2b2160}
+.v68-look-it.miss{color:#b21f1f;background:#fdeeee;border-color:#efbfbf}
+.v68-man{margin:0 0 5px;padding:4px 8px 4px;border:1.5px solid #e3cc93;border-radius:10px;background:linear-gradient(180deg,#fffbf0,#fbf3dc)}
+.v68-man-h{font-size:10.5px;font-weight:800;color:#8a5a00;line-height:1.4;word-break:keep-all}
+.v68-man-h b{font-size:13px;color:#5a3d00}
+.v68-man-r{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:3px}
+.v68-man-u{font-size:11px;font-weight:800;color:#8a5a00}
+.v68-sel{border:1.5px solid #a99bd9;border-radius:8px;background:#fff;padding:3px 4px;font-family:inherit;font-size:12.5px;font-weight:800;color:#2b2160;height:30px;box-sizing:border-box}
+.v68-d-err{min-height:0;padding:0 10px;font-size:10.5px;font-weight:800;color:#b21f1f;line-height:1.35}
+.v68-d-err:empty{display:none}
+.v68-direct .chk{font-size:11px;padding:3px 5px;gap:3px}
+.v68-direct .chk.off{display:none}
+.v68-direct .chk input{width:14px;height:14px}
+.v68-direct #dUnknownWrap{margin-left:auto}
+.v68-direct .v68-d-seg2{margin-left:auto}
+.v68-direct .v68-d-prev{display:block}
+.v68-direct .v68-pil-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.v68-dprev{min-height:0}
+.v68-dp-h{align-items:baseline}
+
+</style>
 </head>
 <body>
 <div class="app">
@@ -6478,7 +6764,7 @@ var V60 = (function(){
   var F = { gender:"M", cal:"S", dst:"auto", jasi:"jo", region:"none" };
   var S = { chart:null, extras:null, selDaeun:0, selYear:0, selMonth:1,
             seunList:[], seunPast:[], seunMode:"daeun", wolunList:[], ohMode:"el", open:{}, selEl:{}, v4:null,
-            chartB:null, compatOpen:false, inp:null, compatDim:null };
+            chartB:null, compatOpen:false, inp:null, compatDim:null, namingOpen:false, namingTab:"person", namingMode:"new", nameTarget:"cur" };
 
   var RECENT_KEY = "jiondang_manseryeok_recent_v1";
   /* v5.7: 최근 본 사주 접힘/펼침 상태 — 초기·조회·보기 클릭 뒤에는 항상 접힘 */
@@ -6712,7 +6998,7 @@ var V60 = (function(){
   function initSelection(ch){
     S.ohMode = "el";
     S.open = {}; S.selEl = {}; S.v4 = null;
-    S.chartB = null; S.compatOpen = false;
+    S.chartB = null; S.compatOpen = false; S.namingOpen = false; S.namingTab = "person"; S.namingMode = "new"; S.nameTarget = "cur"; v68ResetState();
     var di = ch.curDaeun >= 0 ? ch.curDaeun : (ch.curAge < ch.daeun.number ? 0 : 9);
     S.selDaeun = di;
     S.selYear = ch.curYear;                 /* v5: 기본값 = 현재 연도 (2026) */
@@ -6823,9 +7109,11 @@ var V60 = (function(){
   function applySoloClasses(){
     var has = !!S.chart;
     var compatOn = has && !!S.compatOpen;
-    var v4On = has && !S.compatOpen && !!S.v4;
+    var namingOn = has && !compatOn && !!S.namingOpen;   /* v6.8: 작명 단독 화면 */
+    var v4On = has && !compatOn && !namingOn && !!S.v4;
     if (document.body){
       document.body.classList.toggle("compat-solo", compatOn);
+      document.body.classList.toggle("naming-solo", namingOn);
       document.body.classList.toggle("v4-solo", v4On);
     }
   }
@@ -6857,6 +7145,7 @@ var V60 = (function(){
     } catch(e){}
   }
   function setCompatOpen(open){
+    if (open) closeNaming();   /* v6.8: 궁합 열면 작명 패널은 닫기(배타) */
     S.compatOpen = !!open;
     var wrap = $("v60wrap"), btn = $("v60btn");
     if (wrap) wrap.hidden = !S.compatOpen;
@@ -6867,6 +7156,1248 @@ var V60 = (function(){
     }
     applySoloClasses();   /* v6.3: 열림 → 본 만세력 숨기고 궁합만 단독 / 닫힘 → 그대로 복귀. v6.4: 닫을 때 열려 있던 진단이 있으면 진단 단독 화면(v4-solo)으로 복원 */
     if (S.compatOpen && S.chartB) refreshCompat();
+    if (S.chart) scrollResultTop();
+  }
+  /* v6.8 작명 사전 데이터 — 대법원 인명용 한자표(2024.06.11) + Unihan 획수·부수 · 자원오행(부수/자의) */
+  var V68_HANJA_STR = "瑞|서|상서|14|3|B|12|1;抒|서|풀|8|0|B|5|1;序|서|차례|7|2|B|12|1;書|서|쓸|10|3|B|12|1;舒|서|펼|12|0|B|9|1;徐|서|천천할|10|0|B|9|1;俊|준|준걸|9|1|M|10|1;準|준|수준기|14|4|B|6|1;峻|준|높을|10|2|B|2|1;浚|준|깊을|11|4|B|6|1;晙|준|밝을|11|1|B|10|1;駿|준|준마|17|1|B|2|1;智|지|슬기|12|1|B|4|1;志|지|뜻|7|1|B|6|1;知|지|알|8|1|B|4|1;芝|지|지초|10|0|B|9|1;祉|지|복|9|2|B|1|1;址|지|터|7|2|B|4|1;池|지|못|7|4|B|1|1;宇|우|집|6|2|B|10|1;佑|우|도울|7|2|B|5|1;祐|우|도울|10|2|B|1|1;友|우|벗|4|0|B|1|1;雨|우|비|8|4|B|9|1;優|우|넉넉할|17|1|B|9|1;禹|우|하우씨|9|2|B|2|1;潤|윤|윤택할|16|4|B|9|1;允|윤|미쁠|4|2|B|4|1;胤|윤|맏아들|11|1|B|2|1;玧|윤|귀막이 구슬|9|3|B|8|1;河|하|물|9|4|B|10|1;夏|하|여름|10|1|B|10|1;荷|하|연꽃|13|0|B|9|1;霞|하|노을|17|4|B|9|1;賀|하|축하할|12|1|B|1|1;敏|민|민첩할|11|1|B|6|1;旻|민|하늘|8|1|B|9|1;旼|민|온화할|8|1|B|1|1;珉|민|아름다운돌|10|3|B|8|1;玟|민|옥돌|9|3|B|8|1;雅|아|아담할|12|0|F|9|1;娥|아|예쁠|10|2|F|9|1;亞|아|버금|8|2|B|8|1;芽|아|싹|10|0|F|1|1;峨|아|산 높을|10|2|B|2|1;恩|은|은혜|10|1|B|1|1;銀|은|은|14|3|B|8|1;垠|은|언덕|9|2|B|2|1;珢|은|옥돌|11|3|B|8|1;慇|은|은근할|14|1|B|1|1;賢|현|어질|15|3|B|4|1;炫|현|밝을|9|1|B|10|1;鉉|현|솥귀|13|3|B|10|1;玹|현|옥돌|10|3|B|8|1;玄|현|검을|5|4|B|12|1;顯|현|나타날|23|1|B|6|1;泫|현|물 깊을|9|4|B|1|1;絢|현|채색무늬|12|0|B|8|1;道|도|길|16|2|B|4|1;度|도|법도|9|0|B|4|1;都|도|도읍|16|2|B|2|1;島|도|섬|10|2|B|8|1;桃|도|복숭아 나무|10|0|B|9|1;渡|도|건널|13|4|B|2|1;陶|도|질그릇|16|2|B|12|1;導|도|이끌|15|0|B|6|1;元|원|으뜸|4|0|B|2|1;源|원|근원|14|4|B|4|1;原|원|근본|10|0|B|4|1;園|원|동산|13|2|B|1|1;圓|원|둥글|13|2|B|1|1;媛|원|아리따운 여자|12|2|F|9|1;苑|원|나랏동산|11|0|B|8|1;遠|원|멀|17|2|B|6|1;藝|예|재주|21|0|B|12|1;睿|예|슬기로울|14|1|B|4|1;譽|예|칭찬할|20|3|B|8|1;銳|예|날카로울|15|3|B|2|1;豫|예|기쁠|15|2|B|1|1;芮|예|풀 뾰족뾰족할|10|0|B|1|1;霓|예|암무지개|16|4|B|8|1;裕|유|넉넉할|13|0|B|1|1;柔|유|부드러울|9|0|B|1|1;惟|유|꾀할|12|1|B|4|1;愈|유|나을|13|1|B|5|1;悠|유|멀|11|1|B|9|1;侑|유|도울|8|2|B|1|1;宥|유|너그러울|9|2|B|1|1;瑜|유|아름다운 옥|14|3|B|8|1;儒|유|선비|16|3|B|4|1;維|유|벼리|14|0|B|2|1;愉|유|기뻐할|13|1|B|1|1;詩|시|귀글|13|3|B|12|1;時|시|때|10|1|B|4|1;是|시|이|9|1|B|4|1;始|시|비로소|8|2|B|2|1;施|시|베풀|9|0|B|1|1;視|시|볼|12|3|B|4|1;恃|시|믿을|10|1|B|2|1;然|연|불사를|12|1|B|12|1;姸|연|고울|9|2|F|9|1;娟|연|어여쁠|10|2|F|9|1;涓|연|물방울 떨어질|11|4|B|1|1;燕|연|제비|16|1|B|8|1;緣|연|인연|15|0|B|1|1;演|연|펼칠|15|4|B|4|1;淵|연|못|12|4|B|4|1;延|연|미칠|8|2|B|1|1;宴|연|잔치할|10|2|B|8|1;秀|수|빼어날|7|0|B|10|1;洙|수|물가|10|4|B|4|1;修|수|닦을|10|3|B|6|1;受|수|이을|8|3|B|1|1;守|수|지킬|6|2|B|2|1;壽|수|목숨|14|3|B|2|1;樹|수|나무|16|0|B|2|1;穗|수|이삭|17|0|B|1|1;遂|수|사무칠|16|2|B|2|1;浩|호|클|11|4|B|2|1;昊|호|하늘|8|1|B|10|1;皓|호|흴|12|1|B|10|1;淏|호|맑을|12|4|B|12|1;湖|호|호수|13|4|B|9|1;護|호|보호할|21|3|B|2|1;豪|호|호걸|14|4|M|2|1;晧|호|밝을|11|1|B|2|1;灝|호|넓을|25|4|B|10|1;珠|주|구슬|11|3|B|9|1;周|주|두루|8|4|B|4|1;柱|주|기둥|9|0|B|2|1;宙|주|집|8|2|B|4|1;晝|주|낮|11|1|B|2|1;洲|주|섬|10|4|B|8|1;朱|주|붉을|6|0|B|2|1;姝|주|예쁠|9|2|F|9|1;妵|주|예쁠|8|2|F|1|1;眞|진|참|10|3|B|12|1;珍|진|보배|10|3|B|8|1;進|진|나아갈|15|2|B|2|1;辰|진|날|7|2|B|10|1;振|진|떨칠|11|0|B|2|1;鎭|진|누를|18|3|M|2|1;津|진|나루|10|4|B|4|1;璡|진|옥돌|17|3|B|8|1;瑨|진|아름다운 돌|15|3|B|8|1;潾|린|맑을|16|4|B|9|1;璘|린|옥빛|17|3|B|8|1;麟|린|기린|23|2|B|10|1;安|안|편안할|6|2|B|1|1;岸|안|물가 언덕|8|2|B|2|1;顔|안|顏과 同字|18|0|B|2|1;晏|안|늦을|10|1|B|1|1;案|안|책상|10|0|B|4|1;彩|채|무늬|11|0|B|9|1;采|채|캘|8|0|B|1|1;菜|채|나물|14|0|B|1|1;埰|채|영지|11|2|B|1|1;綵|채|비단|14|0|B|8|1;釵|채|비녀|11|3|B|8|1;厚|후|두터울|9|2|B|6|1;侯|후|과녁|9|4|B|2|1;煦|후|따뜻하게 할|13|1|B|1|1;珝|후|옥 이름|11|3|B|8|1;候|후|물을|10|4|B|4|1;善|선|착할|12|4|B|5|1;宣|선|베풀|9|2|B|6|1;瑄|선|도리옥|14|3|B|8|1;璿|선|아름다운옥|19|3|B|8|1;璇|선|아름다운옥|16|3|B|8|1;仙|선|신선|5|3|B|8|1;鮮|선|고울|17|4|B|8|1;愃|선|쾌할|13|1|B|1|1;昭|소|소명할|9|1|B|12|1;素|소|흴|10|3|B|9|1;笑|소|웃음|10|0|B|1|1;所|소|바|8|0|B|4|1;小|소|작을|3|1|B|1|1;蘇|소|차조기|22|0|B|1|1;韶|소|아름다울|14|3|B|8|1;炤|소|밝을|9|1|B|8|1;紹|소|이을|11|0|B|2|1;健|건|굳셀|10|0|B|2|1;建|건|세울|9|0|B|2|1;乾|건|하늘|11|0|B|2|1;鍵|건|열쇠|16|3|B|4|1;虔|건|정성|10|0|B|5|1;訓|훈|가르칠|10|3|B|4|1;勳|훈|공|16|1|B|2|1;煇|훈|빛날|13|1|B|8|1;薰|훈|향불|20|0|B|9|1;熏|훈|연기 낄|14|1|B|1|1;聿|율|마침내|6|0|B|4|1;潏|율|물 흐를|16|4|B|1|1;彬|빈|빛날|11|0|B|10|1;斌|빈|빛날|12|1|B|8|1;賓|빈|손|14|3|B|8|1;濱|빈|물가|18|4|B|1|1;承|승|받들|8|3|B|6|1;勝|승|이길|12|3|B|2|1;昇|승|해 돋을|8|1|B|2|1;升|승|되|4|0|B|2|1;丞|승|이을|6|3|B|4|1;陞|승|오를|15|2|B|2|1;才|재|재주|4|3|B|4|1;材|재|재목|7|0|B|2|1;財|재|재물|10|3|B|2|1;在|재|있을|6|2|B|1|1;栽|재|심을|10|0|B|1|1;宰|재|주관할|10|2|B|4|1;梓|재|가래나무|11|0|B|9|1;載|재|실을|13|1|B|2|1;渽|재|맑을|13|4|B|1|1;齋|재|재계할|17|1|B|4|1;赫|혁|불 이글이글할|14|1|B|2|1;爀|혁|불빛|18|1|B|2|1;奕|혁|아름다울|9|0|B|8|1;永|영|길|5|4|B|10|1;英|영|꽃부리|11|0|B|8|1;榮|영|영화로울|14|0|B|10|1;映|영|비칠|9|1|B|8|1;瑛|영|옥빛|14|3|B|8|1;瑩|영|귀막이 옥|15|3|B|8|1;穎|영|이삭|16|0|B|12|1;詠|영|읊을|12|3|B|8|1;泳|영|헤엄칠|9|4|B|2|1;營|영|지을|17|1|B|2|1;盈|영|가득할|9|4|B|1|1;煐|영|빛날|12|1|B|8|1;瀛|영|큰 바다|20|4|B|2|1;泰|태|클|10|4|B|2|1;太|태|클|4|1|B|2|1;兌|태|기쁠|7|3|B|1|1;台|태|별|5|4|B|2|1;苔|태|이끼|11|0|B|1|1;邰|태|태나라|12|2|B|1|1;成|성|이룰|7|3|B|2|1;誠|성|미쁠|13|3|B|5|1;聖|성|성인|13|3|B|4|1;星|성|별|9|1|B|8|1;城|성|보루|9|2|B|2|1;盛|성|담을|12|3|B|2|1;珹|성|옥이름|12|3|B|8|1;正|정|바를|5|3|B|6|1;貞|정|곧을|9|3|B|12|1;靜|정|고요할|16|3|B|9|1;情|정|뜻|12|1|B|1|1;精|정|정교할|14|0|B|4|1;晶|정|수정|12|1|B|8|1;禎|정|상서로울|14|3|B|8|1;廷|정|조정|7|2|B|4|1;庭|정|뜰|10|2|B|9|1;亭|정|정자|9|0|B|9|1;定|정|정할|8|2|B|4|1;政|정|정사|9|3|B|2|1;淨|정|맑을|12|4|B|1|1;鼎|정|솥|13|1|B|2|1;挺|정|빼어날|11|0|B|2|1;姃|정|계집단정할|8|2|F|9|1;珵|정|노리개|12|3|B|8|1;東|동|동녘|8|0|B|2|1;棟|동|용마루|12|0|B|2|1;桐|동|오동나무|10|0|B|1|1;董|동|바로잡을|15|0|B|4|1;冬|동|겨울|5|4|B|1|1;童|동|아이|12|3|B|1|1;憧|동|동경할|16|1|B|1|1;動|동|움직일|11|0|B|2|1;銅|동|구리|14|3|B|2|1;韓|한|나라 이름|17|4|B|2|1;漢|한|한수|15|4|B|2|1;瀚|한|넓을|20|4|B|6|1;翰|한|날개|16|0|B|12|1;閑|한|한가할|12|0|B|1|1;嫺|한|우아할|15|2|B|9|1;瑟|슬|비파|14|3|B|8|1;敬|경|공경할|13|0|B|4|1;慶|경|경사|15|1|B|9|1;景|경|별|12|1|B|8|1;京|경|서울|8|0|B|8|1;耕|경|밭갈|10|0|B|2|1;卿|경|벼슬|10|1|B|12|1;瓊|경|옥|20|3|B|8|1;憬|경|깨달을|16|1|B|4|1;鏡|경|거울|19|3|B|12|1;勁|경|굳셀|9|0|B|2|1;熙|희|빛날|14|1|B|10|1;喜|희|기뻐할|12|4|B|1|1;嬉|희|즐길|15|2|F|9|1;希|희|바랄|7|4|B|1|1;禧|희|복|17|1|B|1|1;熹|희|성할|16|1|B|8|1;熺|희|熹와 同字|16|1|B|8|1;憙|희|성할|16|1|B|1|1;美|미|아름다울|9|2|F|9|1;渼|미|물결고울|13|4|B|9|1;薇|미|장미|19|0|F|9|1;眉|미|눈썹|9|0|B|9|1;微|미|작을|13|4|B|1|1;淑|숙|맑을|12|4|F|9|1;肅|숙|공손할|12|3|B|2|1;琡|숙|옥이름|13|3|B|8|1;璹|숙|옥그릇|19|3|B|8|1;玉|옥|구슬|5|3|B|8|1;鈺|옥|보배|13|3|B|8|1;沃|옥|기름질|8|4|B|2|1;順|순|좇을|12|3|B|1|1;純|순|실|10|0|B|1|1;淳|순|맑을|12|4|B|5|1;舜|순|순임금|12|1|B|4|1;珣|순|옥그릇|11|3|B|8|1;洵|순|웅덩이물|10|4|B|1|1;恂|순|진실할|10|1|B|1|1;寶|보|보배|20|3|B|8|1;甫|보|클|7|4|B|2|1;普|보|널리|12|1|B|4|1;保|보|지킬|9|1|B|1|1;輔|보|도울|14|3|B|4|1;惠|혜|은혜|12|1|F|1|1;慧|혜|슬기로울|15|1|F|4|1;蕙|혜|혜초|18|0|F|9|1;彗|혜|살별|11|4|B|4|1;孝|효|효도|7|4|B|1|1;曉|효|새벽|16|1|B|12|1;效|효|본받을|10|0|B|2|1;仁|인|어질|4|3|B|5|1;寅|인|범|11|0|B|2|1;印|인|도장|6|2|B|4|1;因|인|인할|6|2|B|1|1;姻|인|혼인|9|2|B|1|1;忍|인|참을|7|1|B|4|1;圭|규|서옥|6|2|B|12|1;奎|규|별|9|0|B|8|1;珪|규|圭와 同字|11|3|B|8|1;揆|규|헤아릴|13|0|B|4|1;葵|규|해바라기|15|0|B|1|1;規|규|법|11|0|B|4|1;旭|욱|빛날|6|1|B|2|1;昱|욱|밝을|9|1|B|10|1;煜|욱|빛날|13|1|B|10|1;勖|욱|힘쓸|11|2|B|2|1;燦|찬|빛날|17|1|B|10|1;璨|찬|빛날|18|3|B|8|1;讚|찬|기릴|26|3|B|1|1;昌|창|창성할|8|1|B|2|1;彰|창|밝을|14|1|B|8|1;暢|창|펼|14|1|B|2|1;昶|창|밝을|9|1|B|2|1;蒼|창|푸를|16|0|B|2|1;創|창|비롯할|12|3|B|2|1;憲|헌|법|16|1|B|4|1;軒|헌|집|10|2|B|10|1;獻|헌|바칠|20|0|B|4|1;亨|형|형통할|7|4|B|2|1;炯|형|빛날|9|1|B|8|1;衡|형|저울대|16|2|B|4|1;瀅|형|맑을|19|4|B|9|1;螢|형|반딧불|16|1|B|8|1;錫|석|주석|16|3|B|2|1;碩|석|클|14|3|B|4|1;石|석|돌|5|3|B|2|1;晳|석|밝을|12|1|B|4|1;釋|석|풀|20|3|B|4|1;培|배|북돋을|11|2|B|1|1;拜|배|절|9|4|B|1|1;裴|배|옷 치렁치렁할|14|0|B|1|1;裵|배|성|14|0|B|1|1;奉|봉|받들|8|0|B|5|1;峰|봉|峯과 同字|10|2|B|2|1;鳳|봉|봉새|14|4|B|8|1;逢|봉|만날|14|2|B|1|1;基|기|터|11|2|B|2|1;起|기|일어날|10|0|B|2|1;麒|기|기린|19|0|B|2|1;琦|기|옥 이름|13|3|B|8|1;琪|기|옥|13|3|B|8|1;奇|기|기이할|8|0|B|2|1;祈|기|빌|9|2|B|1|1;紀|기|벼리|9|0|B|4|1;箕|기|키|14|0|B|4|1;潭|담|못|16|4|B|4|1;淡|담|맑을|12|4|B|1|1;湛|담|깊을|13|4|B|4|1;談|담|말씀|15|3|B|4|1;謙|겸|사양할|17|3|B|5|1;兼|겸|겸할|10|0|B|4|1;嚴|엄|굳셀|20|4|B|2|1;儼|엄|공경할|21|0|B|2|1;範|범|법|15|0|B|4|1;凡|범|무릇|3|4|B|1|1;汎|범|넓을|7|4|B|2|1;帆|범|돛|6|4|B|2|1;潔|결|맑을|16|4|B|9|1;結|결|맺을|12|0|B|1|1;決|결|결단할|8|4|B|2|1;玦|결|옥패|9|3|B|8|1;山|산|뫼|3|2|B|2|1;産|산|낳을|11|3|B|1|1;剛|강|굳을|10|3|M|2|1;强|강|강할|12|0|M|2|1;康|강|편안할|11|0|B|3|1;江|강|가람|7|4|B|2|1;岡|강|멧동|8|2|B|2|1;海|해|바다|11|4|B|10|1;解|해|쪼갤|13|0|B|4|1;楷|해|해나무|13|0|B|4|1;哲|철|밝을|10|4|B|4|1;澈|철|물 맑을|16|4|B|12|1;喆|철|밝을|12|4|B|4|1;徹|철|통할|15|0|B|4|1;萬|만|일만|13|4|B|2|1;滿|만|찰|15|4|B|2|1;曼|만|길|11|4|B|9|1;祥|상|상서로울|11|3|B|1|1;常|상|항상|11|3|B|4|1;相|상|서로|9|0|B|4|1;尙|상|오히려|8|3|B|8|1;商|상|장사|11|4|B|2|1;想|상|생각할|13|1|B|4|1;賞|상|상줄|15|3|B|8|1;龍|용|용|16|1|M|2|1;容|용|얼굴|10|2|B|1|1;勇|용|날랠|9|3|M|2|1;鎔|용|불릴|18|3|B|2|1;榕|용|용나무|14|0|B|1|1;溶|용|녹을|14|4|B|1|1;吉|길|길할|6|4|B|1|1;植|식|심을|12|0|B|2|1;息|식|숨쉴|10|1|B|1|1;識|식|알|19|3|B|4|1;式|식|법|6|3|B|4|1;炳|병|밝을|9|1|B|2|1;秉|병|잡을|8|0|B|4|1;柄|병|자루|9|0|B|2|1;昞|병|밝을|9|1|B|8|1;丙|병|남녘|5|1|B|2|1;宗|종|마루|8|3|B|4|1;鍾|종|쇠북|17|3|B|8|1;種|종|씨|14|0|B|2|1;終|종|끝낼|11|0|B|1|1;從|종|좇을|11|1|B|1|1;大|대|클|3|1|B|2|1;岱|대|태산|8|2|B|2|1;代|대|대신할|5|1|B|4|1;垈|대|터|8|2|B|2|1;明|명|밝을|8|1|B|12|1;銘|명|새길|14|3|B|4|1;命|명|목숨|8|4|B|4|1;鳴|명|울|14|4|B|8|1;溟|명|바다|14|4|B|2|1;光|광|빛|6|1|B|10|1;廣|광|넓을|15|0|B|2|1;珖|광|옥피리|11|3|B|8|1;德|덕|덕|15|1|B|5|1;悳|덕|덕|12|1|B|4|1;白|백|흰|5|4|B|8|1;百|백|일백|6|4|B|2|1;伯|백|맏|7|4|B|2|1;柏|백|측백나무|9|0|B|2|1;煥|환|불꽃|13|1|B|10|1;桓|환|푯말|10|0|B|2|1;環|환|고리|18|3|B|8|1;還|환|돌아올|20|2|B|1|1;歡|환|기뻐할|22|4|B|1|1;奐|환|빛날|9|1|B|8|1;運|운|움직일|16|2|B|4|1;雲|운|구름|12|4|B|9|1;芸|운|향풀|10|0|B|1|1;韻|운|울림|19|2|B|8|1;月|월|달|4|0|B|9|1;越|월|넘을|12|2|B|2|1;偉|위|클|11|2|B|2|1;緯|위|씨줄|15|0|B|4|1;衛|위|지킬|15|2|B|2|1;魏|위|위나라|18|0|B|2|1;威|위|위엄|9|2|B|2|1;益|익|더할|10|2|B|4|1;翼|익|날개|17|3|B|2|1;翊|익|도울|11|0|B|5|1;一|일|한|1|2|B|2|1;逸|일|빼어날|15|2|B|8|1;壹|일|한|12|2|B|4|1;長|장|길|8|1|B|2|1;章|장|문채|11|1|B|12|1;壯|장|씩씩할|7|3|B|2|1;璋|장|홀|16|3|B|8|1;濟|제|건널|18|4|B|4|1;帝|제|임금|9|1|B|2|1;第|제|집|11|0|B|4|1;齊|제|가지런할|14|3|B|4|1;諸|제|모든|16|3|B|4|1;祖|조|조상|10|3|B|2|1;助|조|도울|7|2|B|1|1;照|조|비출|13|1|B|8|1;朝|조|아침|12|3|B|2|1;潮|조|조수|16|4|F|2|1;重|중|무거울|9|1|B|2|1;中|중|가운데|4|1|B|4|1;仲|중|버금|6|1|B|1|1;澤|택|못|17|4|B|5|1;宅|택|집|6|1|B|1|1;擇|택|가릴|17|1|B|4|1;學|학|배울|16|4|B|4|1;鶴|학|두루미|21|4|B|8|1;和|화|화할|8|4|B|1|1;花|화|꽃|10|0|F|9|1;華|화|꽃|14|0|B|8|1;禾|화|벼|5|0|B|1|1;會|회|모일|13|4|B|4|1;回|회|돌|6|4|B|1|1;輝|휘|빛날|15|1|B|10|1;徽|휘|아름다울|17|0|B|4|1;暉|휘|빛|13|1|B|8|1;揮|휘|휘두를|13|1|B|2|1;欣|흔|기뻐할|8|0|B|1|1;昕|흔|아침|8|1|B|8|1;宮|궁|궁궐|10|3|B|8|1;弓|궁|활|3|0|B|2|1;錦|금|비단|16|3|B|8|1;金|금|쇠|8|3|B|2|1;琴|금|거문고|13|3|B|8|1;南|남|남녘|9|1|B|2|1;楠|남|녹나무|13|0|B|2|1;蘭|란|난초|23|0|F|9|1;瀾|란|물결|21|4|B|2|1;蓮|련|연밥|17|0|F|9|1;璉|련|호련|16|3|B|8|1;練|련|익힐|15|0|B|4|1;戀|련|사모할|23|1|F|1|1;律|률|법|9|1|B|4|1;栗|률|밤나무|10|0|B|1|1;木|목|나무|4|0|B|0|0;盤|반|소반|15|2|B|0|0;香|향|향내|9|1|B|0|0;茶|다|차풀|12|0|B|0|0;堂|당|집|11|2|B|0|0;樓|루|다락|15|0|B|0|0;房|방|방|8|2|B|0|0;館|관|객사|16|2|B|0|0;社|사|토지의 신|8|2|B|0|0;工|공|장인|3|0|B|0|0;院|원|원집|15|2|B|0|0;局|국|부분|7|2|B|0|0;室|실|집|9|2|B|0|0;家|가|집|10|2|B|0|0;屋|옥|집|9|2|B|0|0;閣|각|문설주|14|0|B|0|0;殿|전|대궐|13|2|B|0|0;市|시|저자|5|2|B|0|0;場|장|마당|12|2|B|0|0;村|촌|마을|7|0|B|0|0;谷|곡|골짜기|7|2|B|0|0;泉|천|샘|9|4|B|0|0;溪|계|시내|14|4|B|0|0;川|천|내|3|4|B|0|0;岳|악|큰 산|8|2|B|0|0;岩||巖의 俗字|8|2|B|0|0;洞|동|마을|10|4|B|0|0;林|림|수풀|8|0|B|0|0;森|삼|나무빽빽할|12|0|B|0|0;果|과|실과|8|0|B|0|0;葉|섭|고을이름|15|0|B|0|0;根|근|뿌리|10|0|B|0|0;風|풍|바람|9|0|B|0|0;雪|설|눈|11|4|B|0|0;霜|상|서리|17|4|B|0|0;露|로|이슬|21|4|B|0|0;夕|석|저녁|3|1|B|0|0;夜|야|밤|8|4|B|0|0;天|천|하늘|4|1|B|0|0;地|지|땅|6|2|B|0|0;心|심|마음|4|1|B|0|0;信|신|믿을|9|3|B|0|0;義|의|옳을|13|3|B|0|0;禮|례|예도|18|1|B|0|0;福|복|복|14|2|B|0|0;樂|락|즐거울|15|0|B|0|0;寧|녕|편안할|14|1|B|0|0;平|평|평탄할|5|4|B|0|0;旺|왕|고울|8|1|B|0|0;興|흥|일|16|1|B|0|0;新|신|새|13|3|B|0|0;低|저|낮을|7|2|B|0|0;左|좌|왼|5|2|B|0|0;直|직|곧을|8|0|B|0|0;好|호|좋을|6|2|B|0|0;佳|가|아름다울|8|0|B|0|0;鐵|철|쇠|21|3|B|0|0;土|토|흙|3|2|B|0|0;氣|기|기운|10|1|B|0|0;味|미|맛|8|4|B|0|0;色|색|빛|6|1|B|0|0;食|식|밥|9|1|B|0|0;酒|주|술|10|4|B|0|0;米|미|쌀|6|0|B|0|0;麥|맥|보리|11|0|B|0|0;豆|두|콩|7|0|B|0|0;油|유|기름|9|4|B|0|0;蜜|밀|꿀|14|4|B|0|0;糖|당|엿|16|2|B|0|0;鹽|염|소금|24|4|B|0|0;醬|장|장|18|4|B|0|0;湯|탕|물 끓일|13|4|B|0|0;麵||국수|20|0|B|0|0;飯|반|밥|13|2|B|0|0;粥|죽|죽|12|4|B|0|0;肉|육|고기|6|2|B|0|0;魚|어|물고기|11|4|B|0|0;卵|란|알|7|0|B|0|0;乳|유|젖|8|4|B|0|0;菓|과|과일|14|0|B|0|0;糕|고|떡|16|2|B|0|0;甘|감|달|5|2|B|0|0;辛|신|매울|7|3|B|0|0;酸|산|초|14|0|B|0|0;苦|고|쓸|11|0|B|0|0;甜|첨|달|11|2|B|0|0;辣|랄|매울|14|3|B|0|0;膳|선|반찬|18|2|B|0|0;廚|주|부엌|15|1|B|0|0;店|점|가게|8|2|B|0|0;街|가|거리|12|2|B|0|0;路|로|길|13|2|B|0|0;門|문|문|8|0|B|0|0;戶|호|지게|4|0|B|0|0;塘|당|연못|13|2|B|0|0;波|파|물결|9|4|B|0|0;濤|도|물결|18|4|B|0|0;汐|석|조수|7|4|B|0|0;泊|박|머무를|9|4|B|0|0;港|항|물 갈라질|13|4|B|0|0;汀|정|물가|6|4|B|0|0;沙|사|모래|8|4|B|0|0;霧|무|안개|18|4|B|0|0;朗|랑|밝을|10|1|B|0|0;晴|청|갤|12|1|B|0|0;晨|신|샛별|11|1|B|0|0;暮|모|저물|15|1|B|0|0;紅|홍|붉을|9|1|B|0|0;綠|록|초록빛|14|0|B|0|0;靑|청|푸를|8|0|B|0|0;藍|람|쪽|20|0|B|0|0;黃|황|누를|12|2|B|0|0;墨|묵|먹|15|4|B|0|0;繪|회|그림|19|1|B|0|0;圖|도|그림|14|1|B|0|0;畫|화|그림|12|1|B|0|0;音|음|소리|9|3|B|0|0;聲|성|소리|17|3|B|0|0;歌|가|노래|14|3|B|0|0;鼓|고|북|13|0|B|0|0;鐘|종|쇠북|20|3|B|0|0;鈴|령|방울|13|3|B|0|0;笛|적|피리|11|0|B|0|0;簫|소|퉁소|19|0|B|0|0;弦|현|시위|8|0|B|0|0;舞|무|춤출|14|1|B|0|0;文|문|글|4|1|B|0|0;筆|필|붓|12|0|B|0|0;紙|지|종이|10|0|B|0|0;硯|연|벼루|12|3|B|0|0;記|기|기록할|10|3|B|0|0;錄|록|기록할|16|3|B|0|0;傳|전|전할|13|3|B|0|0;說|설|말씀|14|3|B|0|0;話|화|말할|13|3|B|0|0;語|어|말씀|14|3|B|0|0;言|언|말씀|7|3|B|0|0;問|문|물을|11|4|B|0|0;答|답|대답할|12|0|B|0|0;育|육|기를|10|0|B|0|0;師|사|스승|10|3|B|0|0;生|생|날|5|0|B|0|0;幼|유|어릴|5|0|B|0|0;族|족|겨레|11|0|B|0|0;親|친|사랑할|16|0|B|0|0;朋|붕|벗|8|0|B|0|0;鄰|린|이웃|19|2|B|0|0;公|공|공변될|4|0|B|0|0;共|공|함께|6|0|B|0|0;合|합|합할|6|4|B|0|0;協|협|조화할|8|0|B|0|0;勤|근|부지런할|13|0|B|0|0;勞|로|일할|12|1|B|0|0;農|농|농사|13|2|B|0|0;賈|가|값|13|3|B|0|0;旅|려|나그네|10|1|B|0|0;程|정|법|12|0|B|0|0;車|거|수레|7|3|B|0|0;船|선|배|11|0|B|0|0;橋|교|다리|16|0|B|0|0;驛|역|역|23|2|B|0|0;宿|수|잘|11|2|B|0|0;舍|사|집|8|0|B|0|0;臺|대|대|14|2|B|0|0;壇|단|제터|16|2|B|0|0;墻|장|牆과 同字|16|2|B|0|0;壁|벽|벽|16|2|B|0|0;瓦|와|질그릇|5|2|B|0|0;貝|배|조개|7|3|B|0|0;錢|전|돈|16|3|B|0|0;富|부|가멸|12|2|B|0|0;貴|귀|높을|12|2|B|0|0;祿|록|복|13|2|B|0|0;功|공|공|5|0|B|0|0;祝|축|빌|10|2|B|0|0;床|상|牀의 俗字|7|0|B|0|0;匠|장|장인|6|0|B|0|0;松|송|소나무|8|0|B|0|0;貨|화|재화|11|3|B|0|0;多|다|많을|6|2|B|0|0;醫|의|의원|18|1|B|0|0;藥|약|약|21|0|B|0|0;法|법|법|9|4|B|0|0";
+  var V68_SUR = {"김": [["金", 8], ["琴", 13]], "이": [["李", 7], ["異", 11], ["伊", 6]], "박": [["朴", 6]], "최": [["崔", 11]], "정": [["鄭", 19], ["丁", 2], ["程", 12]], "강": [["姜", 9], ["康", 11], ["强", 12], ["江", 7]], "조": [["趙", 14], ["曺", 10], ["曹", 11]], "윤": [["尹", 4]], "장": [["張", 11], ["蔣", 17]], "임": [["林", 8], ["任", 6]], "한": [["韓", 17]], "오": [["吳", 7]], "서": [["徐", 10]], "신": [["申", 5], ["辛", 7], ["愼", 14]], "권": [["權", 21]], "황": [["黃", 12]], "안": [["安", 6]], "송": [["宋", 7]], "류": [["柳", 9], ["劉", 15]], "유": [["柳", 9], ["劉", 15], ["兪", 9], ["庾", 12], ["有", 6]], "전": [["全", 6], ["田", 5], ["錢", 16]], "홍": [["洪", 10]], "고": [["高", 10]], "문": [["文", 4]], "양": [["梁", 11], ["楊", 13]], "손": [["孫", 10]], "배": [["裵", 14], ["裴", 14]], "백": [["白", 5]], "허": [["許", 11]], "남": [["南", 9]], "심": [["沈", 8]], "노": [["盧", 16], ["魯", 15]], "하": [["河", 9], ["夏", 10]], "곽": [["郭", 15]], "성": [["成", 7]], "차": [["車", 7]], "주": [["朱", 6], ["周", 8]], "우": [["禹", 9]], "구": [["具", 8], ["丘", 5]], "민": [["閔", 12]], "진": [["陳", 16], ["晉", 10], ["秦", 10]], "나": [["羅", 20]], "지": [["池", 7]], "엄": [["嚴", 20]], "채": [["蔡", 17]], "원": [["元", 4], ["袁", 10]], "천": [["千", 3]], "방": [["方", 4], ["房", 8]], "공": [["孔", 4], ["公", 4]], "현": [["玄", 5]], "함": [["咸", 9]], "변": [["卞", 4], ["邊", 22]], "염": [["廉", 13]], "여": [["呂", 7], ["余", 7]], "추": [["秋", 9], ["邱", 12]], "도": [["都", 16], ["陶", 16]], "소": [["蘇", 22], ["邵", 12]], "석": [["石", 5]], "선": [["宣", 9], ["鮮", 17]], "설": [["薛", 19]], "마": [["馬", 10]], "길": [["吉", 6]], "연": [["延", 8]], "위": [["魏", 18], ["韋", 9]], "표": [["表", 9]], "명": [["明", 8]], "기": [["奇", 8], ["箕", 14]], "반": [["潘", 16]], "왕": [["王", 4]], "금": [["琴", 13]], "옥": [["玉", 5]], "육": [["陸", 16]], "인": [["印", 6]], "맹": [["孟", 8]], "제": [["諸", 16], ["齊", 14]], "탁": [["卓", 8]], "편": [["片", 4]], "어": [["魚", 11]], "은": [["殷", 10]], "형": [["邢", 11]], "계": [["桂", 10]], "복": [["卜", 2]], "태": [["太", 4]], "온": [["溫", 14]], "옹": [["雍", 13]], "부": [["夫", 4]], "남궁": [["南宮", 19]], "선우": [["鮮于", 20]], "제갈": [["諸葛", 31]], "황보": [["皇甫", 16]], "사공": [["司空", 13]], "독고": [["獨孤", 25]], "서문": [["西門", 14]]};
+  var V68_INDS = ["한식·식당", "카페·디저트", "건설·인테리어", "부동산", "유통·쇼핑몰", "병원·약국", "법률·세무", "교육", "IT", "미용"];
+  var V68_MOODS = ["부드러운","씩씩한","지혜로운","세련된"];
+  var V68_STYLES = ["한자·전통","순우리말·한글","영문·글로벌"];
+  var V68_HANJA_SHOPS = [["小盤香", [0], "작은 소반 위에 정갈하게 차려낸 상차림", "Sobanhyang", "sobanhyang"], ["韓床", [0], "정성을 다해 차린 한국의 한 상", "Hansang", "hansang"], ["味香", [0], "맛과 향이 어우러진다는 뜻", "Mihyang", "mihyang"], ["膳香", [0], "정갈한 반찬에서 풍기는 향", "Seonhyang", "seonhyang"], ["松香", [0, 1, 9], "솔 향처럼 맑고 푸른 기운", "Songhyang", "songhyang"], ["月香", [0, 1, 9], "달빛 아래 은은하게 퍼지는 향", "Wolhyang", "wolhyang"], ["甘香", [0, 1], "달콤하게 번지는 향", "Gamhyang", "gamhyang"], ["茶香", [1], "갓 우린 찻잎의 향", "Dahyang", "dahyang"], ["茶園", [1], "차를 기르는 정원 같은 공간", "Dawon", "dawon"], ["茶軒", [1], "차를 마시며 쉬어 가는 집", "Daheon", "daheon"], ["花香", [1, 9], "꽃향기처럼 은은한 곳", "Hwahyang", "hwahyang"], ["茶樓", [1], "다락에 앉아 차를 마시는 집", "Daru", "daru"], ["匠心", [2, 8], "장인의 마음으로 짓는다", "Jangsim", "jangsim"], ["建友", [2], "터를 세우는 든든한 벗", "Geonwoo", "geonwoo"], ["佳宇", [2, 3], "아름답게 지은 집", "Gawoo", "gawoo"], ["木友", [2], "나무를 다루는 벗", "Mogwoo", "mogwoo"], ["美屋", [2, 3], "아름다운 집", "Miok", "miok"], ["新家", [2, 3], "새로 지은 집", "Singa", "singa"], ["安家", [3], "편안한 집", "Anga", "anga"], ["佳宅", [3], "아름다운 집터", "Gataek", "gataek"], ["福家", [3], "복이 깃드는 집", "Bokka", "bokka"], ["新地", [3, 8], "새로운 터", "Sinji", "sinji"], ["好宅", [3], "좋은 집", "Hotaek", "hotaek"], ["大家", [3, 7], "대가의 집", "Daega", "daega"], ["百貨", [4], "온갖 물건을 갖춘 곳", "Baekhwa", "baekhwa"], ["多寶", [4], "보물이 많다", "Dabo", "dabo"], ["商會", [4], "상인들의 모임", "Sanghoe", "sanghoe"], ["新市", [4], "새로운 시장", "Sinsi", "sinsi"], ["萬市", [4], "만물이 모이는 시장", "Mansi", "mansi"], ["大市", [4], "큰 시장", "Daesi", "daesi"], ["仁醫", [5], "어진 의원", "Inui", "inui"], ["藥香", [5], "약초의 향", "Yakhang", "yakhang"], ["康寧", [5], "건강하고 편안함", "Gangnyeong", "gangnyeong"], ["保和", [5], "기운을 지키고 화합하다", "Bohwa", "bohwa"], ["仁心", [5, 7], "어진 마음", "Insim", "insim"], ["正義", [6], "바른 뜻", "Jeongui", "jeongui"], ["信義", [6], "믿음과 의리", "Sinui", "sinui"], ["公正", [6], "공평하고 바름", "Gongjeong", "gongjeong"], ["明正", [6, 7], "밝고 바름", "Myeongjeong", "myeongjeong"], ["法正", [6], "법이 바르다", "Beopjeong", "beopjeong"], ["明道", [7], "도를 밝히다", "Myeongdo", "myeongdo"], ["培英", [7], "인재를 기르다", "Baeyeong", "baeyeong"], ["智園", [7, 8], "지혜의 동산", "Jiwon", "jiwongarden"], ["英才", [7], "뛰어난 인재", "Yeongjae", "yeongjae"], ["明德", [7], "밝은 덕", "Myeongdeok", "myeongdeok"], ["智雲", [8], "지혜의 구름", "Jiun", "jiun"], ["智源", [8], "지혜의 근원", "Jiwon", "jiwonsource"], ["慧光", [8, 7], "지혜의 빛", "Hyegwang", "hyegwang"], ["新宇", [8], "새로운 세상", "Sinwoo", "sinwoo"], ["光智", [8], "빛나는 지혜", "Gwangji", "gwangji"], ["美容", [9], "아름다움을 가꾸다", "Miyong", "miyong"], ["美院", [9], "아름다움을 가꾸는 집", "Miwon", "miwon"], ["彩香", [9], "고운 빛깔과 향", "Chaehyang", "chaehyang"], ["玉美", [9], "옥같이 아름답다", "Okmi", "okmi"], ["花美", [9], "꽃처럼 아름답다", "Hwami", "hwami"], ["美堂", [9], "아름다움을 다루는 집", "Midang", "midang"]];
+  var V68_KOREAN_SHOPS = [["달빛식탁", [0], "달빛 아래 차려진 정겨운 식탁"], ["밥풀꽃", [0], "밥알처럼 소소하고 귀한 꽃"], ["온정식탁", [0], "온기와 정을 담은 밥상"], ["소담한상", [0], "소담하게 차린 한 상"], ["단비", [1], "오랫동안 기다린 반가운 비"], ["하루달", [1], "하루를 마무리하는 달"], ["이슬차", [1], "아침 이슬처럼 맑은 차"], ["달빛카페", [1], "달빛처럼 은은한 카페"], ["곧은집", [2], "곧게 선 집"], ["나무집", [2], "나무를 다룬 집"], ["새집", [2, 3], "새로 지은 집"], ["집터", [2, 3], "집을 지을 터"], ["터좋은집", [3], "터가 좋은 집"], ["보금자리", [3], "포근한 둥지"], ["복들인집", [3], "복이 드는 집"], ["알뜰가게", [4], "알뜰하게 파는 가게"], ["다있소", [4], "다 있는 가게"], ["오늘장터", [4], "오늘 열리는 장터"], ["새벽약초", [5], "새벽에 캔 약초"], ["어진의원", [5], "어진 마음의 의원"], ["마음온도", [5, 7], "마음의 온기"], ["바른법", [6], "바른 법"], ["든든", [6, 3], "든든한 동반자"], ["바른마음", [6, 7], "바른 마음"], ["배움터", [7], "배움이 있는 곳"], ["꿈터", [7], "꿈을 키우는 터"], ["별마당", [7], "별을 보며 배우는 마당"], ["누리넷", [8], "온 누리를 잇는 그물"], ["하루빛", [8], "하루를 밝히는 빛"], ["소리샘", [8], "소리가 샘솟는 곳"], ["맑은결", [9], "맑은 결"], ["고운결", [9], "고운 결"], ["꽃손길", [9], "꽃처럼 고운 손길"], ["예쁨공방", [9], "예쁨을 만드는 공방"]];
+  var V68_EN_SHOPS = [["Hanbit Table", "한빛테이블", "hanbittable", [0], "한빛처럼 따뜻한 식탁"], ["Soban Table", "소반테이블", "sobantable", [0], "소반처럼 정갈한 상"], ["Dalbit Dining", "달빛다이닝", "dalbitdining", [0], "달빛 아래 차려진 식탁"], ["Han Sang Table", "한상테이블", "hansangtable", [0], "한국식 한 상 차림"], ["Danbi Coffee", "단비커피", "danbicoffee", [1], "반가운 단비 같은 커피"], ["Haru Dal", "하루달", "harudal", [1], "하루를 마무리하는 달"], ["Dahyang Tea", "다향티", "dahyangtea", [1], "찻잎 향 그대로"], ["Wolhyang Roasters", "월향로스터스", "wolhyangroasters", [1], "달빛 아래 볶은 원두"], ["Gawoo Build", "가우빌드", "gawoobuild", [2], "아름다운 집을 짓는 팀"], ["Geonwoo Works", "건우웍스", "geonwooworks", [2], "터를 세우는 손"], ["Mogwoo Interior", "목우인테리어", "mogwoointerior", [2], "나무를 다루는 인테리어"], ["Bogeumjari Home", "보금자리홈", "bogeumjarihome", [3], "포근한 둥지를 찾아드립니다"], ["Singa House", "신가하우스", "singahouse", [3], "새 집의 설렘"], ["Hotaek Realty", "호택리얼티", "hotaekrealty", [3], "좋은 집터를 소개합니다"], ["Alteul Store", "알뜰스토어", "alteulstore", [4], "알뜰한 생활용품"], ["Baekhwa Mart", "백화마트", "baekhwamart", [4], "모든 것을 갖춘 마트"], ["Dabo Market", "다보마켓", "dabomarket", [4], "보물 같은 상품이 가득"], ["Inui Clinic", "인의클리닉", "inuiclinic", [5], "어진 마음의 진료"], ["Saebyeok Herb", "새벽약초", "saebyeokherb", [5], "새벽에 캔 약초"], ["Gangnyeong Care", "강녕케어", "gangnyeongcare", [5], "건강하고 편안한 돌봄"], ["Barun Law", "바른로", "barunlaw", [6], "바른 법, 든든한 동반자"], ["Jeongui Legal", "정의리걸", "jeonguilegal", [6], "바른 뜻으로 돕습니다"], ["Sinui Partners", "신의파트너스", "sinuipartners", [6], "믿음과 의리의 파트너"], ["Baeumteo Academy", "배움터아카데미", "baeumteoacademy", [7], "배움이 있는 곳"], ["Myeongdo Class", "명도클래스", "myeongdoclass", [7], "도를 밝히는 수업"], ["Jiwon Garden", "지원가든", "jiwongarden", [7], "지혜가 자라는 동산"], ["Nuri Net", "누리넷", "nurinet", [8], "온 누리를 잇는 그물"], ["Jiwon Cloud", "지원클라우드", "jiwoncloud", [8], "지혜의 근원, 클라우드"], ["Hyegwang Tech", "혜광테크", "hyegwangtech", [8], "지혜의 빛, 기술"], ["Goun Gyeol", "고운결", "goungyeol", [9], "고운 결을 살리는 살롱"], ["Kkotson Salon", "꽃손길살롱", "kkotsonsalon", [9], "꽃처럼 고운 손길"], ["Chaehyang Beauty", "채향뷰티", "chaehyangbeauty", [9], "고운 빛깔과 향"], ["Miwon Beauty", "미원뷰티", "miwonbeauty", [9], "아름다움을 가꾸는 집"]];
+  var V68_POPULAR = "가은|건우|나은|다은|도아|도윤|도하|도현|동현|로운|리아|민서|민성|민재|민준|민지|서아|서연|서영|서우|서윤|서준|서진|서하|서현|선우|소윤|소율|수민|수빈|수아|수현|수호|승민|승현|시아|시우|시윤|시후|아린|아윤|연우|예나|예린|예원|예은|예준|예진|우주|우진|유나|유주|유준|유진|유하|윤서|윤슬|윤우|은서|은우|은호|이서|이안|이준|이현|정우|주원|준서|준영|준우|준혁|지민|지아|지안|지우|지원|지유|지윤|지한|지호|지후|지훈|채아|채원|채이|태오|하린|하윤|하율|하은|하준|현우|현준";
+  /* ── v6.8: ✍️ 작명 — 실제 인명용 한자 사전 · 81수리 4격 · 발음오행 · 자원오행 · 상호 ── */
+  var V68_ELC = ["wood","fire","earth","metal","water"];
+  var V68_ELH = ["木","火","土","金","水"];
+  var V68_MOOD_BIT = { "부드러운":1, "씩씩한":2, "지혜로운":4, "세련된":8 };
+  var V68_CHO_EL = [0,0,1,1,1,1,4,4,4,3,3,2,3,3,3,0,1,4,2];   /* 초성 19자 → 木火土金水 (ㄱㅋ木·ㄴㄷㄹㅌ火·ㅇㅎ土·ㅅㅈㅊ金·ㅁㅂㅍ水) */
+
+  /* 81수리 [격명, 길흉] — 1~81 */
+  var V68_SURI = (function(){
+    var a = ("태초격 대길|분리격 흉|명예격 대길|파괴격 흉|복록격 대길|안정격 길|독립격 길|개물격 길|궁박격 흉|공허격 흉|" +
+      "신성격 대길|박약격 흉|지모격 대길|이산격 흉|통솔격 대길|덕망격 대길|건창격 길|발전격 길|고난격 흉|허망격 흉|" +
+      "두령격 대길|중절격 흉|공명격 대길|입신격 대길|영달격 길|영웅격 흉|대인격 흉|파국격 흉|성공격 길|부몽격 흉|" +
+      "융창격 대길|요행격 대길|승천격 대길|파멸격 흉|평범격 길|의협격 흉|인덕격 길|문예격 흉|장성격 길|무상격 흉|" +
+      "대공격 대길|고행격 흉|산재격 흉|마장격 흉|순풍격 대길|비난격 흉|출세격 길|유덕격 길|변동격 흉|이성격 흉|" +
+      "만성격 흉|시승격 길|내허격 흉|종극격 흉|불안격 흉|한탄격 흉|봉리격 길|후영격 흉|재화격 흉|암흑격 흉|" +
+      "영화격 길|고독격 흉|길상격 길|침체격 흉|휘양격 길|망세격 흉|천복격 길|명지격 길|정지격 흉|공허격 흉|" +
+      "만달격 흉|상반격 흉|고난격 흉|우매격 흉|정수격 흉|이산격 흉|전후격 흉|만고격 흉|종극격 흉|은둔격 흉|환원격 대길").split("|");
+    var o = {};
+    for (var i = 0; i < a.length; i++){ var p = a[i].split(" "); o[i + 1] = [p[0], p[1]]; }
+    return o;
+  })();
+
+  /* 한자 사전 로드 — 항목: c|음|훈|원획|오행|성별|느낌비트|이름글자 */
+  var V68_H = {}, V68_READS = {};
+  (function(){
+    var raw = V68_HANJA_STR.split(";");
+    for (var i = 0; i < raw.length; i++){
+      var p = raw[i].split("|");
+      var e = { c:p[0], r:p[1], h:p[2], n:+p[3], e:+p[4], g:p[5], m:+p[6], k:+p[7] };
+      V68_H[e.c] = e;
+      if (e.k){ (V68_READS[e.r] = V68_READS[e.r] || []).push(e); }
+    }
+  })();
+
+  /* 상호 첫 글자와 붙일 업종별 끝 글자 */
+  var V68_SHOP_SUF = [
+    "香堂家館樓軒", "香園軒樓房茶", "宇屋家友軒堂", "家宅地園堂樓", "市寶會家商街",
+    "醫藥堂院寧和", "法正義堂院信", "學英智明院道", "智雲光宇源慧", "美香院彩花堂"
+  ];
+
+  /* 작명 상태 */
+  var V68 = {
+    surKo: "정", surIdx: 0, rare: null,
+    gender: "M", len: "two", mood: "지혜로운", dolim: "none", dolKo: "",
+    diagKo: "지윤", diagHan: "智潤", diagManual: {},
+    shopInd: 0, shopStyle: 0, first: "", avoid: "",
+    applied: false, directChart: null,
+    dGender: "M", dCal: "S", dLeap: false, dUnknown: false
+  };
+  function v68ResetState(){
+    V68.rare = null; V68.applied = false; V68.directChart = null;
+    V68.diagManual = {}; V68.first = ""; V68.avoid = ""; V68.dolKo = ""; V68.dolim = "none";
+    V68.dGender = "M"; V68.dCal = "S"; V68.dLeap = false; V68.dUnknown = false;
+  }
+
+  /* 받침에 따른 조사 선택 (a: 받침 있을 때, b: 없을 때) */
+  var V68_EL_READ = { "木":"목", "火":"화", "土":"토", "金":"금", "水":"수" };
+  function v68Josa(word, a, b){
+    if (!word) return b;
+    var ch = word.charAt(word.length - 1);
+    if (V68_EL_READ[ch]) ch = V68_EL_READ[ch];
+    var code = ch.charCodeAt(0);
+    if (code < 0xAC00 || code > 0xD7A3) return b;
+    return ((code - 0xAC00) % 28) ? a : b;
+  }
+  /* 출생신고 상위 이름에 자주 쓰인 음절 — 동점일 때 더 자연스러운 이름을 앞으로 */
+  var V68_HOT = "서준지우윤하민아은현도원예유시연수호주진린안채후선소건훈율빈승재혁영태성정동한슬";
+  (function(){
+    for (var r in V68_READS){
+      var list = V68_READS[r];
+      for (var i = 0; i < list.length; i++){ list[i].pref = (i === 0) ? 1 : 0; }
+    }
+  })();
+  var V68_POP = {};
+  (function(){ var a = (typeof V68_POPULAR === "string" ? V68_POPULAR : "").split("|"); for (var i = 0; i < a.length; i++) if (a[i]) V68_POP[a[i]] = 1; })();
+  function v68NameQ(r){
+    var q = 0;
+    if (V68_HOT.indexOf(r.c1.r) >= 0) q += 2;
+    if (r.c2 && V68_HOT.indexOf(r.c2.r) >= 0) q += 2;
+    if (r.c1.pref) q += 1;
+    if (r.c2 && r.c2.pref) q += 1;
+    if (r.c2 && V68_POP[r.c1.r + r.c2.r]) q += 8;
+    return q;
+  }
+  function v68ElBadge(e, txt){ return '<span class="v68-el ' + V68_ELC[e] + '">' + V68_ELH[e] + (txt ? ' <b>' + txt + '</b>' : '') + '</span>'; }
+  function v68Uniq(a){ var o = []; for (var i = 0; i < a.length; i++) if (o.indexOf(a[i]) < 0) o.push(a[i]); return o; }
+
+  /* ── 대상 사주 ── */
+  function v68TargetChart(){
+    if (S.nameTarget === "new") return (V68.applied && V68.directChart) ? V68.directChart : null;
+    return S.chart || null;
+  }
+  /* 사주에서 부족한 오행 — 0개인 오행 + (0개가 있을 때) 가장 적은 오행까지 */
+  function v68LackOf(ch){
+    var c = (ch && ch.counts) ? ch.counts : [0,0,0,0,0];
+    var mine = Math.min.apply(null, c), low = 99, i;
+    for (i = 0; i < 5; i++){ if (c[i] > mine && c[i] < low) low = c[i]; }
+    var out = [];
+    for (i = 0; i < 5; i++){
+      if (c[i] === mine || (mine === 0 && c[i] === low && low <= 1)) out.push({ e:i, c:c[i] });
+    }
+    return out;
+  }
+  function v68LackHtml(lack){
+    if (!lack || !lack.length) return '<span class="v68-hint">오행을 계산할 사주가 아직 없습니다</span>';
+    return lack.map(function(x){ return '<span class="v68-el ' + V68_ELC[x.e] + '">' + V68_ELH[x.e] + ' <b>' + x.c + '개</b></span>'; }).join("");
+  }
+  function v68ChartName(ch){
+    var nm = (ch && ch.input && (ch.input.name || "").trim());
+    return nm || "이름 없음";
+  }
+  function v68ChartIlju(ch){ return ch ? (H[ch.dayStem] + BH[ch.dayBranch] + "일주") : ""; }
+  function v68ChartBirth(ch){
+    if (!ch || !ch.input) return "";
+    var ip = ch.input, s = ch.solar;
+    var calTxt = ip.cal === "L" ? ("음력 " + (ip.leap ? "윤" : "")) : "양력 ";
+    var t = calTxt + s.y + "." + pad2(s.m) + "." + pad2(s.d) + (ip.cal === "L" ? "→양 " + s.y + "." + pad2(s.m) + "." + pad2(s.d) : "") + " ";
+    t += ip.unknownTime ? "시간 모름" : (pad2(ip.hh) + ":" + pad2(ip.mi));
+    t += " · " + (ip.gender === "F" ? "여" : "남") + (ch.curAge ? " · " + ch.curAge + "세" : "");
+    return t;
+  }
+
+  /* ── 발음오행(음령오행) ── */
+  function v68SoundEl(ch){
+    var code = ch.charCodeAt(0);
+    if (code < 0xAC00 || code > 0xD7A3) return -1;
+    return V68_CHO_EL[Math.floor((code - 0xAC00) / 588)];
+  }
+  function v68SoundInfo(str){
+    var arr = [], syll = [];
+    for (var i = 0; i < str.length; i++){
+      var e = v68SoundEl(str.charAt(i));
+      if (e >= 0){ arr.push(e); syll.push(str.charAt(i)); }
+    }
+    var rels = [];
+    for (var j = 1; j < arr.length; j++){
+      var a = arr[j - 1], b = arr[j], t;
+      if (b === (a + 1) % 5) t = "상생";
+      else if (b === a) t = "같음";
+      else if (b === (a + 2) % 5) t = "극";
+      else if ((b + 2) % 5 === a) t = "피극";
+      else t = "역생";
+      rels.push(t);
+    }
+    var hasGeuk = rels.indexOf("극") >= 0 || rels.indexOf("피극") >= 0;
+    var hasYeok = rels.indexOf("역생") >= 0;
+    var label = hasGeuk ? "주의" : (hasYeok ? "보완" : "상생");
+    return { arr:arr, syll:syll, txt:arr.map(function(e){ return V68_ELH[e]; }).join("·"), rels:rels, label:label, good:label === "상생" };
+  }
+  function v68SoundDesc(snd){
+    if (!snd || snd.arr.length < 2) return "소리 글자가 모자라 발음오행 흐름을 따지기 어렵습니다.";
+    var parts = [];
+    for (var j = 1; j < snd.arr.length; j++){
+      var a = snd.arr[j - 1], b = snd.arr[j], t = snd.rels[j - 1];
+      var A = V68_ELH[a], B = V68_ELH[b];
+      if (t === "상생") parts.push(A + "→" + B + " 상생");
+      else if (t === "같음") parts.push(A + "·" + B + " 같은 기운");
+      else if (t === "극") parts.push(A + "克" + B + " 상극");
+      else if (t === "피극") parts.push(B + "克" + A + " 상극");
+      else parts.push(B + "→" + A + " 역생");
+    }
+    var tail = snd.good ? "소리가 상생으로 흐릅니다." : (snd.label === "보완" ? "역생 흐름이라 무난하지만 상생까지는 못 미칩니다." : "상극이 있어 소리 흐름을 보완하는 편이 좋습니다.");
+    return parts.join(" · ") + " — " + tail;
+  }
+
+  /* ── 4격(원·형·이·정) + 81수리 + 점수 ──
+     2자 이름: 원=이름첫+이름끝 · 형=성+이름첫 · 이=성+이름끝 · 정=성+이름첫+이름끝
+     외자 이름(통설): 원=이름+1(가수) · 형=성+이름 · 이=성+1(가수) · 정=성+이름 */
+  function v68Calc(st, n1, n2){
+    var one = (n2 == null);
+    var raw = one ? [n1 + 1, st + n1, st + 1, st + n1] : [n1 + n2, st + n1, st + n2, st + n1 + n2];
+    var keys = ["원","형","이","정"];
+    var w = { "원":{ "대길":3, "길":2 }, "형":{ "대길":5, "길":2 }, "이":{ "대길":4, "길":2 }, "정":{ "대길":5, "길":2 } };
+    var score = 84, items = [], bad = 0, dae = 0, i;
+    for (i = 0; i < 4; i++){
+      var v = raw[i]; while (v > 81) v -= 80;
+      var info = V68_SURI[v] || ["—","흉"];
+      items.push({ k:keys[i], raw:raw[i], v:v, nm:info[0], g:info[1] });
+      if (info[1] === "흉"){ score -= 15; bad++; }
+      else { score += w[keys[i]][info[1]] || 0; if (info[1] === "대길") dae++; }
+    }
+    if (score > 99) score = 99; if (score < 40) score = 40;
+    var grade = bad ? "보완" : (dae >= 2 ? "대길" : "길");
+    return { one:one, score:score, items:items, grade:grade, bad:bad, dae:dae };
+  }
+  function v68GyeokTxt(calc){
+    return calc.items.map(function(g){ return g.k + " " + (g.raw > 81 ? g.raw + "→" + g.v : g.raw); }).join("·");
+  }
+
+  /* ── 성씨 ── */
+  function v68Sur(){
+    if (V68.rare) return { ko:V68.rare.ko, han:V68.rare.han, st:V68.rare.st, list:[[V68.rare.han, V68.rare.st]], rare:true };
+    var list = V68_SUR[V68.surKo];
+    if (!list || !list.length) return null;
+    var idx = Math.min(Math.max(V68.surIdx, 0), list.length - 1);
+    return { ko:V68.surKo, han:list[idx][0], st:list[idx][1], list:list, idx:idx };
+  }
+  function v68SurCandHtml(which){
+    if (V68.rare){
+      return '<span class="v68-ob"><b>직접 입력</b> ' + esc(V68.rare.han) + ' ' + V68.rare.st + '획 · ' + esc(V68.rare.ko) + '</span>';
+    }
+    var list = V68_SUR[V68.surKo];
+    if (!list){
+      return '<span class="v68-hint">사전에 없는 성씨예요 — <b>희귀 성씨 한자 직접 입력</b>으로 한자와 원획을 넣어 주세요.</span>';
+    }
+    var h = "";
+    for (var i = 0; i < list.length; i++){
+      var it = list[i];
+      h += '<button type="button" class="v68-hanja' + (i === Math.min(V68.surIdx, list.length - 1) ? ' on' : '') + '" data-hs="' + which + '" data-i="' + i + '" aria-pressed="' + (i === Math.min(V68.surIdx, list.length - 1) ? 'true' : 'false') + '">' +
+        '<span class="hj-char">' + it[0] + '</span><span class="hj-st">' + it[1] + '획</span></button>';
+    }
+    return h;
+  }
+  /* 돌림자 글자 → 사전 항목 후보 */
+  function v68ResolveChar(s, gender){
+    s = (s || "").trim();
+    if (!s) return [];
+    var out = [], i;
+    if (V68_H[s]){
+      var e = V68_H[s];
+      if (e.k && !(gender === "M" && e.g === "F") && !(gender === "F" && e.g === "M")) out.push(e);
+      return out;
+    }
+    if (/^[\uac00-\ud7a3]$/.test(s)){
+      var list = V68_READS[s] || [];
+      for (i = 0; i < list.length; i++){
+        var x = list[i];
+        if (gender === "M" && x.g === "F") continue;
+        if (gender === "F" && x.g === "M") continue;
+        out.push(x);
+      }
+    }
+    return out;
+  }
+
+  /* ── 새 이름 짓기: 조합·필터·채점 ── */
+  function v68NameMeaning(r, lackEls){
+    var c1 = r.c1, c2 = r.c2;
+    var parts = [c1.h + " " + c1.r];
+    if (c2) parts.push(c2.h + " " + c2.r);
+    var els = [c1.e].concat(c2 ? [c2.e] : []);
+    var elsTxt = els.map(function(e){ return V68_ELH[e]; }).join("·");
+    var hitEls = v68Uniq(els.filter(function(e){ return lackEls.indexOf(e) >= 0; }));
+    var hitTxt = hitEls.map(function(e){ return V68_ELH[e]; }).join("·");
+    var s = parts.join(" + ") + " — 자원오행 " + elsTxt;
+    if (hitEls.length) s += "로 부족한 " + hitTxt + v68Josa(hitTxt, "을", "를") + " 채워 줍니다.";
+    else if (lackEls.length) s += " — 부족한 " + lackEls.map(function(e){ return V68_ELH[e]; }).join("·") + " 보완과는 거리가 있지만 4격과 소리로 채운 이름입니다.";
+    else s += " — 4격과 소리로 지은 이름입니다.";
+    return s;
+  }
+  function v68RateName(sur, c1, c2, lackEls, moodBit){
+    var calc = v68Calc(sur.st, c1.n, c2 ? c2.n : null);
+    var ko = sur.ko + c1.r + (c2 ? c2.r : "");
+    var snd = v68SoundInfo(ko);
+    var els = [c1.e].concat(c2 ? [c2.e] : []);
+    var hit = els.filter(function(e){ return lackEls.indexOf(e) >= 0; });
+    var bonus = 0;
+    if (snd.label === "상생") bonus += 3; else if (snd.label === "보완") bonus += 1; else bonus -= 4;
+    bonus += Math.min(hit.length, 2) * 3;
+    if (moodBit){ if (c1.m & moodBit) bonus += 1; if (c2 && (c2.m & moodBit)) bonus += 1; }
+    /* 점수는 81수리 4격 점수 그대로 보여 주고, 순위는 소리·자원오행·느낌 보정(total)으로 정한다 */
+    var total = calc.bad ? calc.score : Math.max(40, Math.min(99, calc.score + bonus));
+    var row = { c1:c1, c2:c2, ko:ko, han:sur.han + c1.c + (c2 ? c2.c : ""), calc:calc, snd:snd, hit:hit, score:calc.score, total:total, grade:calc.grade };
+    row.q = v68NameQ(row);
+    return row;
+  }
+  function v68GenNames(sur, chart){
+    var g = V68.gender, bit = V68_MOOD_BIT[V68.mood] || 0;
+    var all = [], pool = [], c;
+    for (c in V68_H){
+      var e = V68_H[c];
+      if (!e.k) continue;
+      if (g === "M" && e.g === "F") continue;
+      if (g === "F" && e.g === "M") continue;
+      all.push(e);
+      if (!bit || (e.m & bit)) pool.push(e);
+    }
+    if (!pool.length) pool = all;
+    var lackEls = v68LackOf(chart).map(function(x){ return x.e; });
+    var rows = [], i, j;
+    if (V68.len === "one"){
+      for (i = 0; i < pool.length; i++) rows.push(v68RateName(sur, pool[i], null, lackEls, bit));
+    } else {
+      var dol = null;
+      if (V68.dolim !== "none"){
+        dol = v68ResolveChar(V68.dolKo, g);
+        if (g === "M" || g === "F") dol = dol.filter(function(x){ return !(g === "M" && x.g === "F") && !(g === "F" && x.g === "M"); });
+        if (!dol.length) return { needsDol:true, rows:[] };
+      }
+      if (V68.dolim === "mid"){
+        for (var a = 0; a < dol.length; a++){
+          for (j = 0; j < pool.length; j++){
+            if (pool[j].r === dol[a].r) continue;
+            rows.push(v68RateName(sur, dol[a], pool[j], lackEls, bit));
+          }
+        }
+      } else if (V68.dolim === "end"){
+        for (var b = 0; b < dol.length; b++){
+          for (j = 0; j < pool.length; j++){
+            if (pool[j].r === dol[b].r) continue;
+            rows.push(v68RateName(sur, pool[j], dol[b], lackEls, bit));
+          }
+        }
+      } else {
+        for (i = 0; i < pool.length; i++){
+          for (j = 0; j < pool.length; j++){
+            if (i === j || pool[i].r === pool[j].r) continue;
+            rows.push(v68RateName(sur, pool[i], pool[j], lackEls, bit));
+          }
+        }
+      }
+    }
+    /* 이름(한글) 중복 제거 — 점수 높은 쪽만 */
+    rows.sort(function(x, y){
+      return (y.total - x.total) || (y.q - x.q) || (y.score - x.score) || (y.calc.dae - x.calc.dae) ||
+        (x.han < y.han ? -1 : (x.han > y.han ? 1 : 0));
+    });
+    var seen = {}, picked = [], firstCnt = {};
+    for (i = 0; i < rows.length && picked.length < 5; i++){
+      var r = rows[i];
+      if (seen[r.ko]) continue;
+      var fr = r.c1.r;
+      if (V68.dolim === "none" && (firstCnt[fr] || 0) >= 2) continue;
+      seen[r.ko] = 1; firstCnt[fr] = (firstCnt[fr] || 0) + 1;
+      picked.push(r);
+    }
+    return { rows:picked };
+  }
+  function v68NewCard(r, rank, lackEls){
+    var c = r.calc, snd = r.snd;
+    var bc = c.grade === "대길" ? "b-dae" : (c.grade === "길" ? "b-gil" : "b-hung");
+    var grid = c.items.map(function(g){
+      var gc = g.g === "대길" ? " dae" : (g.g === "흉" ? " hung" : "");
+      return '<span class="v68-gc' + gc + '"><span class="gk">' + g.k + '</span><span class="gv">' + g.raw + '</span><span class="gg">' + g.g + '</span></span>';
+    }).join("");
+    var lift = r.hit.length > 0;
+    var obs = '<span class="v68-ob"><b>발음</b> ' + snd.txt + ' <i>' + snd.label + '</i></span>' +
+      '<span class="v68-ob"><b>자원</b> ' + V68_ELH[r.c1.e] + (r.c2 ? '·' + V68_ELH[r.c2.e] : '') + ' <i>' + (lift ? '보완' : '보통') + '</i></span>';
+    return '<div class="v68-card" data-name="' + esc(r.ko) + '" data-han="' + r.han + '">' +
+      '<div class="v68-card-h">' +
+        '<span class="v68-rk">' + rank + '</span>' +
+        '<span class="v68-nm">' + esc(r.ko) + '</span>' +
+        '<span class="v68-han han">' + r.han + '</span>' +
+        '<span class="v68-badge ' + bc + '">' + c.grade + ' · ' + r.score + '점</span>' +
+      '</div>' +
+      '<div class="v68-grid">' + grid + '</div>' +
+      '<div class="v68-obs">' + obs + '</div>' +
+      '<div class="v68-me">' + esc(v68NameMeaning(r, lackEls)) + '</div>' +
+    '</div>';
+  }
+  function v68PersonResInner(){
+    var sur = v68Sur();
+    if (!sur) return '<div class="v68-hint">성씨 한글을 넣고 <b>한자 후보</b>를 골라 주세요 — 사전에 없는 성씨는 <b>희귀 성씨 한자 직접 입력</b>.</div>';
+    var chart = v68TargetChart();
+    var lack = v68LackOf(chart);
+    var lackEls = lack.map(function(x){ return x.e; });
+    var gen = v68GenNames(sur, chart);
+    if (gen.needsDol) return '<div class="v68-hint">돌림자 글자를 넣어 주세요 — 예) <b>浩</b>(호)처럼 한자를 넣거나 <b>호</b>처럼 음을 넣으면 그 글자를 가운데/끝에 고정합니다.</div>';
+    if (!gen.rows.length) return '<div class="v68-hint">조건에 맞는 이름을 찾지 못했어요 — 성별·글자 수·느낌·돌림자를 바꿔 보세요.</div>';
+    var sub = lack.length ? '부족 ' + lack.map(function(x){ return V68_ELH[x.e] + ' ' + x.c + '개'; }).join(' · ') + ' 보완' : '오행 보완';
+    return '<div class="v68-res-h"><span>추천 이름 <b>' + gen.rows.length + '</b></span><span class="v68-res-sub">' + sub + '</span></div>' +
+      gen.rows.map(function(r, i){ return v68NewCard(r, i + 1, lackEls); }).join("");
+  }
+
+  /* ── 기존 이름 풀이 (개명 진단) ── */
+  function v68DiagParse(){
+    var sur = v68Sur();
+    if (!sur) return { err:"성씨 한자를 먼저 골라 주세요." };
+    var rawHan = (V68.diagHan || "").replace(/[^\u3400-\u9fff\uf900-\ufaff]/g, "");
+    if (!rawHan) return { err:"이름 한자를 넣어 주세요 (예: 智潤)." };
+    var chars = [], i;
+    var hanArr = Array.from ? Array.from(rawHan) : rawHan.split("");
+    if (hanArr.length > 2) hanArr = hanArr.slice(0, 2);
+    for (i = 0; i < hanArr.length; i++){
+      var ch = hanArr[i], e = V68_H[ch], man = V68.diagManual[ch];
+      if (e){
+        chars.push({ ch:ch, r:e.r, hun:e.h, n:e.n, e:e.e, found:true });
+      } else if (man && man.n > 0 && man.e >= 0){
+        chars.push({ ch:ch, r:"", hun:"사전 외", n:man.n, e:man.e, found:false, manual:true });
+      } else {
+        return { needManual:true, missing:ch, sur:sur, chars:chars };
+      }
+    }
+    var koRaw = (V68.diagKo || "").replace(/[^\uac00-\ud7a3]/g, "");
+    var koArr = [];
+    if (koRaw.length === chars.length){ for (i = 0; i < chars.length; i++) koArr.push(koRaw.charAt(i)); }
+    else { for (i = 0; i < chars.length; i++) koArr.push(chars[i].r || "?"); }
+    var koName = koArr.join("");
+    var calc = v68Calc(sur.st, chars[0].n, chars.length > 1 ? chars[1].n : null);
+    var fullKo = sur.ko + koName;
+    var snd = v68SoundInfo(fullKo);
+    var lack = v68LackOf(v68TargetChart());
+    var lackEls = lack.map(function(x){ return x.e; });
+    var els = chars.map(function(x){ return x.e; });
+    var hit = els.filter(function(x){ return lackEls.indexOf(x) >= 0; });
+    return { sur:sur, chars:chars, koArr:koArr, koName:koName, fullKo:fullKo, calc:calc, snd:snd, lack:lack, lackEls:lackEls, els:els, hit:hit };
+  }
+  function v68DiagExprs(dg){
+    var sur = dg.sur, cs = dg.chars, out = [];
+    var c1 = cs[0], c2 = cs.length > 1 ? cs[1] : null;
+    if (!c2){
+      out.push(c1.ch + " " + c1.n + " + 1(가수)");
+      out.push(sur.han + " " + sur.st + " + " + c1.ch + " " + c1.n);
+      out.push(sur.han + " " + sur.st + " + 1(가수)");
+      out.push(sur.han + " " + sur.st + " + " + c1.ch + " " + c1.n);
+    } else {
+      out.push(c1.ch + " " + c1.n + " + " + c2.ch + " " + c2.n);
+      out.push(sur.han + " " + sur.st + " + " + c1.ch + " " + c1.n);
+      out.push(sur.han + " " + sur.st + " + " + c2.ch + " " + c2.n);
+      out.push(sur.st + " + " + c1.n + " + " + c2.n);
+    }
+    return out;
+  }
+  function v68DiagElemDesc(dg){
+    var lack = dg.lack;
+    if (!lack.length) return "사주 오행을 계산할 수 없어 자원오행 보완은 따지지 않았습니다.";
+    var parts = [], i;
+    for (i = 0; i < dg.chars.length; i++){
+      var c = dg.chars[i];
+      var lk = lack.filter(function(x){ return x.e === c.e; })[0];
+      if (lk) parts.push(c.ch + "(" + V68_ELH[c.e] + ")" + v68Josa(V68_ELH[c.e], "이", "가") + " " + V68_ELH[c.e] + v68Josa(V68_ELH[c.e], "을", "를") + " 채웁니다");
+    }
+    var lackTxt = lack.map(function(x){ return V68_ELH[x.e] + " " + x.c + "개"; }).join(" · ");
+    if (parts.length) return "부족한 오행 " + lackTxt + " — " + parts.join(", ") + ".";
+    return "이 이름의 자원오행(" + dg.els.map(function(e){ return V68_ELH[e]; }).join("·") + ")은 부족한 " + lackTxt + "를 채우지 못합니다 — 부족 오행 글자로 보완해 보세요.";
+  }
+  function v68FindRename(dg){
+    var res = [], n = dg.chars.length, pos, ch;
+    for (pos = 0; pos < n; pos++){
+      for (ch in V68_H){
+        var e = V68_H[ch];
+        if (!e.k) continue;
+        if (dg.chars[pos].ch === ch) continue;
+        var arr = dg.chars.slice();
+        arr[pos] = { ch:ch, r:e.r, hun:e.h, n:e.n, e:e.e, found:true };
+        var c = v68Calc(dg.sur.st, arr[0].n, n > 1 ? arr[1].n : null);
+        if (c.bad > 0) continue;
+        var koArr = dg.koArr.slice();
+        if (koArr.length === n) koArr[pos] = e.r; else koArr = arr.map(function(a){ return a.r; });
+        var ko = dg.sur.ko + koArr.join("");
+        var snd = v68SoundInfo(ko);
+        var els = arr.map(function(a){ return a.e; });
+        var hitEls = v68Uniq(els.filter(function(x){ return dg.lackEls.indexOf(x) >= 0; }));
+        var sc = c.score + (snd.label === "상생" ? 3 : (snd.label === "보완" ? 1 : -4)) + Math.min(hitEls.length, 2) * 3;
+        sc = Math.max(40, Math.min(99, sc));
+        res.push({ pos:pos, e:e, arr:arr, calc:c, ko:ko, han:dg.sur.han + arr.map(function(a){ return a.ch; }).join(""), score:sc, snd:snd, hitEls:hitEls });
+      }
+    }
+    res.sort(function(x, y){ return (y.score - x.score) || (y.calc.score - x.calc.score) || (y.calc.dae - x.calc.dae); });
+    return res;
+  }
+  function v68AdvHtml(dg){
+    if (!dg.calc.bad){
+      return '<div class="v68-adv"><b>개명 추천 방향</b><span class="v68-adv-l">4격이 모두 길수입니다 — 뜻과 소리만 다듬어 보세요.</span></div>';
+    }
+    var sug = v68FindRename(dg);
+    if (!sug.length){
+      return '<div class="v68-adv"><b>개명 추천 방향</b><span class="v68-adv-l">4격을 모두 길수로 만드는 대체 글자를 사전에서 찾지 못했어요 — 획수를 직접 조정해 보세요.</span></div>';
+    }
+    var picked = [], i;
+    for (i = 0; i < sug.length && picked.length < 2; i++){
+      if (picked.length && picked[0].pos === sug[i].pos) continue;
+      picked.push(sug[i]);
+    }
+    if (!picked.length) picked.push(sug[0]);
+    var h = '<div class="v68-adv"><b>개명 추천 방향</b>';
+    for (i = 0; i < picked.length; i++){
+      var s = picked[i], old = dg.chars[s.pos];
+      var where = dg.chars.length === 1 ? "이름 글자" : (s.pos === 0 ? "첫 글자" : "끝 글자");
+      h += '<span class="v68-adv-l">' + where + ' <i>' + old.ch + '(' + old.n + '획)</i> → <i>' + s.e.c + '(' + s.e.n + '획)</i>으로 바꾸면 ' + v68GyeokTxt(s.calc) + ' — 4격 모두 길수 (' + s.score + '점)</span>';
+      h += '<span class="v68-adv-l">예) <i>' + esc(s.ko) + ' ' + s.han + '</i> — ' + s.score + '점' + (s.hitEls.length ? ' · 자원오행 ' + s.hitEls.map(function(e){ return V68_ELH[e]; }).join('·') + ' 보완' : '') + '</span>';
+    }
+    h += '</div>';
+    return h;
+  }
+  function v68ManBoxHtml(m){
+    var man = V68.diagManual[m] || { n:"", e:"-1" };
+    var opts = '<option value="-1">오행</option>' + V68_ELH.map(function(x, i){ return '<option value="' + i + '"' + (String(man.e) === String(i) ? ' selected' : '') + '>' + x + '</option>'; }).join("");
+    return '<div class="v68-man" data-manch="' + esc(m) + '">' +
+      '<div class="v68-man-h"><b>' + esc(m) + '</b> 는 사전에 없는 한자입니다 — 원획과 오행을 직접 넣어 주세요</div>' +
+      '<div class="v68-man-r"><label class="v68-lbl" for="dManN">원획</label>' +
+        '<input id="dManN" class="v68-in" type="text" inputmode="numeric" maxlength="2" value="' + (man.n || "") + '" data-man="n" aria-label="직접 입력 원획" style="width:48px"><span class="v68-man-u">획</span>' +
+        '<label class="v68-lbl" for="dManE">오행</label>' +
+        '<select id="dManE" class="v68-sel" data-man="e" aria-label="직접 입력 오행">' + opts + '</select></div>' +
+    '</div>';
+  }
+  function v68DiagInner(){
+    var dg = v68DiagParse();
+    var man = dg.needManual ? v68ManBoxHtml(dg.missing) : "";
+    return man + '<div id="dOut">' + v68DiagOutHtml() + '</div>';
+  }
+  function v68DiagOutHtml(){
+    var dg = v68DiagParse();
+    if (dg.err) return '<div class="v68-hint">' + esc(dg.err) + '</div>';
+    if (dg.needManual) return '<div class="v68-hint">' + esc(dg.missing) + ' 의 원획과 오행을 넣으면 이름 풀이가 나옵니다.</div>';
+    var c = dg.calc, good = c.bad === 0;
+    var periods = ["초년","청년","중년","말년"];
+    var exprs = v68DiagExprs(dg);
+    var h = '<div class="v68-dsum' + (good ? ' good' : '') + '">' +
+      '<span class="v68-dsum-k">종합 진단</span><span class="v68-dsum-v">' + (good ? (c.dae >= 2 ? "좋음 · 대길" : "좋음") : "보완 필요") + '</span>' +
+      '<span class="v68-dsum-s">' + c.score + '점 · 4격 ' + (4 - c.bad) + '길' + (c.bad ? ' ' + c.bad + '흉' : '') + '</span></div>';
+    var badItem = null, i;
+    for (i = 0; i < c.items.length; i++){ if (c.items[i].g === "흉"){ badItem = c.items[i]; break; } }
+    h += '<div class="v68-dline">' + (badItem
+      ? (badItem.k + '격 ' + badItem.raw + '(' + badItem.nm + ')이 ' + periods[i] + '운 자리 — 한 글자만 바꾸면 4격이 길해질 수 있습니다.')
+      : '4격이 모두 길수입니다 — 뜻과 소리만 다듬어 보세요.') + '</div>';
+    h += '<div class="v68-tb"><div class="v68-tb-h"><span>격</span><span>계산(원획)</span><span>수리</span><span>길흉</span></div>';
+    for (i = 0; i < 4; i++){
+      var g = c.items[i];
+      var jc = g.g === "대길" ? "dae" : (g.g === "길" ? "gil" : "hung");
+      h += '<div class="v68-tb-r' + (g.g === "흉" ? " is-hung" : "") + '">' +
+        '<span class="v68-tb-g">' + g.k + '격 <small>' + periods[i] + '운</small></span>' +
+        '<span class="v68-tb-c">' + exprs[i] + '</span>' +
+        '<span class="v68-tb-n"><b>' + (g.raw > 81 ? g.raw + '→' + g.v : g.raw) + '</b>' + g.nm + '</span>' +
+        '<span class="v68-tb-j ' + jc + '">' + g.g + '</span></div>';
+    }
+    h += '</div>';
+    /* 발음오행 */
+    var snd = dg.snd;
+    var sndLack = v68Uniq(snd.arr.filter(function(e){ return dg.lackEls.indexOf(e) >= 0; }));
+    var sndLackTxt = sndLack.map(function(e){ return V68_ELH[e]; }).join('·');
+    var sndTail = sndLack.length ? ' 부족한 ' + sndLackTxt + v68Josa(sndLackTxt, '을', '를') + ' 소리로 보탬.' : '';
+    h += '<div class="v68-ohr"><div class="v68-ohr-h"><span class="v68-ohr-k">발음오행</span><span class="v68-ohr-v">' + snd.txt + '</span>' +
+      '<span class="v68-ohr-j ' + (snd.good ? "ok" : "warn") + '">' + (snd.good ? "양호" : "보완") + '</span></div>' +
+      '<div class="v68-ohr-d">' + esc(v68SoundDesc(snd) + sndTail) + '</div></div>';
+    /* 자원오행 */
+    var hitEls = v68Uniq(dg.hit);
+    h += '<div class="v68-ohr"><div class="v68-ohr-h"><span class="v68-ohr-k">자원오행</span><span class="v68-ohr-v">' + dg.els.map(function(e){ return V68_ELH[e]; }).join(' · ') + '</span>' +
+      '<span class="v68-ohr-j ' + (hitEls.length ? "ok" : "warn") + '">' + (hitEls.length ? "좋음" : "보완") + '</span></div>' +
+      '<div class="v68-ohr-d">' + esc(v68DiagElemDesc(dg)) + '</div></div>';
+    /* 개명 추천 방향 */
+    h += v68AdvHtml(dg);
+    return h;
+  }
+  function v68DiagLook(){
+    var rawHan = (V68.diagHan || "").replace(/[^\u3400-\u9fff\uf900-\ufaff]/g, "");
+    if (!rawHan) return "";
+    var arr = Array.from ? Array.from(rawHan) : rawHan.split("");
+    var out = [];
+    for (var i = 0; i < arr.length && i < 2; i++){
+      var e = V68_H[arr[i]];
+      if (e) out.push('<span class="v68-look-it"><b class="han">' + arr[i] + '</b> ' + esc(e.h) + ' ' + esc(e.r) + ' · ' + e.n + '획 · ' + V68_ELH[e.e] + '</span>');
+      else out.push('<span class="v68-look-it miss"><b class="han">' + arr[i] + '</b> 사전에 없음 — 획수·오행 직접 입력</span>');
+    }
+    return out.join("");
+  }
+
+  /* ── 상호 ── */
+  function v68ShopFitBase(primary){ return primary ? 84 : 80; }
+  function v68ShopScore(base, hit, snd, suriBonus){
+    var fit = base + Math.min(v68Uniq(hit).length, 2) * 4 + (snd.label === "상생" ? 5 : (snd.label === "보완" ? 2 : 0)) + (suriBonus || 0);
+    return Math.max(60, Math.min(99, fit));
+  }
+  function v68ShopHanjaCand(nameStr, inds, baseMean, en, rom, ind, lackEls){
+    var els = [], wons = [], hun = [], ko = "", tot = 0;
+    for (var i = 0; i < nameStr.length; i++){
+      var e = V68_H[nameStr.charAt(i)];
+      if (!e) return null;
+      els.push(e.e); wons.push(e.n); hun.push(e.c + '(' + e.h + ')'); ko += e.r; tot += e.n;
+    }
+    var snd = v68SoundInfo(ko);
+    var hit = els.filter(function(x){ return lackEls.indexOf(x) >= 0; });
+    var sv = tot; while (sv > 81) sv -= 80;
+    var si = V68_SURI[sv] || ["—","흉"];
+    var suriBonus = si[1] === "대길" ? 5 : (si[1] === "길" ? 3 : -4);
+    var fit = v68ShopScore(v68ShopFitBase(inds[0] === ind), hit, snd, suriBonus);
+    return { style:0, han:nameStr, ko:ko, en:en, rom:rom, mean:baseMean, els:els, wons:wons, tot:tot, suri:si, suriV:sv, snd:snd, hit:hit, fit:fit, inds:inds };
+  }
+  function v68ShopPureCand(style, ko, mean, extra, inds, ind, lackEls){
+    var snd = v68SoundInfo(ko);
+    var hit = snd.arr.filter(function(x){ return lackEls.indexOf(x) >= 0; });
+    var fit = v68ShopScore(v68ShopFitBase(inds[0] === ind), hit, snd, 0);
+    var o = { style:style, ko:ko, mean:mean, snd:snd, hit:hit, fit:fit, inds:inds };
+    if (style === 2){ o.en = extra.en; o.rom = extra.rom; }
+    return o;
+  }
+  function v68AvoidHit(c){
+    var av = (V68.avoid || "").trim();
+    if (!av) return false;
+    var terms = av.split(/[,·\s]+/), i;
+    var hay = (c.han || "") + " " + c.ko + " " + (c.en || "") + " " + c.mean;
+    for (i = 0; i < terms.length; i++){
+      if (!terms[i]) continue;
+      if (hay.indexOf(terms[i]) >= 0) return true;
+    }
+    return false;
+  }
+  function v68ShopInner(){
+    var chart = v68TargetChart();
+    var lack = v68LackOf(chart);
+    var lackEls = lack.map(function(x){ return x.e; });
+    var lackTxt = lack.map(function(x){ return V68_ELH[x.e] + ' ' + x.c + '개'; }).join(' · ');
+    var ind = V68.shopInd, style = V68.shopStyle, indName = V68_INDS[ind];
+    var f = (V68.first || "").trim();
+    var cands = [], i;
+    if (style === 0){
+      for (i = 0; i < V68_HANJA_SHOPS.length; i++){
+        var s = V68_HANJA_SHOPS[i];
+        if (s[1].indexOf(ind) < 0) continue;
+        if (f){
+          var firstChar = s[0].charAt(0);
+          var fe = V68_H[f];
+          if (fe && fe.c) { if (firstChar !== f) continue; }
+          else if (firstChar !== f.charAt(0)) continue;
+        }
+        var c = v68ShopHanjaCand(s[0], s[1], s[2], s[3], s[4], ind, lackEls);
+        if (c){ c.ord = i; if (!v68AvoidHit(c)) cands.push(c); }
+      }
+      /* 첫 글자 직접 지정 → 그 글자로 시작하는 상호를 지어 후보에 더한다 */
+      if (f){
+        var fEntry = V68_H[f];
+        if (!fEntry && /^[\uac00-\ud7a3]$/.test(f)){ fEntry = (V68_READS[f] || [])[0] || null; }
+        if (!fEntry && /[\u3400-\u9fff]/.test(f) && V68_H[f.charAt(0)]) fEntry = V68_H[f.charAt(0)];
+        if (fEntry){
+          var sufs = V68_SHOP_SUF[ind] || "";
+          for (i = 0; i < sufs.length; i++){
+            var sx = V68_H[sufs.charAt(i)];
+            if (!sx || sx.c === fEntry.c) continue;
+            var nm = fEntry.c + sx.c;
+            var cand2 = v68ShopHanjaCand(nm, [ind], fEntry.h + '(' + fEntry.c + ')·' + sx.h + '(' + sx.c + ')의 뜻을 담은 ' + indName + ' 이름', null, null, ind, lackEls);
+            if (cand2){
+              cand2.generated = true;
+              cand2.en = cand2.ko; cand2.rom = "";
+              if (!v68AvoidHit(cand2)) cands.push(cand2);
+            }
+          }
+        }
+      }
+    } else if (style === 1){
+      for (i = 0; i < V68_KOREAN_SHOPS.length; i++){
+        var k = V68_KOREAN_SHOPS[i];
+        if (k[1].indexOf(ind) < 0) continue;
+        if (f && f.charAt(0) !== k[0].charAt(0)) continue;
+        var c1 = v68ShopPureCand(1, k[0], k[2], null, k[1], ind, lackEls);
+        c1.ord = i;
+        if (!v68AvoidHit(c1)) cands.push(c1);
+      }
+    } else {
+      for (i = 0; i < V68_EN_SHOPS.length; i++){
+        var en = V68_EN_SHOPS[i];
+        if (en[3].indexOf(ind) < 0) continue;
+        if (f){
+          var fl = f.toLowerCase();
+          if (en[0].toLowerCase().indexOf(fl) !== 0 && en[1].indexOf(f) !== 0) continue;
+        }
+        var c2 = v68ShopPureCand(2, en[1], en[4], { en:en[0], rom:en[2] }, en[3], ind, lackEls);
+        c2.ord = i;
+        if (!v68AvoidHit(c2)) cands.push(c2);
+      }
+    }
+    if (!cands.length){
+      return '<div class="v68-hint">조건에 맞는 상호 후보가 없습니다 — 첫 글자나 피할 글자·느낌을 바꿔 보세요.</div>';
+    }
+    cands.sort(function(x, y){ return (y.fit - x.fit) || ((x.ord || 0) - (y.ord || 0)) || (x.ko < y.ko ? -1 : (x.ko > y.ko ? 1 : 0)); });
+    var seen = {}, top = [];
+    var fReading = (V68_H[f] && V68_H[f].r) || f;
+    var topPicked = [];
+    for (i = 0; i < cands.length && top.length < 3; i++){
+      if (seen[cands[i].ko]) continue;
+      seen[cands[i].ko] = 1; top.push(cands[i]);
+    }
+    var lackClause = function(hit){
+      if (!lack.length) return "";
+      var hitEls = v68Uniq(hit);
+      if (hitEls.length) return ' — 부족한 ' + hitEls.map(function(e){ return V68_ELH[e]; }).join('·') + ' 보완';
+      return ' — 부족한 ' + lackEls.map(function(e){ return V68_ELH[e]; }).join('·') + ' 보완 없음';
+    };
+    var h = '<div class="v68-res-h"><span>추천 상호 <b>' + top.length + '</b></span><span class="v68-res-sub">' + esc(indName) + (lackTxt ? ' · 부족 ' + lackTxt : '') + '</span></div>';
+    for (i = 0; i < top.length; i++){
+      var c = top[i];
+      var fitBadge = '<span class="v68-fit" style="margin-left:0">' + esc(indName) + ' ' + c.fit + '%</span>';
+      if (c.style === 0){
+        var obs = fitBadge;
+        for (var j = 0; j < c.els.length; j++){
+          obs += '<span class="v68-el ' + V68_ELC[c.els[j]] + '">' + V68_ELH[c.els[j]] + ' <b>' + c.wons[j] + '획</b></span>';
+        }
+        if (c.en) obs += '<span class="v68-ob"><b>영문</b> ' + esc(c.en) + '</span>';
+        if (c.rom) obs += '<span class="v68-ob"><b>도메인</b> ' + esc(c.rom) + '.com</span>';
+        obs += '<span class="v68-ob"><b>발음</b> ' + c.snd.txt + ' <i>' + c.snd.label + '</i></span>';
+        var elsTxt = c.els.map(function(e){ return V68_ELH[e]; }).join('·');
+        var desc = c.mean + ' · 자원오행 ' + elsTxt + lackClause(c.hit) + ' · 발음오행 ' + c.snd.txt + ' (' + c.snd.label + ') · 총 ' + c.tot + '획' + (c.suri ? ' ' + c.suri[0] + ' ' + c.suri[1] : '');
+        h += '<div class="v68-card v68-card-shop" data-shop="' + esc(c.ko) + '" data-style="hanja">' +
+          '<div class="v68-card-h"><span class="v68-rk">' + (i + 1) + '</span><span class="v68-nm">' + esc(c.ko) + '</span><span class="v68-han han">' + c.han + '</span>' +
+            '<span class="v68-badge b-style">' + V68_STYLES[0] + '</span></div>' +
+          '<div class="v68-obs">' + obs + '</div>' +
+          '<div class="v68-me">' + esc(desc) + '</div></div>';
+      } else if (c.style === 1){
+        var obs1 = fitBadge + '<span class="v68-ob"><b>발음</b> ' + c.snd.txt + ' <i>' + c.snd.label + '</i></span>';
+        var desc1 = c.mean + ' · 발음오행 ' + c.snd.txt + ' (' + c.snd.label + ')' + lackClause(c.hit);
+        h += '<div class="v68-card v68-card-shop" data-shop="' + esc(c.ko) + '" data-style="korean">' +
+          '<div class="v68-card-h"><span class="v68-rk">' + (i + 1) + '</span><span class="v68-nm">' + esc(c.ko) + '</span>' +
+            '<span class="v68-badge b-style">' + V68_STYLES[1] + '</span></div>' +
+          '<div class="v68-obs">' + obs1 + '</div>' +
+          '<div class="v68-me">' + esc(desc1) + '</div></div>';
+      } else {
+        var obs2 = fitBadge + '<span class="v68-ob"><b>발음</b> ' + c.snd.txt + ' <i>' + c.snd.label + '</i></span>' +
+          '<span class="v68-ob"><b>도메인</b> ' + esc(c.rom) + '.com</span>';
+        var desc2 = c.mean + ' · 발음오행 ' + c.snd.txt + ' (' + c.snd.label + ')' + lackClause(c.hit);
+        h += '<div class="v68-card v68-card-shop" data-shop="' + esc(c.en) + '" data-style="en">' +
+          '<div class="v68-card-h"><span class="v68-rk">' + (i + 1) + '</span><span class="v68-nm">' + esc(c.en) + '</span><span class="v68-han">' + esc(c.ko) + '</span>' +
+            '<span class="v68-badge b-style">' + V68_STYLES[2] + '</span></div>' +
+          '<div class="v68-obs">' + obs2 + '</div>' +
+          '<div class="v68-me">' + esc(desc2) + '</div></div>';
+      }
+    }
+    return h;
+  }
+
+  /* ── 직접 입력: 다른 사람 사주 ── */
+  function v68DirectParse(){
+    var yEl = $("dY"), mEl = $("dM"), dEl = $("dD");
+    if (!yEl) return { empty:true };
+    var ys = (yEl.value || "").trim(), ms = (mEl.value || "").trim(), ds = (dEl.value || "").trim();
+    if (!ys && !ms && !ds) return { empty:true };
+    var y = parseInt(ys, 10), m = parseInt(ms, 10), d = parseInt(ds, 10);
+    if (!y || !m || !d) return { err:"생년월일(년·월·일)을 모두 입력해 주세요." };
+    if (y < 1900 || y > 2050) return { err:"연도는 1900 ~ 2050년 사이로 입력해 주세요." };
+    if (m < 1 || m > 12 || d < 1 || d > 31) return { err:"월·일이 올바르지 않습니다." };
+    var unknown = !!($("dUnknown") && $("dUnknown").checked);
+    var hh = parseInt($("dH") ? $("dH").value : "", 10);
+    var minRaw = $("dMin") ? ($("dMin").value || "").trim() : "";
+    var mi = minRaw === "" ? 0 : parseInt(minRaw, 10);
+    if (!unknown){
+      if (isNaN(hh)) return { err:"태어난 시각(시)을 입력하거나 '시간 모름'을 체크해 주세요." };
+      if (hh < 0 || hh > 23) return { err:"시는 0~23 사이로 입력해 주세요." };
+      if (isNaN(mi) || mi < 0 || mi > 59) return { err:"분은 0~59 사이로 입력해 주세요." };
+    } else { mi = 0; }
+    var inp = {
+      name: ($("dName") ? ($("dName").value || "").trim() : ""), gender: V68.dGender, cal: V68.dCal,
+      leap: V68.dCal === "L" && V68.dLeap,
+      y:y, m:m, d:d, hh: unknown ? 12 : hh, mi:mi, unknownTime:unknown,
+      regionOff:0, regionKey:"none", dst:"auto", jasi:"jo"
+    };
+    if (inp.cal === "L" && inp.leap){
+      var lm = MR.lunarLeapMonth(y);
+      if (lm !== m) return { err:y + "년 음력에는 " + (lm ? "윤" + lm + "월만 윤달입니다" : "윤달이 없습니다") + ". '윤달' 체크를 풀어 주세요." };
+    }
+    var ch = MR.buildChart(inp);
+    if (ch.error) return { err:ch.error };
+    return { inp:inp, chart:ch };
+  }
+  function v68DirectPrevHtml(pr){
+    if (pr.empty) return '<div class="v68-dp-h"><span class="v68-dp-t">입력한 사주 미리보기</span><span class="v68-dp-s">생년월일을 넣으면 바로 보여 드립니다</span></div>';
+    if (pr.err) return '<div class="v68-dp-h"><span class="v68-dp-t">입력한 사주 미리보기</span><span class="v68-dp-s">' + esc(pr.err) + '</span></div>';
+    var ch = pr.chart;
+    var pil = ch.pillars.map(function(p){
+      if (p.hollow) return '<div class="v68-pil"><span class="pl">' + p.label + '</span><span class="pg"><span class="ps e-wood">?</span></span></div>';
+      var se = MR.STEM_EL[p.stem], be = MR.BR_EL[p.branch];
+      return '<div class="v68-pil"><span class="pl">' + p.label + '</span><span class="pg">' +
+        '<span class="ps e-' + V68_ELC[se] + '">' + H[p.stem] + '</span>' +
+        '<span class="pb e-' + V68_ELC[be] + '">' + BH[p.branch] + '</span></span></div>';
+    }).join("");
+    var lack = v68LackOf(ch);
+    var nm = (ch.input.name || "").trim();
+    return '<div class="v68-dp-h"><span class="v68-dp-t">입력한 사주 미리보기</span><span class="v68-dp-s">' +
+        (nm ? esc(nm) + ' · ' : '') + H[ch.dayStem] + BH[ch.dayBranch] + '일주' + (ch.born ? ' · ' + ch.curAge + '세' : '') + '</span></div>' +
+      '<div class="v68-pil-row">' + pil + '</div>' +
+      '<div class="v68-dp-lk">부족한 오행 ' + lack.map(function(x){ return '<span class="v68-el ' + V68_ELC[x.e] + '">' + V68_ELH[x.e] + ' <b>' + x.c + '개</b></span>'; }).join("") + '</div>';
+  }
+  function v68DirectPreview(){
+    var box = $("dPrev"); if (!box) return;
+    var pr = v68DirectParse();
+    box.innerHTML = v68DirectPrevHtml(pr);
+    var er = $("dErr"); if (er) er.textContent = (pr && pr.err && !pr.empty) ? pr.err : "";
+    if (V68.applied){
+      /* 입력이 바뀌면 적용 상태 해제 — 다시 '이 사주로 적용'을 누르게 */
+      V68.applied = false; V68.directChart = null;
+      var pn = $("v68panel"); if (pn) pn.classList.add("v68-tg-new");
+      v68HeaderPa();
+    }
+    v68SyncApplyNote();
+  }
+  function v68SyncApplyNote(){
+    var b = $("dApply"), nt = $("dNote");
+    if (b){ b.classList.toggle("on", !!V68.applied); b.textContent = V68.applied ? "적용됨 ✓" : "이 사주로 적용"; }
+    if (nt){
+      if (V68.applied && V68.directChart){
+        var ch = V68.directChart, lack = v68LackOf(ch);
+        var lt = lack.map(function(x){ return V68_ELH[x.e] + ' ' + x.c + '개'; }).join(' · ');
+        var lastEl = lack.length ? V68_ELH[lack[0].e] : '';
+        nt.innerHTML = '<b>' + esc(v68ChartName(ch)) + '</b> 님의 사주로 적용됨 — ' + v68ChartIlju(ch) + ' · 부족한 오행 ' + lt + ' ' + v68Josa(lastEl, '을', '를') + ' 채우는 한자로 지어 드립니다.';
+      } else {
+        nt.innerHTML = '양력·음력 모두 계산 · 진태양시 보정 없음 · 서머타임 자동 · 조자시 기준';
+      }
+    }
+  }
+
+  /* ── 패널 HTML ── */
+  function v68TargetSummaryHtml(){
+    var ch = S.chart;
+    var lack = v68LackOf(ch);
+    return '<span class="v68-ts-nm">' + esc(v68ChartName(ch)) + '</span>' +
+      '<span class="v68-ts-meta">' + esc(v68ChartBirth(ch)) + '</span>' +
+      '<span class="v68-ts-lk" id="v68tslk"><span class="v68-ts-lb">부족한 오행</span>' + v68LackHtml(lack) + '</span>';
+  }
+  function v68MoodChips(){
+    return V68_MOODS.map(function(x){
+      var on = (x === V68.mood);
+      return '<button type="button" class="v68-chip' + (on ? ' on' : '') + '" data-v="' + x + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + x + '</button>';
+    }).join("");
+  }
+  function v68IndChips(){
+    return V68_INDS.map(function(x, i){
+      var on = (i === V68.shopInd);
+      return '<button type="button" class="v68-chip' + (on ? ' on' : '') + '" data-v="' + x + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + x + '</button>';
+    }).join("");
+  }
+  function v68StyleChips(){
+    return V68_STYLES.map(function(x, i){
+      var on = (i === V68.shopStyle);
+      return '<button type="button" class="v68-chip' + (on ? ' on' : '') + '" data-v="' + x + '" data-si="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + x + '</button>';
+    }).join("");
+  }
+  function namingPanelHtml(){
+    var ch = S.chart;
+    var sur = v68Sur();
+    var h = '<div class="v68-panel" id="v68panel">';
+    h += '<div class="v68-p-h"><span class="v68-p-t"><span aria-hidden="true">✍️</span> 작명</span>' +
+      '<span class="v68-p-r"><span class="v68-p-a" id="v68pa">' + esc(v68ChartName(ch)) + (ch ? ' · ' + v68ChartIlju(ch) : '') + '</span>' +
+      '<button type="button" class="v68-close" id="v68close" aria-label="작명 닫기">✕</button></span></div>';
+    /* 대상 사주 토글 */
+    h += '<div class="v68-target">' +
+      '<div class="v68-tgt-seg" id="v68tgt" role="group" aria-label="작명 대상 사주">' +
+        '<button type="button" class="seg-b on" data-tg="cur" aria-pressed="true">현재 만세력 사주</button>' +
+        '<button type="button" class="seg-b" data-tg="new" aria-pressed="false">다른 사람 직접 입력</button>' +
+      '</div>' +
+      '<div class="v68-tsum" id="v68tsum">' + v68TargetSummaryHtml() + '</div>';
+    /* 다른 사람 직접 입력 폼 */
+    h += '<div class="v68-direct" id="v68direct" hidden>' +
+      '<div class="v68-d-h"><span class="v68-d-t">다른 사람 사주 입력</span><span class="v68-d-s">만세력과 같은 계산</span></div>' +
+      '<div class="f-row"><label class="f-lbl" for="dName">이름 <small>선택</small></label>' +
+        '<input id="dName" type="text" maxlength="16" placeholder="예) 홍길동" autocomplete="off" aria-label="대상 이름">' +
+        '<div class="seg v68-d-seg2" id="dGender" role="group" aria-label="성별">' +
+          '<button type="button" class="seg-b on" data-v="M">남</button><button type="button" class="seg-b" data-v="F">여</button></div></div>' +
+      '<div class="f-row"><span class="f-lbl">달력</span>' +
+        '<div class="seg" id="dCal" role="group" aria-label="달력">' +
+          '<button type="button" class="seg-b on" data-v="S">양력</button><button type="button" class="seg-b" data-v="L">음력</button></div>' +
+        '<label class="chk off" id="dLeapWrap"><input type="checkbox" id="dLeap" disabled><span>윤달</span></label>' +
+        '<label class="chk" id="dUnknownWrap"><input type="checkbox" id="dUnknown"><span>시간 모름</span></label></div>' +
+      '<div class="f-row"><label class="f-lbl" for="dY">생년월일</label>' +
+        '<div class="ymd"><div class="num y"><input id="dY" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="생년"></div><span>년</span>' +
+        '<div class="num m"><input id="dM" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="생월"></div><span>월</span>' +
+        '<div class="num d"><input id="dD" type="text" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="생일"></div><span>일</span></div></div>' +
+      '<div class="f-row"><label class="f-lbl" for="dH">태어난 시각</label>' +
+        '<div class="hm"><input id="dH" type="text" inputmode="numeric" maxlength="2" placeholder="HH" aria-label="시"><span>시</span>' +
+        '<input id="dMin" type="text" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="분"><span>분</span></div></div>' +
+      '<div class="v68-d-acts"><button type="button" class="v68-d-go" id="dApply">이 사주로 적용</button>' +
+        '<button type="button" class="v68-d-cancel" id="dCancel">취소</button></div>' +
+      '<div class="form-err v68-d-err" id="dErr"></div>' +
+      '<div class="v68-dprev" id="dPrev">' + v68DirectPrevHtml({ empty:true }) + '</div>' +
+      '<div class="v68-d-note" id="dNote">양력·음력 모두 계산 · 진태양시 보정 없음 · 서머타임 자동 · 조자시 기준</div>' +
+    '</div></div>';
+    /* 희귀 성씨 직접 입력 (인명 두 화면 공용) */
+    h += '<div class="v68-rarebox" id="v68rare" hidden>' +
+      '<div class="v68-d-h"><span class="v68-d-t">희귀 성씨 한자 직접 입력</span><span class="v68-d-s">사전에 없는 성씨</span></div>' +
+      '<div class="v68-rrow"><label class="v68-lbl" for="rHan">한자</label><input id="rHan" class="v68-in v68-in-han" type="text" maxlength="2" placeholder="漢" autocomplete="off" aria-label="희귀 성씨 한자">' +
+        '<label class="v68-lbl" for="rWon">원획</label><input id="rWon" class="v68-in" type="text" inputmode="numeric" maxlength="2" placeholder="12" autocomplete="off" aria-label="희귀 성씨 원획" style="width:44px">' +
+        '<label class="v68-lbl" for="rKo">발음</label><input id="rKo" class="v68-in" type="text" maxlength="2" placeholder="한" autocomplete="off" aria-label="희귀 성씨 발음" style="width:44px">' +
+        '<button type="button" class="v68-chip v68-rok" id="rOk">적용</button>' +
+        '<button type="button" class="v68-chip" id="rCancel">닫기</button></div>' +
+      '<div class="v68-hint" id="rErr"></div>' +
+    '</div>';
+    /* 인명 | 상호 탭 */
+    h += '<div class="seg v68-tabs" id="v68tabs" role="tablist" aria-label="작명 종류">' +
+      '<button type="button" class="seg-b on" data-ntab="person" role="tab" aria-selected="true" aria-controls="v68pane-person"><span class="v68-tab-t">인명</span><span class="v68-tab-s">사람 이름</span></button>' +
+      '<button type="button" class="seg-b" data-ntab="shop" role="tab" aria-selected="false" aria-controls="v68pane-shop"><span class="v68-tab-t">상호</span><span class="v68-tab-s">가게·회사 이름</span></button>' +
+    '</div>';
+    /* ── 인명 ── */
+    h += '<div class="v68-pane" id="v68pane-person" role="tabpanel">' +
+      '<div class="v68-mode" id="v68mode" role="group" aria-label="인명 방식">' +
+        '<button type="button" class="seg-b on" data-nm="new" aria-pressed="true">새 이름 짓기</button>' +
+        '<button type="button" class="seg-b" data-nm="diag" aria-pressed="false">기존 이름 풀이 (개명 진단)</button>' +
+      '</div>';
+    /* 새 이름 짓기 */
+    h += '<div class="v68-mpane" id="v68m-new">' +
+      '<div class="v68-frow"><label class="v68-lbl" for="nSurKo">성씨 <small>한글</small></label>' +
+        '<input id="nSurKo" class="v68-in v68-in-sur" type="text" maxlength="2" value="' + esc(V68.rare ? V68.rare.ko : V68.surKo) + '" autocomplete="off" aria-label="성씨 한글">' +
+        '<button type="button" class="v68-chip v68-rare" id="nRare">희귀 성씨 한자 직접 입력</button></div>' +
+      '<div class="v68-cand" id="nSurCand" role="group" aria-label="성씨 한자 후보">' + v68SurCandHtml("new") + '</div>' +
+      '<div class="v68-frow"><span class="v68-lbl">성별</span>' +
+        '<div class="seg v68-seg" id="nGender" role="group" aria-label="성별"><button type="button" class="seg-b' + (V68.gender === "M" ? " on" : "") + '" data-v="M">남</button><button type="button" class="seg-b' + (V68.gender === "F" ? " on" : "") + '" data-v="F">여</button></div>' +
+        '<span class="v68-lbl v68-lbl2">글자 수</span>' +
+        '<div class="seg v68-seg" id="nLen" role="group" aria-label="글자 수"><button type="button" class="seg-b' + (V68.len === "one" ? " on" : "") + '" data-v="one">외자</button><button type="button" class="seg-b' + (V68.len === "two" ? " on" : "") + '" data-v="two">2자</button></div></div>' +
+      '<div class="v68-frow"><span class="v68-lbl">느낌</span>' +
+        '<div class="v68-chips" id="nMood" role="group" aria-label="이름 느낌">' + v68MoodChips() + '</div></div>' +
+      '<div class="v68-frow"><span class="v68-lbl">돌림자</span>' +
+        '<div class="seg v68-seg" id="nDollim" role="group" aria-label="돌림자"><button type="button" class="seg-b' + (V68.dolim === "none" ? " on" : "") + '" data-v="none">없음</button><button type="button" class="seg-b' + (V68.dolim === "mid" ? " on" : "") + '" data-v="mid">가운데</button><button type="button" class="seg-b' + (V68.dolim === "end" ? " on" : "") + '" data-v="end">끝자</button></div>' +
+        '<input id="nDolChar" class="v68-in v68-in-dol" type="text" maxlength="1" value="' + esc(V68.dolKo) + '" placeholder="예) 浩" autocomplete="off" aria-label="돌림자 글자"></div>' +
+      '<button type="button" class="v68-go" id="nGoPerson">✍️ 이름 짓기</button>' +
+      '<div class="v68-res" id="pRes">' + v68PersonResInner() + '</div>' +
+    '</div>';
+    /* 기존 이름 풀이 */
+    h += '<div class="v68-mpane" id="v68m-diag" hidden>' +
+      '<div class="v68-drow"><label class="v68-lbl" for="dSurKo">성씨 <small>한글</small></label>' +
+        '<input id="dSurKo" class="v68-in v68-in-sur" type="text" maxlength="2" value="' + esc(V68.rare ? V68.rare.ko : V68.surKo) + '" autocomplete="off" aria-label="성씨 한글">' +
+        '<button type="button" class="v68-chip v68-rare" id="dRare">희귀 성씨 한자 직접 입력</button></div>' +
+      '<div class="v68-cand" id="dSurCand" role="group" aria-label="성씨 한자 후보">' + v68SurCandHtml("diag") + '</div>' +
+      '<div class="v68-drow"><span class="v68-lbl">이름 <small>한글 · 한자</small></span>' +
+        '<input id="dNameKo" class="v68-in" type="text" maxlength="4" value="' + esc(V68.diagKo) + '" autocomplete="off" aria-label="기존 이름 한글" style="width:58px">' +
+        '<input id="dNameHan" class="v68-in v68-in-han" type="text" maxlength="4" value="' + esc(V68.diagHan) + '" autocomplete="off" aria-label="기존 이름 한자"></div>' +
+      '<div class="v68-look" id="dLook">' + v68DiagLook() + '</div>' +
+      '<button type="button" class="v68-go" id="nGoDiag">🔍 이름 풀이</button>' +
+      '<div class="v68-res" id="dRes">' + v68DiagInner() + '</div>' +
+    '</div>';
+    h += '</div>';
+    /* ── 상호 ── */
+    h += '<div class="v68-pane" id="v68pane-shop" role="tabpanel" hidden>' +
+      '<div class="v68-sh-h"><span class="v68-lbl">업종</span><span class="v68-chip-hint">찾는 업종 하나를 고르세요</span></div>' +
+      '<div class="v68-chips v68-ind" id="nInd" role="group" aria-label="업종">' + v68IndChips() + '</div>' +
+      '<div class="v68-style-row"><span class="v68-lbl">스타일</span>' +
+        '<div class="v68-chips" id="nStyle" role="group" aria-label="상호 스타일">' + v68StyleChips() + '</div></div>' +
+      '<div class="v68-frow"><label class="v68-lbl" for="nFirst">첫 글자 <small>선택</small></label>' +
+        '<input id="nFirst" class="v68-in" type="text" maxlength="2" value="' + esc(V68.first) + '" placeholder="예) 香" autocomplete="off" aria-label="원하는 첫 글자" style="width:64px">' +
+        '<label class="v68-lbl v68-lbl2" for="nAvoid">피할 글자·느낌 <small>선택</small></label>' +
+        '<input id="nAvoid" class="v68-in" type="text" maxlength="10" value="' + esc(V68.avoid) + '" placeholder="예) 死·어둡다" autocomplete="off" aria-label="피할 글자나 느낌" style="width:92px;font-size:12px"></div>' +
+      '<button type="button" class="v68-go" id="nGoShop">🏷️ 상호 짓기</button>' +
+      '<div class="v68-res" id="shopRes">' + v68ShopInner() + '</div>' +
+    '</div>';
+    h += '<div class="v68-note">※ 작명은 참고용입니다. 한자 획수는 원획(부수 원형 기준)이며, 실제 출생신고·법인 등록 전 한자와 뜻을 확인하세요. 사전: 대법원 인명용 한자표(2024.06) · Unihan 획수·부수</div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* ── 다시 그리기 ── */
+  function v68RedrawPerson(){
+    var box = $("pRes"); if (box) box.innerHTML = v68PersonResInner();
+    var c = $("nSurCand"); if (c) c.innerHTML = v68SurCandHtml("new");
+  }
+  function v68RedrawDiag(){
+    var box = $("dRes"); if (box) box.innerHTML = v68DiagInner();
+    var c = $("dSurCand"); if (c) c.innerHTML = v68SurCandHtml("diag");
+    var lk = $("dLook"); if (lk) lk.innerHTML = v68DiagLook();
+  }
+  function v68RedrawShop(){
+    var box = $("shopRes"); if (box) box.innerHTML = v68ShopInner();
+  }
+  function v68RedrawAll(){
+    v68RedrawPerson(); v68RedrawDiag(); v68RedrawShop();
+  }
+  function v68HeaderPa(){
+    var el = $("v68pa"); if (!el) return;
+    if (S.nameTarget === "new"){
+      var ch = V68.directChart;
+      if (V68.applied && ch) el.textContent = v68ChartName(ch) + ' · ' + v68ChartIlju(ch);
+      else el.textContent = '다른 사람 사주';
+    } else {
+      var c = S.chart;
+      el.textContent = v68ChartName(c) + (c ? ' · ' + v68ChartIlju(c) : '');
+    }
+  }
+
+  /* ── 상태 전환 ── */
+  function setNamingTab(tab){
+    if (tab !== "shop") tab = "person";
+    S.namingTab = tab;
+    var box = $("v68tabs");
+    if (box){
+      var bs = box.querySelectorAll("[data-ntab]");
+      for (var i = 0; i < bs.length; i++){
+        var on = bs[i].getAttribute("data-ntab") === tab;
+        bs[i].classList.toggle("on", on);
+        bs[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+    }
+    var p1 = $("v68pane-person"), p2 = $("v68pane-shop");
+    if (p1) p1.hidden = (tab !== "person");
+    if (p2) p2.hidden = (tab !== "shop");
+  }
+  function setNamingMode(mode){
+    if (mode !== "diag") mode = "new";
+    S.namingMode = mode;
+    var box = $("v68mode");
+    if (box){
+      var bs = box.querySelectorAll("[data-nm]");
+      for (var i = 0; i < bs.length; i++){
+        var on = bs[i].getAttribute("data-nm") === mode;
+        bs[i].classList.toggle("on", on);
+        bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    var m1 = $("v68m-new"), m2 = $("v68m-diag");
+    if (m1) m1.hidden = (mode !== "new");
+    if (m2) m2.hidden = (mode !== "diag");
+  }
+  function setNameTarget(tg){
+    if (tg !== "new") tg = "cur";
+    S.nameTarget = tg;
+    var box = $("v68tgt");
+    if (box){
+      var bs = box.querySelectorAll("[data-tg]");
+      for (var i = 0; i < bs.length; i++){
+        var on = bs[i].getAttribute("data-tg") === tg;
+        bs[i].classList.toggle("on", on);
+        bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    var ts = $("v68tsum"), dr = $("v68direct");
+    if (ts) ts.hidden = (tg === "new");
+    if (dr) dr.hidden = (tg !== "new");
+    if (tg === "new"){ V68.applied = false; V68.directChart = null; }
+    var pn = $("v68panel");
+    if (pn) pn.classList.toggle("v68-tg-new", tg === "new" && !V68.applied);
+    v68HeaderPa();
+    v68SyncApplyNote();
+    if (tg === "cur"){ v68RedrawAll(); }
+  }
+  function v68DirectApply(){
+    var pr = v68DirectParse();
+    var er = $("dErr");
+    if (pr.err || pr.empty){
+      if (er) er.textContent = pr.empty ? "생년월일과 태어난 시각을 입력해 주세요." : pr.err;
+      return;
+    }
+    if (er) er.textContent = "";
+    V68.directChart = pr.chart;
+    V68.applied = true;
+    var pn = $("v68panel"); if (pn) pn.classList.remove("v68-tg-new");
+    v68SyncApplyNote();
+    v68HeaderPa();
+    v68RedrawAll();
+  }
+
+  /* 작명 패널 안 입력칸(input) 처리 — onResultInputV2 에서 호출 */
+  function onResultInputV2(e){
+    var t = e.target; if (!t) return;
+    if (t.getAttribute && t.getAttribute("data-man")){
+      var box = t.closest ? t.closest(".v68-man") : null;
+      if (!box) return;
+      var ch = box.getAttribute("data-manch");
+      var nEl = box.querySelector('[data-man="n"]'), eEl = box.querySelector('[data-man="e"]');
+      var n = parseInt(nEl.value.replace(/[^0-9]/g, ""), 10) || 0, el = parseInt(eEl.value, 10);
+      if (n > 99) { n = 99; nEl.value = "99"; }
+      if (n > 0 && el >= 0) V68.diagManual[ch] = { n:n, e:el }; else delete V68.diagManual[ch];
+      var out = $("dOut"); if (out) out.innerHTML = v68DiagOutHtml();
+      return;
+    }
+    v68OnInput(e, t);
+  }
+  function v68OnChange(e){
+    var t = e.target; if (!t) return;
+    if (t.getAttribute && t.getAttribute("data-man")){
+      var box = t.closest ? t.closest(".v68-man") : null;
+      if (!box) return;
+      var ch = box.getAttribute("data-manch");
+      var nEl = box.querySelector('[data-man="n"]'), eEl = box.querySelector('[data-man="e"]');
+      var n = parseInt(nEl.value.replace(/[^0-9]/g, ""), 10) || 0, el = parseInt(eEl.value, 10);
+      if (n > 0 && el >= 0) V68.diagManual[ch] = { n:n, e:el }; else delete V68.diagManual[ch];
+      var out = $("dOut"); if (out) out.innerHTML = v68DiagOutHtml();
+      return;
+    }
+    if (!t.id) return;
+    if (t.id === "dUnknown"){
+      var on = t.checked; V68.dUnknown = on;
+      var hEl = $("dH"), mEl = $("dMin");
+      if (hEl){ hEl.disabled = on; if (on) hEl.value = ""; }
+      if (mEl){ mEl.disabled = on; if (on) mEl.value = ""; }
+      v68DirectPreview();
+    } else if (t.id === "dLeap"){
+      if (t.checked && V68.dCal !== "L") t.checked = false;
+      V68.dLeap = t.checked;
+      v68DirectPreview();
+    }
+  }
+  function v68OnInput(e, t){
+    if (!t || !t.id) return;
+    var id = t.id;
+    if (id === "nSurKo" || id === "dSurKo"){
+      var v = (t.value || "").trim();
+      V68.surKo = v; V68.surIdx = 0; V68.rare = null;
+      var o = id === "nSurKo" ? $("dSurKo") : $("nSurKo");
+      if (o && o.value !== v) o.value = v;
+      v68RedrawPerson(); v68RedrawDiag();
+      return;
+    }
+    if (id === "dNameKo"){ V68.diagKo = (t.value || "").trim(); v68RedrawDiag(); return; }
+    if (id === "dNameHan"){
+      V68.diagHan = (t.value || "").trim();
+      v68RedrawDiag();
+      return;
+    }
+    if (id === "nDolChar"){ V68.dolKo = (t.value || "").trim(); return; }
+    if (id === "nFirst"){ V68.first = (t.value || "").trim(); return; }
+    if (id === "nAvoid"){ V68.avoid = (t.value || "").trim(); return; }
+    if (id === "rHan" || id === "rWon" || id === "rKo") return;
+    if (id === "dY" || id === "dM" || id === "dD" || id === "dH" || id === "dMin"){
+      var vv = t.value.replace(/[^0-9]/g, "");
+      var max = +t.getAttribute("maxlength") || 4;
+      if (vv.length > max) vv = vv.slice(0, max);
+      t.value = vv;
+      if (e.type === "input"){
+        var ord = ["dY","dM","dD","dH","dMin"], lens = [4,2,2,2,2];
+        var i = ord.indexOf(id);
+        var unknown = $("dUnknown") && $("dUnknown").checked;
+        if (i >= 0 && i < ord.length - 1 && vv.length === lens[i] && !(i === 2 && unknown)){
+          var nx = $(ord[i + 1]);
+          if (nx && !nx.disabled) nx.focus();
+        }
+      }
+      v68DirectPreview();
+      return;
+    }
+  }
+
+  /* 클릭 위임 처리 (onResultClick에서 호출) */
+  function namingClick(e){
+    var t = e.target;
+    if (!t || !t.closest) return false;
+    if (t.closest("#v68close")){ closeNaming(); return true; }
+    var ntb = t.closest("#v68tabs [data-ntab]");
+    if (ntb){ setNamingTab(ntb.getAttribute("data-ntab")); return true; }
+    var nmb = t.closest("#v68mode [data-nm]");
+    if (nmb){ setNamingMode(nmb.getAttribute("data-nm")); return true; }
+    var tgb = t.closest("#v68tgt [data-tg]");
+    if (tgb){ setNameTarget(tgb.getAttribute("data-tg")); return true; }
+    /* 직접 입력 폼 seg (성별·달력) */
+    var dg = t.closest("#dGender .seg-b");
+    if (dg){ V68.dGender = dg.getAttribute("data-v"); setSeg("dGender", V68.dGender); v68DirectPreview(); return true; }
+    var dc = t.closest("#dCal .seg-b");
+    if (dc){
+      V68.dCal = dc.getAttribute("data-v"); setSeg("dCal", V68.dCal);
+      var lc = $("dLeap"), lw = $("dLeapWrap");
+      if (lc){ lc.disabled = (V68.dCal !== "L"); if (V68.dCal !== "L"){ lc.checked = false; V68.dLeap = false; } }
+      if (lw) lw.classList.toggle("off", V68.dCal !== "L");
+      v68DirectPreview();
+      return true;
+    }
+    if (t.closest("#dApply")){ v68DirectApply(); return true; }
+    if (t.closest("#dCancel")){ setNameTarget("cur"); return true; }
+    /* 희귀 성씨 직접 입력 */
+    if (t.closest("#nRare") || t.closest("#dRare")){
+      var rb = $("v68rare"); if (rb){ rb.hidden = !rb.hidden; var er = $("rErr"); if (er) er.textContent = ""; }
+      return true;
+    }
+    if (t.closest("#rCancel")){ var rb2 = $("v68rare"); if (rb2) rb2.hidden = true; return true; }
+    if (t.closest("#rOk")){
+      var han = ($("rHan").value || "").replace(/[^\u3400-\u9fff\uf900-\ufaff]/g, "");
+      var wonRaw = ($("rWon").value || "").replace(/[^0-9]/g, "");
+      var ko = ($("rKo").value || "").replace(/[^\uac00-\ud7a3]/g, "");
+      var rErr = $("rErr");
+      if (!han || han.length > 2){ if (rErr) rErr.textContent = "성씨 한자를 1~2자로 넣어 주세요."; return true; }
+      var won = parseInt(wonRaw, 10);
+      if (!won || won < 1 || won > 60){ if (rErr) rErr.textContent = "원획을 1~60 사이 숫자로 넣어 주세요."; return true; }
+      if (!ko){ if (rErr) rErr.textContent = "성씨 발음(한글)을 넣어 주세요."; return true; }
+      V68.rare = { ko:ko, han:han, st:won, list:[[han, won]] };
+      V68.surKo = ko; V68.surIdx = 0;
+      var n1 = $("nSurKo"), n2 = $("dSurKo");
+      if (n1) n1.value = ko; if (n2) n2.value = ko;
+      var rb3 = $("v68rare"); if (rb3) rb3.hidden = true;
+      v68RedrawPerson(); v68RedrawDiag();
+      return true;
+    }
+    /* 새 이름 짓기 seg·칩 */
+    var ng = t.closest("#nGender .seg-b");
+    if (ng){ V68.gender = ng.getAttribute("data-v"); setSeg("nGender", V68.gender); v68RedrawPerson(); return true; }
+    var nl = t.closest("#nLen .seg-b");
+    if (nl){ V68.len = nl.getAttribute("data-v"); setSeg("nLen", V68.len); v68RedrawPerson(); return true; }
+    var nd = t.closest("#nDollim .seg-b");
+    if (nd){ V68.dolim = nd.getAttribute("data-v"); setSeg("nDollim", V68.dolim); v68RedrawPerson(); return true; }
+    var nmo = t.closest("#nMood .v68-chip");
+    if (nmo){
+      V68.mood = nmo.getAttribute("data-v");
+      var ms = document.querySelectorAll("#nMood .v68-chip");
+      for (var i = 0; i < ms.length; i++){
+        var on = (ms[i] === nmo);
+        ms[i].classList.toggle("on", on);
+        ms[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      v68RedrawPerson();
+      return true;
+    }
+    /* 성씨 한자 후보 */
+    var hs = t.closest(".v68-hanja[data-hs]");
+    if (hs){
+      V68.surIdx = parseInt(hs.getAttribute("data-i"), 10) || 0;
+      V68.rare = null;
+      v68RedrawPerson(); v68RedrawDiag();
+      return true;
+    }
+    if (t.closest("#nGoPerson")){ v68RedrawPerson(); return true; }
+    if (t.closest("#nGoDiag")){ v68RedrawDiag(); return true; }
+    if (t.closest("#nGoShop")){ v68RedrawShop(); return true; }
+    /* 업종·스타일 칩 */
+    var ind = t.closest("#nInd .v68-chip");
+    if (ind){
+      var is = document.querySelectorAll("#nInd .v68-chip");
+      for (var k = 0; k < is.length; k++){
+        var onI = (is[k] === ind);
+        is[k].classList.toggle("on", onI);
+        is[k].setAttribute("aria-pressed", onI ? "true" : "false");
+        if (onI) V68.shopInd = k;
+      }
+      v68RedrawShop();
+      return true;
+    }
+    var stl = t.closest("#nStyle .v68-chip");
+    if (stl){
+      V68.shopStyle = parseInt(stl.getAttribute("data-si"), 10) || 0;
+      var ss = document.querySelectorAll("#nStyle .v68-chip");
+      for (var m = 0; m < ss.length; m++){
+        var onS = (ss[m] === stl);
+        ss[m].classList.toggle("on", onS);
+        ss[m].setAttribute("aria-pressed", onS ? "true" : "false");
+      }
+      v68RedrawShop();
+      return true;
+    }
+    return false;
+  }
+  function closeNaming(){
+    S.namingOpen = false;
+    var w = $("v68wrap"), b = $("v68namebtn");
+    if (w) w.hidden = true;
+    if (b){
+      b.classList.remove("on");
+      b.setAttribute("aria-expanded", "false");
+      var ar = b.querySelector(".v60-btn-ar"); if (ar) ar.textContent = "▼";
+    }
+    applySoloClasses();
+  }
+  function setNamingOpen(open){
+    if (!S.chart) return;
+    if (open && S.compatOpen) setCompatOpen(false);   /* 궁합과 작명은 배타 */
+    S.namingOpen = !!open;
+    var w = $("v68wrap"), b = $("v68namebtn");
+    if (w) w.hidden = !S.namingOpen;
+    if (b){
+      b.classList.toggle("on", S.namingOpen);
+      b.setAttribute("aria-expanded", S.namingOpen ? "true" : "false");
+      var ar = b.querySelector(".v60-btn-ar"); if (ar) ar.textContent = S.namingOpen ? "▲" : "▼";
+    }
+    applySoloClasses();
     if (S.chart) scrollResultTop();
   }
   function runCompat(){
@@ -7096,13 +8627,19 @@ var V60 = (function(){
       '<div class="v4-btns v5-grid" id="v4btns" role="group" aria-label="6개 종합 진단">' +
       V5_BTNS.map(btn).join("") +
       '</div>' +
-      /* v6.0: 3×2 그리드 바로 아래 가로 1줄 💑 궁합 보기 버튼 + 상대 선택 패널/결과 */
-      '<button type="button" class="v60-btn" id="v60btn" aria-expanded="false" aria-controls="v60wrap">' +
-        '<span class="v60-btn-l"><span class="v60-btn-ic" aria-hidden="true">💑</span><span class="v60-btn-t">궁합 보기</span></span>' +
-        '<span class="v60-btn-sub">두 사람 대조 · 결혼 길일 · 신혼집 방위</span>' +
-        '<span class="v60-btn-ar" aria-hidden="true">▼</span>' +
-      '</button>' +
+      /* v6.8: 3×2 그리드 바로 아래 한 줄을 반반으로 나눈 💑 궁합 보기 | ✍️ 작명 */
+      '<div class="v68-split" id="v68split" role="group" aria-label="궁합 보기 · 작명">' +
+        '<button type="button" class="v60-btn v68-half v68-compat" id="v60btn" aria-expanded="false" aria-controls="v60wrap">' +
+          '<span class="v60-btn-l"><span class="v60-btn-ic" aria-hidden="true">💑</span><span class="v60-btn-t">궁합 보기</span></span>' +
+          '<span class="v60-btn-ar" aria-hidden="true">▼</span>' +
+        '</button>' +
+        '<button type="button" class="v60-btn v68-half v68-naming" id="v68namebtn" aria-expanded="false" aria-controls="v68wrap">' +
+          '<span class="v60-btn-l"><span class="v60-btn-ic" aria-hidden="true">✍️</span><span class="v60-btn-t">작명</span></span>' +
+          '<span class="v60-btn-ar" aria-hidden="true">▼</span>' +
+        '</button>' +
+      '</div>' +
       '<div class="v60-wrap" id="v60wrap" hidden>' + compatPanelHtml() + '<div class="v60-res" id="v60res"></div></div>' +
+      '<div class="v68-wrap" id="v68wrap" hidden>' + namingPanelHtml() + '</div>' +
       renderFlowOverview() + '<div class="v4-panel" id="v4panel"' + (S.v4 ? '' : ' hidden') + '>' + (S.v4 ? MDesc.overviewHtml(S.chart, S.v4, S.selYear) : '') + '</div>';
   }
   function toggleV4(kind){
@@ -7624,6 +9161,9 @@ var V60 = (function(){
   /* ══════════ 결과 영역 이벤트 위임 ══════════ */
   function onResultClick(e){
     if (!S.chart) return;
+    /* v6.8: ✍️ 작명 버튼 · 작명 패널 내부 클릭 위임 */
+    if (e.target.closest("#v68namebtn")){ setNamingOpen(!S.namingOpen); return; }
+    if (namingClick(e)) return;
     /* v6.0: 💑 궁합 보기 버튼 토글 */
     if (e.target.closest("#v60btn")){ setCompatOpen(!S.compatOpen); return; }
     /* v6.0: 궁합 상대 성별·달력 seg */
@@ -7706,6 +9246,7 @@ var V60 = (function(){
   }
   function onResultChange(e){
     if (e.target && e.target.matches && e.target.matches("[data-tg]")){ applyToggles(); }
+    v68OnChange(e);
   }
   function onResultKey(e){
     if ((e.key === "Enter" || e.key === " ") && e.target && e.target.id === "ohangCell"){
@@ -7723,11 +9264,12 @@ var V60 = (function(){
     $("result").addEventListener("change", onResultChange);
     $("result").addEventListener("keydown", onResultKey);
     $("result").addEventListener("input", onCompatInput);
+    $("result").addEventListener("input", onResultInputV2);
     $("result").addEventListener("change", onCompatInput);
   });
 
   /* 테스트용 노출 (화면에는 영향 없음) */
-  window.__MRUI = { S:S, F:F, go:go };
+  window.__MRUI = { S:S, F:F, go:go, setCompatOpen:setCompatOpen, setNamingOpen:setNamingOpen, setNamingTab:setNamingTab, setNamingMode:setNamingMode, setNameTarget:setNameTarget, V68:V68, v68Calc:v68Calc, v68SoundInfo:v68SoundInfo, v68Suri:V68_SURI, v68H:V68_H, v68Sur:V68_SUR, v68LackOf:v68LackOf, v68ShopInner:v68ShopInner };
 })();
 
 </script>
