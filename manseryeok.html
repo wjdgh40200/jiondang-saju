@@ -935,6 +935,129 @@ body.v4-solo #formCard,body.v4-solo #v60btn,body.v4-solo #v60wrap,body.v4-solo #
 .v60-sec-g{padding:0;overflow:hidden;border-color:#9cc4a4}
 .v60-sec-g .v59-key{background:#fbfdf9}
 
+/* ── v7.2: ⑤ 이사 길일 달력 (손 없는 날 + 내 사주 맞춤 · 기본 접힘 · 년/월 선택기 · 필터 · 이사·계약 그린 테마) ── */
+#v72cal{padding:0 !important;overflow:hidden;border:1.5px solid #9cc4a4 !important;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(31,74,42,.08)}
+#v72cal i,#v72cal em{font-style:normal}
+#v72cal button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+#v72cal button:active{transform:translateY(1px)}
+#v72cal button:disabled:active{transform:none}
+#v72cal .v72-head{display:block;width:100%;margin:0;border:0;text-align:left;position:relative;padding:9px 11px 8px 12px;background:radial-gradient(circle 52px at calc(100% + 26px) 18px,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 70%),linear-gradient(135deg,#143d22 0%,#1f4a2a 52%,#2d7b48 100%);color:#fff;overflow:hidden}
+#v72cal .v72-head-top{display:flex;align-items:center;gap:4px 6px;flex-wrap:wrap;position:relative;z-index:1}
+#v72cal .v72-head-t{font-size:13.5px;font-weight:900;letter-spacing:-.03em;line-height:1.3;display:inline-flex;align-items:center;gap:5px;word-break:keep-all}
+#v72cal .v72-head-no{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#f2c94c;color:#143d22;font-size:12px;font-weight:900;line-height:1;flex:0 0 auto}
+#v72cal .v72-head-tg{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:900;color:#143d22;background:#ffe07a;border-radius:999px;padding:2px 9px;line-height:1.6;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+#v72cal .v72-head-tg i{font-size:9px;line-height:1}
+#v72cal .v72-head-sum{display:block;position:relative;z-index:1;margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.22);font-size:10.5px;font-weight:700;color:#d8f0e0;line-height:1.5;word-break:keep-all}
+#v72cal .v72-head-sum b{color:#ffe07a;font-weight:900}
+#v72cal .v72-head-sum b.first{color:#fff}
+#v72cal .v72-head-sum i{font-style:normal;opacity:.55;margin:0 3px}
+#v72cal .v72-body{padding:7px 8px 8px}
+#v72cal .v72-body[hidden]{display:none}
+#v72cal .v72-bar{display:flex;align-items:center;gap:5px}
+#v72cal .v72-nav{flex:0 0 auto;width:34px;height:36px;border-radius:10px;border:1.5px solid #9cc4a4;background:#fff;color:#1f4a2a;font-size:20px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#v72cal .v72-nav:disabled{opacity:.32;cursor:default}
+#v72cal .v72-sel{flex:1 1 0;min-width:0;height:36px;border-radius:10px;border:1.5px solid #9cc4a4;background:linear-gradient(180deg,#f7fbf6,#e8f3e9);color:#1f4a2a;font-size:13.5px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;white-space:nowrap;padding:0 6px}
+#v72cal .v72-sel i{font-size:9px;color:#4d7a5a}
+#v72cal .v72-sel[aria-expanded="true"]{background:linear-gradient(180deg,#2d7b48,#1f4a2a);border-color:#143d22;color:#fff;box-shadow:0 2px 6px rgba(31,74,42,.30)}
+#v72cal .v72-sel[aria-expanded="true"] i{color:#ffe07a}
+#v72cal .v72-range{margin:4px 1px 0;font-size:9.5px;font-weight:800;color:#6f8179;line-height:1.4}
+#v72cal .v72-range b{color:#1f4a2a;font-weight:900}
+#v72cal .v72-panel{margin-top:6px;border:1.5px solid #9cc4a4;border-radius:11px;background:#f4faf4;padding:6px 7px 7px}
+#v72cal .v72-ph{display:flex;align-items:center;gap:6px;margin:0 0 5px}
+#v72cal .v72-ph b{flex:1 1 auto;text-align:center;font-size:12px;font-weight:900;color:#143d22;letter-spacing:-.02em;line-height:1.4}
+#v72cal .v72-pnav{flex:0 0 auto;width:32px;height:28px;border-radius:8px;border:1.5px solid #9cc4a4;background:#fff;color:#1f4a2a;font-size:11px;font-weight:900;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#v72cal .v72-pnav:disabled{opacity:.32;cursor:default}
+#v72cal .v72-ygrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+#v72cal .v72-yc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;height:40px;border-radius:9px;border:1.5px solid #c4dcc8;background:#fff;color:#1f4a2a;padding:0 2px;cursor:pointer}
+#v72cal .v72-yc b{font-size:11.5px;font-weight:900;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+#v72cal .v72-yc span{font-size:9px;font-weight:800;color:#1f4a2a;line-height:1.15;white-space:nowrap}
+#v72cal .v72-yc.zero span{color:#96a29c}
+#v72cal .v72-yc.past{background:#f4f6f4;border-color:#dde5e0}
+#v72cal .v72-yc.past b,#v72cal .v72-yc.past span{color:#9aa6a0}
+#v72cal .v72-yc.on{border-color:#143d22;background:linear-gradient(180deg,#2d7b48,#1f4a2a);box-shadow:0 2px 5px rgba(31,74,42,.32)}
+#v72cal .v72-yc.on b,#v72cal .v72-yc.on span{color:#fff}
+#v72cal .v72-mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#v72cal .v72-mc{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;min-width:0;height:40px;border-radius:10px;border:1.5px solid #c4dcc8;background:#fff;color:#1f4a2a;cursor:pointer;padding:0 4px}
+#v72cal .v72-mc b{font-size:13px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;line-height:1.2}
+#v72cal .v72-mc span{font-size:9.5px;font-weight:900;border-radius:999px;background:#e2f2e5;color:#1f4a2a;padding:1px 5px;line-height:1.5;white-space:nowrap}
+#v72cal .v72-mc.zero span{background:#eef1ee;color:#8a958f}
+#v72cal .v72-mc.past b{color:#9aa6a0}
+#v72cal .v72-mc.past span{background:#eef1ee;color:#9aa6a0}
+#v72cal .v72-mc.on{border-color:#143d22;background:linear-gradient(180deg,#2d7b48,#1f4a2a);box-shadow:0 2px 5px rgba(31,74,42,.32)}
+#v72cal .v72-mc.on b{color:#fff}
+#v72cal .v72-mc.on span{background:#fff;color:#1f4a2a}
+#v72cal .v72-tabs{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0 0}
+#v72cal .v72-tab{flex:0 0 auto;height:28px;border-radius:999px;border:1.5px solid #b9d8bd;background:#fff;color:#2c4a35;font-size:10.8px;font-weight:900;padding:0 9px;line-height:1;display:inline-flex;align-items:center;cursor:pointer;white-space:nowrap;letter-spacing:-.02em}
+#v72cal .v72-tab.on{background:linear-gradient(180deg,#2d7b48,#1f4a2a);border-color:#143d22;color:#fff;box-shadow:0 2px 5px rgba(31,74,42,.24)}
+#v72cal .v72-cal{margin:7px 0 0;border:1.5px solid #c4dcc8;border-radius:12px;background:#fff;overflow:hidden}
+#v72cal .v72-cal-h{display:flex;align-items:center;gap:4px 6px;padding:8px 10px 4px;flex-wrap:wrap}
+#v72cal .v72-cal-m{font-size:17px;font-weight:900;color:#143d22;letter-spacing:-.03em;line-height:1.25;white-space:nowrap}
+#v72cal .v72-cal-c{margin-left:auto;font-size:9.8px;font-weight:800;color:#3d6e50;white-space:nowrap}
+#v72cal .v72-cal-c b{color:#1f4a2a;font-weight:900}
+#v72cal .v72-wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0 7px;margin-top:2px}
+#v72cal .v72-wd span{text-align:center;font-size:10px;font-weight:900;color:#56655f;padding:2px 0 4px;line-height:1.2;border-bottom:1px solid #e3efe9}
+#v72cal .v72-wd span.sun{color:#c22a2a}
+#v72cal .v72-wd span.sat{color:#1d5fb0}
+#v72cal .v72-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:4px 7px 5px}
+#v72cal .v72-cell{position:relative;height:47px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:1px}
+#v72cal .v72-num{display:flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:50%;font-size:12.5px;font-weight:800;color:#5b6660;line-height:1}
+#v72cal .v72-cell.sun .v72-num{color:#c22a2a}
+#v72cal .v72-cell.sat .v72-num{color:#1d5fb0}
+#v72cal .v72-lu{font-size:8.5px;font-weight:800;line-height:1.25;margin-top:1px;white-space:nowrap;color:#7d8b84}
+#v72cal .v72-cell.best .v72-num{background:radial-gradient(circle at 35% 28%,#2d9a63,#14512d 72%);color:#fff;font-weight:900;font-size:14px;box-shadow:0 0 0 2px #fff,0 0 0 4px #d9a51f,0 2px 5px rgba(20,81,45,.34)}
+#v72cal .v72-cell.best .v72-lu{color:#8a6300;margin-top:4px}
+#v72cal .v72-star{position:absolute;top:-3px;right:-1px;font-size:10px;color:#c9971a;line-height:1;font-weight:900}
+#v72cal .v72-cell.good .v72-num{background:radial-gradient(circle at 35% 28%,#4a95d6,#1c5c96 72%);color:#fff;font-weight:900;font-size:13.5px;box-shadow:0 2px 5px rgba(28,92,150,.34)}
+#v72cal .v72-cell.good .v72-lu{color:#1c5c96}
+#v72cal .v72-cell.son .v72-num{background:#e6f4e8;border:1.5px solid #7db48b;color:#1f4a2a;font-weight:900;font-size:13px}
+#v72cal .v72-cell.son .v72-lu{color:#3f6a4c}
+#v72cal .v72-cell.warn .v72-num{background:#fff4e2;border:1.5px dashed #e1902f;color:#a8560c;font-weight:900;font-size:13px}
+#v72cal .v72-cell.warn .v72-lu{color:#b06a20}
+#v72cal .v72-cell.past .v72-num{background:#eef1ee;border:1px solid #d3dbd6;color:#a7b2ac;font-weight:700;box-shadow:none;font-size:12.5px}
+#v72cal .v72-cell.past .v72-lu{color:#c2cbc6}
+#v72cal .v72-cell.past .v72-star{display:none}
+#v72cal .v72-lg{display:flex;flex-wrap:wrap;gap:2px 9px;padding:5px 10px 6px;border-top:1px dashed #d5e5d7;background:#f9fcf8;font-size:9.5px;font-weight:800;color:#4a5c50;line-height:1.4}
+#v72cal .v72-lg span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+#v72cal .v72-sw{display:inline-block;width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+#v72cal .v72-sw.best{background:#14512d;box-shadow:0 0 0 1.5px #fff,0 0 0 3px #d9a51f}
+#v72cal .v72-sw.good{background:#1c5c96}
+#v72cal .v72-sw.son{background:#e6f4e8;border:1.5px solid #7db48b}
+#v72cal .v72-sw.warn{background:#fff4e2;border:1.5px dashed #e1902f;width:9px;height:9px}
+#v72cal .v72-sw.past{background:#eef1ee;border:1px solid #c9d3ce;width:9px;height:9px}
+#v72cal .v72-list{margin:7px 0 0;border:1.5px solid #c4dcc8;border-radius:12px;background:#fff;overflow:hidden}
+#v72cal .v72-lh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;padding:7px 10px 6px;background:#f1f8ee;border-bottom:1px solid #d8e8d8}
+#v72cal .v72-lh b{font-size:11.5px;font-weight:900;color:#143d22;white-space:nowrap}
+#v72cal .v72-lh em{font-size:10px;font-weight:900;border-radius:999px;padding:1px 7px;line-height:1.6;background:#e0f0e2;color:#1f4a2a;white-space:nowrap}
+#v72cal .v72-lh em.r{background:#fdf0dd;color:#96530b}
+#v72cal .v72-lh em.zero{background:#eef1ee;color:#8a958f}
+#v72cal .v72-row{display:flex;align-items:center;gap:6px;padding:5px 9px;min-height:30px;font-size:11px;font-weight:700;color:#33443d;line-height:1.3}
+#v72cal .v72-row + .v72-row{border-top:1px solid #edf4ed}
+#v72cal .v72-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%}
+#v72cal .v72-row.best .v72-dot{background:#14512d;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px #d9a51f}
+#v72cal .v72-row.good .v72-dot{background:#1c5c96}
+#v72cal .v72-row.son .v72-dot{background:#e6f4e8;border:1.5px solid #7db48b}
+#v72cal .v72-row.warn .v72-dot{background:#fff4e2;border:1.5px dashed #e1902f}
+#v72cal .v72-row.warn{background:#fffcf7}
+#v72cal .v72-dt{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:2px;min-width:48px;font-size:12px;font-weight:900;color:#143d22;white-space:nowrap;letter-spacing:-.02em}
+#v72cal .v72-row.warn .v72-dt{color:#8a5a1c}
+#v72cal .v72-wd2{font-size:10px;font-weight:900;color:#56655f;margin-left:3px}
+#v72cal .v72-row.sat .v72-wd2{color:#1d5fb0}
+#v72cal .v72-row.sun .v72-wd2{color:#c22a2a}
+#v72cal .v72-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+#v72cal .v72-info{font-size:10.3px;color:#5b6d66;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v72cal .v72-info b{font-weight:900;color:#2f4a41}
+#v72cal .v72-tags{display:flex;flex-wrap:wrap;gap:2px 3px}
+#v72cal .v72-tg{display:inline-block;font-size:9.2px;font-weight:900;border-radius:5px;padding:0 4px;line-height:1.65;white-space:nowrap;border:1px solid}
+#v72cal .v72-tg.g{background:#e3f4ea;color:#12563a;border-color:#9ed3b3}
+#v72cal .v72-tg.b{background:#fde8e2;color:#a32618;border-color:#f0b1a5}
+#v72cal .v72-pill{flex:0 0 auto;font-size:9.3px;font-weight:900;border-radius:999px;padding:1px 6px;line-height:1.65;white-space:nowrap;border:1px solid}
+#v72cal .v72-pill.best{background:#14512d;color:#ffe07a;border-color:#143d22}
+#v72cal .v72-pill.good{background:#dcebf8;color:#154d80;border-color:#9cc3e4}
+#v72cal .v72-pill.son{background:#e6f4e8;color:#1f4a2a;border-color:#9cc4a4}
+#v72cal .v72-pill.warn{background:#fdeedd;color:#96530b;border-color:#e8b57c}
+#v72cal .v72-empty{padding:9px 10px;font-size:10.5px;font-weight:700;color:#7c8a84;line-height:1.5;word-break:keep-all;background:#fbfdfc}
+#v72cal .v72-note{margin:7px 1px 0;font-size:10px;line-height:1.5;color:#7c8a84;font-weight:600;word-break:keep-all}
+
 /* ── 토글 숨김 ── */
 .hide-sipsung .r-sipsung{display:none !important}
 .hide-sinsal .r-sinsal{display:none !important}
@@ -5367,6 +5490,358 @@ var MDesc = (function(){
     }
     return [{y:year, m:1}, {y:year, m:2}];
   }
+  /* ══════════════════════════════════════════════════════════════
+     v7.2: ⑤ 이사 길일 달력 · 손 없는 날 + 내 사주 (달력형 · 평상시 기본 접힘 · 년/월 버튼 선택기 · 필터)
+     · 임의의 양력 날짜의 일진(MR.dayIdx60)·음력(MR.solarToLunar)을 기준으로 본인 사주 ch 에 대해 실시간 계산
+     · 피할 날: 일지·띠 沖 / 일지·띠 刑(삼형·자형) / 일주(日柱) 기준 空亡(ch.gongmang.day)
+     · 좋은 기운: 천을귀인(ch.cheoneulAll) / 용신·희신 오행(v4Yongsin — yong[0]=용신, yong[1]=보완) / 일지·띠 六合·三合
+     · 등급: ★ 최상(손 없는 날 ∩ 피할 날 0 ∩ 가점 1+) · ● 사주 길일(피할 날 0 ∩ 핵심 가점) ·
+             ○ 손 없는 날(무난) · △ 주의(손 없는 날 ∩ 충·형·공망) · 지난 날은 흐림
+     · 핵심 가점 점수: 천을귀인 3 · 합(육합·삼합) 1 · 용신 2 · 희신 1 → 3점 이상이면 ● 사주 길일
+     ══════════════════════════════════════════════════════════════ */
+  var MY_MIN = 2020, MY_MAX = 2039, MY_PAGE = 10;
+  var V72_WD = ["일","월","화","수","목","금","토"];
+  var V72_YH = [1,0,11,10,9,8,7,6,5,4,3,2];       /* 육합: 子丑 寅亥 卯戌 辰酉 巳申 午未 */
+  var V72_SON_LD = {9:1,10:1,19:1,20:1,29:1,30:1}; /* 손 없는 날 = 음력 9·10·19·20·29·30일 */
+  var M72 = { chart:null, base:null, open:false, picker:null, filter:"all", year:null, month:null, ypage:null, cache:{} };
+
+  function v72Chung(a, b){ return (a - b + 12) % 12 === 6; }
+  function v72Hyeong(a, b){
+    if (a === b) return a === 4 || a === 6 || a === 9 || a === 11;   /* 辰辰·午午·酉酉·亥亥 자형 */
+    var lo = Math.min(a, b), hi = Math.max(a, b);
+    if (lo === 2 && (hi === 5 || hi === 8)) return true;             /* 寅巳·寅申 (寅巳申) */
+    if (lo === 5 && hi === 8) return true;                            /* 巳申 */
+    if (lo === 1 && (hi === 7 || hi === 10)) return true;             /* 丑戌·丑未 (丑戌未) */
+    if (lo === 7 && hi === 10) return true;                           /* 戌未 */
+    if (lo === 0 && hi === 3) return true;                            /* 子卯 */
+    return false;
+  }
+  function v72Yukhap(a, b){ return V72_YH[a] === b; }
+  function v72Samhap(a, b){ return a !== b && a % 4 === b % 4; }   /* 申子辰·巳酉丑·寅午戌·亥卯未 */
+
+  /* 하루치 사주 길일 판정 — yong: v4Yongsin(F).yong ([0]=용신, 뒤는 보완(희신)) */
+  function v72Day(ch, yong, y, m, d){
+    var idx = MR.dayIdx60(y, m, d), ds = idx % 10, db = idx % 12;
+    var lu = MR.solarToLunar(y, m, d);
+    var son = !!(lu && V72_SON_LD[lu.d]);
+    var bad = [], good = [];
+    var labs = [["일지", ch.dayBranch], ["띠", ch.yearBranch]];
+    for (var i = 0; i < labs.length; i++){
+      var lab = labs[i][0], br = labs[i][1];
+      if (v72Chung(db, br)){ var t1 = lab + " 충"; if (bad.indexOf(t1) < 0) bad.push(t1); }
+      if (v72Hyeong(db, br)){ var t2 = lab + " 형"; if (bad.indexOf(t2) < 0) bad.push(t2); }
+    }
+    if (ch.gongmang.day.indexOf(db) >= 0) bad.push("공망");
+    var cheon = ch.cheoneulAll.indexOf(db) >= 0;
+    if (cheon) good.push("천을귀인");
+    /* 육합·삼합 — 일지와 띠가 같은 지지면 한 번만 */
+    var seen = [], hap = 0;
+    for (var j = 0; j < labs.length; j++){
+      var br2 = labs[j][1];
+      if (seen.indexOf(br2) >= 0) continue;
+      seen.push(br2);
+      var rel = v72Yukhap(db, br2) ? "육합" : (v72Samhap(db, br2) ? "삼합" : "");
+      if (!rel) continue;
+      hap++;
+      var pl = [];
+      if (ch.dayBranch === br2) pl.push("일지");
+      if (ch.yearBranch === br2) pl.push("띠");
+      good.push(pl.join("·") + " " + rel);
+    }
+    var els = [MR.STEM_EL[ds], MR.BR_EL[db]];
+    var yongHit = 0, huiHit = 0, seenEl = [];
+    for (var k = 0; k < yong.length; k++){
+      var e = yong[k];
+      if (els.indexOf(e) < 0 || seenEl.indexOf(e) >= 0) continue;
+      seenEl.push(e);
+      if (k === 0){ yongHit++; good.push("용신 " + ELH[e]); }
+      else { huiHit++; good.push("희신 " + ELH[e]); }
+    }
+    var anyGood = cheon || hap > 0 || yongHit > 0 || huiHit > 0;
+    var corePts = (cheon ? 3 : 0) + hap + yongHit * 2 + huiHit;
+    var core = corePts >= 3;
+    var grade = null;
+    if (son && !bad.length && anyGood) grade = "best";
+    else if (!bad.length && core) grade = "good";
+    else if (son && !bad.length) grade = "son";
+    else if (son && bad.length) grade = "warn";
+    return { y:y, m:m, d:d, wd:V72_WD[new Date(Date.UTC(y, m - 1, d)).getUTCDay()], idx:idx, gz:H[ds] + BH[db],
+             lm:lu ? lu.m : 0, ld:lu ? lu.d : 0, leap:lu ? !!lu.leap : false,
+             son:son, bad:bad, good:good, grade:grade, score:corePts };
+  }
+  function v72Month(ch, yong, yy, mm, now){
+    var dim = new Date(Date.UTC(yy, mm, 0)).getUTCDate();
+    var days = [], best = [], good = [], son = [], warn = [], pastMarks = [];
+    for (var d = 1; d <= dim; d++){
+      var x = v72Day(ch, yong, yy, mm, d);
+      x.past = (yy < now.y) || (yy === now.y && mm < now.m) || (yy === now.y && mm === now.m && d < now.d);
+      days.push(x);
+      if (!x.grade) continue;
+      if (x.past){ pastMarks.push(x); continue; }
+      if (x.grade === "best") best.push(x);
+      else if (x.grade === "good") good.push(x);
+      else if (x.grade === "son") son.push(x);
+      else warn.push(x);
+    }
+    return { y:yy, m:mm, days:days, best:best, good:good, son:son, warn:warn, pastMarks:pastMarks };
+  }
+  function v72Year(ch, yong, yy){
+    if (M72.cache[yy]) return M72.cache[yy];
+    var now = MR.kstNow();
+    var months = [], cnt = { best:0, good:0, son:0, warn:0 };
+    for (var mm = 1; mm <= 12; mm++){
+      var mo = v72Month(ch, yong, yy, mm, now);
+      months.push(mo);
+      cnt.best += mo.best.length; cnt.good += mo.good.length; cnt.son += mo.son.length; cnt.warn += mo.warn.length;
+    }
+    var r = { year:yy, months:months, cnt:cnt };
+    M72.cache[yy] = r;
+    return r;
+  }
+  function v72Total(ch, yong, year){
+    var best = [], good = [], son = 0, warn = 0;
+    for (var yy = year; yy <= year + 1; yy++){
+      if (yy < MY_MIN || yy > MY_MAX) continue;
+      var yd = v72Year(ch, yong, yy);
+      for (var m = 0; m < 12; m++){
+        var mo = yd.months[m];
+        mo.best.forEach(function(x){ best.push(x); });
+        mo.good.forEach(function(x){ good.push(x); });
+        son += mo.son.length; warn += mo.warn.length;
+      }
+    }
+    return { best:best, good:good, son:son, warn:warn };
+  }
+  function myPageStart(y){ return Math.max(MY_MIN, Math.min(MY_MAX - MY_PAGE + 1, y - 1)); }
+  function v72Ensure(ch, F, year){
+    var yong = v4Yongsin(F).yong;
+    if (M72.chart !== ch || M72.base !== year){
+      M72.chart = ch; M72.base = year;
+      M72.open = false; M72.picker = null; M72.filter = "all";
+      M72.year = null; M72.month = null; M72.ypage = null; M72.cache = {};
+    }
+    if (M72.year == null || M72.month == null){
+      /* 기본 선택 달 — 기준 두 해(기준 연도·다음 해) 가운데 가장 빠른 ★ 최상일이 있는 달.
+         ★ 최상일이 없으면 가장 빠른 ● 사주 길일이 있는 달. 2026-12-29 기준 이정호 → 2027년 1월 */
+      var defY = null, defM = null, k, yy, yd, i;
+      for (k = 0; k < 2 && defY == null; k++){
+        yy = year + k;
+        if (yy < MY_MIN || yy > MY_MAX) continue;
+        yd = v72Year(ch, yong, yy);
+        for (i = 0; i < 12; i++){ if (yd.months[i].best.length){ defY = yy; defM = i + 1; break; } }
+      }
+      for (k = 0; k < 2 && defY == null; k++){
+        yy = year + k;
+        if (yy < MY_MIN || yy > MY_MAX) continue;
+        yd = v72Year(ch, yong, yy);
+        for (i = 0; i < 12; i++){ if (yd.months[i].good.length){ defY = yy; defM = i + 1; break; } }
+      }
+      if (defY == null){
+        defY = Math.max(MY_MIN, Math.min(MY_MAX, year));
+        defM = (defY === ch.curYear) ? ch.curMonth : 1;
+      }
+      M72.year = defY; M72.month = defM;
+    }
+    if (M72.ypage == null) M72.ypage = myPageStart(M72.year);
+    return yong;
+  }
+  function v72AdjustMonth(ch, F, yy){
+    var yong = v4Yongsin(F).yong;
+    var yd = v72Year(ch, yong, yy), i;
+    for (i = 0; i < 12; i++){ if (yd.months[i].best.length){ M72.month = i + 1; return; } }
+    for (i = 0; i < 12; i++){ if (yd.months[i].good.length){ M72.month = i + 1; return; } }
+    var now = MR.kstNow();
+    if (yy === now.y) M72.month = now.m;
+    else if (yy < now.y) M72.month = 1;
+  }
+  function v72Act(kind, val, ch, year){
+    var F = v4Facts(ch, year);
+    v72Ensure(ch, F, year);
+    if (kind === "toggle"){
+      M72.open = !M72.open; M72.picker = null;
+    } else if (kind === "pick"){
+      var pk = (val === "month") ? "month" : "year";
+      M72.picker = (M72.picker === pk) ? null : pk;
+      if (M72.picker === "year") M72.ypage = myPageStart(M72.year);
+    } else if (kind === "ypage"){
+      var step = (+val < 0) ? -MY_PAGE : MY_PAGE;
+      M72.ypage = Math.max(MY_MIN, Math.min(MY_MAX - MY_PAGE + 1, (M72.ypage == null ? myPageStart(M72.year) : M72.ypage) + step));
+    } else if (kind === "year"){
+      var yy = parseInt(val, 10);
+      if (yy >= MY_MIN && yy <= MY_MAX){ M72.year = yy; v72AdjustMonth(ch, F, yy); }
+      M72.picker = null;
+    } else if (kind === "month"){
+      var mm = parseInt(val, 10);
+      if (mm >= 1 && mm <= 12) M72.month = mm;
+      M72.picker = null;
+    } else if (kind === "nav"){
+      var dir = (+val < 0) ? -1 : 1;
+      var y = M72.year, m = M72.month + dir;
+      if (m < 1){ m = 12; y--; }
+      if (m > 12){ m = 1; y++; }
+      if (y >= MY_MIN && y <= MY_MAX){ M72.year = y; M72.month = m; }
+      M72.picker = null;
+    } else if (kind === "filter"){
+      M72.filter = (val === "best" || val === "son" || val === "good") ? val : "all";
+    }
+    return true;
+  }
+  function v72Pass(g, f){
+    if (!g) return false;
+    if (f === "best") return g === "best";
+    if (f === "son") return g === "best" || g === "son" || g === "warn";
+    if (f === "good") return g === "best" || g === "good";
+    return true;
+  }
+  function v72Block(ch, F, year){
+    var yong = v72Ensure(ch, F, year);
+    var now = MR.kstNow();
+    var tot = v72Total(ch, yong, year);
+    var totGood = tot.best.length + tot.good.length;
+    var selY = M72.year, selM = M72.month, pick = M72.picker, opened = M72.open, filt = M72.filter;
+    var yd = v72Year(ch, yong, selY);
+    var mo = yd.months[selM - 1];
+    var fb = tot.best[0], fg = tot.good[0];
+    var sumTxt;
+    if (tot.best.length || totGood){
+      var lead = fb
+        ? ('가장 빠른 최상일 <b class="first">' + fb.y + '.' + fb.m + '.' + fb.d + '(' + fb.wd + ') ' + fb.gz + '일</b>')
+        : ('가장 빠른 사주 길일 <b class="first">' + fg.y + '.' + fg.m + '.' + fg.d + '(' + fg.wd + ') ' + fg.gz + '일</b>');
+      sumTxt = '<b>최상 ' + tot.best.length + '일</b><i>·</i>사주 길일 <b>' + totGood + '일</b><i>·</i>' + lead;
+    } else {
+      sumTxt = '<b>최상 0일</b><i>·</i>사주 길일 <b>0일</b>';
+    }
+    var h = '<div class="v59-det v72" id="v72cal" data-year="' + year + '" data-my="' + selY + '" data-mm="' + selM + '" data-mf="' + filt + '" data-mopen="' + (opened ? '1' : '0') + '" data-mpanel="' + (pick || 'none') + '">';
+    /* ── 헤더 배너 (평상시 접힘 · 누르면 펼침) ── */
+    h += '<button type="button" class="v72-head" data-mtoggle="1" aria-expanded="' + (opened ? 'true' : 'false') + '" aria-controls="v72body">' +
+      '<span class="v72-head-top">' +
+        '<span class="v72-head-t"><span class="v72-head-no">⑤</span>이사 길일 달력 · 손 없는 날 + 내 사주</span>' +
+        '<span class="v72-head-tg">' + (opened ? '접기' : '달력 펼치기') + ' <i aria-hidden="true">' + (opened ? '▴' : '▾') + '</i></span>' +
+      '</span>' +
+      '<span class="v72-head-sum" id="v72sum">' + sumTxt + '</span>' +
+    '</button>';
+    h += '<div class="v72-body" id="v72body"' + (opened ? '' : ' hidden') + '>';
+    /* ── 년/월 버튼 선택기 바 (‹ [2027년 ▾] [1월 ▾] ›) ── */
+    var atMin = (selY <= MY_MIN && selM <= 1), atMax = (selY >= MY_MAX && selM >= 12);
+    h += '<div class="v72-bar">' +
+      '<button type="button" class="v72-nav" data-mnav="-1" aria-label="이전 달"' + (atMin ? ' disabled' : '') + '>‹</button>' +
+      '<button type="button" class="v72-sel" data-mpick="year" aria-expanded="' + (pick === 'year' ? 'true' : 'false') + '" aria-controls="v72yPanel">' + selY + '년 <i aria-hidden="true">▾</i></button>' +
+      '<button type="button" class="v72-sel" data-mpick="month" aria-expanded="' + (pick === 'month' ? 'true' : 'false') + '" aria-controls="v72mPanel">' + selM + '월 <i aria-hidden="true">▾</i></button>' +
+      '<button type="button" class="v72-nav" data-mnav="1" aria-label="다음 달"' + (atMax ? ' disabled' : '') + '>›</button>' +
+    '</div>';
+    var rStart = (year === now.y) ? now.m : 1, rEnd = Math.min(MY_MAX, year + 1);
+    h += '<div class="v72-range">기준 기간 <b>' + year + '년 ' + rStart + '월 ~ ' + rEnd + '년 12월</b> · 오늘 ' + now.y + '.' + now.m + '.' + now.d + ' 기준</div>';
+
+    /* ── 년 선택 패널 (2020~2039 · ◀ ▶ 10년 페이지 · 칸마다 그 해 ★ 최상 일수) ── */
+    if (pick === "year"){
+      var ys = (M72.ypage == null) ? myPageStart(selY) : M72.ypage;
+      h += '<div class="v72-panel v72-yp" id="v72yPanel">';
+      h += '<div class="v72-ph">' +
+        '<button type="button" class="v72-pnav" data-myp="-1" aria-label="이전 연도"' + (ys <= MY_MIN ? ' disabled' : '') + '>◀</button>' +
+        '<b>' + ys + '년 ~ ' + (ys + 9) + '년</b>' +
+        '<button type="button" class="v72-pnav" data-myp="1" aria-label="다음 연도"' + (ys + 9 >= MY_MAX ? ' disabled' : '') + '>▶</button>' +
+      '</div><div class="v72-ygrid">';
+      for (var yy2 = ys; yy2 <= ys + 9; yy2++){
+        var yc = v72Year(ch, yong, yy2).cnt.best;
+        var ycl = (yy2 === selY) ? ' on' : ((yy2 < now.y) ? ' past' : (!yc ? ' zero' : ''));
+        h += '<button type="button" class="v72-yc' + ycl + '" data-myear="' + yy2 + '" aria-pressed="' + (yy2 === selY ? 'true' : 'false') + '" aria-label="' + yy2 + '년 최상 길일 ' + yc + '일">' +
+          '<b>' + yy2 + '년</b><span>★ ' + yc + '일</span></button>';
+      }
+      h += '</div></div>';
+    }
+
+    /* ── 월 선택 패널 (3×4 그리드 · 칸마다 그 달 ★ 최상 일수) ── */
+    if (pick === "month"){
+      h += '<div class="v72-panel v72-mp" id="v72mPanel"><div class="v72-ph"><b>' + selY + '년 · 월 선택</b></div><div class="v72-mgrid">';
+      for (var m3 = 1; m3 <= 12; m3++){
+        var c3 = yd.months[m3 - 1].best.length;
+        var pastMo = (selY < now.y) || (selY === now.y && m3 < now.m);
+        var mcl = (m3 === selM ? ' on' : '') + (pastMo ? ' past' : (!c3 ? ' zero' : ''));
+        h += '<button type="button" class="v72-mc' + mcl + '" data-mmonth="' + m3 + '" aria-pressed="' + (m3 === selM ? 'true' : 'false') + '" aria-label="' + selY + '년 ' + m3 + '월 최상 길일 ' + c3 + '일">' +
+          '<b>' + m3 + '월</b><span>★ ' + c3 + '일</span></button>';
+      }
+      h += '</div></div>';
+    }
+
+    /* ── 필터 탭 ── */
+    var ftabs = [["all","전체"],["best","★ 최상만"],["son","손 없는 날"],["good","사주 길일"]];
+    h += '<div class="v72-tabs" role="tablist" aria-label="이사 길일 필터">';
+    ftabs.forEach(function(t){
+      h += '<button type="button" class="v72-tab' + (filt === t[0] ? ' on' : '') + '" data-mfilter="' + t[0] + '" role="tab" aria-selected="' + (filt === t[0] ? 'true' : 'false') + '">' + t[1] + '</button>';
+    });
+    h += '</div>';
+
+    /* ── 달력 ── */
+    var first = new Date(Date.UTC(selY, selM - 1, 1)).getUTCDay();
+    var dim = new Date(Date.UTC(selY, selM, 0)).getUTCDate();
+    h += '<div class="v72-cal">';
+    h += '<div class="v72-cal-h"><span class="v72-cal-m">' + selY + '년 ' + selM + '월</span><span class="v72-cal-c">★ <b>' + mo.best.length + '</b> · ● <b>' + mo.good.length + '</b> · ○ <b>' + mo.son.length + '</b> · △ <b>' + mo.warn.length + '</b></span></div>';
+    h += '<div class="v72-wd">' + V72_WD.map(function(d, i){ return '<span class="' + (i === 0 ? 'sun' : (i === 6 ? 'sat' : '')) + '">' + d + '</span>'; }).join('') + '</div>';
+    h += '<div class="v72-grid">';
+    for (var i0 = 0; i0 < first; i0++) h += '<div class="v72-cell blank"></div>';
+    for (var d2 = 1; d2 <= dim; d2++){
+      var r2 = mo.days[d2 - 1];
+      var col = (first + d2 - 1) % 7;
+      var cls = (col === 0 ? ' sun' : (col === 6 ? ' sat' : ''));
+      var showMark = !!(r2.grade && v72Pass(r2.grade, filt));
+      if (showMark) cls += ' ' + r2.grade;
+      if (showMark && r2.past) cls += ' past';
+      var luT = showMark ? ((r2.leap ? '윤' : '') + r2.lm + '.' + r2.ld) : '';
+      var star = (showMark && r2.grade === 'best' && !r2.past) ? '<i class="v72-star">★</i>' : '';
+      h += '<div class="v72-cell' + cls + '" data-mday="' + d2 + '" data-mg="' + (r2.grade || '') + '">' + star + '<span class="v72-num">' + d2 + '</span>' + (luT ? '<span class="v72-lu">' + luT + '</span>' : '') + '</div>';
+    }
+    h += '</div>';
+    h += '<div class="v72-lg">' +
+      '<span><i class="v72-sw best"></i>★ 최상(손 없는 날+사주 길일)</span>' +
+      '<span><i class="v72-sw good"></i>● 사주 길일</span>' +
+      '<span><i class="v72-sw son"></i>○ 손 없는 날</span>' +
+      '<span><i class="v72-sw warn"></i>△ 충·형·공망 주의</span>' +
+      (mo.pastMarks.length ? '<span><i class="v72-sw past"></i>지난 날</span>' : '') + '</div>';
+    h += '</div>';
+
+    /* ── 달력 아래 리스트 — 양력·요일 · 음력 · 일진 간지 · 이유 태그 ── */
+    var listItems = [];
+    [["best", mo.best], ["good", mo.good], ["son", mo.son], ["warn", mo.warn]].forEach(function(c){
+      if (!v72Pass(c[0], filt)) return;
+      c[1].forEach(function(x){ listItems.push(x); });
+    });
+    listItems.sort(function(a, b){ return a.d - b.d; });
+    var moGood = mo.best.length + mo.good.length;
+    h += '<div class="v72-list">';
+    h += '<div class="v72-lh"><b>' + selY + '년 ' + selM + '월</b>' +
+      '<em' + (mo.best.length ? '' : ' class="zero"') + '>★ 최상 ' + mo.best.length + '일</em>' +
+      '<em' + (moGood ? '' : ' class="zero"') + '>사주 길일 ' + moGood + '일</em>' +
+      (mo.warn.length ? '<em class="r">△ 주의 ' + mo.warn.length + '일</em>' : '') +
+      '</div>';
+    if (!listItems.length){
+      var msg;
+      if (mo.pastMarks.length) msg = '지난 달입니다 — 달력의 흐린 날만 참고로 보여 드립니다.';
+      else if (filt === 'all') msg = '이 달에는 손 없는 날도 사주 길일도 없습니다.';
+      else msg = '이 달에는 조건에 맞는 날이 없습니다.';
+      h += '<div class="v72-empty">' + msg + '</div>';
+    } else {
+      listItems.forEach(function(x){
+        var wkc = (x.wd === '토') ? ' sat' : ((x.wd === '일') ? ' sun' : '');
+        var tags = '';
+        x.good.forEach(function(t){ tags += '<span class="v72-tg g">' + t + '</span>'; });
+        x.bad.forEach(function(t){ tags += '<span class="v72-tg b">' + t + '</span>'; });
+        var pill = (x.grade === 'best') ? '★ 최상' : ((x.grade === 'good') ? '● 사주 길일' : ((x.grade === 'son') ? '○ 손 없는 날' : '△ 주의'));
+        h += '<div class="v72-row ' + x.grade + wkc + '">' +
+          '<span class="v72-dot"></span>' +
+          '<span class="v72-dt">' + x.m + '/' + x.d + '<em class="v72-wd2">' + x.wd + '</em></span>' +
+          '<span class="v72-mid"><span class="v72-info">음 ' + (x.leap ? '윤' : '') + x.lm + '.' + x.ld + ' · <b>' + x.gz + '</b></span>' +
+          (tags ? '<span class="v72-tags">' + tags + '</span>' : '') + '</span>' +
+          '<span class="v72-pill ' + x.grade + '">' + pill + '</span>' +
+          '</div>';
+      });
+    }
+    h += '</div>';
+    h += '<p class="v72-note">※ 손 없는 날(음력 9·10·19·20·29·30일)과 본인 사주를 함께 봅니다. 피할 날 — 일지·띠 沖·刑, 일주 기준 空亡(공망). 기운 — 천을귀인·용신/희신 오행·육합·삼합. ★ 최상은 손 없는 날과 사주 길일이 겹친 대길일(사주 길일 수에 포함)입니다.</p>';
+    h += '</div></div>';
+    return h;
+  }
+  function v72Html(ch, year){ return v72Block(ch, v4Facts(ch, year), year); }
+
   function v59DirBlock(ch, F, year){
     var info = v59DirInfo(ch, year);
     var dj = info.dj, ss = info.ss, oh = info.oh, tt = info.tt;
@@ -5424,19 +5899,8 @@ var MDesc = (function(){
     }
     h += '<div class="v59-det"><div class="v59-det-h"><span class="v59-no n1">④</span>띠별 반안살·천살' +
       '<span class="v59-bd b1">반안 ' + BH[tt.banBr] + ' ' + V59_DIRS[tt.ban] + '</span><span class="v59-bd b2">천살 ' + BH[tt.cheonBr] + ' ' + V59_DIRS[tt.cheon] + '</span></div><p>' + ttiTxt + '</p></div>';
-    /* ⑤ 손 없는 날 */
-    var mons = v59SonMonths(ch, year);
-    h += '<div class="v59-det"><div class="v59-det-h"><span class="v59-no n1">⑤</span>손 없는 날 <span class="v59-bd b0">음력 9·10·19·20·29·30일</span></div>' +
-      '<p>손(損)이 하늘로 올라가 방위를 가리지 않는다는 민속 날입니다. 다가오는 두 달의 양력 날짜와 음력을 함께 추립니다.</p>';
-    mons.forEach(function(mm){
-      var days = v59SonDays(mm.y, mm.m);
-      h += '<div class="v59-son-m">' + mm.y + '년 ' + mm.m + '월</div><div class="v59-son-row">';
-      days.forEach(function(x){
-        h += '<span class="v59-date">' + x.m + '/' + x.d + ' (' + x.wd + ')<small>음 ' + (x.leap ? '윤' : '') + x.lm + '.' + x.ld + '</small></span>';
-      });
-      h += '</div>';
-    });
-    h += '</div>';
+    /* ⑤ 이사 길일 달력 (v7.2) — 손 없는 날 + 내 사주 맞춤 달력형 */
+    h += v72Block(ch, F, year);
     h += '</div>';
     h += '</div>';
     return h;
@@ -5930,7 +6394,8 @@ var MDesc = (function(){
   };
 
   return { describe: describe, extrasOf: extrasOf, tgPrinciple: tgPrinciple, overviewHtml: overviewHtml, overviewOf: overviewOf, v56Flow: v56Flow, v51Score: v51Score, v51Grade: v51Grade,
-           v59DirInfo: v59DirInfo, v59SonDays: v59SonDays, v59Polar: v59Polar, v59ArcPath: v59ArcPath, v59N1: v59N1 };
+           v59DirInfo: v59DirInfo, v59SonDays: v59SonDays, v59Polar: v59Polar, v59ArcPath: v59ArcPath, v59N1: v59N1,
+           v72Html: v72Html, v72Act: v72Act, v72Day: v72Day, v72Year: v72Year, v72Total: v72Total };
 })();
 
 /* ══════════════════════════════════════════════════════════════════
@@ -9166,6 +9631,27 @@ var V60 = (function(){
       if (f && !f.disabled){ try { f.focus({ preventScroll:true }); } catch(err){} }
     }
   }
+  /* v7.2: ⑤ 이사 길일 달력 섹션만 다시 그린다 — 나침반·다른 카드 무손상 */
+  function redrawMoveCal(srcEl){
+    var box = $("v72cal");
+    if (!box || !S.chart) return;
+    var tmp = document.createElement("div");
+    tmp.innerHTML = MDesc.v72Html(S.chart, S.selYear);
+    var nw = tmp.firstElementChild;
+    if (!nw) return;
+    box.parentNode.replaceChild(nw, box);
+    if (srcEl && srcEl.hasAttribute){
+      var sel = "[data-mtoggle]";
+      if (srcEl.hasAttribute("data-mpick")) sel = '[data-mpick="' + srcEl.getAttribute("data-mpick") + '"]';
+      else if (srcEl.hasAttribute("data-mnav")) sel = '[data-mnav="' + srcEl.getAttribute("data-mnav") + '"]';
+      else if (srcEl.hasAttribute("data-myp")) sel = '[data-myp="' + srcEl.getAttribute("data-myp") + '"]';
+      else if (srcEl.hasAttribute("data-myear")) sel = '[data-myear="' + srcEl.getAttribute("data-myear") + '"]';
+      else if (srcEl.hasAttribute("data-mmonth")) sel = '[data-mmonth="' + srcEl.getAttribute("data-mmonth") + '"]';
+      else if (srcEl.hasAttribute("data-mfilter")) sel = '[data-mfilter="' + srcEl.getAttribute("data-mfilter") + '"]';
+      var f = nw.querySelector(sel);
+      if (f && !f.disabled){ try { f.focus({preventScroll:true}); } catch(err){} }
+    }
+  }
   /* v6.2: ① 궁합 기운 흐름 아코디언 — 한 번에 한 행만, 열린 행 다시 탭하면 닫힘 */
   function syncCompatFlow(){
     var box = $("v60flow"); if (!box) return;
@@ -9906,6 +10392,22 @@ var V60 = (function(){
       else if (wac.hasAttribute("data-wmonth")){ wkKind = "month"; wkVal = wac.getAttribute("data-wmonth"); }
       V60.weddingAct(wkKind, wkVal, S.chart, S.chartB, S.selYear);
       redrawWedding(wac);
+      return;
+    }
+    /* v7.2: ⑤ 이사 길일 달력 — 펼침/접기 · 년/월 선택기 · 연도 페이지 · 필터 · 한 달 이동 */
+    var mac = e.target.closest("#v72cal [data-mtoggle], #v72cal [data-mpick], #v72cal [data-mnav], #v72cal [data-myp], #v72cal [data-myear], #v72cal [data-mmonth], #v72cal [data-mfilter]");
+    if (mac && S.chart && S.v4 === "contract"){
+      if (mac.disabled) return;
+      var mkind = "", mval = "";
+      if (mac.hasAttribute("data-mtoggle")){ mkind = "toggle"; mval = "1"; }
+      else if (mac.hasAttribute("data-mpick")){ mkind = "pick"; mval = mac.getAttribute("data-mpick"); }
+      else if (mac.hasAttribute("data-mnav")){ mkind = "nav"; mval = mac.getAttribute("data-mnav"); }
+      else if (mac.hasAttribute("data-myp")){ mkind = "ypage"; mval = mac.getAttribute("data-myp"); }
+      else if (mac.hasAttribute("data-myear")){ mkind = "year"; mval = mac.getAttribute("data-myear"); }
+      else if (mac.hasAttribute("data-mmonth")){ mkind = "month"; mval = mac.getAttribute("data-mmonth"); }
+      else if (mac.hasAttribute("data-mfilter")){ mkind = "filter"; mval = mac.getAttribute("data-mfilter"); }
+      MDesc.v72Act(mkind, mval, S.chart, S.selYear);
+      redrawMoveCal(mac);
       return;
     }
     /* v6.2: ① 궁합 기운 흐름 아코디언 — 한 번에 한 행만 열림 */
