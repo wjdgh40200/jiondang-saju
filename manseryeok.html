@@ -1263,6 +1263,22 @@ body.naming-solo .foot{display:none !important}
 .v68-ob i{font-style:normal;font-weight:900;color:#156b2a}
 .v68-me{margin:1px 0 0;font-size:11px;font-weight:700;color:#5a5088;line-height:1.4;word-break:keep-all}
 
+/* ── v7.1: 카드 탭 → 상세 4격 펼침 · 더 보기 · 남아/여아 배지 ── */
+.v68-res-h{flex-wrap:wrap;row-gap:1px}
+.v68-card[role="button"]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v68-arw{flex:0 0 auto;margin-left:1px;font-size:9px;font-weight:800;color:#7f74b5;white-space:nowrap;line-height:1.2;transition:transform .15s}
+.v68-card.open .v68-arw{color:#463a8e}
+.v68-det{display:none}
+.v68-card.open .v68-det{display:block}
+.v68-det .v68-grid{margin-top:4px}
+.v68-card.open{border-color:#8c7bd0;box-shadow:0 2px 8px rgba(70,58,142,.14)}
+.v71-more{display:block;width:100%;margin:2px 0 6px;padding:9px 6px;border:1.5px dashed #b3a5dd;border-radius:10px;background:#fbfaff;color:#5c4f9e;font-family:inherit;font-size:12.5px;font-weight:900;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v71-more:active{background:#f1edfb}
+.v71-gb{display:inline-block;margin-left:5px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:900;line-height:1.6;vertical-align:1px;border:1px solid;white-space:nowrap}
+.v71-gb.m{color:#1f4f8f;background:#e8f0fd;border-color:#b9cdf0}
+.v71-gb.f{color:#a13a6a;background:#fdeef4;border-color:#f2c4d7}
+.v71-sort{margin:0 0 5px;font-size:9.5px;font-weight:700;color:#8f84c2;line-height:1.35}
+
 /* 기존 이름 풀이 */
 .v68-drow{display:flex;align-items:center;gap:5px;padding:4px 11px 0;flex-wrap:wrap}
 .v68-dsum{display:flex;align-items:center;gap:6px;margin:0 0 4px;padding:4px 9px;border-radius:10px;border:1.5px solid #e3cc93;background:linear-gradient(180deg,#fffbf0,#fbf3dc)}
@@ -7297,6 +7313,7 @@ var V60 = (function(){
     diagSylls: null, diagPicks: null, diagDirect: -1, diagDirTmp: null, diagMore: {},
     shopInd: 0, shopStyle: 0, first: "", avoid: "",
     applied: false, directChart: null,
+    showN: 12, genderManual: false, sig: "",
     dGender: "M", dCal: "S", dLeap: false, dUnknown: false
   };
   function v68ResetState(){
@@ -7306,6 +7323,8 @@ var V60 = (function(){
     /* v6.9: 새 사주 계산 시 성씨 자동 기본값·음절 선택기 상태 초기화 */
     V68.surManual = false; V68.surKo = "정"; V68.surIdx = 0;
     V68.diagSylls = null; V68.diagPicks = null; V68.diagDirect = -1; V68.diagDirTmp = null; V68.diagMore = {};
+    /* v7.1: 새 사주 계산 → 성별 자동 연동으로 되돌리고 표시 개수 초기화 */
+    V68.showN = 12; V68.genderManual = false; V68.sig = "";
   }
 
   /* 받침에 따른 조사 선택 (a: 받침 있을 때, b: 없을 때) */
@@ -7521,67 +7540,182 @@ var V60 = (function(){
     row.q = v68NameQ(row);
     return row;
   }
-  function v68GenNames(sur, chart){
-    var g = V68.gender, bit = V68_MOOD_BIT[V68.mood] || 0;
-    var all = [], pool = [], c;
-    for (c in V68_H){
-      var e = V68_H[c];
-      if (e.k !== 1) continue;   /* v7.0: k=2 확장 사전은 추천 풀 제외(무회귀·속도) */
+  /* ── v7.1: ✍️ 새 이름 짓기 남·여 완전 분리 · 추천 확대(기본 12 · 더 보기 24개씩 · 최대 50) ── */
+  var V71_FIRST = 12, V71_STEP = 24, V71_MAX = 50;
+  /* 남아·여아 전용 이름 풀 — k=1 한자음 103음절 안에서 실제로 쓰는 자연스러운 한국 이름만, 두 목록의 겹침 0 */
+  var V71_NAMES = {
+    M: "도윤 하준 시우 서준 지호 건우 현우 민준 우진 유준 정우 준서 승우 태윤 연우 도현 준혁 재윤 시윤 지훈 예준 시후 은우 수호 주원 지환 서진 도훈 승현 재현 민성 준영 영준 정민 민규 규민 현성 재민 민혁 동현 동윤 동훈 동민 정훈 정현 정호 성호 성준 승민 승호 승준 태준 태현 태민 태성 태호 태영 태우 태건 건호 건희 지후 지성 지현 우현 우성 우석 우빈 유빈 유찬 유현 준호 준우 준성 준현 준수 준석 민호 민수 민우 민재 민기 민석 민찬 민영 현준 현민 현호 현석 현수 성우 성빈 재성 재호 재원 재준 재훈 재혁 재영 동진 동준 동우 영민 영훈 영현 영호 영수 영재 영진 영빈 승재 승진 승찬 승규 승건 태규 상현 상준 상우 상민 상훈 강민 강현 강호 강우 규현 규성 규진 진우 진호 진혁 진성 진원 진규 철민 철호 철현 철진 철우 석현 석민 석우 병호 병민 덕현 광호 인호 인성 인우 한준 한결 한성 한호 원준 원우 원진 원호 도원 도성 도진 태환 재환 승환 성환 준민 준규 준휘 유민 은호 은성 은찬 은규 찬호 찬우 찬혁 찬민 찬규 원규 혁준 혁민 혁진".split(" "),
+    F: "서윤 하은 지우 서연 하윤 지민 수아 지아 채원 예은 소윤 윤서 채은 서아 지율 시은 아린 서현 지윤 예린 예원 예진 예서 수빈 소율 시아 하율 윤아 서영 채아 지은 수연 시연 연서 민서 민지 은서 수현 지원 하린 아윤 서은 서율 서하 지영 지수 지희 지안 하연 하영 수희 예영 예희 채린 채윤 채희 소연 소은 소진 소영 소희 시영 윤지 윤하 윤슬 윤희 윤정 윤미 윤영 윤주 윤채 윤선 연아 연희 연주 연지 연수 연정 민아 민정 민희 은지 은채 은하 은수 은영 혜진 혜원 혜연 혜린 혜인 혜영 혜주 혜선 혜미 희원 희연 희수 희정 희영 희진 희선 희주 영서 영은 영지 영미 영주 영희 영선 정은 정희 정아 정미 정선 정윤 정원 선영 선미 선아 선화 선정 선주 선율 미소 미영 미진 미현 보미 보영 보경 보은 주연 주아 주희 주영 주미 진아 진영 진주 진희 진선 진서 아현 아영 아인 화영 경아 경희 경주 경선".split(" ")
+  };
+  /* 외자(1음절) 전용 이름 풀 — 역시 남/여 겹침 0 */
+  var V71_ONE = {
+    M: "준 현 도 건 훈 혁 철 강 성 승 재 원 진 규 태 호 영 빈 찬 한 석 욱 환 휘 민 범 병 덕 봉 상 용 인 장 제".split(" "),
+    F: "은 아 연 서 윤 주 희 정 선 미 수 채 하 시 지 예 슬 혜 린 율 안 경 소 화 보".split(" ")
+  };
+  /* 음절 성별 태그 — 남아 이름에만 쓰이면 m · 여아 이름에만 쓰이면 f · 둘 다 쓰이면 u (돌림자 조합 필터) */
+  var V71_SYL_G = {"강": "m", "건": "m", "결": "m", "겸": "-", "경": "f", "광": "m", "궁": "-", "규": "m", "금": "-", "기": "m", "길": "-", "남": "-", "담": "-", "대": "-", "덕": "m", "도": "m", "동": "m", "란": "-", "련": "-", "률": "-", "린": "f", "만": "-", "명": "-", "미": "f", "민": "u", "배": "-", "백": "-", "범": "-", "병": "m", "보": "f", "봉": "-", "빈": "u", "산": "-", "상": "m", "서": "u", "석": "m", "선": "f", "성": "m", "소": "f", "수": "u", "숙": "-", "순": "-", "슬": "f", "승": "m", "시": "u", "식": "-", "아": "f", "안": "f", "엄": "-", "연": "u", "영": "u", "예": "u", "옥": "-", "용": "-", "우": "u", "욱": "-", "운": "-", "원": "u", "월": "-", "위": "-", "유": "m", "윤": "u", "율": "f", "은": "u", "익": "-", "인": "u", "일": "-", "장": "-", "재": "m", "정": "u", "제": "-", "조": "-", "종": "-", "주": "u", "준": "m", "중": "-", "지": "u", "진": "u", "찬": "m", "창": "-", "채": "f", "철": "m", "태": "m", "택": "-", "하": "u", "학": "-", "한": "m", "해": "-", "헌": "-", "혁": "m", "현": "u", "형": "-", "혜": "f", "호": "m", "화": "f", "환": "m", "회": "-", "효": "-", "후": "m", "훈": "m", "휘": "m", "흔": "-", "희": "u"};
+  var V71_SYL_CNT = (function(){
+    var o = { M:{}, F:{} }, g, i, k, n, s;
+    for (g in V71_NAMES){ for (i = 0; i < V71_NAMES[g].length; i++){ n = V71_NAMES[g][i]; for (k = 0; k < n.length; k++){ s = n.charAt(k); o[g][s] = (o[g][s] || 0) + 1; } } }
+    return o;
+  })();
+  function v71SylAllowed(syl, g){
+    var t = V71_SYL_G[syl] || "u";
+    return g === "M" ? t !== "f" : (g === "F" ? t !== "m" : true);
+  }
+  /* 같은 점수일 때 성별다운 음절을 앞으로(동점 보정) */
+  function v71Aff(r, g){
+    var o = V71_SYL_CNT[g] || {}, a = 0;
+    if (o[r.c1.r]) a += Math.min(6, o[r.c1.r]);
+    if (r.c2 && o[r.c2.r]) a += Math.min(6, o[r.c2.r]);
+    return a;
+  }
+  /* v7.1: 만세력 사주 성별 자동 연동 — 남(이정호) → 남, 여(이이경) → 여. 수동으로 바꾸면(V68.genderManual) 유지 */
+  function v71ChartGender(ch){ return (ch && ch.input && (ch.input.gender === "F" || ch.input.gender === "M")) ? ch.input.gender : null; }
+  function v71SyncGender(){
+    if (V68.genderManual) return false;
+    var g = v71ChartGender(v68TargetChart());
+    if (!g || V68.gender === g) return false;
+    V68.gender = g; return true;
+  }
+  function v71SyncGenderUI(){ if (v71SyncGender()){ var box = $("nGender"); if (box) setSeg("nGender", V68.gender); } }
+  /* 음절의 후보 한자(k=1) — 확장 사전(k=2) 제외 · 성별 태그 · 느낌 비트 */
+  function v71CharsFor(syl, g, bit, strict){
+    var list = V68_READS[syl] || [], out = [], i, e;
+    for (i = 0; i < list.length; i++){
+      e = list[i];
+      if (e.k !== 1) continue;
       if (g === "M" && e.g === "F") continue;
       if (g === "F" && e.g === "M") continue;
-      all.push(e);
-      if (!bit || (e.m & bit)) pool.push(e);
+      if (strict && bit && !(e.m & bit)) continue;
+      out.push(e);
     }
-    if (!pool.length) pool = all;
-    var lackEls = v68LackOf(chart).map(function(x){ return x.e; });
-    var rows = [], i, j;
-    if (V68.len === "one"){
-      for (i = 0; i < pool.length; i++) rows.push(v68RateName(sur, pool[i], null, lackEls, bit));
-    } else {
-      var dol = null;
-      if (V68.dolim !== "none"){
-        dol = v68ResolveChar(V68.dolKo, g);
-        if (g === "M" || g === "F") dol = dol.filter(function(x){ return !(g === "M" && x.g === "F") && !(g === "F" && x.g === "M"); });
-        if (!dol.length) return { needsDol:true, rows:[] };
-      }
-      if (V68.dolim === "mid"){
-        for (var a = 0; a < dol.length; a++){
-          for (j = 0; j < pool.length; j++){
-            if (pool[j].r === dol[a].r) continue;
-            rows.push(v68RateName(sur, dol[a], pool[j], lackEls, bit));
-          }
-        }
-      } else if (V68.dolim === "end"){
-        for (var b = 0; b < dol.length; b++){
-          for (j = 0; j < pool.length; j++){
-            if (pool[j].r === dol[b].r) continue;
-            rows.push(v68RateName(sur, pool[j], dol[b], lackEls, bit));
-          }
-        }
-      } else {
-        for (i = 0; i < pool.length; i++){
-          for (j = 0; j < pool.length; j++){
-            if (i === j || pool[i].r === pool[j].r) continue;
-            rows.push(v68RateName(sur, pool[i], pool[j], lackEls, bit));
-          }
-        }
+    return out;
+  }
+  function v71Better(a, b){
+    if (!b) return true;
+    if (a.total !== b.total) return a.total > b.total;
+    if (a.q !== b.q) return a.q > b.q;
+    if (a.score !== b.score) return a.score > b.score;
+    return a.calc.dae > b.calc.dae;
+  }
+  /* 이름 하나(2음절) → 가장 좋은 한자 조합 1개 (4격 수리·발음오행·자원오행·부족 오행 실계산) */
+  function v71BestTwo(sur, ko, g, lackEls, bit, strict){
+    var a = v71CharsFor(ko.charAt(0), g, bit, strict), b = v71CharsFor(ko.charAt(1), g, bit, strict);
+    if (!a.length || !b.length) return null;
+    var best = null, i, j, r;
+    for (i = 0; i < a.length; i++){
+      for (j = 0; j < b.length; j++){
+        if (a[i].r === b[j].r) continue;
+        r = v68RateName(sur, a[i], b[j], lackEls, strict ? bit : 0);
+        r.q += v71Aff(r, g);
+        if (v71Better(r, best)) best = r;
       }
     }
-    /* 이름(한글) 중복 제거 — 점수 높은 쪽만 */
+    return best;
+  }
+  function v71BestOne(sur, syl, g, lackEls, bit, strict){
+    var a = v71CharsFor(syl, g, bit, strict), best = null, i, r;
+    for (i = 0; i < a.length; i++){
+      r = v68RateName(sur, a[i], null, lackEls, strict ? bit : 0);
+      r.q += v71Aff(r, g);
+      if (v71Better(r, best)) best = r;
+    }
+    return best;
+  }
+  function v71Sort(rows){
     rows.sort(function(x, y){
       return (y.total - x.total) || (y.q - x.q) || (y.score - x.score) || (y.calc.dae - x.calc.dae) ||
-        (x.han < y.han ? -1 : (x.han > y.han ? 1 : 0));
+        (x.calc.bad - y.calc.bad) || (x.ko < y.ko ? -1 : (x.ko > y.ko ? 1 : 0)) || (x.han < y.han ? -1 : (x.han > y.han ? 1 : 0));
     });
-    var seen = {}, picked = [], firstCnt = {};
-    for (i = 0; i < rows.length && picked.length < 5; i++){
-      var r = rows[i];
+    return rows;
+  }
+  function v71Pick(rows, max){
+    var seen = {}, out = [], i, r;
+    for (i = 0; i < rows.length && out.length < max; i++){
+      r = rows[i];
       if (seen[r.ko]) continue;
-      var fr = r.c1.r;
-      if (V68.dolim === "none" && (firstCnt[fr] || 0) >= 2) continue;
-      seen[r.ko] = 1; firstCnt[fr] = (firstCnt[fr] || 0) + 1;
-      picked.push(r);
+      seen[r.ko] = 1; out.push(r);
     }
-    return { rows:picked };
+    return out;
+  }
+  /* 돌림자 — 같은 성별 전용 음절(m/f)을 먼저, 중성(u) 음절은 뒤에 */
+  function v71SortDol(rows){
+    rows.sort(function(x, y){
+      return (y.prio - x.prio) || (y.total - x.total) || (y.q - x.q) || (y.score - x.score) || (y.calc.dae - x.calc.dae) ||
+        (x.calc.bad - y.calc.bad) || (x.ko < y.ko ? -1 : (x.ko > y.ko ? 1 : 0)) || (x.han < y.han ? -1 : (x.han > y.han ? 1 : 0));
+    });
+    return rows;
+  }
+  /* 느낌이 좁아도 충분한 개수 — 정식(느낌 일치) 후보 뒤에 차순위(느낌 무관) 후보를 개수만큼 채운다 */
+  function v71Fill(strictRows, softRows, max){
+    var out = v71Pick(v71Sort(strictRows), max), i;
+    if (out.length < max && softRows.length){
+      var have = {};
+      for (i = 0; i < out.length; i++) have[out[i].ko] = 1;
+      var s2 = v71Sort(softRows), rest = [];
+      for (i = 0; i < s2.length; i++) if (!have[s2[i].ko]) rest.push(s2[i]);
+      out = out.concat(v71Pick(rest, max - out.length));
+    }
+    return out;
+  }
+  function v68GenNames(sur, chart){
+    var g = V68.gender, bit = V68_MOOD_BIT[V68.mood] || 0;
+    var lackEls = v68LackOf(chart).map(function(x){ return x.e; });
+    var strict = [], soft = [], i, r;
+    /* 외자 — 성별 전용 1음절 이름 풀 */
+    if (V68.len === "one"){
+      var oneNames = V71_ONE[g] || [];
+      for (i = 0; i < oneNames.length; i++){ r = v71BestOne(sur, oneNames[i], g, lackEls, bit, true); if (r) strict.push(r); }
+      if (strict.length < V71_MAX){
+        for (i = 0; i < oneNames.length; i++){ r = v71BestOne(sur, oneNames[i], g, lackEls, bit, false); if (r) soft.push(r); }
+      }
+      return { rows: v71Fill(strict, soft, V71_MAX) };
+    }
+    /* 돌림자 — 고정 글자 + 성별 음절 태그(m/f/u)에 맞는 글자만 조합 */
+    if (V68.dolim !== "none"){
+      var pool = [], c, e;
+      for (c in V68_H){
+        e = V68_H[c];
+        if (e.k !== 1) continue;
+        if (g === "M" && e.g === "F") continue;
+        if (g === "F" && e.g === "M") continue;
+        if (!v71SylAllowed(e.r, g)) continue;
+        if (!bit || (e.m & bit)) pool.push(e);
+      }
+      if (!pool.length){
+        for (c in V68_H){
+          e = V68_H[c];
+          if (e.k !== 1) continue;
+          if (g === "M" && e.g === "F") continue;
+          if (g === "F" && e.g === "M") continue;
+          if (v71SylAllowed(e.r, g)) pool.push(e);
+        }
+      }
+      var dol = v68ResolveChar(V68.dolKo, g);
+      if (g === "M" || g === "F") dol = dol.filter(function(x){ return !(g === "M" && x.g === "F") && !(g === "F" && x.g === "M"); });
+      if (!dol.length) return { needsDol:true, rows:[] };
+      var rows = [], j, gtag = (g === "M" ? "m" : "f");
+      if (V68.dolim === "mid"){
+        for (var a = 0; a < dol.length; a++) for (j = 0; j < pool.length; j++){
+          if (pool[j].r === dol[a].r) continue;
+          r = v68RateName(sur, dol[a], pool[j], lackEls, bit); r.q += v71Aff(r, g); r.prio = V71_SYL_G[pool[j].r] === gtag ? 1 : 0; rows.push(r);
+        }
+      } else {
+        for (var b = 0; b < dol.length; b++) for (j = 0; j < pool.length; j++){
+          if (pool[j].r === dol[b].r) continue;
+          r = v68RateName(sur, pool[j], dol[b], lackEls, bit); r.q += v71Aff(r, g); r.prio = V71_SYL_G[pool[j].r] === gtag ? 1 : 0; rows.push(r);
+        }
+      }
+      return { rows: v71Pick(v71SortDol(rows), V71_MAX) };
+    }
+    /* 기본(2자) — 성별 전용 이름 풀에서 한 이름당 최적 한자 조합 1개 */
+    var names = V71_NAMES[g] || [];
+    for (i = 0; i < names.length; i++){ r = v71BestTwo(sur, names[i], g, lackEls, bit, true); if (r) strict.push(r); }
+    if (strict.length < V71_MAX){
+      for (i = 0; i < names.length; i++){ r = v71BestTwo(sur, names[i], g, lackEls, bit, false); if (r) soft.push(r); }
+    }
+    return { rows: v71Fill(strict, soft, V71_MAX) };
   }
   function v68NewCard(r, rank, lackEls){
     var c = r.calc, snd = r.snd;
@@ -7593,32 +7727,48 @@ var V60 = (function(){
     var lift = r.hit.length > 0;
     var obs = '<span class="v68-ob"><b>발음</b> ' + snd.txt + ' <i>' + snd.label + '</i></span>' +
       '<span class="v68-ob"><b>자원</b> ' + V68_ELH[r.c1.e] + (r.c2 ? '·' + V68_ELH[r.c2.e] : '') + ' <i>' + (lift ? '보완' : '보통') + '</i></span>';
-    return '<div class="v68-card" data-name="' + esc(r.ko) + '" data-han="' + r.han + '">' +
+    return '<div class="v68-card" data-name="' + esc(r.ko) + '" data-han="' + r.han + '" role="button" tabindex="0" aria-expanded="false" aria-label="' + esc(r.ko) + ' ' + r.han + ' 4격 보기">' +
       '<div class="v68-card-h">' +
         '<span class="v68-rk">' + rank + '</span>' +
         '<span class="v68-nm">' + esc(r.ko) + '</span>' +
         '<span class="v68-han han">' + r.han + '</span>' +
         '<span class="v68-badge ' + bc + '">' + c.grade + ' · ' + r.score + '점</span>' +
+        '<span class="v68-arw" aria-hidden="true">4격 ▾</span>' +
       '</div>' +
-      '<div class="v68-grid">' + grid + '</div>' +
       '<div class="v68-obs">' + obs + '</div>' +
-      '<div class="v68-me">' + esc(v68NameMeaning(r, lackEls)) + '</div>' +
+      '<div class="v68-det">' +
+        '<div class="v68-grid">' + grid + '</div>' +
+        '<div class="v68-me">' + esc(v68NameMeaning(r, lackEls)) + '</div>' +
+      '</div>' +
     '</div>';
   }
   function v68PersonResInner(){
     var sur = v68Sur();
     if (!sur) return '<div class="v68-hint">성씨 한글을 넣고 <b>한자 후보</b>를 골라 주세요 — 사전에 없는 성씨는 <b>희귀 성씨 한자 직접 입력</b>.</div>';
+    v71SyncGender();   /* v7.1: 만세력 사주 성별 자동 연동(수동 선택 전에는 따라간다) */
     var chart = v68TargetChart();
     var lack = v68LackOf(chart);
     var lackEls = lack.map(function(x){ return x.e; });
+    /* v7.1: 성별·글자수·느낌·돌림자·성씨·대상·부족오행이 바뀌면 표시 개수를 기본 12개로 되돌린다 */
+    var sig = [V68.gender, V68.len, V68.mood, V68.dolim, V68.dolKo, sur.ko, sur.han, sur.st, S.nameTarget, V68.applied ? (V68.directChart ? "1" : "0") : "0", lackEls.join(",")].join("|");
+    if (V68.sig !== sig){ V68.sig = sig; V68.showN = V71_FIRST; }
     var gen = v68GenNames(sur, chart);
     if (gen.needsDol) return '<div class="v68-hint">돌림자 글자를 넣어 주세요 — 예) <b>浩</b>(호)처럼 한자를 넣거나 <b>호</b>처럼 음을 넣으면 그 글자를 가운데/끝에 고정합니다.</div>';
     if (!gen.rows.length) return '<div class="v68-hint">조건에 맞는 이름을 찾지 못했어요 — 성별·글자 수·느낌·돌림자를 바꿔 보세요.</div>';
+    var total = gen.rows.length;
+    if (!V68.showN || V68.showN < V71_FIRST) V68.showN = V71_FIRST;
+    var shown = Math.min(total, V68.showN);
     var sub = lack.length ? '부족 ' + lack.map(function(x){ return V68_ELH[x.e] + ' ' + x.c + '개'; }).join(' · ') + ' 보완' : '오행 보완';
-    return '<div class="v68-res-h"><span>추천 이름 <b>' + gen.rows.length + '</b></span><span class="v68-res-sub">' + sub + '</span></div>' +
-      gen.rows.map(function(r, i){ return v68NewCard(r, i + 1, lackEls); }).join("");
+    var gb = V68.gender === "F" ? '<span class="v71-gb f">여아</span>' : '<span class="v71-gb m">남아</span>';
+    var h = '<div class="v68-res-h"><span>추천 이름 <b>' + total + '</b>' + gb + '</span><span class="v68-res-sub">' + sub + '</span></div>' +
+      '<div class="v71-sort">4격 점수 + 발음·자원오행·부족 오행 보완 순</div>' +
+      gen.rows.slice(0, shown).map(function(r, i){ return v68NewCard(r, i + 1, lackEls); }).join("");
+    if (total > V71_FIRST){
+      if (shown < total) h += '<button type="button" class="v71-more" id="pMore" data-total="' + total + '">+ 더 보기 (남은 ' + (total - shown) + '개)</button>';
+      else h += '<button type="button" class="v71-more" id="pMore" data-total="' + total + '" data-fold="1">접기 ▴</button>';
+    }
+    return h;
   }
-
   /* ── v6.9: 기존 이름 풀이 — 음절별 한자 선택기 · 직접 입력 ── */
   function v68KoSylls(ko){
     var out = [], s = (ko || "").replace(/[^\uac00-\ud7a3]/g, "");
@@ -8442,6 +8592,7 @@ var V60 = (function(){
     v68SyncSurFromChart();
     v68DiagEnsurePicks();
     var ch = S.chart;
+    v71SyncGender();   /* v7.1: 패널을 새로 그릴 때 만세력 사주 성별 자동 연동 */
     var sur = v68Sur();
     var h = '<div class="v68-panel" id="v68panel">';
     h += '<div class="v68-p-h"><span class="v68-p-t"><span aria-hidden="true">✍️</span> 작명</span>' +
@@ -8546,13 +8697,14 @@ var V60 = (function(){
       '<button type="button" class="v68-go" id="nGoShop">🏷️ 상호 짓기</button>' +
       '<div class="v68-res" id="shopRes">' + v68ShopInner() + '</div>' +
     '</div>';
-    h += '<div class="v68-note">※ 작명은 참고용입니다. 한자 획수는 원획(부수 원형 기준)이며, 실제 출생신고·법인 등록 전 한자와 뜻을 확인하세요. 사전: 대법원 인명용 한자표(2024.06) 인명용 3,594자 · Unihan 획수·부수 · 자원오행 부수표</div>';
+    h += '<div class="v68-note">※ 작명은 참고용입니다. 한자 획수는 원획(부수 원형 기준)이며, 실제 출생신고·법인 등록 전 한자와 뜻을 확인하세요. 사전: 대법원 인명용 한자표(2024.06) 인명용 3,594자 · Unihan 획수·부수 · 자원오행 부수표 · v7.1 남·여 이름 분리 추천</div>';
     h += '</div>';
     return h;
   }
 
   /* ── 다시 그리기 ── */
   function v68RedrawPerson(){
+    v71SyncGenderUI();   /* v7.1: 대상 사주가 바뀌면(성별 자동) 세그 UI도 맞춘다 */
     var box = $("pRes"); if (box) box.innerHTML = v68PersonResInner();
     var c = $("nSurCand"); if (c) c.innerHTML = v68SurCandHtml("new");
   }
@@ -8737,6 +8889,23 @@ var V60 = (function(){
     var t = e.target;
     if (!t || !t.closest) return false;
     if (t.closest("#v68close")){ closeNaming(); return true; }
+    /* v7.1: 추천 더 보기(24개씩) / 접기 */
+    var pmore = t.closest("#pMore");
+    if (pmore){
+      var ptot = parseInt(pmore.getAttribute("data-total"), 10) || 0;
+      if (pmore.getAttribute("data-fold")) V68.showN = V71_FIRST;
+      else V68.showN = Math.min(ptot, V68.showN + V71_STEP);
+      var pbox = $("pRes"); if (pbox) pbox.innerHTML = v68PersonResInner();
+      return true;
+    }
+    /* v7.1: 카드 탭 → 상세 4격·뜻 펼침/접힘 */
+    var pcard = t.closest("#pRes .v68-card");
+    if (pcard && pcard.querySelector(".v68-det")){
+      var popen = !pcard.classList.contains("open");
+      pcard.classList.toggle("open", popen);
+      pcard.setAttribute("aria-expanded", popen ? "true" : "false");
+      return true;
+    }
     var ntb = t.closest("#v68tabs [data-ntab]");
     if (ntb){ setNamingTab(ntb.getAttribute("data-ntab")); return true; }
     var nmb = t.closest("#v68mode [data-nm]");
@@ -8782,7 +8951,7 @@ var V60 = (function(){
     }
     /* 새 이름 짓기 seg·칩 */
     var ng = t.closest("#nGender .seg-b");
-    if (ng){ V68.gender = ng.getAttribute("data-v"); setSeg("nGender", V68.gender); v68RedrawPerson(); return true; }
+    if (ng){ V68.gender = ng.getAttribute("data-v"); V68.genderManual = true; V68.showN = V71_FIRST; setSeg("nGender", V68.gender); v68RedrawPerson(); return true; }
     var nl = t.closest("#nLen .seg-b");
     if (nl){ V68.len = nl.getAttribute("data-v"); setSeg("nLen", V68.len); v68RedrawPerson(); return true; }
     var nd = t.closest("#nDollim .seg-b");
@@ -8926,6 +9095,7 @@ var V60 = (function(){
   function setNamingOpen(open){
     if (!S.chart) return;
     if (open && S.compatOpen) setCompatOpen(false);   /* 궁합과 작명은 배타 */
+    if (open) v71SyncGenderUI();   /* v7.1: 열 때 성별 자동 연동 */
     if (open && v68SyncSurFromChart()){ v68SurInputsSet(); v68RedrawAll(); }
     S.namingOpen = !!open;
     var w = $("v68wrap"), b = $("v68namebtn");
