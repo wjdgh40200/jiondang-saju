@@ -816,6 +816,36 @@ body.v4-solo #formCard,body.v4-solo #v60btn,body.v4-solo #v60wrap,body.v4-solo #
 .v60-date.ref{background:#fffaf0;border-color:#e9c46a;color:#7a5200}
 .v60-date small{font-size:9px;font-weight:700;color:#5c6f66}
 .v60-son-empty{font-size:10.5px;font-weight:700;color:#9a6a80;padding:2px 0}
+/* v6.6: ③ 혼인·결혼 길일 — 기준 연도+다음 해 2개년 연도 탭·필터·월별 아코디언 (핑크·한지 테마 유지) */
+.v60-wtabs{display:flex;gap:5px;margin:7px 0 0}
+.v60-wtab{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;padding:7px 4px;border-radius:10px;border:1.5px solid #d98aae;background:#fffafc;color:#7a1f45;font-family:inherit;font-size:12.5px;font-weight:900;letter-spacing:-.03em;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.v60-wtab:active{transform:translateY(1px)}
+.v60-wtab.on{background:linear-gradient(180deg,#e08aaf,#c9658e);border-color:#a83a68;color:#fff;box-shadow:0 2px 6px rgba(168,58,104,.28)}
+.v60-wtabn{font-size:10.5px;font-weight:900;background:#fde6f0;color:#8a3f5c;border-radius:999px;padding:0 5px;line-height:1.65}
+.v60-wtab.on .v60-wtabn{background:#fff;color:#a83a68}
+.v60-wtools{display:flex;align-items:center;gap:5px;margin:6px 0 4px}
+.v60-wflts{display:inline-flex;border:1.5px solid #d98aae;border-radius:9px;overflow:hidden;background:#fff;flex:0 0 auto}
+.v60-wflt{padding:5px 8px;border:0;background:transparent;font-family:inherit;font-size:11px;font-weight:900;color:#8a3f5c;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.v60-wflt + .v60-wflt{border-left:1px solid #eabfd2}
+.v60-wflt.on{background:#c9658e;color:#fff}
+.v60-wall{margin-left:auto;flex:0 0 auto;padding:5px 8px;border:1.5px solid #d98aae;border-radius:9px;background:#fffafc;color:#8a3f5c;font-family:inherit;font-size:11px;font-weight:900;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.v60-wflt:active,.v60-wall:active{transform:translateY(1px)}
+.v60-wlist{border:1px solid #f0cddd;border-radius:10px;background:#fff;overflow:hidden}
+.v60-wmo + .v60-wmo{border-top:1px solid #f5e1ea}
+.v60-mhd{display:flex;align-items:center;flex-wrap:wrap;gap:3px 5px;width:100%;margin:0;padding:7px 7px 7px 8px;border:0;background:transparent;font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v60-mhd:active{background:#fdeef4}
+.v60-mhd.on{background:#fdf2f7}
+.v60-mt{font-size:12px;font-weight:900;color:#7a1f45;letter-spacing:-.03em;line-height:1.3;white-space:nowrap}
+.v60-mc{font-size:10px;font-weight:900;border-radius:999px;padding:0 5px;line-height:1.7;white-space:nowrap;border:1px solid}
+.v60-mc.good{background:#dcf1ea;color:#145c4f;border-color:#9cd3c5}
+.v60-mc.ref{background:#fdf0cc;color:#7a5200;border-color:#e9c46a}
+.v60-mc.zero{background:#f1f3ef;color:#667068;border-color:#d5dbd3}
+.v60-mar{margin-left:auto;font-size:9px;font-weight:900;color:#c98ca5;line-height:1}
+.v60-mhd.on .v60-mar{color:#b0436f}
+.v60-mbd{padding:4px 6px 7px;border-top:1px dashed #f0cddd}
+.v60-mbd[hidden]{display:none}
+.v60-date.sat .wd{color:#1d5fb0}
+.v60-date.sun .wd{color:#c22a2a}
 .v60-sec-g{padding:0;overflow:hidden;border-color:#9cc4a4}
 .v60-sec-g .v59-key{background:#fbfdf9}
 
@@ -5847,68 +5877,156 @@ var V60 = (function(){
     return h;
   }
 
-  /* ══════════ ③ 혼인·결혼 길일 ══════════ */
+  /* ══════════ ③ 혼인·결혼 길일 (v6.6: 기준 연도 + 다음 해 2개년 확장) ══════════ */
   function weddingInfo(a, b, year){
     var now = MR.kstNow();
-    var months = [], k;
-    if (year === a.curYear){
-      for (k = 0; k < 3; k++){
-        var mm = a.curMonth + k, yy = year + Math.floor((mm - 1) / 12);
-        months.push({ y:yy, m:((mm - 1) % 12) + 1 });
-      }
-    } else {
-      months = [{ y:year, m:1 }, { y:year, m:2 }, { y:year, m:3 }];
-    }
     var watches = [
       { lab:"A일지", br:a.dayBranch }, { lab:"A띠", br:a.yearBranch },
       { lab:"B일지", br:b.dayBranch }, { lab:"B띠", br:b.yearBranch }
     ];
-    var out = [];
-    months.forEach(function(mo){
-      var days = MDesc.v59SonDays(mo.y, mo.m);
-      days.forEach(function(x){
-        x.y = mo.y;
-        x.idx = MR.dayIdx60(mo.y, mo.m, x.d);
-        x.gz = H[x.idx % 10] + BH[x.idx % 12];
-        var br = x.idx % 12, cl = [];
-        watches.forEach(function(p){ if ((br - p.br + 12) % 12 === 6 && cl.indexOf(p.lab) < 0) cl.push(p.lab); });
-        x.clash = cl;
-        x.past = (mo.y < now.y) || (mo.y === now.y && mo.m < now.m) || (mo.y === now.y && mo.m === now.m && x.d < now.d);
-      });
-      out.push({ y:mo.y, m:mo.m, days:days.filter(function(x){ return !x.past; }) });
+    /* v6.6: 기준 연도(year) + 다음 해(year+1) 2개년 —
+       올해(curYear)는 이번 달 ~ 12월, 그 외 해(내년 포함)는 1월 ~ 12월. 오늘 이전 지난 날은 기존처럼 제외 */
+    var years = [year, year + 1];
+    var byYear = {}, months = [], good = [], ref = [], goodByYear = {}, refByYear = {};
+    years.forEach(function(yy){
+      var list = [];
+      goodByYear[yy] = 0; refByYear[yy] = 0;
+      var mStart = (yy === a.curYear) ? a.curMonth : 1;
+      for (var mm = mStart; mm <= 12; mm++){
+        var days = MDesc.v59SonDays(yy, mm);
+        days.forEach(function(x){
+          x.y = yy;
+          x.idx = MR.dayIdx60(yy, mm, x.d);
+          x.gz = H[x.idx % 10] + BH[x.idx % 12];
+          var br = x.idx % 12, cl = [];
+          watches.forEach(function(p){ if ((br - p.br + 12) % 12 === 6 && cl.indexOf(p.lab) < 0) cl.push(p.lab); });
+          x.clash = cl;
+          x.past = (yy < now.y) || (yy === now.y && mm < now.m) || (yy === now.y && mm === now.m && x.d < now.d);
+        });
+        var mo = { y:yy, m:mm, days:[], good:[], ref:[] };
+        days.forEach(function(x){
+          if (x.past) return;
+          mo.days.push(x);
+          if (x.clash.length){ mo.ref.push(x); ref.push(x); refByYear[yy]++; }
+          else { mo.good.push(x); good.push(x); goodByYear[yy]++; }
+        });
+        list.push(mo); months.push(mo);
+      }
+      byYear[yy] = list;
     });
-    var good = [], ref = [];
-    out.forEach(function(mo){ mo.days.forEach(function(x){ if (x.clash.length) ref.push(x); else good.push(x); }); });
-    return { months:out, good:good, ref:ref };
+    return { year:year, years:years, months:months, byYear:byYear, good:good, ref:ref,
+             goodByYear:goodByYear, refByYear:refByYear };
+  }
+  /* v6.6: ③ 길일 화면 상태 — 연도 탭(기본=기준 연도) · 필터(전체/추천 길일만) · 펼친 달 */
+  var WS = { base:null, tab:null, flt:"all", open:{}, defKey:null };
+  function wKeyOf(mo){ return mo.y + "-" + mo.m; }
+  function wEnsure(a, year, w){
+    if (WS.base !== year){ WS.base = year; WS.tab = null; WS.flt = "all"; WS.open = {}; WS.defKey = null; }
+    var y0 = year, y1 = year + 1;
+    if (WS.tab !== y0 && WS.tab !== y1){
+      /* 기본 선택 = 기준 연도(올해). 그 해 남은 추천일이 0일이면 다음 해를 기본으로 */
+      WS.tab = ((w.goodByYear[y0] || 0) > 0 || (w.goodByYear[y1] || 0) === 0) ? y0 : y1;
+    }
+    var dk = year + "|" + WS.tab;
+    if (WS.defKey !== dk){
+      WS.defKey = dk;
+      var ms = w.byYear[WS.tab] || [], op = {};
+      if (ms.length <= 3){
+        /* 남은 달이 적으면(3개월 이하) 모두 기본 펼침 */
+        ms.forEach(function(mo){ op[wKeyOf(mo)] = true; });
+      } else {
+        /* 달이 많으면 가장 가까운 추천일이 있는 달 1개만 기본 펼침 */
+        var pick = null;
+        for (var i = 0; i < ms.length; i++){ if (ms[i].good.length){ pick = ms[i]; break; } }
+        if (!pick && ms.length) pick = ms[0];
+        if (pick) op[wKeyOf(pick)] = true;
+      }
+      WS.open = op;
+    }
+  }
+  function weddingAct(kind, val, a, b, year){
+    var w = weddingInfo(a, b, year);
+    wEnsure(a, year, w);
+    if (kind === "tab"){ WS.tab = +val; WS.defKey = null; WS.open = {}; wEnsure(a, year, w); }
+    else if (kind === "flt"){ WS.flt = (val === "good") ? "good" : "all"; }
+    else if (kind === "mo"){ WS.open[val] = !WS.open[val]; }
+    else if (kind === "all"){
+      var ms = w.byYear[WS.tab] || [], on = 0;
+      ms.forEach(function(mo){ if (WS.open[wKeyOf(mo)]) on++; });
+      var allOn = ms.length > 0 && on === ms.length, op = {};
+      if (!allOn) ms.forEach(function(mo){ op[wKeyOf(mo)] = true; });
+      WS.open = op;
+    }
+    return true;
   }
   function dateChip(x, cls){
+    var wkc = x.wd === "토" ? " sat" : (x.wd === "일" ? " sun" : "");
     var cl = x.clash && x.clash.length ? ('<small>음 ' + (x.leap ? "윤" : "") + x.lm + '.' + x.ld + ' · ' + x.gz + ' · ' + x.clash.join("·") + '충</small>')
       : ('<small>음 ' + (x.leap ? "윤" : "") + x.lm + '.' + x.ld + ' · ' + x.gz + '</small>');
-    return '<span class="v60-date ' + cls + '"><b>' + x.m + '/' + x.d + ' (' + x.wd + ')</b>' + cl + '</span>';
+    return '<span class="v60-date ' + cls + wkc + '"><b>' + x.m + '/' + x.d + ' <span class="wd">(' + x.wd + ')</span></b>' + cl + '</span>';
   }
   function datesHtml(a, b, year){
     var w = weddingInfo(a, b, year);
-    var mLab = w.months.map(function(mo){ return mo.y + "년 " + mo.m + "월"; }).join(" ~ ");
+    wEnsure(a, year, w);
+    var y0 = year, y1 = year + 1;
+    var g0 = w.goodByYear[y0] || 0, g1 = w.goodByYear[y1] || 0;
+    var tab = WS.tab, flt = WS.flt;
+    var ms = w.byYear[tab] || [];
+    var fm = w.months[0], lm = w.months[w.months.length - 1];
+    var mLab = fm ? (fm.y + "년 " + fm.m + "월 ~ " + lm.y + "년 " + lm.m + "월") : (y0 + "년 ~ " + y1 + "년");
     var fg = w.good[0];
     var key = w.good.length
-      ? ("추천 길일 " + w.good.length + "일 · 참고 " + w.ref.length + "일 — 가장 빠른 추천 " + fg.y + "." + fg.m + "." + fg.d + "(" + fg.wd + ") " + fg.gz + "일")
-      : ("추천 길일 없음 · 참고 " + w.ref.length + "일 — 이 시기엔 충이 겹치지 않는 손 없는 날이 드뭅니다");
-    var h = '<div class="v60-sec" id="v60dates" data-year="' + year + '">';
+      ? ("추천 길일 총 " + w.good.length + "일 (" + y0 + "년 " + g0 + "일 · " + y1 + "년 " + g1 + "일) · 참고 " + w.ref.length + "일 — 가장 빠른 추천 " + fg.y + "." + fg.m + "." + fg.d + "(" + fg.wd + ") " + fg.gz + "일")
+      : ("추천 길일 없음 (" + y0 + "년 0일 · " + y1 + "년 0일) · 참고 " + w.ref.length + "일 — 이 시기엔 충이 겹치지 않는 손 없는 날이 드뭅니다");
+    var h = '<div class="v60-sec" id="v60dates" data-year="' + year + '" data-wtabsel="' + tab + '" data-wfltsel="' + flt + '">';
     h += '<div class="v60-sec-h"><span class="v60-no">③</span>혼인·결혼 길일 <span class="v60-yr">' + mLab + '</span></div>';
     h += '<div class="v60-key1 sm" id="v60dateskey">' + key + '</div>';
     h += '<p class="v60-it-d">손 없는 날(음력 9·10·19·20·29·30일) 가운데 두 사람의 일지·띠와 沖(반대 지지)이 겹치지 않는 날을 추립니다. 충이 하나라도 있으면 참고로 내렸습니다.</p>';
-    w.months.forEach(function(mo){
-      h += '<div class="v60-son-m">' + mo.y + '년 ' + mo.m + '월</div>';
-      if (!mo.days.length){ h += '<div class="v60-son-empty">이 달에는 남은 손 없는 날이 없습니다.</div>'; return; }
-      var g = mo.days.filter(function(x){ return !x.clash.length; });
-      var r = mo.days.filter(function(x){ return x.clash.length; });
-      if (g.length){
-        h += '<div class="v60-son-grp"><span class="v60-son-lab good">추천 길일</span><div class="v60-chips">' + g.map(function(x){ return dateChip(x, "good"); }).join("") + '</div></div>';
-      }
-      if (r.length){
-        h += '<div class="v60-son-grp"><span class="v60-son-lab ref">참고 · 충 주의</span><div class="v60-chips">' + r.map(function(x){ return dateChip(x, "ref"); }).join("") + '</div></div>';
-      }
+    /* 연도 탭 (기준 연도 · 다음 해) — 탭마다 남은 추천 일수 뱃지 */
+    h += '<div class="v60-wtabs" role="tablist" aria-label="결혼 길일 연도 선택">';
+    [y0, y1].forEach(function(yy){
+      var on = (yy === tab), gc = (yy === y0 ? g0 : g1);
+      h += '<button type="button" role="tab" class="v60-wtab' + (on ? " on" : "") + '" data-wtab="' + yy + '" aria-selected="' + (on ? "true" : "false") + '" aria-controls="v60wlist" aria-label="' + yy + '년 추천 길일 ' + gc + '일">' +
+        yy + '년 <span class="v60-wtabn">(' + gc + '일)</span></button>';
     });
+    h += '</div>';
+    /* 필터 (전체 / 추천 길일만) + 모두 펼치기·접기 */
+    var allOn = ms.length > 0;
+    ms.forEach(function(mo){ if (!WS.open[wKeyOf(mo)]) allOn = false; });
+    h += '<div class="v60-wtools">';
+    h += '<div class="v60-wflts" role="group" aria-label="길일 표시 필터">' +
+      '<button type="button" class="v60-wflt' + (flt === "all" ? " on" : "") + '" data-wflt="all" aria-pressed="' + (flt === "all" ? "true" : "false") + '">전체</button>' +
+      '<button type="button" class="v60-wflt' + (flt === "good" ? " on" : "") + '" data-wflt="good" aria-pressed="' + (flt === "good" ? "true" : "false") + '">추천 길일만</button>' +
+      '</div>';
+    h += '<button type="button" class="v60-wall" data-wall="1">' + (allOn ? "모두 접기" : "모두 펼치기") + '</button>';
+    h += '</div>';
+    /* 선택된 연도의 월별 아코디언 */
+    h += '<div class="v60-wlist" id="v60wlist" role="tabpanel">';
+    ms.forEach(function(mo){
+      var k = wKeyOf(mo), op = !!WS.open[k], ng = mo.good.length, nr = mo.ref.length;
+      h += '<div class="v60-wmo">';
+      h += '<button type="button" class="v60-mhd' + (op ? " on" : "") + '" data-wmo="' + k + '" aria-expanded="' + (op ? "true" : "false") + '" aria-controls="v60mb-' + k + '">' +
+        '<span class="v60-mt">' + mo.y + '년 ' + mo.m + '월</span>' +
+        '<span class="v60-mc ' + (ng ? "good" : "zero") + '">추천 ' + ng + '일</span>' +
+        '<span class="v60-mc ' + (nr ? "ref" : "zero") + '">참고 ' + nr + '일</span>' +
+        '<span class="v60-mar" aria-hidden="true">' + (op ? "▾" : "▸") + '</span></button>';
+      h += '<div class="v60-mbd" id="v60mb-' + k + '"' + (op ? '' : ' hidden') + '>';
+      if (!mo.days.length){
+        h += '<div class="v60-son-empty">이 달에는 남은 손 없는 날이 없습니다.</div>';
+      } else {
+        if (ng){
+          h += '<div class="v60-son-grp"><span class="v60-son-lab good">추천 길일</span><div class="v60-chips">' + mo.good.map(function(x){ return dateChip(x, "good"); }).join("") + '</div></div>';
+        }
+        if (flt === "all" && nr){
+          h += '<div class="v60-son-grp"><span class="v60-son-lab ref">참고 · 충 주의</span><div class="v60-chips">' + mo.ref.map(function(x){ return dateChip(x, "ref"); }).join("") + '</div></div>';
+        }
+        if (flt === "good" && !ng){
+          h += '<div class="v60-son-empty">추천 길일 없음 — 참고 ' + nr + '일은 [전체]에서 볼 수 있습니다.</div>';
+        }
+      }
+      h += '</div></div>';
+    });
+    h += '</div>';
     h += '</div>';
     return h;
   }
@@ -6139,7 +6257,7 @@ var V60 = (function(){
     return h;
   }
 
-  return { compatHtml: compatHtml, analyze: analyze, dirInfo: dirInfo, weddingInfo: weddingInfo };
+  return { compatHtml: compatHtml, analyze: analyze, dirInfo: dirInfo, weddingInfo: weddingInfo, datesHtml: datesHtml, weddingAct: weddingAct };
 })();
 
 /* ══════════════════════════════════════════════════════════════════
@@ -6581,6 +6699,24 @@ var V60 = (function(){
     if (!S.chart || !S.chartB) return;
     var box = $("v60res"); if (!box) return;
     box.innerHTML = V60.compatHtml(S.chart, S.chartB, S.selYear, S.compatDim);
+  }
+  /* v6.6: ③ 혼인·결혼 길일 섹션만 다시 그린다 — 연도 탭·필터·월 아코디언 조작 시 스크롤·다른 카드 무손상 */
+  function redrawWedding(srcEl){
+    var box = $("v60dates");
+    if (!box || !S.chart || !S.chartB) return;
+    var tmp = document.createElement("div");
+    tmp.innerHTML = V60.datesHtml(S.chart, S.chartB, S.selYear);
+    var nw = tmp.firstElementChild;
+    if (!nw) return;
+    box.parentNode.replaceChild(nw, box);
+    if (srcEl && srcEl.hasAttribute){
+      var sel = "[data-wall]";
+      if (srcEl.hasAttribute("data-wtab")) sel = '[data-wtab="' + srcEl.getAttribute("data-wtab") + '"]';
+      else if (srcEl.hasAttribute("data-wflt")) sel = '[data-wflt="' + srcEl.getAttribute("data-wflt") + '"]';
+      else if (srcEl.hasAttribute("data-wmo")) sel = '[data-wmo="' + srcEl.getAttribute("data-wmo") + '"]';
+      var f = nw.querySelector(sel);
+      if (f){ try { f.focus({ preventScroll:true }); } catch(err){} }
+    }
   }
   /* v6.2: ① 궁합 기운 흐름 아코디언 — 한 번에 한 행만, 열린 행 다시 탭하면 닫힘 */
   function syncCompatFlow(){
@@ -7300,6 +7436,17 @@ var V60 = (function(){
     if (cd){ CF.dst = cd.getAttribute("data-v"); setSeg("cDst", CF.dst); return; }
     var cj = e.target.closest("#cJasi .seg-b");
     if (cj){ CF.jasi = cj.getAttribute("data-v"); setSeg("cJasi", CF.jasi); return; }
+    /* v6.6: ③ 혼인·결혼 길일 — 연도 탭 · 필터 · 월 아코디언 · 모두 펼치기/접기 */
+    var wac = e.target.closest("#v60dates [data-wtab], #v60dates [data-wflt], #v60dates [data-wmo], #v60dates [data-wall]");
+    if (wac && S.chart && S.chartB){
+      var wkKind = "all", wkVal = "1";
+      if (wac.hasAttribute("data-wtab")){ wkKind = "tab"; wkVal = wac.getAttribute("data-wtab"); }
+      else if (wac.hasAttribute("data-wflt")){ wkKind = "flt"; wkVal = wac.getAttribute("data-wflt"); }
+      else if (wac.hasAttribute("data-wmo")){ wkKind = "mo"; wkVal = wac.getAttribute("data-wmo"); }
+      V60.weddingAct(wkKind, wkVal, S.chart, S.chartB, S.selYear);
+      redrawWedding(wac);
+      return;
+    }
     /* v6.2: ① 궁합 기운 흐름 아코디언 — 한 번에 한 행만 열림 */
     var cf = e.target.closest("[data-cflow]");
     if (cf && cf.closest("#v60flow")){
