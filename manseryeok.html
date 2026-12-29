@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#E6DFD0">
 <title>만세력 · 지온사주</title>
-<meta name="manseryeok-version" content="v7.4">
+<meta name="manseryeok-version" content="v7.5">
 <style>
 :root{
   color-scheme: light only;
@@ -1622,6 +1622,24 @@ body.naming-solo .foot{display:none !important}
 .v74-q{font-family:inherit;border:1px solid #b9d9be;background:#fff;color:#1f4a2a;border-radius:8px;padding:2px 6px;font-size:10.5px;font-weight:800;line-height:1.55;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .v74-q.on{background:#2a8f83;border-color:#1e756b;color:#fff}
 
+/* ── v7.5: 원국표 격국·용신·희신·조후 요약 바 · 12운성 자좌 힌트 · 기준 안내 ── */
+#sec-wonguk .wsum{padding:7px 8px 8px;border-top:1.5px solid #D8D0BF;background:#fbf9f2}
+#sec-wonguk .wsum-row{display:flex;flex-wrap:wrap;gap:4px 5px;justify-content:center;align-items:center}
+#sec-wonguk .wsum-chip{font-family:inherit;border:1.5px solid #C5D2E8;background:#fff;color:#22335a;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;line-height:1.5;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sec-wonguk .wsum-chip .wk{font-size:10px;font-weight:800;color:#7b8497;margin-right:2px}
+#sec-wonguk .wsum-chip b{font-weight:900;color:#1F356B}
+#sec-wonguk .wsum-chip.ws-y{border-color:#E9C7A2;background:#FFF6EC}
+#sec-wonguk .wsum-chip.ws-y b{color:#9A4A12}
+#sec-wonguk .wsum-chip.ws-h{border-color:#C6DCBA;background:#F3FAF0}
+#sec-wonguk .wsum-chip.ws-h b{color:#2E6B2A}
+#sec-wonguk .wsum-chip:active{transform:translateY(1px)}
+#sec-wonguk .wsum-reason{display:block;width:100%;margin:5px 0 0;padding:0;border:0;background:transparent;font-family:inherit;font-size:10.8px;font-weight:700;color:#4B5670;line-height:1.42;text-align:center;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
+#sec-wonguk .wsum-reason .wk{display:inline-block;font-size:9px;font-weight:900;color:#fff;background:#6B7B9C;border-radius:4px;padding:0 4px;margin-right:4px;line-height:1.6;vertical-align:1px}
+#sec-wonguk .wrow.r-usnote .usnote{grid-column:1 / span 5;font-size:10px;font-weight:700;color:#5B6B85;background:#F7FAFD;border-top:1px solid #DBE5F1;padding:3px 4px;line-height:1.35;letter-spacing:-.01em;text-align:center;word-break:keep-all}
+#sec-wonguk .wcell.ohang .oh-line{display:inline-block;line-height:1.3}
+#sec-wonguk .wcell.ohang .oh-basis{display:block;font-size:9.5px;font-weight:700;color:#7b8497;letter-spacing:0;line-height:1.35}
+.tip-basis{color:#1F6A43;font-weight:800}
+
 </style>
 </head>
 <body>
@@ -1729,7 +1747,7 @@ body.naming-solo .foot{display:none !important}
   <footer class="foot">
     <p class="disc">※ 이 만세력은 명리 공부와 참고용입니다. 결과로 인한 결정은 본인의 판단으로 하세요.</p>
     <p>입력한 정보는 서버로 보내지 않고 이 브라우저(기기) 안에만 계산·저장됩니다.</p>
-    <p>절입시각(1900~2050, KST) · 음양력 변환 · 진태양시·서머타임 보정 · 순수 자바스크립트 계산</p>
+    <p>절입시각(1900~2050, KST) · 음양력 변환 · 진태양시·서머타임 보정 · 기기 내 즉시 계산</p>
   </footer>
   </main>
 </div>
@@ -1758,7 +1776,7 @@ var MR = (function(){
 
   /* 지장간: [초기, 중기, 정기] (천간 인덱스, null = 없음) */
   var JJG = [
-    [null,null,9],   /* 子 癸 */
+    [8, null, 9],    /* 子 壬10·癸20 (초기 壬 · 정기 癸) */
     [9,7,5],         /* 丑 癸辛己 */
     [4,2,0],         /* 寅 戊丙甲 */
     [0,null,1],      /* 卯 甲·乙 */
@@ -3040,6 +3058,36 @@ var MDesc = (function(){
       return { title: pl7.label + " 천간 합충 · " + stHan(pl7.stem) + " — " + (sb.toks || "없음"), badges: [{t:"천간", c:"now"}], body: body7 };
     }
 
+    /* ── v7.5: 원국표 요약 바(격국·용신·희신·조후 이유) 설명 ── */
+    if (kind === "ws"){
+      var sub5 = p[1] || "gyeok";
+      var sm5 = v75Summary(ch, ch.curYear);
+      var F5 = sm5.F, ys5 = sm5.ys, tg5 = sm5.gyeokTg, wlS5 = sm5.wlStem;
+      if (sub5 === "gyeok"){
+        var bg5 = '<p class="q">월지 ' + brHan(ch.monthBranch) + ' 정기 ' + stHan(wlS5) + ' → 일간 ' + stHan(ch.dayStem) + '에게 <b>' + tg5 + '</b> — <b>' + sm5.gyeok + '</b></p>';
+        bg5 += '<span class="k">격국이란</span><p>사주에서 가장 무게가 큰 월지(월령)에 든 정기 천간이 일간에게 어떤 십성으로 작용하는지를 보고 사주의 큰 틀을 정한 이름입니다. 월지 ' + brHan(ch.monthBranch) + '의 정기 ' + stHan(wlS5) + '(' + ELK[MR.STEM_EL[wlS5]] + ')가 일간 ' + stHan(ch.dayStem) + '에게 ' + tg5 + '이므로 <b>' + sm5.gyeok + '</b>입니다.</p>';
+        if (tg5 === "비견") bg5 += '<p>월령이 비견이면 통설에서 <b>건록격</b>이라 하여 스스로 일어서는 자립형 사주로 봅니다.</p>';
+        else if (tg5 === "겁재") bg5 += '<p>월령이 겁재이면 통설에서 <b>양인격</b>이라 하여 기세가 강하고 승부욕이 큰 사주로 봅니다.</p>';
+        bg5 += '<span class="k">' + tg5 + '의 뜻</span><p>' + MD.SS[tg5].long + '</p>';
+        bg5 += '<div class="tagrow"><span class="tg2 good">장점 · ' + MD.SS[tg5].good + '</span><span class="tg2 bad">주의 · ' + MD.SS[tg5].warn + '</span></div>';
+        return { title: "격국 · " + sm5.gyeok + " (" + tg5 + ")", badges: [{t:"월지 " + BH[ch.monthBranch] + " 정기 " + H[wlS5], c:"now"}, {t: tg5}, {t: elTag(MR.STEM_EL[wlS5]), c:"el" + MR.STEM_EL[wlS5]}], body: bg5 };
+      }
+      if (sub5 === "yong"){
+        var by5 = '<p class="q">용신 ' + sm5.yongTxt + (sm5.hui >= 0 ? ' · 희신 ' + sm5.huiTxt : '') + ' — ' + F5.strength + '(' + F5.seasonNm + '생) 사주</p>';
+        by5 += '<span class="k">용신·희신이란</span><p>사주에서 넘치거나 모자란 기운을 보완해 균형을 잡아 주는 오행을 <b>용신</b>, 용신을 도와 함께 쓰는 오행을 <b>희신</b>이라 합니다. 이 만세력은 원국의 오행 개수와 일간의 힘(신강·신약), 태어난 계절의 조후(한난조습)를 함께 계산해 정합니다.</p>';
+        by5 += '<span class="k">이 사주의 계산 결과</span><p>일간 ' + stHan(F5.ds) + '(' + ELH[F5.dEl] + ')은 비겁·인성 ' + F5.sup + ' : 식상·재성·관성 ' + F5.drv + '로 <b>' + F5.strength + '</b>입니다. ' + (F5.jBase ? F5.jBase + '. ' : '') + '용신은 <b>' + sm5.yongTxt + '</b>' + (sm5.hui >= 0 ? ', 희신은 <b>' + sm5.huiTxt + '</b>' : '') + '이며 부담이 되는 기신은 ' + (sm5.giTxt || '-') + '입니다.</p>';
+        by5 += '<span class="k">선정 이유</span><p>' + ys5.reason + '</p>';
+        var bd5 = [{t: F5.strength, c:"now"}, {t: F5.seasonNm + "생"}, {t: "용신 " + ELH[ys5.yong[0]], c:"el" + ys5.yong[0]}];
+        if (sm5.hui >= 0) bd5.push({t: "희신 " + ELH[sm5.hui], c:"el" + sm5.hui});
+        return { title: "용신 " + sm5.yongTxt + (sm5.hui >= 0 ? " · 희신 " + sm5.huiTxt : ""), badges: bd5, body: by5 };
+      }
+      var br5 = '<p class="q">' + sm5.shortReason + '</p>';
+      br5 += '<span class="k">조후(調候)란</span><p>태어난 달의 계절을 보고 사주의 차고 뜨거움(한난조습)을 살펴, 부족한 기운을 보완하는 것을 조후라 합니다. 겨울생은 덥혀 주는 火, 여름·가을생은 눅여 주는 水가 필요하다고 봅니다.</p>';
+      br5 += '<span class="k">이 사주의 조후</span><p>' + F5.jBase + '. ' + (F5.jLabel ? "판정은 <b>" + F5.jLabel + "</b>입니다. " : "") + '</p>';
+      br5 += '<span class="k">용신 선정 이유</span><p>' + ys5.reason + '</p>';
+      return { title: "조후·용신 선정 이유", badges: [{t: F5.strength, c:"now"}, {t: F5.seasonNm + "생"}, {t: F5.jLabel || "조후 무난"}], body: br5 };
+    }
+
     if (kind === "oh"){
       var mode = p[1] || "el";
       var c = ch.counts;
@@ -3251,7 +3299,7 @@ var MDesc = (function(){
     if (kind === "ov"){
       if (p[1] === "wonguk"){
         var b0 = "<p>원국표는 태어난 시·일·월·년 네 기둥 여덟 글자(시주 · 일주 · 월주 · 년주)를 한눈에 보여 줍니다. 오른쪽 년주에서 왼쪽 시주로 시간이 흐릅니다.</p>";
-        b0 += "<p><b>위에서부터</b> 천간 합충 · 천간 십성 · 간지 타일(오행 색) · 지지 십성 · 지장간 · 12운성(괄호는 자좌) · 납음오행 · 형충회합 표 · 오행 개수 · 공망·천을귀인·월령 순입니다.</p>";
+        b0 += "<p><b>위에서부터</b> 천간 합충 · 천간 십성 · 간지 타일(오행 색) · 지지 십성 · 지장간 · 12운성(괄호=자좌) · 납음오행 · 형충회합 표 · 오행 개수(원국 8자 기준) · 공망·천을귀인·월령 · 맨 아래 격국·용신·희신·조후 요약 순입니다.</p>";
         b0 += "<p>궁금한 <b>글자나 칸을 누르면</b> 이 설명란이 펼쳐지고, 다시 누르거나 닫기를 누르면 접힙니다.</p>";
         return { title:"원국표 읽는 법", badges:[{t:"시 · 일 · 월 · 년", c:"now"}], body: b0 };
       }
@@ -4268,6 +4316,31 @@ var MDesc = (function(){
       else reason = "오행이 고른 편이나 " + ELH[yong[0]] + " " + c[yong[0]] + "개로 약해 보충이 필요합니다";
     }
     return { yong:yong, gi:gi, yLabel:yl, reason:reason };
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     v7.5: 원국표 요약 — 격국 · 용신 · 희신 · 조후 이유 (기존 v4Yongsin 계산 결과 그대로 재사용)
+     · 격국: 월지 정기(jeonggi)가 일간에게 어떤 십성인지 — 비견=건록격 · 겁재=양인격 · 나머지 십성격
+     · 용신 yong[0] · 희신 yong[1](없으면 생략) · 조후/선정 이유는 v4Yongsin(F).reason 재사용
+     ══════════════════════════════════════════════════════════════ */
+  var V75_GYEOK = { 비견:"건록격", 겁재:"양인격", 식신:"식신격", 상관:"상관격", 편재:"편재격", 정재:"정재격", 편관:"편관격", 정관:"정관격", 편인:"편인격", 정인:"정인격" };
+  function v75El(e){ return ELK[e] + "(" + ELH[e] + ")"; }
+  function v75Summary(ch, year){
+    var F = v4Facts(ch, year == null ? ch.curYear : year);
+    var ys = v4Yongsin(F);
+    var wlS = MR.jeonggi(ch.monthBranch);
+    var tg = MR.tenGod(ch.dayStem, wlS);
+    var yong = ys.yong.slice();
+    var hui = yong.length > 1 ? yong[1] : -1;
+    var shortReason;
+    if (F.jNeed === 1) shortReason = F.strength + " · " + v75El(1) + " " + F.c[1] + "개 · " + F.seasonNm + "생 조후 필요";
+    else if (F.jNeed === 4) shortReason = F.strength + " · " + v75El(4) + " " + F.c[4] + "개 · " + F.seasonNm + "생 조후 필요";
+    else shortReason = F.strength + " · " + F.seasonNm + "생 조후 무난 · " + v75El(yong[0]) + " 보충";
+    return { F:F, ys:ys, strength:F.strength, seasonNm:F.seasonNm, jNeed:F.jNeed, jLabel:F.jLabel, jBase:F.jBase,
+             gyeokTg:tg, gyeok:V75_GYEOK[tg] || (tg + "격"), wlStem:wlS,
+             yong:yong, hui:hui, yongTxt:v75El(yong[0]), huiTxt:hui >= 0 ? v75El(hui) : "",
+             gi:ys.gi.slice(), giTxt:ys.gi.map(v75El).join("·"), yLabel:ys.yLabel,
+             shortReason:shortReason, reason:ys.reason };
   }
   function v4YongBox(ys){
     return '<div class="v4-ys">' +
@@ -6695,7 +6768,7 @@ var MDesc = (function(){
   return { describe: describe, extrasOf: extrasOf, tgPrinciple: tgPrinciple, overviewHtml: overviewHtml, overviewOf: overviewOf, v56Flow: v56Flow, v51Score: v51Score, v51Grade: v51Grade,
            v59DirInfo: v59DirInfo, v59SonDays: v59SonDays, v59Polar: v59Polar, v59ArcPath: v59ArcPath, v59N1: v59N1,
            v72Html: v72Html, v72Act: v72Act, v72Day: v72Day, v72Year: v72Year, v72Total: v72Total,
-           V74: V74, v59CompassSvg: v59CompassSvg };
+           V74: V74, v59CompassSvg: v59CompassSvg, v75Summary: v75Summary };
 })();
 
 /* ══════════════════════════════════════════════════════════════════
@@ -10374,6 +10447,19 @@ var V60 = (function(){
     if (x.t === "삼합") return '<span class="hchip sh bh-e' + x.e + '">삼합</span>';
     return '<span class="hrel">' + x.t + '</span>';
   }
+  /* ── v7.5: 원국표 격국·용신·희신·조후 이유 요약 바 ── */
+  function wongukYongSummaryHtml(ch){
+    var sm = MDesc.v75Summary(ch, ch.curYear);
+    var h = '<div class="wsum" id="wsum">';
+    h += '<div class="wsum-row">';
+    h += '<button type="button" class="wsum-chip ws-g" data-d="ws|gyeok"><span class="wk">격국</span> <b>' + esc(sm.gyeok) + '</b></button>';
+    h += '<button type="button" class="wsum-chip ws-y" data-d="ws|yong"><span class="wk">용신</span> <b>' + esc(sm.yongTxt) + '</b></button>';
+    if (sm.hui >= 0) h += '<button type="button" class="wsum-chip ws-h" data-d="ws|yong"><span class="wk">희신</span> <b>' + esc(sm.huiTxt) + '</b></button>';
+    h += '</div>';
+    h += '<button type="button" class="wsum-reason" data-d="ws|reason"><span class="wk">이유</span>' + esc(sm.shortReason) + '</button>';
+    h += '</div>';
+    return h;
+  }
   function wongukCardInner(){
     var ch = S.chart, d = ch.derived, P = ch.pillars;
     var gmDayHead = ch.gongmang.day.map(function(b){ return BH[b]; }).join("·");
@@ -10446,6 +10532,8 @@ var V60 = (function(){
       else h += '<button type="button" class="wcell us" data-d="us|' + i6 + '">' + MR.UNSUNG[dd6.unsung] + '<small>(' + MR.UNSUNG[dd6.unsungSelf] + ')</small></button>';
     }
     h += '</div>';
+    /* v7.5: 12운성 괄호=자좌 힌트 — 바로 아래 안내 줄 */
+    h += '<div class="wrow r-usnote"><div class="usnote">12운성 (괄호=자좌) — 괄호 안은 그 기둥 천간이 자기 지지를 본 자좌 12운성</div></div>';
     /* 납음 */
     h += '<div class="wrow r-nabeum"><button type="button" class="wlab" data-d="rov|nb">납음</button>';
     for (var i7 = 0; i7 < 4; i7++){
@@ -10495,18 +10583,22 @@ var V60 = (function(){
       '<span><button type="button" class="misc-b wl" data-d="wl">월령 ' + H[ch.wollyeong] + '</button></span>' +
       '</div></div>';
     h += '</div>';   /* wgrid */
+    /* v7.5: 격국 · 용신 · 희신 · 조후 이유 요약 바 (기존 v4Yongsin 계산 결과 그대로 재사용) */
+    h += wongukYongSummaryHtml(ch);
     h += '<div class="mini-note">글자·칸을 누르면 아래에 설명이 펼쳐집니다</div>';
     h += dtPanel("wonguk");
     return h;
   }
   function ohangHtml(){
     var ch = S.chart, c = ch.counts;
+    /* v7.5: 오행 개수 줄에 「원국 8자 기준」 한 줄 안내 */
+    var basis = '<small class="oh-basis">원국 8자 기준</small>';
     if (S.ohMode === "yk"){
-      return MR.GROUPS.map(function(g, i){ return '<span class="yk">' + g + ' ' + ch.yukchin[i] + '</span>'; }).join(" ") +
-        ' <button type="button" class="ohmode" id="ohModeBtn">오행순</button>';
+      return '<span class="oh-line">' + MR.GROUPS.map(function(g, i){ return '<span class="yk">' + g + ' ' + ch.yukchin[i] + '</span>'; }).join(" ") +
+        ' <button type="button" class="ohmode" id="ohModeBtn">오행순</button></span>' + basis;
     }
-    return [0,1,2,3,4].map(function(e){ return '<span class="c' + e + '">' + ELH[e] + ' ' + c[e] + '</span>'; }).join(", ") +
-      ' <button type="button" class="ohmode" id="ohModeBtn">육친순</button>';
+    return '<span class="oh-line">' + [0,1,2,3,4].map(function(e){ return '<span class="c' + e + '">' + ELH[e] + ' ' + c[e] + '</span>'; }).join(", ") +
+      ' <button type="button" class="ohmode" id="ohModeBtn">육친순</button></span>' + basis;
   }
 
   /* ── ② 신살표 ── */
@@ -10661,7 +10753,7 @@ var V60 = (function(){
     h += '<div class="hscroll" id="hs-wolun">';
     for (var m = 12; m >= 1; m--) h += wolunColHtml(S.wolunList[m-1], m === S.selMonth);
     h += '</div>';
-    h += '<div class="sec-tip">달을 누르면 그 달의 월운 설명이 펼쳐집니다 · 1월은 丑월(소한 이후), 2월은 寅월(입춘 이후) 순</div>';
+    h += '<div class="sec-tip"><b class="tip-basis">절기 기준</b> · 달을 누르면 그 달의 월운 설명이 펼쳐집니다 · 1월은 丑월(소한 이후), 2월은 寅월(입춘 이후) 순</div>';
     h += dtPanel("wolun");
     return h;
   }
@@ -10749,7 +10841,7 @@ var V60 = (function(){
   /* ══════════ 상세 설명 열기/닫기 ══════════ */
   var PANEL_OF = {
     st:"wonguk", br:"wonguk", tg:"wonguk", jj:"wonguk", us:"wonguk", nb:"wonguk", hc:"wonguk",
-    sb:"wonguk", oh:"wonguk", gm:"wonguk", ce:"wonguk", wl:"wonguk",
+    sb:"wonguk", oh:"wonguk", gm:"wonguk", ce:"wonguk", wl:"wonguk", ws:"wonguk",
     s12:"sinsal", sx:"sinsal", dn:"daeun", sn:"seun", wo:"wolun"
   };
   function panelOfKey(key){
