@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#E6DFD0">
 <title>만세력 · 지온사주</title>
-<meta name="manseryeok-version" content="v7.8">
+<meta name="manseryeok-version" content="v7.9">
 <style>
 :root{
   color-scheme: light only;
@@ -5572,9 +5572,20 @@ var MDesc = (function(){
      ══════════════════════════════════════════════════════════════ */
   var V74_HANJA = ["北","東北","東","東南","南","南西","西","北西"];
   var V74_OFF_MSG = "🧭 실시간 나침반을 켜면 지금 바라보는 방향의 길흉을 알려 드려요.";
-  var V74 = (function(){
+  var V79_OFF_MSG = "🧭 실시간 나침반을 켜면 지금 바라보는 방향의 신혼집 방위 길흉을 알려 드려요.";
+  /* ══════════════════════════════════════════════════════════════
+     v7.9: 나침반 공용 팩토리 — 이사 방위(v74) · 궁합 ④ 신혼집 방위(v79) 독립 인스턴스
+     · v7.8 확정 설계(정면 고정 화살표 · N 제거 · 원판 -H 회전 · 8방위 글자 +H 정립 · 12시 ▲ · 고정 베젤)를
+       두 나침반에 100% 동일하게 적용. 모든 SVG·DOM ID 는 prefix(v74 / v79)로 완전히 분리.
+     · window deviceorientation 리스너는 각자 켤 때만 바인딩하고, 한쪽을 켜면 다른 쪽은 안전하게 정지(상호 배타).
+     · kind="move"  : 이사 방위 배지 (추천(吉)·주의·피함(凶) — 반안살/대장군·삼살…) — v7.8 문구 그대로
+     · kind="compat": 신혼집 방위 배지 (쌍길 추천(吉) — A·B 반안 / 주의 — A천살·B천살 / 피함(凶) — 대장군 …)
+     ══════════════════════════════════════════════════════════════ */
+  function makeCompass(cfg){
+    var P = cfg.prefix, kind = cfg.kind, offMsg = cfg.offMsg;
     var st = { on:false, mode:"off", heading:0, cur:0, target:0, hasHeading:false, hasAbs:false, lastAbs:0,
                raf:0, lastT:0, tmr:0, bound:false, lastBadge:"", info:null, manOpen:false };
+    function byId(suf){ return document.getElementById(P + suf); }
     function norm(a){ a = ((+a) % 360 + 360) % 360; return a; }
     function wrap180(a){ a = ((a + 180) % 360 + 360) % 360 - 180; return a; }
     function rotFor(h){ return wrap180(-norm(h)); }           /* heading H → 원판 회전각 -H (270→+90, 315→+45) */
@@ -5582,14 +5593,28 @@ var MDesc = (function(){
     function nowMs(){ return (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now(); }
     function dirIdx(h){ return Math.round(norm(h) / 45) % 8; }
     function sevLabel(sc){ return ["보통", "추천(吉)", "주의", "피함(凶)"][sc.sev] || "보통"; }
+    function compatLabel(sc){
+      if (sc.sev === 3) return "피함(凶)";
+      if (sc.sev === 2) return "주의";
+      if (sc.sev === 1) return (sc.st === "쌍길 추천" ? "쌍길 추천" : "추천") + "(吉)";
+      return "보통";
+    }
     function badgeText(h){
       var deg = Math.round(norm(h)) % 360;
       var idx = dirIdx(h);
       var sc = st.info && st.info.secs ? st.info.secs[idx] : null;
       var t = "🧭 현재 방향: " + V59_DIRS[idx] + "(" + V74_HANJA[idx] + ") " + deg + "°";
       if (sc){
-        t += " · " + sevLabel(sc);
-        if (sc.tags && sc.tags.length) t += " — " + sc.tags.join("·");
+        if (kind === "compat"){
+          t += " · " + compatLabel(sc);
+          var det = [];
+          if (sc.t1) det.push(sc.t1);
+          if (sc.t2) det.push(sc.t2);
+          if (det.length) t += " — " + det.join("·");
+        } else {
+          t += " · " + sevLabel(sc);
+          if (sc.tags && sc.tags.length) t += " — " + sc.tags.join("·");
+        }
       }
       return t;
     }
@@ -5601,37 +5626,37 @@ var MDesc = (function(){
       var rn = st.on ? wrap180(r) : 0;                                 /* 회전각 r = -H (heading H → -H) */
       var rtxt = fmt(rn);                                              /* v7.8: 바깥 8방위 원판 회전 = -H */
       var crtxt = fmt(wrap180(-rn));                                   /* v7.8: 8방위 글자 역회전 = +H (항상 0° 정립) */
-      var dial = document.getElementById("v74dial"), ndl = document.getElementById("v74needle");
-      /* v7.8: 바깥 8방위 원판(#v74dial)을 rotate(-H)로 회전 → 12시 정면 = 지금 바라보는 방위 칸 */
+      var dial = byId("dial"), ndl = byId("needle");
+      /* v7.8: 바깥 8방위 원판을 rotate(-H)로 회전 → 12시 정면 = 지금 바라보는 방위 칸 */
       if (dial){
         dial.setAttribute("transform", "rotate(" + rtxt + " 160 160)");
         dial.setAttribute("data-rot", rtxt);
-        /* v7.8: 8방위 글자 그룹(.v74-lbl)은 제 중심 기준 rotate(+H) 역회전 → 어떤 heading에서도 0° 수평 정립 */
-        var lbls = dial.querySelectorAll(".v74-lbl");
+        /* v7.8: 8방위 글자 그룹(." + P + "-lbl)은 제 중심 기준 rotate(+H) 역회전 → 어떤 heading에서도 0° 수평 정립 */
+        var lbls = dial.querySelectorAll("." + P + "-lbl");
         for (var li = 0; li < lbls.length; li++){
           lbls[li].setAttribute("transform", "rotate(" + crtxt + " " + lbls[li].getAttribute("data-cx") + " " + lbls[li].getAttribute("data-cy") + ")");
           lbls[li].setAttribute("data-rot", crtxt);
         }
       }
-      /* v7.8: 가운데 빨간 화살표 바늘(#v74needle)은 절대 회전하지 않음 — 12시 정면(휴대폰 정면) 영구 고정 */
+      /* v7.8: 가운데 빨간 화살표 바늘은 절대 회전하지 않음 — 12시 정면(휴대폰 정면) 영구 고정 */
       if (ndl){ ndl.setAttribute("transform", "rotate(0 160 160)"); ndl.setAttribute("data-rot", "0"); ndl.setAttribute("data-cur", fmt(r)); }
-      var badge = document.getElementById("v74badge");
-      var txt = st.on ? badgeText(-r) : V74_OFF_MSG;
+      var badge = byId("badge");
+      var txt = st.on ? badgeText(-r) : offMsg;
       if (badge && txt !== st.lastBadge){
         badge.textContent = txt;
         badge.setAttribute("data-sev", st.on ? sevOf(-r) : "");
         badge.classList.toggle("off", !st.on);
         st.lastBadge = txt;
       }
-      var rg = document.getElementById("v74range"), dv = document.getElementById("v74degval");
+      var rg = byId("range"), dv = byId("degval");
       var focused = rg && document.activeElement === rg;
       var d = focused ? Math.round(norm(+rg.value)) % 360 : Math.round(norm(-r)) % 360;
       if (rg && !focused && +rg.value !== d) rg.value = d;
       if (dv) dv.textContent = d + "°";
-      var qs = document.querySelectorAll("#v74wrap [data-c74q]");
+      var qs = document.querySelectorAll("#" + P + "wrap [" + cfg.qattr + "]");
       if (qs.length){
         var hd = Math.round(norm(-r) / 45) % 8 * 45;
-        for (var i = 0; i < qs.length; i++) qs[i].classList.toggle("on", st.on && (+qs[i].getAttribute("data-c74q") === hd));
+        for (var i = 0; i < qs.length; i++) qs[i].classList.toggle("on", st.on && (+qs[i].getAttribute(cfg.qattr) === hd));
       }
     }
     function ensureRaf(){
@@ -5663,22 +5688,22 @@ var MDesc = (function(){
       ensureRaf();
     }
     function showMsg(t, openMan){
-      var m = document.getElementById("v74msg");
+      var m = byId("msg");
       if (m){ m.textContent = t; m.hidden = false; }
-      if (openMan){ st.manOpen = true; var man = document.getElementById("v74man"); if (man) man.open = true; }
+      if (openMan){ st.manOpen = true; var man = byId("man"); if (man) man.open = true; }
     }
     function hideMsg(){
-      var m = document.getElementById("v74msg");
+      var m = byId("msg");
       if (m){ m.hidden = true; m.textContent = ""; }
     }
     function syncUi(){
-      var b = document.getElementById("v74toggle");
+      var b = byId("toggle");
       if (b){
         b.textContent = st.on ? "⏹ 정지" : "🧭 실시간 나침반 켜기";
         b.setAttribute("aria-pressed", st.on ? "true" : "false");
         b.classList.toggle("on", st.on);
       }
-      var badge = document.getElementById("v74badge");
+      var badge = byId("badge");
       if (badge) badge.classList.toggle("off", !st.on);
     }
     function onAbs(e){
@@ -5717,7 +5742,7 @@ var MDesc = (function(){
         st.tmr = 0;
         if (!st.on || st.mode !== "sensor" || st.hasHeading) return;
         st.manOpen = true;
-        var man = document.getElementById("v74man"); if (man) man.open = true;
+        var man = byId("man"); if (man) man.open = true;
         showMsg("센서가 없는 기기예요. 아래 슬라이더나 방향 버튼으로 돌려 보세요.", false);
       }, 1600);
     }
@@ -5729,7 +5754,12 @@ var MDesc = (function(){
       apply(0); syncUi();
       showMsg("나침반 권한이 거부됐거나 센서를 쓸 수 없어요. 아래 수동 회전으로 돌려 보세요.", true);
     }
+    function stopPeer(){
+      /* v7.9: 두 나침반은 동시에 deviceorientation 을 듣지 않는다 — 한쪽을 켜면 다른 쪽은 깔끔하게 정지·원복 */
+      if (api._peer && api._peer.state().on) api._peer.stop();
+    }
     function start(mode){
+      stopPeer();
       st.on = true; st.mode = mode; st.hasHeading = false; st.hasAbs = false; st.lastAbs = 0;
       st.cur = 0; st.target = 0; st.heading = 0; st.lastBadge = "";
       apply(0); syncUi(); hideMsg();
@@ -5762,13 +5792,14 @@ var MDesc = (function(){
       if (st.tmr){ clearTimeout(st.tmr); st.tmr = 0; }
       if (st.raf && typeof cancelAnimationFrame !== "undefined") cancelAnimationFrame(st.raf);
       st.raf = 0; st.lastT = 0; st.cur = 0; st.target = 0; st.heading = 0; st.lastBadge = "";
-      var rg = document.getElementById("v74range"), dv = document.getElementById("v74degval");
+      var rg = byId("range"), dv = byId("degval");
       if (rg) rg.value = 0;
       if (dv) dv.textContent = "0°";
       apply(0); syncUi(); hideMsg();
     }
     function toggle(){ if (st.on) stop(); else start("sensor"); }
     function setManual(deg){
+      stopPeer();
       deg = norm(deg);
       if (!st.on){
         st.on = true; st.mode = "manual"; st.hasAbs = false; st.cur = 0; st.target = 0; st.lastBadge = "";
@@ -5777,7 +5808,7 @@ var MDesc = (function(){
       if (st.tmr){ clearTimeout(st.tmr); st.tmr = 0; }
       hideMsg();
       var d0 = Math.round(deg) % 360;
-      var rg = document.getElementById("v74range"), dv = document.getElementById("v74degval");
+      var rg = byId("range"), dv = byId("degval");
       if (rg) rg.value = d0;
       if (dv) dv.textContent = d0 + "°";
       var t = rotFor(deg);
@@ -5791,22 +5822,22 @@ var MDesc = (function(){
       if (st.on) st.lastBadge = "";     /* 새 사주·연도 info로 배지 문구 즉시 갱신 */
     }
     function curRotText(){ return fmt(st.on ? wrap180(st.cur) : 0); }
-    function curBadgeText(){ return st.on ? badgeText(-st.cur) : V74_OFF_MSG; }
+    function curBadgeText(){ return st.on ? badgeText(-st.cur) : offMsg; }
     function curSev(){ return st.on ? sevOf(-st.cur) : ""; }
     function ctlHtml(info){
       st.info = info;
       var on = st.on;
       var cur = st.on ? Math.round(norm(-st.cur)) % 360 : 0;
-      var h = '<div class="v74-cap">' + info.year + '년 ' + H[info.stem] + BH[info.branch] + ' 세운 · 현 거주지 기준</div>';
-      h += '<div class="v74-badge' + (on ? '' : ' off') + '" id="v74badge" data-sev="' + curSev() + '">' + curBadgeText() + '</div>';
-      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="v74toggle" data-c74toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver" title="만세력 v7.8">v7.8</span></div>';
-      h += '<div class="v74-msg" id="v74msg" hidden></div>';
+      var h = '<div class="v74-cap">' + info.year + '년 ' + H[info.stem] + BH[info.branch] + ' 세운 · ' + cfg.basis + '</div>';
+      h += '<div class="v74-badge' + (on ? '' : ' off') + '" id="' + P + 'badge" data-sev="' + curSev() + '">' + curBadgeText() + '</div>';
+      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="' + P + 'toggle" data-c' + P.slice(1) + 'toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver' + (P === "v79" ? ' v79-ver' : '') + '" title="만세력 v7.9">v7.9</span></div>';
+      h += '<div class="v74-msg" id="' + P + 'msg" hidden></div>';
       var qs = [["북 0°",0],["동북 45°",45],["동 90°",90],["동남 135°",135],["남 180°",180],["남서 225°",225],["서 270°",270],["북서 315°",315]];
       var hd = Math.round(norm(-st.cur) / 45) % 8 * 45;
-      h += '<details class="v74-man" id="v74man"' + (st.manOpen ? ' open' : '') + '><summary>수동 회전 (테스트용)</summary><div class="v74-man-in">' +
-           '<div class="v74-range"><input type="range" id="v74range" data-c74range="1" min="0" max="359" step="1" value="' + cur + '" aria-label="수동 회전 방위각(도)"><span class="v74-deg" id="v74degval">' + cur + '°</span></div>' +
+      h += '<details class="v74-man" id="' + P + 'man"' + (st.manOpen ? ' open' : '') + '><summary>수동 회전 (테스트용)</summary><div class="v74-man-in">' +
+           '<div class="v74-range"><input type="range" id="' + P + 'range" ' + cfg.rattr + '="1" min="0" max="359" step="1" value="' + cur + '" aria-label="수동 회전 방위각(도)"><span class="v74-deg" id="' + P + 'degval">' + cur + '°</span></div>' +
            '<div class="v74-quick">' + qs.map(function(x){
-             return '<button type="button" class="v74-q' + (on && hd === x[1] ? ' on' : '') + '" data-c74q="' + x[1] + '">' + x[0] + '</button>';
+             return '<button type="button" class="v74-q' + (on && hd === x[1] ? ' on' : '') + '" ' + cfg.qattr + '="' + x[1] + '">' + x[0] + '</button>';
            }).join("") + '</div></div></details>';
       return h;
     }
@@ -5814,11 +5845,17 @@ var MDesc = (function(){
       return { on:st.on, mode:st.mode, heading:st.heading, cur:st.cur, target:st.target,
                rot:wrap180(st.cur), hasHeading:st.hasHeading, hasAbs:st.hasAbs, manOpen:st.manOpen, bound:st.bound };
     }
-    return { toggle:toggle, start:start, stop:stop, setManual:setManual, setInfo:setInfo, ctlHtml:ctlHtml,
-             curRotText:curRotText, state:state, _wrap180:wrap180, _rotFor:rotFor, _norm:norm };
-  })();
+    var api = { toggle:toggle, start:start, stop:stop, setManual:setManual, setInfo:setInfo, ctlHtml:ctlHtml,
+                curRotText:curRotText, state:state, _wrap180:wrap180, _rotFor:rotFor, _norm:norm, _peer:null, _prefix:P };
+    return api;
+  }
+  var V74 = makeCompass({ prefix:"v74", kind:"move",   offMsg:V74_OFF_MSG, qattr:"data-c74q", rattr:"data-c74range", basis:"현 거주지 기준" });
+  var V79 = makeCompass({ prefix:"v79", kind:"compat", offMsg:V79_OFF_MSG, qattr:"data-c79q", rattr:"data-c79range", basis:"신혼집 기준" });
+  V74._peer = V79; V79._peer = V74;
 
   /* ══════════════════════════════════════════════════════════════
+     v7.9: 위 makeCompass(prefix "v74") + v59CompassSvg() — 이사 방위 나침반 (v7.8 설계 그대로, 배지 v7.9)
+     ──────────────────────────────────────────────────────────────
      v7.8: 🧭 정면 고정 화살표 · N 제거 · 원판 회전 (티맵/내비 방식)
      · 가운데 빨간 화살표 바늘(#v74needle)은 회전하지 않고 12시 정면(휴대폰 정면)에 영구 고정 · N 글자·흰 원 제거
      · 바깥 8방위 원판(#v74dial)은 rotate(-H)로 회전 — 12시 정면이 현재 방위 칸
@@ -5836,7 +5873,7 @@ var MDesc = (function(){
     var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
     var rot = V74.curRotText();                                        /* v7.8: 바깥 원판 회전 = -H (OFF면 0) */
     var crot = String(-(+rot));                                        /* v7.8: 8방위 글자 역회전 = +H (0° 정립) */
-    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="7.8" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v7.8 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
+    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="7.9" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v7.9 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
     s += '<defs>';
     s += '<radialGradient id="v76face" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e1eee4"/></radialGradient>';
     s += '<linearGradient id="v76bezel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67c0ad"/><stop offset="48%" stop-color="#1f7a6f"/><stop offset="100%" stop-color="#2a8f83"/></linearGradient>';
@@ -6813,7 +6850,7 @@ var MDesc = (function(){
   return { describe: describe, extrasOf: extrasOf, tgPrinciple: tgPrinciple, overviewHtml: overviewHtml, overviewOf: overviewOf, v56Flow: v56Flow, v51Score: v51Score, v51Grade: v51Grade,
            v59DirInfo: v59DirInfo, v59SonDays: v59SonDays, v59Polar: v59Polar, v59ArcPath: v59ArcPath, v59N1: v59N1,
            v72Html: v72Html, v72Act: v72Act, v72Day: v72Day, v72Year: v72Year, v72Total: v72Total,
-           V74: V74, v59CompassSvg: v59CompassSvg, v75Summary: v75Summary };
+           V74: V74, V79: V79, v59CompassSvg: v59CompassSvg, v75Summary: v75Summary };
 })();
 
 /* ══════════════════════════════════════════════════════════════════
@@ -7585,34 +7622,77 @@ var V60 = (function(){
              badGroups:badGroups, used:used, keyBad:keyBad, keyGood:keyGood, goodList:goodList, cautionList:cautionList,
              goodDirs:goodDirs, anyCaution:anyCaution, keyShort:keyShort, warnList:warnList };
   }
+  /* ══════════════════════════════════════════════════════════════
+     v7.9: ④ 신혼집 방위 나침반 — v7.8 이사 방위 나침반과 100% 동일한 설계
+     · 가운데 빨간 화살표(#v79needle) 12시 정면 영구 고정(rotate(0)) · N 글자·흰 원 없음
+     · 바깥 8방위 원판(#v79dial) rotate(-H) 회전 → 12시 정면 = 현재 방위 칸
+     · 8방위 글자 그룹(.v79-lbl) rotate(+H) 역회전 → 모든 heading에서 0.00° 수평 정립
+     · v7.6 고정 베젤(그라데이션 테두리·그림자·고정 눈금 24개·12시 노치) · 12시 고정 ▲(#v79mark)
+     · 기존 신혼집 고유 데이터 100% 보존: 쌍길 추천(A·B 반안) · 주의(A천살·B천살) · 피함(대장군·삼살·오황살·암검)
+       · 신혼집 기준 안내 문구 · 하단 요약 박스(피할 방위 / 주의(천살·겹침) / 추천(반안))
+     · SVG id 는 v6.0 검증 호환을 위해 #v60svg 유지, 내부 동적 ID 는 전부 v79*(#v79dial·#v79needle·#v79mark·defs v79*)
+     ══════════════════════════════════════════════════════════════ */
   function compassSvg(d, year){
+    var V79 = MDesc.V79;
+    V79.setInfo(d);
     var cx = 160, cy = 160, r0 = 54, r1 = 148;
     var fill = ["#edf0eb", "#2a8f83", "#f3b843", "#d9483b"];
     var txt  = ["#59636f", "#ffffff", "#4a2d00", "#ffffff"];
     var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
-    var s = '<svg class="v59-svg" id="v60svg" viewBox="0 0 320 320" role="img" aria-label="' + year + '년 신혼집 방위 나침반" xmlns="http://www.w3.org/2000/svg">';
-    s += '<circle cx="160" cy="160" r="152" fill="#f2f8f3"/>';
+    var rot = V79.curRotText();                                        /* v7.9: 바깥 원판 회전 = -H (OFF면 0) */
+    var crot = String(-(+rot));                                        /* v7.9: 8방위 글자 역회전 = +H (0° 정립) */
+    var s = '<svg class="v59-svg v74-svg v79-svg" id="v60svg" data-v="7.9" viewBox="0 0 320 320" role="img" aria-label="' + year + '년 신혼집 방위 나침반 (v7.9 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
+    s += '<defs>';
+    s += '<radialGradient id="v79face" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e1eee4"/></radialGradient>';
+    s += '<linearGradient id="v79bezel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67c0ad"/><stop offset="48%" stop-color="#1f7a6f"/><stop offset="100%" stop-color="#2a8f83"/></linearGradient>';
+    s += '<filter id="v79sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feOffset in="b" dx="0" dy="1.8" result="o"/><feColorMatrix in="o" type="matrix" values="0 0 0 0 0.07 0 0 0 0 0.21 0 0 0 0 0.16 0 0 0 0.34 0" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    s += '<filter id="v79shn" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/><feOffset in="b" dx="0" dy="1" result="o"/><feColorMatrix in="o" type="matrix" values="0 0 0 0 0.07 0 0 0 0 0.21 0 0 0 0 0.16 0 0 0 0.30 0" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    s += '</defs>';
+    s += '<circle cx="160" cy="160" r="157" fill="#f2f8f3"/>';
+    /* 바깥 8방위 원판(길흉 색 섹터·방위 라벨) — v7.9: rotate(-H) 회전 · 각 칸 글자 그룹은 +H 역회전 정립 */
+    s += '<g class="v79-dial" id="v79dial" data-rot="' + rot + '" transform="rotate(' + rot + ' 160 160)">';
     d.secs.forEach(function(sc){
-      s += '<path class="v60-sec-p" data-i="' + sc.i + '" d="' + MDesc.v59ArcPath(cx, cy, r0, r1, sc.i * 45 - 22.5, sc.i * 45 + 22.5) + '" fill="' + fill[sc.sev] + '" stroke="#ffffff" stroke-width="2"/>';
+      s += '<path class="v60-sec-p v79-sec" data-sec="' + sc.i + '" data-i="' + sc.i + '" data-name="' + sc.name + '" d="' + MDesc.v59ArcPath(cx, cy, r0, r1, sc.i * 45 - 22.5, sc.i * 45 + 22.5) + '" fill="' + fill[sc.sev] + '" stroke="#ffffff" stroke-width="2"/>';
     });
     d.secs.forEach(function(sc){
-      var p = MDesc.v59Polar(cx, cy, 101, sc.i * 45);
-      var x = MDesc.v59N1(p[0]), yb = p[1];
-      s += '<text class="v60-t-nm" data-i="' + sc.i + '" x="' + x + '" y="' + MDesc.v59N1(yb - 10) + '" text-anchor="middle" font-size="13" font-weight="900" fill="' + txt[sc.sev] + '">' + sc.name + '</text>';
-      s += '<text class="v60-t-st" data-i="' + sc.i + '" x="' + x + '" y="' + MDesc.v59N1(yb + 3) + '" text-anchor="middle" font-size="' + (sc.st.length > 3 ? "9.5" : "11") + '" font-weight="900" fill="' + txt[sc.sev] + '">' + sc.st + '</text>';
+      var mid = sc.i * 45;
+      var p = MDesc.v59Polar(cx, cy, 101, mid);
+      var px = MDesc.v59N1(p[0]), py = MDesc.v59N1(p[1]);
+      s += '<g class="v79-lbl" data-i="' + sc.i + '" data-cx="' + px + '" data-cy="' + py + '" data-rot="' + crot + '" transform="rotate(' + crot + ' ' + px + ' ' + py + ')">';
+      s += '<text class="v60-t-nm v79-nm" data-lbl="' + sc.i + '" data-lname="' + sc.name + '" x="' + px + '" y="' + MDesc.v59N1(p[1] - 10) + '" text-anchor="middle" font-size="13" font-weight="900" fill="' + txt[sc.sev] + '">' + sc.name + '</text>';
+      s += '<text class="v60-t-st v79-st" data-i="' + sc.i + '" x="' + px + '" y="' + MDesc.v59N1(p[1] + 3) + '" text-anchor="middle" font-size="' + (sc.st.length > 3 ? "9.5" : "11") + '" font-weight="900" fill="' + txt[sc.sev] + '">' + sc.st + '</text>';
       var yy = 15;
       if (sc.t1){
-        s += '<text class="v60-t-t1" data-i="' + sc.i + '" x="' + x + '" y="' + MDesc.v59N1(yb + yy) + '" text-anchor="middle" font-size="8" font-weight="800" fill="' + sub[sc.sev] + '">' + sc.t1 + '</text>';
+        s += '<text class="v60-t-t1 v79-t1" data-i="' + sc.i + '" x="' + px + '" y="' + MDesc.v59N1(p[1] + yy) + '" text-anchor="middle" font-size="8" font-weight="800" fill="' + sub[sc.sev] + '">' + sc.t1 + '</text>';
         yy += 9.5;
       }
       if (sc.t2){
-        s += '<text class="v60-t-t2" data-i="' + sc.i + '" x="' + x + '" y="' + MDesc.v59N1(yb + yy) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="' + sub[sc.sev] + '">' + sc.t2 + '</text>';
+        s += '<text class="v60-t-t2 v79-t2" data-i="' + sc.i + '" x="' + px + '" y="' + MDesc.v59N1(p[1] + yy) + '" text-anchor="middle" font-size="7.6" font-weight="800" fill="' + sub[sc.sev] + '">' + sc.t2 + '</text>';
       }
+      s += '</g>';
     });
-    s += '<circle cx="160" cy="160" r="50" fill="#fffdf8" stroke="#8dbfa0" stroke-width="2"/>';
-    s += '<text x="160" y="146" text-anchor="middle" font-size="15" font-weight="900" fill="#1f4a2a">' + year + '년</text>';
-    s += '<text x="160" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#1f4a2a">' + H[d.stem] + BH[d.branch] + ' 세운</text>';
-    s += '<text x="160" y="177" text-anchor="middle" font-size="8.5" font-weight="700" fill="#5b7265">신혼집 기준</text>';
+    s += '</g>';
+    /* v7.6 → v7.9: 가운데 나침반 고정 베젤 — 회전하지 않는 하우징(그림자·테두리)으로 바깥 원판과 분리 */
+    s += '<circle cx="160" cy="160" r="54.8" fill="url(#v79face)" stroke="url(#v79bezel)" stroke-width="4.6" filter="url(#v79sh)"/>';
+    s += '<circle cx="160" cy="160" r="50.2" fill="none" stroke="#9cc4a4" stroke-width="1"/>';
+    /* v7.6 → v7.9: 고정 눈금 24개(15°마다 · 45°마다 굵게) — 화면 기준 고정, 원판과 함께 돌지 않음 */
+    for (var k = 0; k < 24; k++){
+      var major = (k % 3 === 0);
+      var a1 = MDesc.v59Polar(cx, cy, major ? 44.2 : 46.4, k * 15);
+      var a2 = MDesc.v59Polar(cx, cy, 49.4, k * 15);
+      s += '<line class="v79-tick' + (major ? ' major' : '') + '" x1="' + MDesc.v59N1(a1[0]) + '" y1="' + MDesc.v59N1(a1[1]) + '" x2="' + MDesc.v59N1(a2[0]) + '" y2="' + MDesc.v59N1(a2[1]) + '" stroke="' + (major ? "#2a8f83" : "#b7d3c0") + '" stroke-width="' + (major ? 1.7 : 1) + '" stroke-linecap="round"/>';
+    }
+    /* v7.9: 12시(휴대폰 정면) 베젤 기준 노치 */
+    s += '<polygon class="v79-notch" points="160,113 154.4,102.2 165.6,102.2" fill="#1f4a2a" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>';
+    /* v7.9: 가운데 빨간 화살표 바늘 — 절대 회전하지 않고 12시 정면에 영구 고정 (N 글자·흰 원 제거) */
+    s += '<g class="v79-needle" id="v79needle" data-rot="0" transform="rotate(0 160 160)" filter="url(#v79shn)">';
+    s += '<polygon points="160,188.5 167.4,161 152.6,161" fill="#98a3ad" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/>';
+    s += '<polygon points="160,121.5 169.5,161 150.5,161" fill="#d9483b" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/>';
+    s += '<circle cx="160" cy="160" r="5.4" fill="#1f4a2a" stroke="#ffffff" stroke-width="1.6"/>';
+    s += '</g>';
+    /* v7.9: 12시(휴대폰 정면) 고정 기준 화살표 ▲ — 바깥 ▲ → 현재 방위 칸 → 가운데 고정 빨간 화살표가 일직선 */
+    s += '<text class="v79-mark-halo" x="160" y="31" text-anchor="middle" font-size="24" font-weight="900" fill="#173a2a" stroke="#173a2a" stroke-width="3" stroke-linejoin="round" aria-hidden="true">▲</text>';
+    s += '<text id="v79mark" class="v79-mark" x="160" y="31" text-anchor="middle" font-size="24" font-weight="900" fill="#ffffff">▲</text>';
     s += '</svg>';
     return s;
   }
@@ -7622,7 +7702,7 @@ var V60 = (function(){
     var h = '<div class="v60-sec v60-sec-g" id="v60dir" data-year="' + year + '" data-c="' + d.oh.c + '" data-p="' + d.oh.p + '" data-dj="' + d.dj + '" data-ss="' + d.ss + '" data-oh="' + d.oh.sec + '" data-ak="' + d.ak + '" data-aban="' + d.aBan + '" data-acheon="' + d.aCheon + '" data-bban="' + d.bBan + '" data-bcheon="' + d.bCheon + '">';
     h += '<div class="v59-head"><div class="v59-title"><span class="v60-no g">④</span>🏠 신혼집 방위 나침반 <span class="v59-yr">' + year + '년 ' + d.gz + ' 세운</span></div></div>';
     h += '<div class="v59-key" id="v60dirkey"><span class="v59-kg"><span class="v59-kpill bad">피함</span><span class="k-t">' + d.keyBad + '</span></span><span class="k-dot">|</span><span class="v59-kg"><span class="v59-kpill good">' + (d.goodList.length ? "추천" : "추천 없음") + '</span><span class="k-t">' + d.keyGood + '</span></span></div>';
-    h += '<div class="v59-compass">' + compassSvg(d, year) + '</div>';
+    h += '<div class="v59-compass"><div class="v74-wrap v79-wrap" id="v79wrap">' + compassSvg(d, year) + MDesc.V79.ctlHtml(d) + '</div></div>';
     h += '<div class="v59-legend">' +
       '<span class="v59-lg"><i class="v59-sw s3"></i>피함(대장군·삼살·오황살)</span>' +
       '<span class="v59-lg"><i class="v59-sw s2"></i>주의(천살)</span>' +
@@ -8032,6 +8112,7 @@ var V60 = (function(){
     setRecentOpen(false);
     renderAll();
     MDesc.V74.stop();   /* v7.4: 새 사주 계산 시 나침반 정지·원복 */
+    MDesc.V79.stop();   /* v7.9: 새 사주 계산 시 신혼집 나침반 정지·원복 */
     try { $("result").scrollIntoView({ behavior:"smooth", block:"start" }); } catch(e){}
   }
 
@@ -8079,6 +8160,7 @@ var V60 = (function(){
     S.chartB = null;
     S.compatDim = null;
     var box = $("v60res"); if (box) box.innerHTML = "";
+    MDesc.V79.stop();   /* v7.9: 궁합 초기화 시 신혼집 나침반 정지·원복 */
   }
   /* v6.3: 💑 궁합 보기 단독 화면 — body.compat-solo 클래스로 본 만세력 영역을 CSS 로만 숨긴다.
      hidden 속성·innerHTML·S.v4(열려 있던 진단 패널)는 건드리지 않으므로 닫으면 100% 그대로 복귀한다.
@@ -8135,6 +8217,8 @@ var V60 = (function(){
       var ar = btn.querySelector(".v60-btn-ar"); if (ar) ar.textContent = S.compatOpen ? "▲" : "▼";
     }
     applySoloClasses();   /* v6.3: 열림 → 본 만세력 숨기고 궁합만 단독 / 닫힘 → 그대로 복귀. v6.4: 닫을 때 열려 있던 진단이 있으면 진단 단독 화면(v4-solo)으로 복원 */
+    if (!S.compatOpen) MDesc.V79.stop();     /* v7.9: 궁합 화면을 닫으면 신혼집 나침반 정지·원복 */
+    if (S.compatOpen) MDesc.V74.stop();      /* v7.9: 궁합 나침반을 열면 이사 방위 나침반은 정지 (동시 구독 방지) */
     if (S.compatOpen && S.chartB) refreshCompat();
     if (S.chart) scrollResultTop();
   }
@@ -9833,6 +9917,8 @@ var V60 = (function(){
     var t = e.target; if (!t) return;
     /* v7.4: 수동 회전 슬라이더(0~359°) */
     if (t.getAttribute && t.getAttribute("data-c74range")){ MDesc.V74.setManual(+t.value); return; }
+    /* v7.9: 신혼집 방위 수동 회전 슬라이더(0~359°) */
+    if (t.getAttribute && t.getAttribute("data-c79range")){ MDesc.V79.setManual(+t.value); return; }
     if (t.getAttribute && t.getAttribute("data-man")){
       var box = t.closest ? t.closest(".v68-man") : null;
       if (!box) return;
@@ -10962,6 +11048,10 @@ var V60 = (function(){
     if (e.target.closest("#v74toggle")){ MDesc.V74.toggle(); return; }
     var q74 = e.target.closest("#v74wrap [data-c74q]");
     if (q74){ MDesc.V74.setManual(+q74.getAttribute("data-c74q")); return; }
+    /* v7.9: 궁합 ④ 신혼집 방위 나침반 — 실시간 나침반 토글 · 수동 방향 버튼 */
+    if (e.target.closest("#v79toggle")){ MDesc.V79.toggle(); return; }
+    var q79 = e.target.closest("#v79wrap [data-c79q]");
+    if (q79){ MDesc.V79.setManual(+q79.getAttribute("data-c79q")); return; }
     /* v6.8: ✍️ 작명 버튼 · 작명 패널 내부 클릭 위임 */
     if (e.target.closest("#v68namebtn")){ setNamingOpen(!S.namingOpen); return; }
     if (namingClick(e)) return;
@@ -11063,6 +11153,7 @@ var V60 = (function(){
   }
   function onResultChange(e){
     if (e.target && e.target.getAttribute && e.target.getAttribute("data-c74range")){ MDesc.V74.setManual(+e.target.value); return; }
+    if (e.target && e.target.getAttribute && e.target.getAttribute("data-c79range")){ MDesc.V79.setManual(+e.target.value); return; }
     if (e.target && e.target.matches && e.target.matches("[data-tg]")){ applyToggles(); }
     v68OnChange(e);
   }
@@ -11095,7 +11186,7 @@ var V60 = (function(){
   }
 
   /* 테스트용 노출 (화면에는 영향 없음) */
-  window.__MRUI = { S:S, F:F, go:go, setCompatOpen:setCompatOpen, setNamingOpen:setNamingOpen, setNamingTab:setNamingTab, setNamingMode:setNamingMode, setNameTarget:setNameTarget, V74:MDesc.V74, V68:V68, v68Calc:v68Calc, v68SoundInfo:v68SoundInfo, v68Suri:V68_SURI, v68H:V68_H, v68Sur:V68_SUR, v68LackOf:v68LackOf, v68ShopInner:v68ShopInner };
+  window.__MRUI = { S:S, F:F, go:go, setCompatOpen:setCompatOpen, setNamingOpen:setNamingOpen, setNamingTab:setNamingTab, setNamingMode:setNamingMode, setNameTarget:setNameTarget, V74:MDesc.V74, V79:MDesc.V79, V68:V68, v68Calc:v68Calc, v68SoundInfo:v68SoundInfo, v68Suri:V68_SURI, v68H:V68_H, v68Sur:V68_SUR, v68LackOf:v68LackOf, v68ShopInner:v68ShopInner };
 })();
 
 </script>
