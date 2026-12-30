@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#E6DFD0">
 <title>만세력 · 지온사주</title>
-<meta name="manseryeok-version" content="v7.5">
+<meta name="manseryeok-version" content="v7.6">
 <style>
 :root{
   color-scheme: light only;
@@ -5557,6 +5557,7 @@ var MDesc = (function(){
   }
   /* ══════════════════════════════════════════════════════════════
      v7.4: 🧭 실제 스마트폰 나침반(DeviceOrientation) — 바깥 8방위 원판 회전형
+     · v7.6: 원판 8칸 글자 그룹(.v74-lbl)·가운데 N 글자(#v74ntxt)는 제 중심 기준 rotate(+H) 역회전 → 어느 방향에서도 0° 정립
      · heading H(도, 시계방향 0=북·90=동·180=남·270=서)일 때 바깥 원판·빨간 N 바늘을 rotate(-H)로 회전
        → 맨 위(12시) 고정 ▲ 가 지금 바라보는 방위 섹터(방위명·길흉)를 가리키고, 빨간 N 바늘은 실제 북쪽을 가리킨다
      · Android: deviceorientationabsolute 우선(alpha → heading = (360 - alpha) % 360),
@@ -5595,9 +5596,23 @@ var MDesc = (function(){
     function apply(r){
       var rn = st.on ? wrap180(r) : 0;
       var rtxt = fmt(rn);
+      var crtxt = fmt(-rn);                                            /* v7.6: 글자 정립용 역회전(+H) */
       var dial = document.getElementById("v74dial"), ndl = document.getElementById("v74needle");
       if (dial){ dial.setAttribute("transform", "rotate(" + rtxt + " 160 160)"); dial.setAttribute("data-rot", rtxt); dial.setAttribute("data-cur", fmt(r)); }
       if (ndl){ ndl.setAttribute("transform", "rotate(" + rtxt + " 160 160)"); ndl.setAttribute("data-rot", rtxt); }
+      /* v7.6: 바깥 8방위 글자(각 칸 중심 기준)·가운데 N 글자만 +H 역회전 → 폰을 어느 방향으로 돌려도 0° 수평 정립 */
+      if (dial){
+        var lbls = dial.querySelectorAll(".v74-lbl");
+        for (var li = 0; li < lbls.length; li++){
+          lbls[li].setAttribute("transform", "rotate(" + crtxt + " " + lbls[li].getAttribute("data-cx") + " " + lbls[li].getAttribute("data-cy") + ")");
+          lbls[li].setAttribute("data-rot", crtxt);
+        }
+      }
+      var nt = document.getElementById("v74ntxt");
+      if (nt){
+        nt.setAttribute("transform", "rotate(" + crtxt + " " + nt.getAttribute("data-cx") + " " + nt.getAttribute("data-cy") + ")");
+        nt.setAttribute("data-rot", crtxt);
+      }
       var badge = document.getElementById("v74badge");
       var txt = st.on ? badgeText(-r) : V74_OFF_MSG;
       if (badge && txt !== st.lastBadge){
@@ -5782,7 +5797,7 @@ var MDesc = (function(){
       var cur = st.on ? Math.round(norm(-st.cur)) % 360 : 0;
       var h = '<div class="v74-cap">' + info.year + '년 ' + H[info.stem] + BH[info.branch] + ' 세운 · 현 거주지 기준</div>';
       h += '<div class="v74-badge' + (on ? '' : ' off') + '" id="v74badge" data-sev="' + curSev() + '">' + curBadgeText() + '</div>';
-      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="v74toggle" data-c74toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver" title="만세력 v7.4">v7.4</span></div>';
+      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="v74toggle" data-c74toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver" title="만세력 v7.6">v7.6</span></div>';
       h += '<div class="v74-msg" id="v74msg" hidden></div>';
       var qs = [["북 0°",0],["동북 45°",45],["동 90°",90],["동남 135°",135],["남 180°",180],["남서 225°",225],["서 270°",270],["북서 315°",315]];
       var hd = Math.round(norm(-st.cur) / 45) % 8 * 45;
@@ -5801,6 +5816,14 @@ var MDesc = (function(){
              curRotText:curRotText, state:state, _wrap180:wrap180, _rotFor:rotFor, _norm:norm };
   })();
 
+  /* ══════════════════════════════════════════════════════════════
+     v7.6: 나침반 글자 정립 · 가운데 나침반 분리 디자인 (v7.4 스마트폰 나침반 위에 덧씌움)
+     · 바깥 8방위 원판(#v74dial)은 rotate(-H)로 돌지만, 각 칸의 글자 그룹(.v74-lbl)은
+       제 중심(data-cx, data-cy) 기준 rotate(+H) 역회전 → 어느 방향에서도 0° 수평 정립
+     · 가운데 나침반은 회전하지 않는 고정 베젤(그림자·테두리·고정 눈금 24개·12시 기준 노치)로
+       바깥 원판과 분리. 빨간 바늘(#v74needle)은 rotate(-H)로 실제 북쪽을 가리키고,
+       N 글자(#v74ntxt)만 제 중심(160,127) 기준 rotate(+H) 역회전 → 항상 정립
+     ══════════════════════════════════════════════════════════════ */
   function v59CompassSvg(info){
     V74.setInfo(info);
     var cx = 160, cy = 160, r0 = 54, r1 = 148;
@@ -5808,9 +5831,16 @@ var MDesc = (function(){
     var txt  = ["#59636f", "#ffffff", "#4a2d00", "#ffffff"];
     var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
     var rot = V74.curRotText();
-    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="7.4" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v7.4 실시간 나침반 · 맨 위 ▲ 현재 방향)" xmlns="http://www.w3.org/2000/svg">';
+    var crot = String(-(+rot));                                        /* v7.6: 글자 역회전각(+H) */
+    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="7.6" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v7.6 실시간 나침반 · 맨 위 ▲ 현재 방향)" xmlns="http://www.w3.org/2000/svg">';
+    s += '<defs>';
+    s += '<radialGradient id="v76face" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e1eee4"/></radialGradient>';
+    s += '<linearGradient id="v76bezel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67c0ad"/><stop offset="48%" stop-color="#1f7a6f"/><stop offset="100%" stop-color="#2a8f83"/></linearGradient>';
+    s += '<filter id="v76sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feOffset in="b" dx="0" dy="1.8" result="o"/><feColorMatrix in="o" type="matrix" values="0 0 0 0 0.07 0 0 0 0 0.21 0 0 0 0 0.16 0 0 0 0.34 0" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    s += '<filter id="v76shn" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/><feOffset in="b" dx="0" dy="1" result="o"/><feColorMatrix in="o" type="matrix" values="0 0 0 0 0.07 0 0 0 0 0.21 0 0 0 0 0.16 0 0 0 0.30 0" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    s += '</defs>';
     s += '<circle cx="160" cy="160" r="152" fill="#f2f8f3"/>';
-    /* 바깥 8방위 원판(길흉 색 섹터·방위 라벨) — 회전 그룹 rotate(-H) */
+    /* 바깥 8방위 원판(길흉 색 섹터·방위 라벨) — 회전 그룹 rotate(-H). v7.6: 각 칸 글자 그룹은 +H 역회전해 정립 */
     s += '<g class="v74-dial" id="v74dial" data-rot="' + rot + '" transform="rotate(' + rot + ' 160 160)">';
     info.secs.forEach(function(sc){
       s += '<path data-sec="' + sc.i + '" data-name="' + sc.name + '" d="' + v59ArcPath(cx, cy, r0, r1, sc.i * 45 - 22.5, sc.i * 45 + 22.5) + '" fill="' + fill[sc.sev] + '" stroke="#ffffff" stroke-width="2"/>';
@@ -5818,20 +5848,35 @@ var MDesc = (function(){
     info.secs.forEach(function(sc){
       var mid = sc.i * 45;
       var p = v59Polar(cx, cy, 101, mid);
-      s += '<text data-lbl="' + sc.i + '" data-lname="' + sc.name + '" x="' + v59N1(p[0]) + '" y="' + v59N1(p[1] - 7) + '" text-anchor="middle" font-size="13" font-weight="900" fill="' + txt[sc.sev] + '">' + sc.name + '</text>';
-      s += '<text x="' + v59N1(p[0]) + '" y="' + v59N1(p[1] + 6) + '" text-anchor="middle" font-size="11" font-weight="900" fill="' + txt[sc.sev] + '">' + sc.st + '</text>';
-      s += '<text x="' + v59N1(p[0]) + '" y="' + v59N1(p[1] + 17) + '" text-anchor="middle" font-size="8.5" font-weight="800" fill="' + sub[sc.sev] + '">' + (sc.tags.length ? sc.tags.join("·") : " ") + '</text>';
+      var px = v59N1(p[0]), py = v59N1(p[1]);
+      s += '<g class="v74-lbl" data-i="' + sc.i + '" data-cx="' + px + '" data-cy="' + py + '" data-rot="' + crot + '" transform="rotate(' + crot + ' ' + px + ' ' + py + ')">';
+      s += '<text data-lbl="' + sc.i + '" data-lname="' + sc.name + '" x="' + px + '" y="' + v59N1(p[1] - 7) + '" text-anchor="middle" font-size="13" font-weight="900" fill="' + txt[sc.sev] + '">' + sc.name + '</text>';
+      s += '<text x="' + px + '" y="' + v59N1(p[1] + 6) + '" text-anchor="middle" font-size="11" font-weight="900" fill="' + txt[sc.sev] + '">' + sc.st + '</text>';
+      s += '<text x="' + px + '" y="' + v59N1(p[1] + 17) + '" text-anchor="middle" font-size="8.5" font-weight="800" fill="' + sub[sc.sev] + '">' + (sc.tags.length ? sc.tags.join("·") : " ") + '</text>';
+      s += '</g>';
     });
     s += '</g>';
-    /* 가운데 동그라미 — 실제 나침반: 빨간 N 바늘(원판과 같은 -H 회전 → 항상 실제 북쪽을 가리킴) */
-    s += '<circle cx="160" cy="160" r="50" fill="#fffdf8" stroke="#8dbfa0" stroke-width="2"/>';
-    s += '<circle cx="160" cy="160" r="43" fill="none" stroke="#d8ead9" stroke-width="1" stroke-dasharray="2 4"/>';
-    s += '<g class="v74-needle" id="v74needle" data-rot="' + rot + '" transform="rotate(' + rot + ' 160 160)">';
-    s += '<polygon points="160,132 169,160 151,160" fill="#d9483b"/>';
-    s += '<polygon points="160,188 168,160 152,160" fill="#8a939e"/>';
-    s += '<circle cx="160" cy="127" r="9.5" fill="#fff" stroke="#d9483b" stroke-width="2"/>';
-    s += '<text id="v74n" x="160" y="131" text-anchor="middle" font-size="11.5" font-weight="900" fill="#d9483b">N</text>';
-    s += '<circle cx="160" cy="160" r="5.5" fill="#1f4a2a" stroke="#fff" stroke-width="1.5"/>';
+    /* v7.6: 가운데 나침반 고정 베젤 — 회전하지 않는 하우징(그림자·테두리)으로 바깥 원판과 분리 */
+    s += '<circle cx="160" cy="160" r="54.8" fill="url(#v76face)" stroke="url(#v76bezel)" stroke-width="4.6" filter="url(#v76sh)"/>';
+    s += '<circle cx="160" cy="160" r="50.2" fill="none" stroke="#9cc4a4" stroke-width="1"/>';
+    /* 고정 눈금 24개(15°마다 · 45°마다 굵게) — 화면 기준 고정, 원판과 함께 돌지 않음 */
+    for (var k = 0; k < 24; k++){
+      var major = (k % 3 === 0);
+      var a1 = v59Polar(cx, cy, major ? 44.2 : 46.4, k * 15);
+      var a2 = v59Polar(cx, cy, 49.4, k * 15);
+      s += '<line class="v74-tick' + (major ? ' major' : '') + '" x1="' + v59N1(a1[0]) + '" y1="' + v59N1(a1[1]) + '" x2="' + v59N1(a2[0]) + '" y2="' + v59N1(a2[1]) + '" stroke="' + (major ? "#2a8f83" : "#b7d3c0") + '" stroke-width="' + (major ? 1.7 : 1) + '" stroke-linecap="round"/>';
+    }
+    /* 12시 고정 기준 노치 — 현재 바라보는 방향(▲)과 같은 축 */
+    s += '<polygon class="v74-notch" points="160,113 154.4,102.2 165.6,102.2" fill="#1f4a2a" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>';
+    /* 가운데 바늘 — 실제 북쪽을 가리키도록 -H 회전. N 글자만 +H 역회전 정립 */
+    s += '<g class="v74-needle" id="v74needle" data-rot="' + rot + '" transform="rotate(' + rot + ' 160 160)" filter="url(#v76shn)">';
+    s += '<polygon points="160,188.5 167.4,161 152.6,161" fill="#98a3ad" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/>';
+    s += '<polygon points="160,121.5 169.5,161 150.5,161" fill="#d9483b" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round"/>';
+    s += '<circle cx="160" cy="127" r="9.8" fill="#ffffff" stroke="#d9483b" stroke-width="2.2"/>';
+    s += '<g class="v74-ntxt" id="v74ntxt" data-cx="160" data-cy="127" data-rot="' + crot + '" transform="rotate(' + crot + ' 160 127)">';
+    s += '<text id="v74n" x="160" y="131.2" text-anchor="middle" font-size="11.5" font-weight="900" fill="#d9483b">N</text>';
+    s += '</g>';
+    s += '<circle cx="160" cy="160" r="5.4" fill="#1f4a2a" stroke="#ffffff" stroke-width="1.6"/>';
     s += '</g>';
     /* 맨 위(12시) 고정 기준 화살표 ▲ — 원판 바깥 상단 */
     s += '<text class="v74-mark-halo" x="160" y="31" text-anchor="middle" font-size="24" font-weight="900" fill="#173a2a" stroke="#173a2a" stroke-width="3" stroke-linejoin="round" aria-hidden="true">▲</text>';
