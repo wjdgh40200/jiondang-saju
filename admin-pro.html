@@ -113,11 +113,12 @@ html:not(.adm-lock) .adm-lock-scr{display:none}
 }
 .f-in::placeholder{color:#5d698a;font-weight:500}
 .f-in:focus{border-color:#D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+.fld-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 
 .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .plan-b{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
-  min-height:76px;padding:8px 3px;border-radius:12px;border:1.5px solid #38446b;background:#0b1124;color:#cbd4ea;
+  min-height:78px;padding:8px 3px;border-radius:12px;border:1.5px solid #38446b;background:#0b1124;color:#cbd4ea;
   line-height:1.25;
 }
 .plan-b small{font-size:10px;font-weight:900;letter-spacing:.04em;color:#8e9ab8}
@@ -141,7 +142,7 @@ html:not(.adm-lock) .adm-lock-scr{display:none}
   font-size:clamp(15px,4.3vw,21px);font-weight:900;color:#F6E2A6;letter-spacing:.01em;line-height:1.3;
   word-break:break-all;font-variant-numeric:tabular-nums;
 }
-.cmeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:9px}
+.cmeta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 4px;margin-top:9px}
 .cmeta span{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .cmeta i{font-style:normal;font-size:9.5px;font-weight:800;color:#7f8aa8;letter-spacing:.04em}
 .cmeta b{font-size:11.5px;font-weight:800;color:#e8ecf8;word-break:break-word;line-height:1.35;max-width:100%}
@@ -156,14 +157,54 @@ html:not(.adm-lock) .adm-lock-scr{display:none}
 }
 .copy-btn{margin-top:10px;height:50px;font-size:15px}
 
-/* 이력 · 코드 관리 목록 */
-.adm-empty{padding:12px 4px;font-size:12.5px;color:#8e9ab8;line-height:1.6;text-align:center;word-break:keep-all}
-.hrow{padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.07);outline:none}
+/* ── 진행 중 고객 요약 · 검색 · 필터 ── */
+.sumbar{
+  background:linear-gradient(180deg,rgba(212,175,55,.13) 0%,rgba(212,175,55,.05) 100%);
+  border:1.5px solid rgba(212,175,55,.42);border-radius:13px;padding:9px 12px 8px;margin-bottom:10px;
+}
+.sb-row{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap;line-height:1.3}
+.sb-item{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
+.sb-item i{font-style:normal;font-size:11px;font-weight:800;color:#a9b3cc;letter-spacing:.02em}
+.sb-item b{font-size:16px;font-weight:900;color:#F6E2A6;font-variant-numeric:tabular-nums}
+.sb-sep{width:1px;height:14px;background:rgba(212,175,55,.45);align-self:center}
+.sb-note{margin:4px 0 0;font-size:10.5px;font-weight:600;color:#8e9ab8;text-align:center;line-height:1.45;word-break:keep-all}
+.tools{margin-bottom:4px}
+.srch{height:42px;font-size:13.5px;font-weight:600}
+.srch::-webkit-search-cancel-button{-webkit-appearance:none}
+.ftabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.ftab{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:4px 2px;
+  border-radius:10px;border:1.5px solid #38446b;background:#0b1124;color:#cbd4ea;font-size:12px;font-weight:800;
+  white-space:nowrap;line-height:1.2;
+}
+.ftab em{font-style:normal;font-size:10.5px;font-weight:900;color:#8e9ab8;font-variant-numeric:tabular-nums}
+.ftab.on{background:linear-gradient(180deg,#F1D37C 0%,#C99A24 100%);border-color:#E5C05A;color:#241a02}
+.ftab.on em{color:#5a4408}
+
+/* ── 고객 카드 ── */
+.adm-empty{padding:14px 4px;font-size:12.5px;color:#8e9ab8;line-height:1.6;text-align:center;word-break:keep-all}
+.hrow{padding:11px 2px 12px;border-bottom:1px solid rgba(255,255,255,.07);outline:none}
 .hrow:last-child{border-bottom:0}
-.hrow-top{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
-.hrefresh{
+.srcrow{
   margin-left:auto;flex:0 0 auto;border:1px solid #3c4c95;background:#1a2450;color:#cbd4ea;
   font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;line-height:1.5;white-space:nowrap;
+}
+.cc-head{display:flex;align-items:center;gap:8px;min-width:0}
+.cc-name{flex:1 1 auto;min-width:0;font-size:15px;font-weight:900;color:#fff;letter-spacing:.01em;word-break:break-word;line-height:1.35}
+.cc-name.noname{color:#8e9ab8;font-weight:700;font-size:13.5px}
+.remain{
+  flex:0 0 auto;display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;border:1.5px solid;
+  font-size:11.5px;font-weight:900;letter-spacing:.02em;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.remain.rem-far{color:#7ff0b0;border-color:#2f9d54;background:rgba(47,157,84,.16)}
+.remain.rem-soon{color:#F6E2A6;border-color:#C99A24;background:rgba(212,175,55,.14)}
+.remain.rem-urgent{color:#ffb1a6;border-color:#a2493f;background:rgba(162,73,63,.22)}
+.remain.rem-inf{color:#F3D992;border-color:rgba(212,175,55,.65);background:rgba(212,175,55,.12)}
+.cc-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+.hplan{
+  flex:0 0 auto;display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;
+  border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.10);color:#F3D992;
+  font-size:10px;font-weight:900;letter-spacing:.02em;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums;
 }
 .stbadge{
   flex:0 0 auto;display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;
@@ -173,15 +214,27 @@ html:not(.adm-lock) .adm-lock-scr{display:none}
 .stbadge.st-active{color:#7ff0b0;border-color:#2f9d54;background:rgba(47,157,84,.18)}
 .stbadge.st-expired{color:#a9b3cc;border-color:#5a6483;background:rgba(90,100,131,.20)}
 .stbadge.st-revoked{color:#ff9a8f;border-color:#6b3a3a;background:rgba(107,58,58,.25)}
+.hcode{
+  margin-top:7px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-size:12px;font-weight:800;color:#F6E2A6;letter-spacing:.01em;word-break:break-all;line-height:1.4;
+}
+.cc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;margin-top:8px}
+.cc-grid span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.cc-grid i{font-style:normal;font-size:9.5px;font-weight:800;color:#7f8aa8;letter-spacing:.03em}
+.cc-grid b{font-size:11.5px;font-weight:800;color:#dfe6f7;word-break:break-word;line-height:1.35}
+.cc-grid b.none{color:#5d698a;font-weight:700}
+.hmeta{margin-top:5px;font-size:10.5px;font-weight:600;color:#8e9ab8;line-height:1.45}
 .hdev{word-break:break-word;overflow-wrap:anywhere}
-.crow-btn{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.crow-btn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.crow-btn.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .abtn{
-  flex:1 1 auto;min-width:78px;min-height:34px;padding:5px 8px;border-radius:9px;border:1.5px solid #38446b;
+  min-width:0;min-height:36px;padding:5px 4px;border-radius:9px;border:1.5px solid #38446b;
   background:#0b1124;color:#cbd4ea;font-size:11.5px;font-weight:800;line-height:1.3;white-space:nowrap;
   display:inline-flex;align-items:center;justify-content:center;
 }
 .abtn:active{transform:translateY(1px)}
 .abtn:disabled{opacity:.38}
+.abtn.ext{border-color:#C99A24;color:#F6E2A6;background:rgba(212,175,55,.14)}
 .abtn.reset{border-color:#3c4c95;color:#F3D992;background:rgba(60,76,149,.20)}
 .abtn.revoke{border-color:#6b3a3a;color:#ff9a8f;background:rgba(107,58,58,.18)}
 .abtn.restore{border-color:#2f9d54;color:#7ff0b0;background:rgba(47,157,84,.16)}
@@ -193,22 +246,14 @@ html:not(.adm-lock) .adm-lock-scr{display:none}
   box-shadow:0 10px 28px rgba(0,0,0,.5);
 }
 .adm-toast[hidden]{display:none}
-.hplan{
-  flex:0 0 auto;display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;
-  border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.10);color:#F3D992;
-  font-size:9.5px;font-weight:900;letter-spacing:.03em;line-height:1.5;white-space:nowrap;
-}
-.hmemo{flex:1 1 auto;min-width:0;font-size:12px;font-weight:700;color:#cbd4ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hdel{
-  flex:0 0 auto;border:1px solid #6b3a3a;background:transparent;color:#ff9a8f;font-size:10.5px;font-weight:800;
-  padding:2px 8px;border-radius:999px;line-height:1.5;white-space:nowrap;
-}
-.hcode{
-  margin-top:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
-  font-size:12px;font-weight:800;color:#F6E2A6;letter-spacing:.01em;word-break:break-all;line-height:1.4;
-}
-.hmeta{margin-top:2px;font-size:10.5px;font-weight:600;color:#8e9ab8;line-height:1.4}
 
+@media (max-width:480px){
+  .crow-btn{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .crow-btn.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cmeta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fld-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .adm-foot{margin:14px 2px 0;font-size:10.5px;line-height:1.7;color:#6f7a96;text-align:center;word-break:keep-all}
 </style>
 </head>
@@ -234,7 +279,7 @@ html:not(.adm-lock) .adm-lock-scr{display:none}
   <header class="topbar">
     <div class="tb-l">
       <span class="tb-seal han" aria-hidden="true">地溫</span>
-      <span class="tb-t"><b>지온만세력 PRO</b><small>관리자 코드 발급기</small></span>
+      <span class="tb-t"><b>지온만세력 PRO</b><small>관리자 코드 발급기 · 고객 장부</small></span>
     </div>
     <span class="tb-r">
       <span class="tb-chip">관리자 전용</span>
@@ -248,16 +293,28 @@ html:not(.adm-lock) .adm-lock-scr{display:none}
       <div class="card-h"><h2>인증코드 발급</h2><span class="hint">플랜 선택 → 발급 → 복사</span></div>
       <div class="card-b">
         <div class="fld">
-          <label id="admPlanLbl">요금제 <small>STANDARD · DELUXE · PREMIUM</small></label>
+          <label id="admPlanLbl">요금제 <small>STANDARD 1일 · 9,900원 / DELUXE 1개월 · 199,000원 / PREMIUM 무제한 · 1,990,000원</small></label>
           <div class="plan-grid" role="group" aria-labelledby="admPlanLbl">
-            <button type="button" class="plan-b" data-plan="1D" aria-label="STANDARD 1일 체험 (24시간)"><small>STANDARD</small><b>1일 체험</b><i>(24시간)</i></button>
-            <button type="button" class="plan-b on" data-plan="30D" aria-label="DELUXE 1개월 (30일)"><small>DELUXE</small><b>1개월</b><i>(30일)</i></button>
-            <button type="button" class="plan-b" data-plan="PRM" aria-label="PREMIUM 무제한"><small>PREMIUM</small><b>무제한</b><i>(평생)</i></button>
+            <button type="button" class="plan-b" data-plan="1D" data-price="9900" aria-label="STANDARD 1일 · 9,900원"><small>STANDARD</small><b>1일</b><i>9,900원</i></button>
+            <button type="button" class="plan-b on" data-plan="30D" data-price="199000" aria-label="DELUXE 1개월 · 199,000원"><small>DELUXE</small><b>1개월</b><i>199,000원</i></button>
+            <button type="button" class="plan-b" data-plan="PRM" data-price="1990000" aria-label="PREMIUM 무제한 · 1,990,000원"><small>PREMIUM</small><b>무제한</b><i>1,990,000원</i></button>
           </div>
         </div>
         <div class="fld">
-          <label for="admMemo">구매자 메모 <small>선택 · 예) 크몽 닉네임 / 철학관명</small></label>
-          <input class="f-in" id="admMemo" type="text" maxlength="40" placeholder="예) 크몽 닉네임 / 철학관명" autocomplete="off">
+          <label for="admPrice">결제 금액(원) <small>요금제 선택 시 자동 입력 · 직접 수정 가능</small></label>
+          <input class="f-in" id="admPrice" type="text" inputmode="numeric" autocomplete="off" value="199000" placeholder="예) 199000">
+        </div>
+        <div class="fld">
+          <label for="admCustomer">고객명 / 크몽 닉네임</label>
+          <input class="f-in" id="admCustomer" type="text" maxlength="40" placeholder="예) 크몽 닉네임 / 홍길동" autocomplete="off">
+        </div>
+        <div class="fld">
+          <label for="admContact">연락처 <small>선택</small></label>
+          <input class="f-in" id="admContact" type="text" inputmode="tel" maxlength="40" placeholder="예) 010-****-**** (선택)" autocomplete="off">
+        </div>
+        <div class="fld">
+          <label for="admOrder">주문번호 / 메모 <small>선택 · 크몽 주문번호 등</small></label>
+          <input class="f-in" id="admOrder" type="text" maxlength="60" placeholder="예) KM-12345678 / 인스타 유입" autocomplete="off">
         </div>
         <div class="fld">
           <label for="admBrand">브랜드 상호명 <small>선택 · 입력하면 전달 링크에 ?brand= 적용</small></label>
@@ -276,7 +333,8 @@ html:not(.adm-lock) .adm-lock-scr{display:none}
           <div class="code" id="admCode"></div>
           <div class="cmeta">
             <span><i>만료 (KST)</i><b id="admExpiry"></b></span>
-            <span><i>구매자</i><b id="admMemoOut"></b></span>
+            <span><i>고객명</i><b id="admMemoOut"></b></span>
+            <span><i>결제 금액</i><b id="admPriceOut"></b></span>
             <span><i>브랜드</i><b id="admBrandOut"></b></span>
           </div>
         </div>
@@ -286,30 +344,52 @@ html:not(.adm-lock) .adm-lock-scr{display:none}
       </div>
     </section>
 
-    <!-- 발급 코드 관리 (서버 KV 실시간) -->
-    <section class="card" aria-label="발급 코드 관리">
-      <div class="card-h"><h2>발급 코드 관리</h2><span class="hint" id="admListCount">내역 없음</span><button type="button" class="hrefresh" id="admRefreshBtn">새로고침</button></div>
-      <div class="card-b"><div id="admList"><div class="adm-empty">관리자로 잠금 해제하면 서버에 등록된 코드 목록이 표시됩니다.</div></div></div>
+    <!-- 현재 진행 중인 고객 (만료 자동 삭제) -->
+    <section class="card" aria-label="현재 진행 중인 고객">
+      <div class="card-h"><h2>현재 진행 중인 고객</h2><span class="hint" id="admListCount">내역 없음</span><button type="button" class="srcrow" id="admRefreshBtn">새로고침</button></div>
+      <div class="card-b">
+        <div class="sumbar" id="admSumbar">
+          <div class="sb-row">
+            <span class="sb-item"><i>진행 중</i><b id="admActiveCount">0명</b></span>
+            <span class="sb-sep" aria-hidden="true"></span>
+            <span class="sb-item"><i>합계</i><b id="admTotalRevenue">0원</b></span>
+          </div>
+          <p class="sb-note">사용 기간이 지난 고객은 서버에서 자동 삭제됩니다</p>
+        </div>
+        <div class="tools">
+          <input class="f-in srch" id="admSearch" type="search" placeholder="고객명·연락처·주문번호·코드·상호 검색" aria-label="고객 검색" autocomplete="off">
+          <div class="ftabs" role="tablist" aria-label="상태 필터">
+            <button type="button" class="ftab on" data-filter="all" role="tab" aria-selected="true">전체 <em id="admCntAll">0</em></button>
+            <button type="button" class="ftab" data-filter="active" role="tab" aria-selected="false">사용중 <em id="admCntActive">0</em></button>
+            <button type="button" class="ftab" data-filter="unused" role="tab" aria-selected="false">미사용 <em id="admCntUnused">0</em></button>
+            <button type="button" class="ftab" data-filter="revoked" role="tab" aria-selected="false">정지됨 <em id="admCntRevoked">0</em></button>
+          </div>
+        </div>
+        <div id="admList"><div class="adm-empty">관리자로 잠금 해제하면 서버에 등록된 고객 목록이 표시됩니다.</div></div>
+      </div>
     </section>
 
     <footer class="adm-foot">
       지온만세력 PRO 관리자 · jionsaju.kr/admin-pro.html<br>
-      이 화면은 검색에 노출되지 않습니다 · 발급 코드는 서버(Cloudflare KV)에 저장되어 1코드=1기기로 잠깁니다
+      이 화면은 검색에 노출되지 않습니다 · 발급 코드는 서버(Cloudflare KV)에 저장되어 1코드=1기기로 잠기고, 기간이 지나면 자동 삭제됩니다
     </footer>
   </main>
 </div>
 
 <div class="adm-toast" id="admToast" role="status" hidden></div>
 <script>
-(function(){"use strict";function st(t){function e(ct,ut){return ut>>>ct|ut<<32-ct}var r=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],n=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],a=unescape(encodeURIComponent(String(t))),d=a.length,s=d+9+63>>6<<6,u=new Array(s),i;for(i=0;i<s;i++)u[i]=0;for(i=0;i<d;i++)u[i]=a.charCodeAt(i);u[d]=128;var g=d*8>>>0;u[s-4]=g>>>24&255,u[s-3]=g>>>16&255,u[s-2]=g>>>8&255,u[s-1]=g&255;var f=new Array(64),y,x,S,P,U,h,O,M,D,F,tt,et,nt,at,rt,ot,it;for(y=0;y<s;y+=64){for(i=0;i<16;i++)f[i]=u[y+i*4]<<24|u[y+i*4+1]<<16|u[y+i*4+2]<<8|u[y+i*4+3];for(i=16;i<64;i++)ot=e(7,f[i-15])^e(18,f[i-15])^f[i-15]>>>3,it=e(17,f[i-2])^e(19,f[i-2])^f[i-2]>>>10,f[i]=f[i-16]+ot+f[i-7]+it|0;for(x=n[0],S=n[1],P=n[2],U=n[3],h=n[4],O=n[5],M=n[6],D=n[7],i=0;i<64;i++)nt=e(6,h)^e(11,h)^e(25,h),at=h&O^~h&M,F=D+nt+at+r[i]+f[i]|0,et=e(2,x)^e(13,x)^e(22,x),rt=x&S^x&P^S&P,tt=et+rt|0,D=M,M=O,O=h,h=U+F|0,U=P,P=S,S=x,x=F+tt|0;n[0]=n[0]+x|0,n[1]=n[1]+S|0,n[2]=n[2]+P|0,n[3]=n[3]+U|0,n[4]=n[4]+h|0,n[5]=n[5]+O|0,n[6]=n[6]+M|0,n[7]=n[7]+D|0}var dt="";for(i=0;i<8;i++)dt+=("00000000"+(n[i]>>>0).toString(16)).slice(-8);return dt}function l(t){return(t<10?"0":"")+t}function R(t){return new Date(t+324e5)}function lt(){var t=R(Date.now());return t.getUTCFullYear()+"-"+l(t.getUTCMonth()+1)+"-"+l(t.getUTCDate())}function Tt(t,e){if(t==="PRM"||e==null)return{full:"무제한",date:"무제한",badge:"PRO · 무제한",hm:"무제한"};var r=R(e),n=r.getUTCFullYear(),a=r.getUTCMonth()+1,d=r.getUTCDate(),s=r.getUTCHours(),u=n+"-"+l(a)+"-"+l(d),i=u+" "+l(s)+":00",g=u===lt()?l(s)+":00":l(a)+"-"+l(d)+" "+l(s)+":00",f=t==="1D"?"1일 체험 · "+g+"까지":"PRO · "+u+"까지";return{full:i,date:u,badge:f,hm:g}}var ft="https://jionpro-auth.padi97.workers.dev",mt=atob("amlvbnByby1hZG1pbi12MXw="),j="jionpro_admin_ok",J={"1D":{tag:"STANDARD",name:"1일 체험 (24시간)",short:"1일 체험"},"30D":{tag:"DELUXE",name:"1개월 (30일)",short:"1개월 (30일)"},PRM:{tag:"PREMIUM",name:"무제한",short:"무제한"}},K="30D",p=null,c=[],T="",H=!1,A=!1;function o(t){return document.getElementById(t)}function m(t){return String(t==null?"":t).replace(/[&<>"']/g,function(e){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[e]})}function _(t){if(!t)return"—";var e=R(t);return l(e.getUTCMonth()+1)+"-"+l(e.getUTCDate())+" "+l(e.getUTCHours())+":"+l(e.getUTCMinutes())}function vt(t){return t=String(t==null?"":t).replace(/[\u0000-\u001f<>"'`\\]/g,"").replace(/\s+/g," ").trim(),t.length>12&&(t=t.slice(0,12)),t}function bt(t){return t.status==="revoked"?"정지됨":t.status==="expired"?"만료":t.status==="active"?"사용중 · "+(t.deviceShort||"")+"…":"미사용"}function xt(t){var e=[];if(t.deviceShort&&e.push("기기 "+t.deviceShort+"…"),t.deviceInfo){var r=[t.deviceInfo.type,t.deviceInfo.os,t.deviceInfo.browser].filter(function(n){return!!n});r.length&&e.push(r.join(" / "))}return t.boundAt&&e.push("등록 "+_(t.boundAt)),t.lastSeen&&e.push("최근 확인 "+_(t.lastSeen)),e.join(" · ")}function N(t){var e="https://jionsaju.kr/manseryeok-pro.html";t.brand&&(e+="?brand="+encodeURIComponent(t.brand));var r=t.plan==="PRM"?"무제한":(t.expiresLabel||"")+"까지";return`[지온만세력 PRO 이용 안내]
-접속 링크: `+e+`
-인증코드: `+t.code+`
+(function(){"use strict";function Ce(e){function t(he,ge){return ge>>>he|ge<<32-he}var r=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],a=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],c=unescape(encodeURIComponent(String(e))),i=c.length,u=i+9+63>>6<<6,s=new Array(u),o;for(o=0;o<u;o++)s[o]=0;for(o=0;o<i;o++)s[o]=c.charCodeAt(o);s[i]=128;var p=i*8>>>0;s[u-4]=p>>>24&255,s[u-3]=p>>>16&255,s[u-2]=p>>>8&255,s[u-1]=p&255;var m=new Array(64),x,d,S,L,M,h,w,A,O,z,se,le,fe,me,ve,pe,be;for(x=0;x<u;x+=64){for(o=0;o<16;o++)m[o]=s[x+o*4]<<24|s[x+o*4+1]<<16|s[x+o*4+2]<<8|s[x+o*4+3];for(o=16;o<64;o++)pe=t(7,m[o-15])^t(18,m[o-15])^m[o-15]>>>3,be=t(17,m[o-2])^t(19,m[o-2])^m[o-2]>>>10,m[o]=m[o-16]+pe+m[o-7]+be|0;for(d=a[0],S=a[1],L=a[2],M=a[3],h=a[4],w=a[5],A=a[6],O=a[7],o=0;o<64;o++)fe=t(6,h)^t(11,h)^t(25,h),me=h&w^~h&A,z=O+fe+me+r[o]+m[o]|0,le=t(2,d)^t(13,d)^t(22,d),ve=d&S^d&L^S&L,se=le+ve|0,O=A,A=w,w=h,h=M+z|0,M=L,L=S,S=d,d=z+se|0;a[0]=a[0]+d|0,a[1]=a[1]+S|0,a[2]=a[2]+L|0,a[3]=a[3]+M|0,a[4]=a[4]+h|0,a[5]=a[5]+w|0,a[6]=a[6]+A|0,a[7]=a[7]+O|0}var xe="";for(o=0;o<8;o++)xe+=("00000000"+(a[o]>>>0).toString(16)).slice(-8);return xe}function f(e){return(e<10?"0":"")+e}function D(e){return new Date(e+324e5)}function Le(){var e=D(Date.now());return e.getUTCFullYear()+"-"+f(e.getUTCMonth()+1)+"-"+f(e.getUTCDate())}function He(e,t){if(e==="PRM"||t==null)return{full:"무제한",date:"무제한",badge:"PRO · 무제한",hm:"무제한"};var r=D(t),a=r.getUTCFullYear(),c=r.getUTCMonth()+1,i=r.getUTCDate(),u=r.getUTCHours(),s=a+"-"+f(c)+"-"+f(i),o=s+" "+f(u)+":00",p=s===Le()?f(u)+":00":f(c)+"-"+f(i)+" "+f(u)+":00",m=e==="1D"?"1일 체험 · "+p+"까지":"PRO · "+s+"까지";return{full:o,date:s,badge:m,hm:p}}var ke="https://jionpro-auth.padi97.workers.dev",ye=atob("amlvbnByby1hZG1pbi12MXw="),G="jionpro_admin_ok",U={"1D":{tag:"STANDARD",name:"1일 체험 (24시간)",short:"1일 체험",price:9900},"30D":{tag:"DELUXE",name:"1개월 (30일)",short:"1개월 (30일)",price:199e3},PRM:{tag:"PREMIUM",name:"무제한",short:"무제한",price:199e4}},X=864e5,R="30D",k=null,l=[],P="",N=!1,H=!1,_="all",J="";function n(e){return document.getElementById(e)}function v(e){return String(e==null?"":e).replace(/[&<>"']/g,function(t){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[t]})}function ee(e){if(!e)return"—";var t=D(e);return f(t.getUTCMonth()+1)+"-"+f(t.getUTCDate())+" "+f(t.getUTCHours())+":"+f(t.getUTCMinutes())}function K(e){if(!e)return"—";var t=D(e);return t.getUTCFullYear()+"-"+f(t.getUTCMonth()+1)+"-"+f(t.getUTCDate())+" "+f(t.getUTCHours())+":"+f(t.getUTCMinutes())}function te(e){var t=Math.round(Number(e)||0);return String(t).replace(/\B(?=(\d{3})+(?!\d))/g,",")}function Q(e){return te(e)+"원"}function Te(e){return e=String(e==null?"":e).replace(/[\u0000-\u001f<>"'`\\]/g,"").replace(/\s+/g," ").trim(),e.length>12&&(e=e.slice(0,12)),e}function V(e){if(e&&typeof e.price=="number"&&isFinite(e.price)&&e.price>=0)return e.price;var t=U[e&&e.plan];return t?t.price:0}function W(e){return e&&e.customerName!=null&&e.customerName!==""?e.customerName:e&&e.memo?e.memo:""}function ne(e){return e&&e.orderNo?e.orderNo:e&&e.memo?e.memo:""}function Se(e){if(!e||e.plan==="PRM"||e.expiresAt==null)return"무제한";if(e.remainingLabel)return e.remainingLabel;var t=e.expiresAt-Date.now();return t<=0?"만료":t>=X?"D-"+Math.floor(t/X):t>=36e5?Math.floor(t/36e5)+"시간 남음":Math.max(1,Math.ceil(t/6e4))+"분 남음"}function we(e){if(e==="무제한")return"rem-inf";var t=/^D-(\d+)/.exec(e||"");if(t){var r=parseInt(t[1],10);return r>=7?"rem-far":r>=1?"rem-soon":"rem-urgent"}var a=/^(\d+)시간/.exec(e||"");return a&&parseInt(a[1],10)>=12?"rem-soon":"rem-urgent"}function Ae(e){return e.status==="revoked"?"정지됨":e.status==="expired"?"만료":e.status==="active"?"사용중 · "+(e.deviceShort||"")+"…":"미사용"}function Pe(e){var t=[];if(e.deviceShort&&t.push("등록 기기 "+e.deviceShort+"…"),e.deviceInfo){var r=[e.deviceInfo.type,e.deviceInfo.os,e.deviceInfo.browser].filter(function(a){return!!a});r.length&&t.push(r.join(" / "))}return e.boundAt&&t.push("등록 "+ee(e.boundAt)),e.lastSeen&&t.push("최근 확인 "+ee(e.lastSeen)),t.length?t.join(" · "):"등록된 기기 없음"}function $(e){var t="https://jionsaju.kr/manseryeok-pro.html";e.brand&&(t+="?brand="+encodeURIComponent(e.brand));var r=e.plan==="PRM"?"무제한":(e.expiresLabel||"")+"까지";return`[지온만세력 PRO 이용 안내]
+접속 링크: `+t+`
+인증코드: `+e.code+`
 유효기간: `+r+`
 
-※ 이 인증코드는 결제하신 1대의 기기에서만 사용할 수 있습니다. 기기를 바꾸실 때는 판매자에게 문의해 주세요.`}function k(t,e,r,n){var a={method:t,mode:"cors",credentials:"omit",cache:"no-store",headers:{}},d=n!=null?n:T;return d&&(a.headers["X-Admin-Hash"]=d),r!=null&&(a.headers["Content-Type"]="application/json",a.body=JSON.stringify(r)),fetch(ft+e,a).then(function(s){return s.text().then(function(u){var i=null;try{i=JSON.parse(u)}catch(g){}return(!i||typeof i!="object")&&(i={ok:!1,error:"서버 응답을 읽을 수 없습니다."}),i._status=s.status,i})},function(){return{ok:!1,net:!0,error:"서버에 연결할 수 없습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요."}})}function V(t,e){T=t||T;try{sessionStorage.setItem(j,T)}catch(r){}document.documentElement.classList.remove("adm-lock"),o("admPw").value="",o("admLockErr").textContent="",o("admLockBtn").textContent="잠그기",o("admLockBtn").disabled=!1,e||Y()}function L(t){T="",c=[];try{sessionStorage.removeItem(j)}catch(e){}document.documentElement.classList.add("adm-lock"),o("admLockBtn").textContent="잠금 해제",o("admLockBtn").disabled=!1,o("admLockErr").textContent=t||"",o("admListCount").textContent="내역 없음",o("admList").innerHTML='<div class="adm-empty">관리자로 잠금 해제하면 서버에 등록된 코드 목록이 표시됩니다.</div>';try{o("admPw").focus()}catch(e){}}function $(){var t=o("admPw").value;if(!t){o("admLockErr").textContent="비밀번호를 입력해 주세요.";return}var e=st(mt+t);o("admLockErr").textContent="",o("admUnlockBtn").disabled=!0,o("admUnlockBtn").textContent="확인 중…",k("POST","/api/admin/login",{hash:e},e).then(function(r){if(o("admUnlockBtn").disabled=!1,o("admUnlockBtn").textContent="잠금 해제",r.ok){V(e);return}if(r.net){o("admLockErr").textContent=r.error;return}o("admLockErr").textContent="비밀번호가 올바르지 않습니다.";try{o("admPw").select()}catch(n){}})}function ht(){var t=o("admIssueBtn");if(!t.disabled){var e=(o("admMemo").value||"").trim().slice(0,40),r=vt(o("admBrand").value||"");t.disabled=!0,t.textContent="발급 중…",k("POST","/api/admin/issue",{plan:K,memo:e,brand:r}).then(function(n){if(t.disabled=!1,t.textContent="인증코드 발급하기",n._status===401){L("관리자 인증이 만료되었습니다. 다시 입력해 주세요.");return}if(!n.ok){C(n.error||"발급에 실패했습니다.");return}var a=n.item;a.msg||(a.msg=N(a)),p=a,pt(a),X(a),G(a.code,a,function(d){return!!d}),v(),B();try{o("admIssued").scrollIntoView({behavior:"smooth",block:"start"})}catch(d){}})}}function pt(t){o("admIssued").hidden=!1;var e=J[t.plan]||{tag:t.plan,name:t.plan};o("admPlanName").textContent=e.tag+" · "+e.name,o("admCode").textContent=t.code,o("admExpiry").textContent=t.plan==="PRM"?"무제한":t.expiresLabel||"—",o("admMemoOut").textContent=t.memo||"—",o("admBrandOut").textContent=t.brand||"지온 (기본)",o("admMsg").textContent=t.msg||N(t);var r=o("admCopyBtn");r.textContent="복사하기 (크몽 전달용 문구)",r.classList.remove("ok")}function W(){return k("GET","/api/admin/list",null).then(function(t){return o("admLockBtn")&&(o("admLockBtn").textContent="잠그기",o("admLockBtn").disabled=!1),t._status===401?(L("관리자 인증이 필요합니다."),null):t.ok?t.items||[]:null})}function Y(){return H?(A=!0,Promise.resolve(c)):(H=!0,A=!1,w="",o("admListCount").textContent="불러오는 중…",W().then(function(t){return H=!1,A?(A=!1,Y()):(t?(c=Z(t),v(),E()&&B()):(o("admListCount").textContent="불러오기 실패",o("admList").innerHTML='<div class="adm-empty">목록을 불러오지 못했습니다. 새로고침을 눌러 다시 시도해 주세요.</div>'),c)}))}var b={},I=null,w="",gt=[2e3,4e3,6e3,1e4,15e3,2e4,2e4,2e4];function E(){for(var t in b)if(Object.prototype.hasOwnProperty.call(b,t))return!0;return!1}function Z(t){var e=t.slice();for(var r in b)if(Object.prototype.hasOwnProperty.call(b,r)){for(var n=b[r],a=-1,d=0;d<e.length;d++)if(e[d].code===r){a=d;break}if(n.del){a>=0?e.splice(a,1):delete b[r];continue}if(a>=0&&n.pred(e[a])){delete b[r];continue}if(Date.now()-n.t>15e4){delete b[r];continue}a>=0?e[a]=n.item:e.unshift(n.item)}return e}function B(){if(I&&(clearTimeout(I),I=null),!E()){w="",v();return}var t=gt.slice();v();function e(){if(!E()){w="",v();return}if(!t.length){w="서버 목록 반영 대기 중 — 잠시 후 새로고침",v();return}var r=t.shift();I=setTimeout(function(){W().then(function(n){n&&(c=Z(n),v()),e()})},r)}e()}function G(t,e,r){b[t]={item:e,pred:r||function(){return!1},t:Date.now(),del:!1}}function X(t){if(t){for(var e=0;e<c.length;e++)if(c[e].code===t.code){c[e]=t;return}c.unshift(t)}}function v(){var t=o("admList"),e=w||(E()?"서버 동기화 확인 중…":"서버 동기화됨");if(o("admListCount").textContent=c.length?c.length+"건 · "+e:w||(E()?"서버 동기화 확인 중…":"등록된 코드 없음"),!c.length){t.innerHTML='<div class="adm-empty">아직 발급한 코드가 없습니다. 위에서 [인증코드 발급하기]를 누르면 서버에 등록되고 여기에 표시됩니다.</div>';return}for(var r="",n=0;n<c.length;n++){var a=c[n],d=J[a.plan]||{tag:a.plan,short:a.plan},s=xt(a);r+='<div class="hrow crow" data-code="'+m(a.code)+'"><div class="hrow-top"><span class="hplan">'+m(d.tag)+'</span><span class="stbadge st-'+m(a.status)+'">'+m(bt(a))+'</span><span class="hmemo">'+m(a.memo||"메모 없음")+(a.brand?" · "+m(a.brand):"")+'</span></div><div class="hcode">'+m(a.code)+'</div><div class="hmeta">'+m(d.short)+" · 만료 "+(a.plan==="PRM"?"무제한":m(a.expiresLabel))+" · "+m(_(a.createdAt))+" 발급</div>"+(s?'<div class="hmeta hdev">'+m(s)+"</div>":"")+'<div class="crow-btn"><button type="button" class="abtn reset" data-act="reset"'+(a.deviceShort?"":" disabled")+">기기 초기화</button>"+(a.revoked?'<button type="button" class="abtn restore" data-act="revoke">복구</button>':'<button type="button" class="abtn revoke" data-act="revoke">정지</button>')+'<button type="button" class="abtn del" data-act="delete">삭제</button></div></div>'}t.innerHTML=r}var q=null;function C(t){var e=o("admToast");e&&(e.textContent=t,e.hidden=!1,q&&clearTimeout(q),q=setTimeout(function(){e.hidden=!0},2600))}function kt(t){for(var e=0;e<c.length;e++)if(c[e].code===t)return c[e];return null}function Lt(t,e){var r=kt(e);if(r){if(t==="reset"){if(!window.confirm(`이 코드의 기기 잠금을 초기화할까요?
-손님이 새 기기에서 다시 인증할 수 있게 됩니다.`))return;k("POST","/api/admin/reset-device",{code:e}).then(function(a){if(a._status===401)return L("관리자 인증이 필요합니다.");if(!a.ok)return C(a.error||"기기 초기화에 실패했습니다.");C("기기 초기화 완료 — 이제 다른 기기에서 인증할 수 있습니다."),X(a.item),G(e,a.item,function(d){return!d.deviceShort}),v(),B()})}else if(t==="revoke"){var n=!r.revoked;if(n&&!window.confirm(`이 코드를 정지할까요?
-사용 중인 기기에서도 즉시 잠깁니다.`))return;k("POST","/api/admin/revoke",{code:e,revoked:n}).then(function(a){if(a._status===401)return L("관리자 인증이 필요합니다.");if(!a.ok)return C(a.error||"처리에 실패했습니다.");C(n?"코드를 정지했습니다.":"코드를 복구했습니다."),X(a.item),G(e,a.item,function(d){return!!d.revoked===n}),v(),B()})}else if(t==="delete"){if(!window.confirm(`이 코드를 목록에서 영구 삭제할까요?
-되돌릴 수 없습니다.`))return;k("POST","/api/admin/delete",{code:e}).then(function(a){if(a._status===401)return L("관리자 인증이 필요합니다.");if(!a.ok)return C(a.error||"삭제에 실패했습니다.");C("코드를 삭제했습니다."),p&&p.code===e&&(p=null,o("admIssued").hidden=!0),c=c.filter(function(d){return d.code!==e}),b[e]={del:!0,t:Date.now(),pred:function(){return!1},item:null},v(),B()})}}}function z(t){var e=document.createElement("textarea");e.value=t,e.setAttribute("readonly",""),e.style.position="fixed",e.style.left="-9999px",e.style.top="0",document.body.appendChild(e),e.focus(),e.select();try{document.execCommand("copy")}catch(r){}setTimeout(function(){try{e.remove()}catch(r){}},60)}function Ct(){if(p){var t=p.msg||N(p),e=function(){var r=o("admCopyBtn");r.textContent="✓ 복사되었습니다 — 크몽 메시지에 붙여넣으세요",r.classList.add("ok"),setTimeout(function(){p&&(r.textContent="복사하기 (크몽 전달용 문구)",r.classList.remove("ok"))},1800)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(e,function(){z(t),e()}):(z(t),e())}}function yt(){for(var t=document.querySelectorAll(".plan-b"),e=0;e<t.length;e++)(function(r){r.addEventListener("click",function(){for(var n=0;n<t.length;n++)t[n].classList.remove("on");r.classList.add("on"),K=r.getAttribute("data-plan")})})(t[e]);o("admIssueBtn").addEventListener("click",ht),o("admCopyBtn").addEventListener("click",Ct),o("admUnlockBtn").addEventListener("click",$),o("admPw").addEventListener("keydown",function(r){r.key==="Enter"&&(r.preventDefault(),$())}),o("admLockBtn").addEventListener("click",function(){L("")}),o("admRefreshBtn").addEventListener("click",function(){Y()}),o("admList").addEventListener("click",function(r){var n=r.target.closest?r.target.closest("[data-act]"):null;if(!(!n||n.disabled)){var a=n.closest?n.closest(".crow"):null;a&&Lt(n.getAttribute("data-act"),a.getAttribute("data-code"))}})}function Q(){yt();var t="";try{t=sessionStorage.getItem(j)||""}catch(e){}t&&/^[0-9a-f]{64}$/.test(t)?(T=t,o("admLockBtn").textContent="확인 중…",o("admLockBtn").disabled=!0,k("GET","/api/admin/list",null).then(function(e){e.ok?(c=e.items||[],V(t,!0),v()):L("")})):o("admListCount").textContent="내역 없음"}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",Q):Q()})();
+※ 이 인증코드는 결제하신 1대의 기기에서만 사용할 수 있습니다. 기기를 바꾸실 때는 판매자에게 문의해 주세요.`}function y(e,t,r,a){var c={method:e,mode:"cors",credentials:"omit",cache:"no-store",headers:{}},i=a!=null?a:P;return i&&(c.headers["X-Admin-Hash"]=i),r!=null&&(c.headers["Content-Type"]="application/json",c.body=JSON.stringify(r)),fetch(ke+t,c).then(function(u){return u.text().then(function(s){var o=null;try{o=JSON.parse(s)}catch(p){}return(!o||typeof o!="object")&&(o={ok:!1,error:"서버 응답을 읽을 수 없습니다."}),o._status=u.status,o})},function(){return{ok:!1,net:!0,error:"서버에 연결할 수 없습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요."}})}function re(e,t){P=e||P;try{sessionStorage.setItem(G,P)}catch(r){}document.documentElement.classList.remove("adm-lock"),n("admPw").value="",n("admLockErr").textContent="",n("admLockBtn").textContent="잠그기",n("admLockBtn").disabled=!1,t||j()}function T(e){P="",l=[];try{sessionStorage.removeItem(G)}catch(t){}document.documentElement.classList.add("adm-lock"),n("admLockBtn").textContent="잠금 해제",n("admLockBtn").disabled=!1,n("admLockErr").textContent=e||"",n("admListCount").textContent="내역 없음",n("admActiveCount").textContent="0명",n("admTotalRevenue").textContent="0원",n("admList").innerHTML='<div class="adm-empty">관리자로 잠금 해제하면 서버에 등록된 고객 목록이 표시됩니다.</div>';try{n("admPw").focus()}catch(t){}}function ae(){var e=n("admPw").value;if(!e){n("admLockErr").textContent="비밀번호를 입력해 주세요.";return}var t=Ce(ye+e);n("admLockErr").textContent="",n("admUnlockBtn").disabled=!0,n("admUnlockBtn").textContent="확인 중…",y("POST","/api/admin/login",{hash:t},t).then(function(r){if(n("admUnlockBtn").disabled=!1,n("admUnlockBtn").textContent="잠금 해제",r.ok){re(t);return}if(r.net){n("admLockErr").textContent=r.error;return}n("admLockErr").textContent="비밀번호가 올바르지 않습니다.";try{n("admPw").select()}catch(a){}})}function Me(){var e=n("admIssueBtn");if(!e.disabled){var t=(n("admCustomer").value||"").trim().slice(0,40),r=(n("admContact").value||"").trim().slice(0,40),a=(n("admOrder").value||"").trim().slice(0,60),c=Te(n("admBrand").value||""),i=String(n("admPrice").value||"").replace(/[^\d]/g,""),u=i===""?U[R]?U[R].price:0:parseInt(i,10);e.disabled=!0,e.textContent="발급 중…",y("POST","/api/admin/issue",{plan:R,customerName:t,contact:r,orderNo:a,memo:a,brand:c,price:u}).then(function(s){if(e.disabled=!1,e.textContent="인증코드 발급하기",s._status===401){T("관리자 인증이 만료되었습니다. 다시 입력해 주세요.");return}if(!s.ok){C(s.error||"발급에 실패했습니다.");return}var o=s.item;o.msg||(o.msg=$(o)),k=o,Oe(o),q(o),F(o.code,o,function(p){return!!p}),b(),I();try{n("admIssued").scrollIntoView({behavior:"smooth",block:"start"})}catch(p){}})}}function Oe(e){n("admIssued").hidden=!1;var t=U[e.plan]||{tag:e.plan,name:e.plan};n("admPlanName").textContent=t.tag+" · "+t.name,n("admCode").textContent=e.code,n("admExpiry").textContent=e.plan==="PRM"?"무제한":e.expiresLabel||"—",n("admMemoOut").textContent=W(e)||"—",n("admPriceOut").textContent=Q(V(e)),n("admBrandOut").textContent=e.brand||"지온 (기본)",n("admMsg").textContent=e.msg||$(e);var r=n("admCopyBtn");r.textContent="복사하기 (크몽 전달용 문구)",r.classList.remove("ok")}function oe(){return y("GET","/api/admin/list",null).then(function(e){return n("admLockBtn")&&(n("admLockBtn").textContent="잠그기",n("admLockBtn").disabled=!1),e._status===401?(T("관리자 인증이 필요합니다."),null):e.ok?e.items||[]:null})}function j(){return N?(H=!0,Promise.resolve(l)):(N=!0,H=!1,E="",n("admListCount").textContent="불러오는 중…",oe().then(function(e){return N=!1,H?(H=!1,j()):(e?(l=ie(e),b(),B()&&I()):(n("admListCount").textContent="불러오기 실패",n("admList").innerHTML='<div class="adm-empty">목록을 불러오지 못했습니다. 새로고침을 눌러 다시 시도해 주세요.</div>'),l)}))}var g={},Y=null,E="",Ee=[2e3,4e3,6e3,1e4,15e3,2e4,2e4,2e4];function B(){for(var e in g)if(Object.prototype.hasOwnProperty.call(g,e))return!0;return!1}function ie(e){var t=e.slice();for(var r in g)if(Object.prototype.hasOwnProperty.call(g,r)){for(var a=g[r],c=-1,i=0;i<t.length;i++)if(t[i].code===r){c=i;break}if(a.del){c>=0?t.splice(c,1):delete g[r];continue}if(c>=0&&a.pred(t[c])){delete g[r];continue}if(Date.now()-a.t>15e4){delete g[r];continue}c>=0?t[c]=a.item:t.unshift(a.item)}return t}function I(){if(Y&&(clearTimeout(Y),Y=null),!B()){E="",b();return}var e=Ee.slice();b();function t(){if(!B()){E="",b();return}if(!e.length){E="서버 목록 반영 대기 중 — 잠시 후 새로고침",b();return}var r=e.shift();Y=setTimeout(function(){oe().then(function(a){a&&(l=ie(a),b()),t()})},r)}t()}function F(e,t,r){g[e]={item:t,pred:r||function(){return!1},t:Date.now(),del:!1}}function q(e){if(e){for(var t=0;t<l.length;t++)if(l[t].code===e.code){l[t]=e;return}l.unshift(e)}}function ce(e){return String(e==null?"":e).toLowerCase().replace(/[\s\-]/g,"")}function Ie(e,t){if(!t)return!0;var r=[W(e),e.contact,ne(e),e.code,e.brand,e.orderNo,e.memo].join(" ");return ce(r).indexOf(t)!==-1}function Ue(){for(var e=ce(J),t=[],r=0;r<l.length;r++){var a=l[r];_!=="all"&&a.status!==_||Ie(a,e)&&t.push(a)}return t}function b(){for(var e=n("admList"),t=l.length,r=0,a=0,c=0,i=0,u=0;u<l.length;u++){var s=l[u];i+=V(s),s.status==="active"?r++:s.status==="revoked"?c++:s.status!=="expired"&&a++}n("admActiveCount").textContent=te(t)+"명",n("admTotalRevenue").textContent=Q(i),n("admCntAll").textContent=String(t),n("admCntActive").textContent=String(r),n("admCntUnused").textContent=String(a),n("admCntRevoked").textContent=String(c);var o=E||(B()?"서버 동기화 확인 중…":"서버 동기화됨");if(n("admListCount").textContent=t?t+"명 진행 중 · "+o:E||(B()?"서버 동기화 확인 중…":"진행 중인 고객 없음"),!t){e.innerHTML='<div class="adm-empty">현재 진행 중인 고객이 없습니다.<br>위에서 [인증코드 발급하기]를 누르면 서버에 등록되고 여기에 표시됩니다.</div>';return}var p=Ue();if(!p.length){e.innerHTML='<div class="adm-empty">'+(J||_!=="all"?"검색·필터 조건에 맞는 고객이 없습니다.":"표시할 고객이 없습니다.")+"</div>";return}for(var m="",x=0;x<p.length;x++){var d=p[x],S=U[d.plan]||{tag:d.plan,short:d.plan,price:0},L=W(d),M=Se(d),h=V(d),w=d.contact||"",A=ne(d),O=d.brand||"";m+='<div class="hrow crow ccard" data-code="'+v(d.code)+'"><div class="cc-head">'+(L?'<div class="cc-name">'+v(L)+"</div>":'<div class="cc-name noname">고객명 미입력</div>')+'<span class="remain '+we(M)+'">'+v(M)+'</span></div><div class="cc-badges"><span class="hplan">'+v(S.tag)+" · "+v(Q(h))+'</span><span class="stbadge st-'+v(d.status)+'">'+v(Ae(d))+'</span></div><div class="hcode">'+v(d.code)+'</div><div class="cc-grid"><span><i>결제일 · 발급일</i><b>'+v(K(d.createdAt))+"</b></span><span><i>만료일</i><b>"+(d.plan==="PRM"?"무제한":v(d.expiresLabel||"—"))+"</b></span><span><i>브랜드</i><b"+(O?"":' class="none"')+">"+v(O||"—")+"</b></span><span><i>연락처</i><b"+(w?"":' class="none"')+">"+v(w||"—")+"</b></span><span><i>주문번호</i><b"+(A?"":' class="none"')+">"+v(A||"—")+"</b></span><span><i>등록 기기</i><b"+(d.deviceInfo&&d.deviceInfo.type?"":' class="none"')+">"+v(d.deviceInfo&&d.deviceInfo.type?d.deviceInfo.type:"—")+'</b></span></div><div class="hmeta hdev">'+v(Pe(d))+'</div><div class="crow-btn'+(d.plan==="PRM"?" three":"")+'">'+(d.plan==="PRM"?"":'<button type="button" class="abtn ext" data-act="extend">+30일 연장</button>')+'<button type="button" class="abtn reset" data-act="reset"'+(d.deviceShort?"":" disabled")+">기기 초기화</button>"+(d.revoked?'<button type="button" class="abtn restore" data-act="revoke">복구</button>':'<button type="button" class="abtn revoke" data-act="revoke">정지</button>')+'<button type="button" class="abtn del" data-act="delete">삭제</button></div></div>'}e.innerHTML=m}var Z=null;function C(e){var t=n("admToast");t&&(t.textContent=e,t.hidden=!1,Z&&clearTimeout(Z),Z=setTimeout(function(){t.hidden=!0},2600))}function Be(e){for(var t=0;t<l.length;t++)if(l[t].code===e)return l[t];return null}function De(e,t){var r=Be(t);if(r){if(e==="extend"){if(r.plan==="PRM"||r.expiresAt==null)return;var a=r.expiresAt+30*X;if(!window.confirm(`이 고객의 이용 기간을 30일 연장할까요?
+
+현재 만료: `+K(r.expiresAt)+`
+연장 후 만료: `+K(a)))return;y("POST","/api/admin/extend",{code:t,days:30}).then(function(i){if(i._status===401)return T("관리자 인증이 필요합니다.");if(!i.ok)return C(i.error||"연장에 실패했습니다.");var u=i.item;C("30일 연장 완료 — 만료일 "+(u.expiresLabel||"")),q(u),F(t,u,function(s){return s.expiresAt===u.expiresAt}),b(),I()})}else if(e==="reset"){if(!window.confirm(`이 코드의 기기 잠금을 초기화할까요?
+손님이 새 기기에서 다시 인증할 수 있게 됩니다.`))return;y("POST","/api/admin/reset-device",{code:t}).then(function(i){if(i._status===401)return T("관리자 인증이 필요합니다.");if(!i.ok)return C(i.error||"기기 초기화에 실패했습니다.");C("기기 초기화 완료 — 이제 다른 기기에서 인증할 수 있습니다."),q(i.item),F(t,i.item,function(u){return!u.deviceShort}),b(),I()})}else if(e==="revoke"){var c=!r.revoked;if(c&&!window.confirm(`이 코드를 정지할까요?
+사용 중인 기기에서도 즉시 잠깁니다.`))return;y("POST","/api/admin/revoke",{code:t,revoked:c}).then(function(i){if(i._status===401)return T("관리자 인증이 필요합니다.");if(!i.ok)return C(i.error||"처리에 실패했습니다.");C(c?"코드를 정지했습니다.":"코드를 복구했습니다."),q(i.item),F(t,i.item,function(u){return!!u.revoked===c}),b(),I()})}else if(e==="delete"){if(!window.confirm(`이 고객의 코드를 목록에서 영구 삭제할까요?
+되돌릴 수 없습니다.`))return;y("POST","/api/admin/delete",{code:t}).then(function(i){if(i._status===401)return T("관리자 인증이 필요합니다.");if(!i.ok)return C(i.error||"삭제에 실패했습니다.");C("코드를 삭제했습니다."),k&&k.code===t&&(k=null,n("admIssued").hidden=!0),l=l.filter(function(u){return u.code!==t}),g[t]={del:!0,t:Date.now(),pred:function(){return!1},item:null},b(),I()})}}}function ue(e){var t=document.createElement("textarea");t.value=e,t.setAttribute("readonly",""),t.style.position="fixed",t.style.left="-9999px",t.style.top="0",document.body.appendChild(t),t.focus(),t.select();try{document.execCommand("copy")}catch(r){}setTimeout(function(){try{t.remove()}catch(r){}},60)}function Re(){if(k){var e=k.msg||$(k),t=function(){var r=n("admCopyBtn");r.textContent="✓ 복사되었습니다 — 크몽 메시지에 붙여넣으세요",r.classList.add("ok"),setTimeout(function(){k&&(r.textContent="복사하기 (크몽 전달용 문구)",r.classList.remove("ok"))},1800)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(e).then(t,function(){ue(e),t()}):(ue(e),t())}}function Ne(){for(var e=document.querySelectorAll(".plan-b"),t=0;t<e.length;t++)(function(c){c.addEventListener("click",function(){for(var i=0;i<e.length;i++)e[i].classList.remove("on");c.classList.add("on"),R=c.getAttribute("data-plan");var u=c.getAttribute("data-price");u&&n("admPrice")&&(n("admPrice").value=u)})})(e[t]);n("admIssueBtn").addEventListener("click",Me),n("admCopyBtn").addEventListener("click",Re),n("admUnlockBtn").addEventListener("click",ae),n("admPw").addEventListener("keydown",function(c){c.key==="Enter"&&(c.preventDefault(),ae())}),n("admLockBtn").addEventListener("click",function(){T("")}),n("admRefreshBtn").addEventListener("click",function(){j()}),n("admSearch").addEventListener("input",function(){J=n("admSearch").value||"",b()});for(var r=document.querySelectorAll(".ftab"),a=0;a<r.length;a++)(function(c){c.addEventListener("click",function(){for(var i=0;i<r.length;i++)r[i].classList.remove("on"),r[i].setAttribute("aria-selected","false");c.classList.add("on"),c.setAttribute("aria-selected","true"),_=c.getAttribute("data-filter"),b()})})(r[a]);n("admList").addEventListener("click",function(c){var i=c.target.closest?c.target.closest("[data-act]"):null;if(!(!i||i.disabled)){var u=i.closest?i.closest(".crow"):null;u&&De(i.getAttribute("data-act"),u.getAttribute("data-code"))}}),document.addEventListener("visibilitychange",function(){document.visibilityState==="visible"&&P&&!N&&j()})}function de(){Ne();var e="";try{e=sessionStorage.getItem(G)||""}catch(t){}e&&/^[0-9a-f]{64}$/.test(e)?(P=e,n("admLockBtn").textContent="확인 중…",n("admLockBtn").disabled=!0,y("GET","/api/admin/list",null).then(function(t){t.ok?(l=t.items||[],re(e,!0),b()):T("")})):n("admListCount").textContent="내역 없음"}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",de):de()})();
 
 </script>
 </body>
