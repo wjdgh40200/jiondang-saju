@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#E6DFD0">
 <title>만세력 · 지온사주</title>
-<meta name="manseryeok-version" content="v8.0">
+<meta name="manseryeok-version" content="v8.1">
 <style>
 :root{
   color-scheme: light only;
@@ -1642,6 +1642,65 @@ body.naming-solo .foot{display:none !important}
 #sec-wonguk .wcell.ohang .oh-basis{display:block;font-size:9.5px;font-weight:700;color:#7b8497;letter-spacing:0;line-height:1.35}
 .tip-basis{color:#1F6A43;font-weight:800}
 
+</style>
+<style id="v81css">
+/* ── v8.1: 💍 배우자·자녀 인연 — 궁합·작명 사이 3분할 버튼 + 전용 분석 패널(선셋 크림/골드) ── */
+.v68-split.v81-split{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.v81-split .v60-btn.v68-half{padding:10px 3px;gap:3px;font-size:13.5px}
+.v81-split .v68-half .v60-btn-l{gap:3px}
+.v81-split .v60-btn-ic{font-size:14.5px}
+.v81-split .v60-btn-ar{font-size:8px}
+.v81-inyeon{border-color:#e0b06a;background:linear-gradient(180deg,#fffaf0,#fbeacb);color:#7a4a12;box-shadow:0 2px 8px rgba(160,110,20,.16)}
+.v81-inyeon.on{background:linear-gradient(180deg,#e8a85c,#c47a26);border-color:#9a5f18;color:#fff;box-shadow:0 3px 10px rgba(154,95,24,.35)}
+@media (max-width:374px){
+  .v68-split.v81-split{gap:5px}
+  .v81-split .v60-btn.v68-half{padding:9px 2px;gap:2px;font-size:12.5px}
+  .v81-split .v68-half .v60-btn-l{gap:2px}
+  .v81-split .v60-btn-ic{font-size:13px}
+  .v81-split .v60-btn-ar{font-size:7px}
+}
+/* v8.1: 인연 단독 화면 — 궁합 단독(v6.3)과 같은 방식. 본 만세력 영역만 CSS 로 숨기고 상태는 보존 */
+body.inyeon-solo #formCard,body.inyeon-solo #v4btns,body.inyeon-solo #v4panel,body.inyeon-solo #v56ov,body.inyeon-solo #toggleBar,body.inyeon-solo #v5yearBar,body.inyeon-solo #result>.sec{display:none !important}
+body.v4-solo #v81wrap,body.compat-solo #v81wrap,body.naming-solo #v81wrap{display:none !important}
+#v81wrap{scroll-margin-top:60px}
+.v81-wrap{margin:0 0 8px}
+.v81-wrap[hidden]{display:none !important}
+.v81-panel{border:2px solid #e0b06a;border-radius:13px;background:linear-gradient(180deg,#fffcf5,#fdf5e6);overflow:hidden;margin:0 0 8px}
+.v81-p-h{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 7px 5px 11px;background:linear-gradient(180deg,#fbeed3,#f5dfb2);border-bottom:1.5px solid #e3c58e;line-height:1.3}
+.v81-p-t{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:900;color:#6b4310;white-space:nowrap}
+.v81-p-r{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.v81-p-a{font-size:11px;font-weight:800;color:#8a6430;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v81-close{flex:0 0 auto;width:22px;height:22px;padding:0;border-radius:6px;border:1.5px solid #d9b273;background:#fff;color:#8a6430;font-family:inherit;font-size:10px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v81-body{padding:8px}
+.v81-card{border:1.5px solid #ead6ae;border-radius:12px;background:#fff;padding:8px 9px 9px;margin:0 0 8px;box-shadow:0 2px 8px rgba(150,110,30,.06)}
+.v81-card:last-of-type{margin-bottom:6px}
+.v81-c-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:0 0 5px}
+.v81-c-t{font-size:13.5px;font-weight:900;color:#6b4310;letter-spacing:-.01em;line-height:1.35}
+.v81-badge{margin-left:auto;display:inline-flex;align-items:center;padding:1px 9px;border-radius:999px;font-size:11.5px;font-weight:900;line-height:1.7;white-space:nowrap;border:1.5px solid}
+.v81-badge.ok{color:#166534;background:#eaf7ee;border-color:#9fd3ae}
+.v81-badge.warn{color:#9a5b07;background:#fdf3dd;border-color:#e3c283}
+.v81-badge.info{color:#35507e;background:#eef4fe;border-color:#b9cdec}
+.v81-badge.self{color:#4c3a86;background:#f1edfc;border-color:#c3b6e8}
+.v81-key{margin:0 0 6px;padding:6px 9px;border-radius:9px;background:#fffaf0;border:1px solid #ecdcb8;border-left:4px solid #c47a26;font-size:12px;font-weight:800;color:#5c3d12;line-height:1.5;word-break:keep-all}
+.v81-row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:7px;padding:6px 0 5px;border-top:1px dashed #ecdfc4}
+.v81-row:first-of-type{border-top:0}
+.v81-row-l{font-size:11.8px;font-weight:900;color:#8a5a1f;line-height:1.35;word-break:keep-all}
+.v81-row-l small{display:block;margin-top:1px;font-size:9.5px;font-weight:700;color:#b08a55;line-height:1.3}
+.v81-row-c{min-width:0;font-size:12px;color:#3d3644;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.v81-chips{display:flex;flex-wrap:wrap;gap:3px 4px;margin:0 0 3px}
+.v81-chips:last-child{margin-bottom:0}
+.v81-chip{display:inline-flex;align-items:center;gap:2px;padding:0 6px;border-radius:999px;border:1px solid;font-size:10.8px;font-weight:900;line-height:1.7;white-space:nowrap}
+.v81-chip.ok{color:#166534;background:#eff9f1;border-color:#abd8b7}
+.v81-chip.warn{color:#9a5b07;background:#fdf3dd;border-color:#e3c283}
+.v81-chip.none{color:#7d7768;background:#f7f4ec;border-color:#e2dccd}
+.v81-chip.info{color:#35507e;background:#eef4fe;border-color:#b9cdec}
+.v81-txt{margin:2px 0 0;font-size:11.5px;line-height:1.5}
+.v81-txt b{font-weight:900;color:#5c3d12}
+.v81-na{display:inline-block;padding:1px 8px;border-radius:8px;background:#f7f4ec;border:1px dashed #cfc6ae;color:#7d7768;font-size:11.5px;font-weight:800}
+.v81-year{display:inline-flex;align-items:center;padding:0 6px;border-radius:7px;border:1px solid #e3c283;background:#fdf7e8;font-size:11px;font-weight:900;color:#6b4310;line-height:1.75;white-space:nowrap}
+.v81-year.cur{border-color:#c47a26;background:#fbe8c3}
+.v81-year small{font-weight:800;color:#96703a;font-size:9.5px;margin-left:3px}
+.v81-disc{margin:6px 2px 2px;font-size:11px;color:#8a6d1e;font-weight:700;line-height:1.55;text-align:center;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -5832,7 +5891,7 @@ var MDesc = (function(){
       var cur = st.on ? Math.round(norm(-st.cur)) % 360 : 0;
       var h = '<div class="v74-cap">' + info.year + '년 ' + H[info.stem] + BH[info.branch] + ' 세운 · ' + cfg.basis + '</div>';
       h += '<div class="v74-badge' + (on ? '' : ' off') + '" id="' + P + 'badge" data-sev="' + curSev() + '">' + curBadgeText() + '</div>';
-      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="' + P + 'toggle" data-c' + P.slice(1) + 'toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver' + (P === "v79" ? ' v79-ver' : '') + '" title="만세력 v8.0">v8.0</span></div>';
+      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="' + P + 'toggle" data-c' + P.slice(1) + 'toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver' + (P === "v79" ? ' v79-ver' : '') + '" title="만세력 v8.1">v8.1</span></div>';
       h += '<div class="v74-msg" id="' + P + 'msg" hidden></div>';
       var qs = [["북 0°",0],["동북 45°",45],["동 90°",90],["동남 135°",135],["남 180°",180],["남서 225°",225],["서 270°",270],["북서 315°",315]];
       var hd = Math.round(norm(-st.cur) / 45) % 8 * 45;
@@ -5875,7 +5934,7 @@ var MDesc = (function(){
     var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
     var rot = V74.curRotText();                                        /* v7.8: 바깥 원판 회전 = -H (OFF면 0) */
     var crot = String(-(+rot));                                        /* v7.8: 8방위 글자 역회전 = +H (0° 정립) */
-    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="8.0" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v8.0 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
+    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="8.1" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v8.1 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
     s += '<defs>';
     s += '<radialGradient id="v76face" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e1eee4"/></radialGradient>';
     s += '<linearGradient id="v76bezel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67c0ad"/><stop offset="48%" stop-color="#1f7a6f"/><stop offset="100%" stop-color="#2a8f83"/></linearGradient>';
@@ -6849,7 +6908,7 @@ var MDesc = (function(){
     contract: { ic:"🏠", nm:"이사·계약운", cls:"v5-contract" }
   };
 
-  return { describe: describe, extrasOf: extrasOf, tgPrinciple: tgPrinciple, overviewHtml: overviewHtml, overviewOf: overviewOf, v56Flow: v56Flow, v51Score: v51Score, v51Grade: v51Grade,
+  return { describe: describe, extrasOf: extrasOf, tgPrinciple: tgPrinciple, overviewHtml: overviewHtml, overviewOf: overviewOf, v56Flow: v56Flow, v51Score: v51Score, v51Grade: v51Grade, v4Facts: v4Facts,
            v59DirInfo: v59DirInfo, v59SonDays: v59SonDays, v59Polar: v59Polar, v59ArcPath: v59ArcPath, v59N1: v59N1,
            v72Html: v72Html, v72Act: v72Act, v72Day: v72Day, v72Year: v72Year, v72Total: v72Total,
            V74: V74, V79: V79, v59CompassSvg: v59CompassSvg, v75Summary: v75Summary };
@@ -7643,7 +7702,7 @@ var V60 = (function(){
     var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
     var rot = V79.curRotText();                                        /* v7.9: 바깥 원판 회전 = -H (OFF면 0) */
     var crot = String(-(+rot));                                        /* v7.9: 8방위 글자 역회전 = +H (0° 정립) */
-    var s = '<svg class="v59-svg v74-svg v79-svg" id="v60svg" data-v="8.0" viewBox="0 0 320 320" role="img" aria-label="' + year + '년 신혼집 방위 나침반 (v8.0 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
+    var s = '<svg class="v59-svg v74-svg v79-svg" id="v60svg" data-v="8.1" viewBox="0 0 320 320" role="img" aria-label="' + year + '년 신혼집 방위 나침반 (v8.1 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
     s += '<defs>';
     s += '<radialGradient id="v79face" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e1eee4"/></radialGradient>';
     s += '<linearGradient id="v79bezel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67c0ad"/><stop offset="48%" stop-color="#1f7a6f"/><stop offset="100%" stop-color="#2a8f83"/></linearGradient>';
@@ -7815,6 +7874,482 @@ var V60 = (function(){
 })();
 
 /* ══════════════════════════════════════════════════════════════════
+   v8.1: 💍 배우자·자녀 인연 — 원국 경향 정밀 분석 (외부 API 0 · MR 엔진 100% 연동)
+   · 배우자성(남 재성 · 여 관성) · 자녀성(여 식상 · 남 관성) 표면 노출 vs 지장간 암장
+   · 배우자궁(일지) · 자녀궁(시주) 충·형·원진·공망 + 간여지동
+   · 구조(상관견관 · 식상 태과 · 군겁쟁재 · 비겁·인성 태과 · 편인도식) · 조후 극단(조열·한습)
+   · 보조 신살(고란살(일주) · 화개살 중첩) · 현재 대운과 향후 10년 세운의 인연 보완 시기
+   ══════════════════════════════════════════════════════════════════ */
+var MInyeon = (function(){
+  "use strict";
+  var H = MR.STEM_H, BH = MR.BR_H;
+  var GROUP = MR.GROUP_OF;
+  var KEYNAME = { si:"시주", il:"일주", wol:"월주", nyeon:"년주" };
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function pushUniq(arr, v){ if (arr.indexOf(v) < 0) arr.push(v); }
+  function nOf(store, tg){ return store[tg] || 0; }
+  function chip(text, cls){ return '<span class="v81-chip ' + cls + '">' + esc(text) + '</span>'; }
+
+  /* ── 조후 (MDesc.v4Facts 결과 그대로 재사용) ── */
+  function johuOf(ch){
+    var F = MDesc.v4Facts(ch, ch.curYear);
+    var j = F.jLabel || "";
+    var extreme = (j === "한습(寒濕)" || j === "조열(燥熱)");
+    return { label:j, short:j.replace(/\(.*?\)/g, ""), extreme:extreme, base:F.jBase || "", seasonNm:F.seasonNm || "" };
+  }
+
+  /* ── 십성 개수: 표면(천간 3 + 지지 정기 4) vs 지장간(정기 외 초·중기) ── */
+  function chartTally(ch){
+    var ds = ch.dayStem, vis = {}, hid = {}, pos = {};
+    function add(store, tg, lab){
+      store[tg] = (store[tg] || 0) + 1;
+      (pos[tg] = pos[tg] || []).push(lab);
+    }
+    ch.pillars.forEach(function(p){
+      if (p.hollow) return;
+      if (p.key !== "il"){
+        var stg = MR.tenGod(ds, p.stem);
+        add(vis, stg, p.label + " 천간 " + H[p.stem] + "(" + stg + ")");
+      }
+      var jeong = MR.jeonggi(p.branch);
+      var btg = MR.tenGod(ds, jeong);
+      add(vis, btg, p.label + " 지지 " + BH[p.branch] + "(" + btg + ")");
+      MR.JJG[p.branch].forEach(function(s){
+        if (s == null || s === jeong) return;
+        var htg = MR.tenGod(ds, s);
+        add(hid, htg, p.label + " 지지 " + BH[p.branch] + " 지장간 " + H[s] + "(" + htg + ")");
+      });
+    });
+    function gsum(store){
+      var g = { 비겁:0, 식상:0, 재성:0, 관성:0, 인성:0 };
+      for (var k in store){
+        if (store.hasOwnProperty(k) && GROUP[k]) g[GROUP[k]] += store[k];
+      }
+      return g;
+    }
+    var gVis = gsum(vis), gHid = gsum(hid), gAll = {};
+    for (var key in gVis) gAll[key] = gVis[key] + gHid[key];
+    return { vis:vis, hid:hid, pos:pos, gVis:gVis, gHid:gHid, gAll:gAll };
+  }
+
+  /* ── 한 십성 묶음(배우자성·자녀성)의 표면 노출 자리와 지장간 암장 자리 ── */
+  function starScan(ch, group){
+    var ds = ch.dayStem;
+    var exposed = [], hidden = [];
+    ch.pillars.forEach(function(p){
+      if (p.hollow) return;
+      if (p.key !== "il"){
+        var stg = MR.tenGod(ds, p.stem);
+        if (GROUP[stg] === group) exposed.push({ kind:"stem", label:p.label, txt:p.label + " 천간 " + H[p.stem] + "(" + stg + ")", tg:stg });
+      }
+      var jeong = MR.jeonggi(p.branch);
+      var btg = MR.tenGod(ds, jeong);
+      if (GROUP[btg] === group) exposed.push({ kind:"branch", label:p.label, txt:p.label + " 지지 " + BH[p.branch] + "(" + btg + ")", tg:btg });
+      MR.JJG[p.branch].forEach(function(s){
+        if (s == null || s === jeong) return;
+        var htg = MR.tenGod(ds, s);
+        if (GROUP[htg] === group) hidden.push({ kind:"jjg", label:p.label, txt:p.label + " 지지 " + BH[p.branch] + " 지장간 " + H[s] + "(" + htg + ")", tg:htg });
+      });
+    });
+    var nStem = 0, nBranch = 0;
+    exposed.forEach(function(x){ if (x.kind === "stem") nStem++; else nBranch++; });
+    return { exposed:exposed, hidden:hidden, nExposed:exposed.length, nHidden:hidden.length, nStem:nStem, nBranch:nBranch };
+  }
+
+  /* ── 궁(배우자궁=일지 · 자녀궁=시주) 관계: 충·형·원진 + 공망. 시간 모름이면 null ── */
+  function palaceScan(ch, key){
+    var p0 = null;
+    ch.pillars.forEach(function(p){ if (p.key === key) p0 = p; });
+    if (!p0 || p0.hollow) return null;
+    var br = p0.branch;
+    var brs = ch.pillars.filter(function(p){ return !p.hollow; }).map(function(p){ return p.branch; });
+    var out = { key:key, stem:p0.stem, branch:br, chung:[], hyeong:[], wonjin:[], gongmang:[] };
+    ch.pillars.forEach(function(p){
+      if (p.hollow || p.key === key) return;
+      MR.branchRels(br, p.branch, brs).forEach(function(r){
+        if (r.t === "충") pushUniq(out.chung, p.label + " " + BH[p.branch]);
+        else if (r.t === "형") pushUniq(out.hyeong, p.label + " " + BH[p.branch] + (r.s === "자형" ? "(자형)" : ""));
+        else if (r.t === "원진") pushUniq(out.wonjin, p.label + " " + BH[p.branch]);
+      });
+    });
+    if (ch.gongmang.hits.day.indexOf(key) >= 0) out.gongmang.push("일주 공망");
+    if (ch.gongmang.hits.year.indexOf(key) >= 0) out.gongmang.push("년주 공망");
+    return out;
+  }
+
+  /* ── 자녀성 지지를 품은 지지의 12운성(일간 기준) — 묘(8)·절(9)·사(7) 체크 ── */
+  function childUnsungScan(ch, group){
+    var ds = ch.dayStem;
+    var list = [];
+    ch.pillars.forEach(function(p){
+      if (p.hollow) return;
+      var btg = MR.tenGod(ds, MR.jeonggi(p.branch));
+      var hit = (GROUP[btg] === group);
+      if (!hit){
+        hit = MR.JJG[p.branch].some(function(s){ return s != null && GROUP[MR.tenGod(ds, s)] === group; });
+      }
+      if (hit){
+        var u = MR.unsungOf(ds, p.branch);
+        list.push({ label:p.label, br:p.branch, u:u, name:MR.UNSUNG[u], han:MR.UNSUNG_H[u], bad:(u === 7 || u === 8 || u === 9) });
+      }
+    });
+    return list;
+  }
+
+  /* ── 보조 신살: 고란살(일주 · MD.RULE.goran) · 화개살(12신살 index 11) 중첩 ── */
+  function sinsalScan(ch){
+    var dayIdx = MR.ganjiIdx60(ch.dayStem, ch.dayBranch);
+    var goran = MD.RULE.goran.indexOf(dayIdx) >= 0;
+    var hwagae = [];
+    ch.pillars.forEach(function(p, pi){
+      if (p.hollow) return;
+      var d = ch.derived[pi];
+      if (!d || !d.ss12) return;
+      for (var bi = 0; bi < 3; bi++){
+        if (d.ss12[bi] === 11) hwagae.push(p.label + " " + ["년지", "일지", "일간"][bi] + " 기준");
+      }
+    });
+    return { goran:goran, hwagae:hwagae, overlap:hwagae.length >= 2 };
+  }
+
+  /* ── 인연 보완 시기: 현재 대운 + 향후 10년(올해 포함) 세운에서 그 십성 묶음이 드는 해 ── */
+  function timingScan(ch, group){
+    var ds = ch.dayStem;
+    var idx = MR.daeunIdxAtYear(ch, ch.curYear);
+    var dd = idx >= 0 ? ch.daeun.list[idx] : null;
+    function hitOf(stem, branch){
+      var s = MR.tenGod(ds, stem), jeong = MR.jeonggi(branch), b = MR.tenGod(ds, jeong);
+      var parts = [];
+      if (GROUP[s] === group) parts.push(H[stem] + "(" + s + ")");
+      if (GROUP[b] === group) parts.push(BH[branch] + "(" + b + ")");
+      MR.JJG[branch].forEach(function(x){
+        if (x == null || x === jeong) return;
+        var t = MR.tenGod(ds, x);
+        if (GROUP[t] === group) parts.push("지장간 " + H[x] + "(" + t + ")");
+      });
+      return parts;
+    }
+    var ddInfo = null;
+    if (dd){
+      var dp = hitOf(dd.stem, dd.branch);
+      ddInfo = { gz:H[dd.stem] + BH[dd.branch], age:dd.age, startYear:dd.startYear, endYear:dd.endYear, parts:dp, hit:dp.length > 0 };
+    }
+    var years = [];
+    for (var y = ch.curYear; y <= ch.curYear + 9; y++){
+      var sl = MR.seunAt(ch, y);
+      var hp = hitOf(sl.stem, sl.branch);
+      if (hp.length) years.push({ year:y, gz:H[sl.stem] + BH[sl.branch], parts:hp, cur:(y === ch.curYear) });
+    }
+    return { dd:ddInfo, years:years, y0:ch.curYear, y1:ch.curYear + 9 };
+  }
+
+  /* ══════════ 분석 (순수 계산 · DOM 없음) ══════════ */
+  function analyze(ch){
+    var isF = ch.input.gender === "F";
+    var spGroup = isF ? "관성" : "재성";
+    var cdGroup = isF ? "식상" : "관성";
+    var tally = chartTally(ch);
+    var sp = starScan(ch, spGroup);
+    var cd = starScan(ch, cdGroup);
+    var spPal = palaceScan(ch, "il");
+    var cdPal = palaceScan(ch, "si");
+    var timeKnown = !ch.pillars[0].hollow;
+    var ganYeoJiDong = MR.STEM_EL[ch.dayStem] === MR.BR_EL[ch.dayBranch];
+    var v = tally.vis, hd = tally.hid;
+    var str = {
+      isF: isF,
+      sanggwan: nOf(v, "상관"),
+      jeonggwan: nOf(v, "정관"),
+      pyeonIn: nOf(v, "편인") + nOf(hd, "편인"),
+      sikSin: nOf(v, "식신") + nOf(hd, "식신"),
+      biGyeop: tally.gVis["비겁"], jaeSeong: tally.gVis["재성"],
+      inSeong: tally.gVis["인성"], sikSang: tally.gVis["식상"], gwanSeong: tally.gVis["관성"]
+    };
+    str.sanggwanGyeongwan = isF && str.sanggwan > 0 && str.jeonggwan > 0;
+    str.siksangTaegwa = isF && str.sikSang >= 3;
+    str.gungeopJaengjae = !isF && str.biGyeop >= 2 && str.jaeSeong >= 1;
+    str.bigyeopInseongTaegwa = str.biGyeop >= 3 || str.inSeong >= 3;
+    str.pyeonDoSik = isF && str.pyeonIn > 0 && str.sikSin > 0 && str.inSeong >= 2;
+
+    var ss = sinsalScan(ch);
+    var johu = johuOf(ch);
+    var cdUnsung = childUnsungScan(ch, cdGroup);
+    var cdBad = cdUnsung.filter(function(x){ return x.bad; });
+    var spTiming = timingScan(ch, spGroup);
+    var cdTiming = timingScan(ch, cdGroup);
+
+    /* 배우자 배지: 독립 성향 강함 / 만혼·변동 참고 / 안정 */
+    var indep = [];
+    if (ganYeoJiDong) indep.push("일주 간여지동");
+    if (str.bigyeopInseongTaegwa) indep.push("비겁·인성 태과");
+    if (ss.goran) indep.push("고란살(일주)");
+    var spCaution = [];
+    if (spPal.chung.length) spCaution.push("배우자궁 충");
+    if (spPal.hyeong.length) spCaution.push("배우자궁 형");
+    if (spPal.wonjin.length) spCaution.push("배우자궁 원진");
+    if (spPal.gongmang.length) spCaution.push("배우자궁 공망");
+    if (str.sanggwanGyeongwan) spCaution.push("상관견관");
+    if (str.siksangTaegwa) spCaution.push("식상 태과");
+    if (str.gungeopJaengjae) spCaution.push("군겁쟁재");
+    if (ss.overlap) spCaution.push("화개살 중첩");
+    if (sp.nExposed === 0) spCaution.push(sp.nHidden > 0 ? "배우자성 지장간 암장만" : "배우자성 원국 미출현");
+    var spBadge, spCls;
+    if (indep.length){ spBadge = "독립 성향 강함"; spCls = "self"; }
+    else if (spCaution.length){ spBadge = "만혼·변동 참고"; spCls = "warn"; }
+    else { spBadge = "안정"; spCls = "ok"; }
+
+    /* 자녀 배지: 세심한 관리 참고 / 늦은 인연 참고 / 순조 */
+    var cdMgmt = [];
+    if (str.pyeonDoSik) cdMgmt.push("편인도식");
+    if (johu.extreme) cdMgmt.push("조후 " + johu.short);
+    if (timeKnown && cdPal.chung.length) cdMgmt.push("자녀궁 충");
+    if (timeKnown && cdPal.hyeong.length) cdMgmt.push("자녀궁 형");
+    var cdLate = [];
+    if (cd.nExposed === 0) cdLate.push(cd.nHidden > 0 ? "자녀성 지장간 암장만" : "자녀성 원국 미출현");
+    if (cdBad.length) cdLate.push("자녀성 지지 12운성 " + cdBad.map(function(x){ return x.label + " " + x.name; }).join("·"));
+    if (timeKnown && cdPal.gongmang.length) cdLate.push("자녀궁 공망");
+    var cdBadge, cdCls;
+    if (cdMgmt.length){ cdBadge = "세심한 관리 참고"; cdCls = "warn"; }
+    else if (cdLate.length){ cdBadge = "늦은 인연 참고"; cdCls = "info"; }
+    else { cdBadge = "순조"; cdCls = "ok"; }
+
+    return { isF:isF, spGroup:spGroup, cdGroup:cdGroup, tally:tally, sp:sp, cd:cd, spPal:spPal, cdPal:cdPal,
+             timeKnown:timeKnown, ganYeoJiDong:ganYeoJiDong, str:str, ss:ss, johu:johu,
+             cdUnsung:cdUnsung, cdBad:cdBad, spTiming:spTiming, cdTiming:cdTiming,
+             spBadge:spBadge, spCls:spCls, spCaution:spCaution, indep:indep,
+             cdBadge:cdBadge, cdCls:cdCls, cdMgmt:cdMgmt, cdLate:cdLate };
+  }
+
+  /* ══════════ HTML ══════════ */
+  function groupLabel(isF, kind){
+    if (kind === "sp") return isF ? "여 · 관성" : "남 · 재성";
+    return isF ? "여 · 식상" : "남 · 관성";
+  }
+
+  /* 배지 한 줄 요약용 — 같은 궁(배우자궁·자녀궁) 항목끼리 묶어 짧게 */
+  function compactList(list){
+    var grp = {}, order = [], rest = [];
+    list.forEach(function(x){
+      var m = /^(배우자궁|자녀궁|자녀성 지지 12운성)\s+(.+)$/.exec(x);
+      if (m){ if (!grp[m[1]]){ grp[m[1]] = []; order.push(m[1]); } grp[m[1]].push(m[2]); }
+      else rest.push(x);
+    });
+    var out = order.map(function(k){ return k + " " + grp[k].join("·"); });
+    return out.concat(rest).join(" · ");
+  }
+
+  function starHtml(scan, group){
+    var h = "";
+    if (scan.nExposed > 0){
+      h += '<div class="v81-chips">' + chip("표면 노출 " + scan.nExposed + "자리", "ok") +
+           chip("천간 " + scan.nStem, "info") + chip("지지 " + scan.nBranch, "info") +
+           (scan.nHidden > 0 ? chip("지장간 암장 " + scan.nHidden + "자리", "warn") : chip("지장간 암장 없음", "none")) + '</div>';
+      h += '<div class="v81-txt">' + scan.exposed.map(function(x){ return esc(x.txt); }).join(" · ");
+      if (scan.nHidden > 0) h += '<br>지장간 암장 — ' + scan.hidden.map(function(x){ return esc(x.txt); }).join(" · ");
+      h += '</div>';
+    } else if (scan.nHidden > 0){
+      h += '<div class="v81-chips">' + chip("표면 노출 0자리", "none") + chip("지장간 암장 " + scan.nHidden + "자리", "warn") + '</div>';
+      h += '<div class="v81-txt">천간·지지에는 드러나지 않고 지장간에만 암장 — ' + scan.hidden.map(function(x){ return esc(x.txt); }).join(" · ") + '</div>';
+    } else {
+      h += '<div class="v81-chips">' + chip("표면 노출 0자리", "none") + chip("지장간 암장 없음", "none") + '</div>';
+      h += '<div class="v81-txt">원국에 ' + esc(group) + '이 직접 보이지 않습니다 — 대운·세운에서 들어오는 흐름과 함께 보세요.</div>';
+    }
+    return h;
+  }
+
+  function palaceHtml(pal, kind){
+    var h = '<div class="v81-chips">';
+    h += pal.chung.length ? chip("충 · " + pal.chung.join(", "), "warn") : chip("충 없음", "none");
+    h += pal.hyeong.length ? chip("형 · " + pal.hyeong.join(", "), "warn") : chip("형 없음", "none");
+    if (kind === "il") h += pal.wonjin.length ? chip("원진 · " + pal.wonjin.join(", "), "warn") : chip("원진 없음", "none");
+    h += pal.gongmang.length ? chip("공망 · " + pal.gongmang.join(", "), "warn") : chip("공망 없음", "none");
+    h += '</div>';
+    return h;
+  }
+
+  function tgShort(parts){
+    var out = [];
+    parts.forEach(function(p){
+      var m = /\(([^()]+)\)\s*$/.exec(p);
+      var t = m ? m[1] : p;
+      if (out.indexOf(t) < 0) out.push(t);
+    });
+    return out.join("·");
+  }
+
+  function timingHtml(t, group){
+    var h = "";
+    h += '<div class="v81-txt"><b>현재 대운</b> — ';
+    if (!t.dd) h += '대운 전';
+    else {
+      h += t.dd.gz + ' (' + t.dd.startYear + '~' + t.dd.endYear + ' · ' + t.dd.age + '~' + (t.dd.age + 9) + '세) : ';
+      h += t.dd.hit ? esc(group) + ' 들어옴 — ' + t.dd.parts.map(esc).join(" · ") : esc(group) + ' 없음';
+    }
+    h += '</div>';
+    h += '<div class="v81-txt"><b>향후 10년 세운</b> (' + t.y0 + '~' + t.y1 + ') — ';
+    if (!t.years.length){
+      h += '세운에서 ' + esc(group) + '이 직접 들어오는 해는 없음 — 대운·월운·환경 변화와 함께 보세요.';
+    } else {
+      h += '<div class="v81-chips" style="margin-top:3px">' + t.years.map(function(x){
+        return '<span class="v81-year' + (x.cur ? ' cur' : '') + '" title="' + esc(x.parts.join(" · ")) + '">' + x.year + '(' + x.gz + ')<small>' + esc(tgShort(x.parts)) + '</small></span>';
+      }).join("") + '</div>' +
+      '<div class="v81-txt">작은 글씨 = 그 해에 들어오는 ' + esc(group) + '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function spouseCardHtml(ch, an){
+    var h = '<div class="v81-card v81-spouse" id="v81spouse">';
+    h += '<div class="v81-c-h"><span class="v81-c-t"><span aria-hidden="true">💍</span> 배우자·결혼 인연</span>' +
+         '<span class="v81-badge ' + an.spCls + '" id="v81spbadge">' + esc(an.spBadge) + '</span></div>';
+    var key;
+    if (an.spCls === "self"){
+      key = an.indep.join(" · ") + " — 자기 기준이 또렷한 독립 성향. " +
+            (an.spCaution.length ? "함께 참고: " + compactList(an.spCaution) : "배우자궁 충·형·원진·공망은 없습니다.");
+    } else if (an.spCls === "warn"){
+      key = compactList(an.spCaution) + " — 인연이 늦게 드러나거나 흐름이 바뀌기 쉬운 자리(참고).";
+    } else {
+      key = "배우자성 " + an.sp.nExposed + "자리 노출 · 배우자궁과 구조가 무난 — 안정적인 인연 흐름.";
+    }
+    h += '<div class="v81-key">' + esc(key) + '</div>';
+
+    /* ① 배우자성 */
+    h += '<div class="v81-row"><div class="v81-row-l">배우자성<small>' + esc(groupLabel(an.isF, "sp")) + '</small></div>' +
+         '<div class="v81-row-c">' + starHtml(an.sp, an.spGroup) + '</div></div>';
+
+    /* ② 배우자궁 (일지) */
+    h += '<div class="v81-row"><div class="v81-row-l">배우자궁<small>일지 ' + H[ch.dayStem] + BH[ch.dayBranch] + '</small></div><div class="v81-row-c">' +
+         palaceHtml(an.spPal, "il") +
+         '<div class="v81-chips" style="margin-top:3px">' +
+         (an.ganYeoJiDong ? chip("간여지동 · 해당", "warn") : chip("간여지동 · 해당 없음", "none")) + '</div>';
+    if (an.ganYeoJiDong) h += '<div class="v81-txt">일주 천간·지지가 같은 오행 — 배우자 자리에 같은 기운이 놓여 자기 기준과 주체성이 또렷한 구조입니다.</div>';
+    if (an.spPal.gongmang.length) h += '<div class="v81-txt">일지가 ' + esc(an.spPal.gongmang.join("·")) + '에 듭니다.</div>';
+    var gmTxt = ch.gongmang.day.map(function(b){ return BH[b]; }).join("·");
+    var gmHits = ch.gongmang.hits.day.map(function(k){ return KEYNAME[k] || k; });
+    h += '<div class="v81-txt">일주 공망 지지 ' + gmTxt + ' — ' + (gmHits.length ? '원국 해당: ' + esc(gmHits.join("·")) : '원국 해당 기둥 없음') + '</div>';
+    h += '</div></div>';
+
+    /* ③ 구조 체크 */
+    h += '<div class="v81-row"><div class="v81-row-l">구조 체크<small>' + (an.isF ? "여성 구조" : "남성 구조") + '</small></div><div class="v81-row-c"><div class="v81-chips">';
+    if (an.isF){
+      h += an.str.sanggwanGyeongwan ? chip("상관견관 · 해당", "warn") : chip("상관견관 · 없음", "none");
+      h += an.str.siksangTaegwa ? chip("식상 태과 · " + an.str.sikSang + "자리", "warn") : chip("식상 태과 · 없음", "none");
+    } else {
+      h += an.str.gungeopJaengjae ? chip("군겁쟁재 · 해당", "warn") : chip("군겁쟁재 · 없음", "none");
+    }
+    h += an.str.bigyeopInseongTaegwa ? chip("비겁·인성 태과 · 해당", "warn") : chip("비겁·인성 태과 · 없음", "none");
+    h += '</div>';
+    var notes = [];
+    notes.push("표면 기준 — 비겁 " + an.str.biGyeop + " · 식상 " + an.str.sikSang + " · 재성 " + an.str.jaeSeong + " · 관성 " + an.str.gwanSeong + " · 인성 " + an.str.inSeong);
+    if (an.isF && an.str.sanggwanGyeongwan) notes.push("상관견관 — 표면에 상관 " + an.str.sanggwan + " · 정관 " + an.str.jeonggwan + "이 함께 있어 표현이 앞서 관계에서 말이 세어지기 쉬운 결(참고).");
+    if (an.isF && an.str.siksangTaegwa) notes.push("식상 태과 — 식상이 " + an.str.sikSang + "자리로 많은 편. 표현과 활동이 풍부한 대신 상대의 리듬을 살피면 좋습니다(참고).");
+    if (!an.isF && an.str.gungeopJaengjae) notes.push("군겁쟁재 — 비겁 " + an.str.biGyeop + "자리 · 재성 " + an.str.jaeSeong + "자리로 비겁이 재성을 다투는 구조(참고).");
+    if (an.str.bigyeopInseongTaegwa) notes.push("비겁·인성 태과 — 비겁 " + an.str.biGyeop + " · 인성 " + an.str.inSeong + "자리로 자기 세계가 단단한 편(참고).");
+    h += '<div class="v81-txt">' + notes.map(esc).join('<br>') + '</div>';
+    h += '</div></div>';
+
+    /* ④ 보조 신살 */
+    h += '<div class="v81-row"><div class="v81-row-l">보조 신살<small>참고</small></div><div class="v81-row-c"><div class="v81-chips">' +
+         (an.ss.goran ? chip("고란살(일주) · 해당", "warn") : chip("고란살(일주) · 없음", "none")) +
+         (an.ss.overlap ? chip("화개살 중첩 · " + an.ss.hwagae.length + "자리", "warn") :
+          (an.ss.hwagae.length ? chip("화개살 · 1자리", "info") : chip("화개살 · 없음", "none"))) +
+         '</div>' +
+         (an.ss.hwagae.length ? '<div class="v81-txt">화개살 — ' + esc(an.ss.hwagae.join(" · ")) + '</div>' : '') +
+         '</div></div>';
+
+    /* ⑤ 인연 보완 시기 */
+    h += '<div class="v81-row"><div class="v81-row-l">인연 보완 시기<small>대운 · 세운</small></div><div class="v81-row-c">' +
+         timingHtml(an.spTiming, an.spGroup) + '</div></div>';
+    h += '</div>';
+    return h;
+  }
+
+  function childCardHtml(ch, an){
+    var h = '<div class="v81-card v81-child" id="v81child">';
+    h += '<div class="v81-c-h"><span class="v81-c-t"><span aria-hidden="true">👶</span> 자녀 인연</span>' +
+         '<span class="v81-badge ' + an.cdCls + '" id="v81cdbadge">' + esc(an.cdBadge) + '</span></div>';
+    var key;
+    if (an.cdCls === "warn"){
+      key = compactList(an.cdMgmt.concat(an.cdLate)) + " — 한 번 더 살펴볼 자리(참고).";
+    } else if (an.cdCls === "info"){
+      key = compactList(an.cdLate) + " — 인연이 늦게 드러나거나 결실에 시간이 걸리는 흐름(참고).";
+    } else {
+      key = "자녀성 " + an.cd.nExposed + "자리 노출 · 자녀궁·12운성·구조·조후가 무난 — 순조로운 인연 흐름.";
+    }
+    h += '<div class="v81-key">' + esc(key) + '</div>';
+
+    /* ① 자녀성 */
+    h += '<div class="v81-row"><div class="v81-row-l">자녀성<small>' + esc(groupLabel(an.isF, "cd")) + '</small></div>' +
+         '<div class="v81-row-c">' + starHtml(an.cd, an.cdGroup) + '</div></div>';
+
+    /* ② 자녀궁 (시주) */
+    h += '<div class="v81-row"><div class="v81-row-l">자녀궁<small>시주 時柱</small></div><div class="v81-row-c">';
+    if (!an.timeKnown){
+      h += '<span class="v81-na" id="v81sinotime">시간 미입력 — 시주 판정 생략</span>';
+    } else {
+      var si = ch.pillars[0];
+      h += palaceHtml(an.cdPal, "si");
+      h += '<div class="v81-txt">시주 ' + H[si.stem] + BH[si.branch] + ' — 다른 기둥과의 충·형·공망을 자동으로 봅니다.</div>';
+    }
+    h += '</div></div>';
+
+    /* ③ 12운성·구조 체크 */
+    h += '<div class="v81-row"><div class="v81-row-l">12운성·구조<small>묘절사·편인도식·조후</small></div><div class="v81-row-c"><div class="v81-chips">';
+    if (!an.cdUnsung.length){
+      h += chip("자녀성 지지 12운성 · 해당 지지 없음", "none");
+    } else {
+      an.cdUnsung.forEach(function(x){
+        h += chip(x.label + " " + BH[x.br] + " 12운성 " + x.name + "(" + x.han + ")", x.bad ? "warn" : "info");
+      });
+    }
+    h += an.cdBad.length ? chip("묘·절·사 · 해당", "warn") : chip("묘·절·사 · 해당 없음", "none");
+    if (an.isF){
+      h += an.str.pyeonDoSik ? chip("편인도식 · 해당", "warn") : chip("편인도식 · 없음", "none");
+    } else {
+      h += chip("편인도식 · 해당 없음(여성 기준)", "none");
+    }
+    h += an.johu.extreme ? chip("조후 극단 · " + an.johu.short, "warn") : chip("조후 극단 · 아님 (" + (an.johu.label || "무난") + ")", "none");
+    h += '</div>';
+    var notes = [];
+    if (an.cdBad.length){
+      notes.push("자녀성 지지 " + an.cdBad.map(function(x){ return x.label + " " + BH[x.br] + "(" + x.name + ")"; }).join(" · ") + " — 12운성이 묘·절·사에 놓여 결실에 시간이 걸리는 자리(참고).");
+    }
+    if (an.isF && an.str.pyeonDoSik){
+      notes.push("편인도식 — 편인과 인성(" + an.str.inSeong + "자리)이 강하고 식신(자녀성)을 극하는 구조(참고).");
+    }
+    if (an.johu.extreme){
+      notes.push("조후 " + an.johu.short + " — " + an.johu.base + " (참고).");
+    }
+    if (notes.length) h += '<div class="v81-txt">' + notes.map(esc).join('<br>') + '</div>';
+    h += '</div></div>';
+
+    /* ④ 인연 보완 시기 */
+    h += '<div class="v81-row"><div class="v81-row-l">인연 보완 시기<small>대운 · 세운</small></div><div class="v81-row-c">' +
+         timingHtml(an.cdTiming, an.cdGroup) + '</div></div>';
+    h += '</div>';
+    return h;
+  }
+
+  /* 패널 안쪽(두 카드 + 필수 하단 문구) */
+  function panelInner(ch){
+    var an = analyze(ch);
+    var h = spouseCardHtml(ch, an) + childCardHtml(ch, an);
+    h += '<p class="v81-disc" id="v81disc">※ 원국 경향 참고용이며, 지장간·대운·세운·환경에 따라 달라집니다.</p>';
+    return h;
+  }
+
+  return { analyze: analyze, panelInner: panelInner, chartTally: chartTally, starScan: starScan,
+           palaceScan: palaceScan, timingScan: timingScan, childUnsungScan: childUnsungScan, sinsalScan: sinsalScan, johuOf: johuOf };
+})();
+
+
+/* ══════════════════════════════════════════════════════════════════
    화면 조립 · 입력 · 아코디언 상세 설명
    ══════════════════════════════════════════════════════════════════ */
 (function(){
@@ -7825,7 +8360,7 @@ var V60 = (function(){
   var F = { gender:"M", cal:"S", dst:"auto", jasi:"jo", region:"none" };
   var S = { chart:null, extras:null, selDaeun:0, selYear:0, selMonth:1,
             seunList:[], seunPast:[], seunMode:"daeun", wolunList:[], ohMode:"el", open:{}, selEl:{}, v4:null,
-            chartB:null, compatOpen:false, inp:null, compatDim:null, namingOpen:false, namingTab:"person", namingMode:"new", nameTarget:"cur" };
+            chartB:null, compatOpen:false, inp:null, compatDim:null, namingOpen:false, namingTab:"person", namingMode:"new", nameTarget:"cur", inyeonOpen:false };
 
   var RECENT_KEY = "jiondang_manseryeok_recent_v1";
   /* v5.7: 최근 본 사주 접힘/펼침 상태 — 초기·조회·보기 클릭 뒤에는 항상 접힘 */
@@ -8059,7 +8594,7 @@ var V60 = (function(){
   function initSelection(ch){
     S.ohMode = "el";
     S.open = {}; S.selEl = {}; S.v4 = null;
-    S.chartB = null; S.compatOpen = false; S.namingOpen = false; S.namingTab = "person"; S.namingMode = "new"; S.nameTarget = "cur"; v68ResetState();
+    S.chartB = null; S.compatOpen = false; S.namingOpen = false; S.inyeonOpen = false; S.namingTab = "person"; S.namingMode = "new"; S.nameTarget = "cur"; v68ResetState();
     var di = ch.curDaeun >= 0 ? ch.curDaeun : (ch.curAge < ch.daeun.number ? 0 : 9);
     S.selDaeun = di;
     S.selYear = ch.curYear;                 /* v5: 기본값 = 현재 연도 (2026) */
@@ -8174,10 +8709,12 @@ var V60 = (function(){
     var has = !!S.chart;
     var compatOn = has && !!S.compatOpen;
     var namingOn = has && !compatOn && !!S.namingOpen;   /* v6.8: 작명 단독 화면 */
-    var v4On = has && !compatOn && !namingOn && !!S.v4;
+    var inyeonOn = has && !compatOn && !namingOn && !!S.inyeonOpen;   /* v8.1: 배우자·자녀 인연 단독 화면 */
+    var v4On = has && !compatOn && !namingOn && !inyeonOn && !!S.v4;
     if (document.body){
       document.body.classList.toggle("compat-solo", compatOn);
       document.body.classList.toggle("naming-solo", namingOn);
+      document.body.classList.toggle("inyeon-solo", inyeonOn);
       document.body.classList.toggle("v4-solo", v4On);
     }
   }
@@ -8209,7 +8746,7 @@ var V60 = (function(){
     } catch(e){}
   }
   function setCompatOpen(open){
-    if (open) closeNaming();   /* v6.8: 궁합 열면 작명 패널은 닫기(배타) */
+    if (open){ closeNaming(); closeInyeon(); }   /* v6.8: 궁합 열면 작명 패널은 닫기(배타) · v8.1: 인연 패널도 닫기 */
     S.compatOpen = !!open;
     var wrap = $("v60wrap"), btn = $("v60btn");
     if (wrap) wrap.hidden = !S.compatOpen;
@@ -10229,6 +10766,7 @@ var V60 = (function(){
   function setNamingOpen(open){
     if (!S.chart) return;
     if (open && S.compatOpen) setCompatOpen(false);   /* 궁합과 작명은 배타 */
+    if (open && S.inyeonOpen) closeInyeon();          /* v8.1: 인연과 작명도 배타 */
     if (open) v71SyncGenderUI();   /* v7.1: 열 때 성별 자동 연동 */
     if (open && v68SyncSurFromChart()){ v68SurInputsSet(); v68RedrawAll(); }
     S.namingOpen = !!open;
@@ -10238,6 +10776,49 @@ var V60 = (function(){
       b.classList.toggle("on", S.namingOpen);
       b.setAttribute("aria-expanded", S.namingOpen ? "true" : "false");
       var ar = b.querySelector(".v60-btn-ar"); if (ar) ar.textContent = S.namingOpen ? "▲" : "▼";
+    }
+    applySoloClasses();
+    if (S.chart) scrollResultTop();
+  }
+  /* ══════════ v8.1: 💍 배우자·자녀 인연 — 전용 분석 패널(단독 화면 · 궁합/작명과 배타) ══════════ */
+  function inyeonPanelHtml(){
+    var ch = S.chart;
+    if (!ch) return "";
+    var nm = (ch.input.name || "").trim();
+    var gTxt = (ch.input.gender === "F") ? "여" : "남";
+    var h = '<div class="v81-panel" id="v81panel">';
+    h += '<div class="v81-p-h"><span class="v81-p-t"><span aria-hidden="true">💍</span> 배우자·자녀 인연</span>' +
+         '<span class="v81-p-r"><span class="v81-p-a">' + esc(nm || "이름 없음") + ' · ' + H[ch.dayStem] + BH[ch.dayBranch] + '일주 · ' + gTxt + '</span>' +
+         '<button type="button" class="v81-close" id="v81close" aria-label="배우자·자녀 인연 닫기">✕</button></span></div>';
+    h += '<div class="v81-body" id="v81res">' + MInyeon.panelInner(ch) + '</div>';
+    h += '</div>';
+    return h;
+  }
+  function closeInyeon(){
+    if (!S.inyeonOpen) return;
+    S.inyeonOpen = false;
+    var w = $("v81wrap"), b = $("v81btn");
+    if (w) w.hidden = true;
+    if (b){
+      b.classList.remove("on");
+      b.setAttribute("aria-expanded", "false");
+      var ar = b.querySelector(".v60-btn-ar"); if (ar) ar.textContent = "▼";
+    }
+    applySoloClasses();
+  }
+  function setInyeonOpen(open){
+    if (!S.chart) return;
+    if (open){
+      if (S.compatOpen) setCompatOpen(false);   /* v8.1: 궁합과 배타 */
+      if (S.namingOpen) closeNaming();          /* v8.1: 작명과 배타 */
+    }
+    S.inyeonOpen = !!open;
+    var wrap = $("v81wrap"), btn = $("v81btn");
+    if (wrap) wrap.hidden = !S.inyeonOpen;
+    if (btn){
+      btn.classList.toggle("on", S.inyeonOpen);
+      btn.setAttribute("aria-expanded", S.inyeonOpen ? "true" : "false");
+      var ar = btn.querySelector(".v60-btn-ar"); if (ar) ar.textContent = S.inyeonOpen ? "▲" : "▼";
     }
     applySoloClasses();
     if (S.chart) scrollResultTop();
@@ -10491,10 +11072,14 @@ var V60 = (function(){
       '<div class="v4-btns v5-grid" id="v4btns" role="group" aria-label="6개 종합 진단">' +
       V5_BTNS.map(btn).join("") +
       '</div>' +
-      /* v6.8: 3×2 그리드 바로 아래 한 줄을 반반으로 나눈 💑 궁합 보기 | ✍️ 작명 */
-      '<div class="v68-split" id="v68split" role="group" aria-label="궁합 보기 · 작명">' +
+      /* v6.8: 3×2 그리드 바로 아래 한 줄 — 💑 궁합 보기 | ✍️ 작명 (v8.1: 그 사이에 💍 인연 추가 → 3분할) */
+      '<div class="v68-split v81-split" id="v68split" role="group" aria-label="궁합 보기 · 배우자·자녀 인연 · 작명">' +
         '<button type="button" class="v60-btn v68-half v68-compat" id="v60btn" aria-expanded="false" aria-controls="v60wrap">' +
           '<span class="v60-btn-l"><span class="v60-btn-ic" aria-hidden="true">💑</span><span class="v60-btn-t">궁합 보기</span></span>' +
+          '<span class="v60-btn-ar" aria-hidden="true">▼</span>' +
+        '</button>' +
+        '<button type="button" class="v60-btn v68-half v81-inyeon" id="v81btn" aria-expanded="false" aria-controls="v81wrap" aria-label="배우자·자녀 인연 보기" title="배우자·자녀 인연 보기">' +
+          '<span class="v60-btn-l"><span class="v60-btn-ic" aria-hidden="true">💍</span><span class="v60-btn-t">인연</span></span>' +
           '<span class="v60-btn-ar" aria-hidden="true">▼</span>' +
         '</button>' +
         '<button type="button" class="v60-btn v68-half v68-naming" id="v68namebtn" aria-expanded="false" aria-controls="v68wrap">' +
@@ -10503,6 +11088,7 @@ var V60 = (function(){
         '</button>' +
       '</div>' +
       '<div class="v60-wrap" id="v60wrap" hidden>' + compatPanelHtml() + '<div class="v60-res" id="v60res"></div></div>' +
+      '<div class="v81-wrap" id="v81wrap" hidden>' + inyeonPanelHtml() + '</div>' +
       '<div class="v68-wrap" id="v68wrap" hidden>' + namingPanelHtml() + '</div>' +
       renderFlowOverview() + '<div class="v4-panel" id="v4panel"' + (S.v4 ? '' : ' hidden') + '>' + (S.v4 ? MDesc.overviewHtml(S.chart, S.v4, S.selYear) : '') + '</div>';
   }
@@ -11054,6 +11640,9 @@ var V60 = (function(){
     if (e.target.closest("#v79toggle")){ MDesc.V79.toggle(); return; }
     var q79 = e.target.closest("#v79wrap [data-c79q]");
     if (q79){ MDesc.V79.setManual(+q79.getAttribute("data-c79q")); return; }
+    /* v8.1: 💍 배우자·자녀 인연 버튼 · 패널 닫기 */
+    if (e.target.closest("#v81btn")){ setInyeonOpen(!S.inyeonOpen); return; }
+    if (e.target.closest("#v81close")){ setInyeonOpen(false); return; }
     /* v6.8: ✍️ 작명 버튼 · 작명 패널 내부 클릭 위임 */
     if (e.target.closest("#v68namebtn")){ setNamingOpen(!S.namingOpen); return; }
     if (namingClick(e)) return;
@@ -11188,7 +11777,7 @@ var V60 = (function(){
   }
 
   /* 테스트용 노출 (화면에는 영향 없음) */
-  window.__MRUI = { S:S, F:F, go:go, setCompatOpen:setCompatOpen, setNamingOpen:setNamingOpen, setNamingTab:setNamingTab, setNamingMode:setNamingMode, setNameTarget:setNameTarget, V74:MDesc.V74, V79:MDesc.V79, V68:V68, v68Calc:v68Calc, v68SoundInfo:v68SoundInfo, v68Suri:V68_SURI, v68H:V68_H, v68Sur:V68_SUR, v68LackOf:v68LackOf, v68ShopInner:v68ShopInner };
+  window.__MRUI = { S:S, F:F, go:go, setCompatOpen:setCompatOpen, setNamingOpen:setNamingOpen, MInyeon:MInyeon, setInyeonOpen:setInyeonOpen, closeInyeon:closeInyeon, setNamingTab:setNamingTab, setNamingMode:setNamingMode, setNameTarget:setNameTarget, V74:MDesc.V74, V79:MDesc.V79, V68:V68, v68Calc:v68Calc, v68SoundInfo:v68SoundInfo, v68Suri:V68_SURI, v68H:V68_H, v68Sur:V68_SUR, v68LackOf:v68LackOf, v68ShopInner:v68ShopInner };
 })();
 
 </script>
