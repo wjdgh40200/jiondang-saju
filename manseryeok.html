@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#E6DFD0">
 <title>만세력 · 지온사주</title>
-<meta name="manseryeok-version" content="v8.4">
+<meta name="manseryeok-version" content="v8.4.1">
 <style>
 :root{
   color-scheme: light only;
@@ -1867,14 +1867,6 @@ body.v4-solo #v81wrap,body.compat-solo #v81wrap,body.naming-solo #v81wrap{displa
 .v4-card.v5-contract .v84f-path{stroke:#5fa170}
 .v4-card.v5-contract .v84f-dot{fill:#5fa170}
 .v4-card.v5-contract .v84f-area{fill:rgba(95,161,112,.12)}
-/* 기운 흐름 한눈에 — 21년 미니 곡선 스파크라인 */
-.v56-gage .v84s-svg{display:block;width:100%;height:auto;max-height:46px;margin:0;overflow:visible}
-.v84s-wealth{color:#c9962a}
-.v84s-health{color:#2a8f83}
-.v84s-career{color:#5a72b8}
-.v84s-love{color:#c9658e}
-.v84s-samjae{color:#d98a28}
-.v84s-contract{color:#5fa170}
 @media (max-width:374px){
   .v84i-t{font-size:12.2px}
   .v84i-rg{font-size:9.3px}
@@ -6071,7 +6063,7 @@ var MDesc = (function(){
       var cur = st.on ? Math.round(norm(-st.cur)) % 360 : 0;
       var h = '<div class="v74-cap">' + info.year + '년 ' + H[info.stem] + BH[info.branch] + ' 세운 · ' + cfg.basis + '</div>';
       h += '<div class="v74-badge' + (on ? '' : ' off') + '" id="' + P + 'badge" data-sev="' + curSev() + '">' + curBadgeText() + '</div>';
-      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="' + P + 'toggle" data-c' + P.slice(1) + 'toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver' + (P === "v79" ? ' v79-ver' : '') + '" title="만세력 v8.4">v8.4</span></div>';
+      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="' + P + 'toggle" data-c' + P.slice(1) + 'toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver' + (P === "v79" ? ' v79-ver' : '') + '" title="만세력 v8.4.1">v8.4.1</span></div>';
       h += '<div class="v74-msg" id="' + P + 'msg" hidden></div>';
       var qs = [["북 0°",0],["동북 45°",45],["동 90°",90],["동남 135°",135],["남 180°",180],["남서 225°",225],["서 270°",270],["북서 315°",315]];
       var hd = Math.round(norm(-st.cur) / 45) % 8 * 45;
@@ -6114,7 +6106,7 @@ var MDesc = (function(){
     var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
     var rot = V74.curRotText();                                        /* v7.8: 바깥 원판 회전 = -H (OFF면 0) */
     var crot = String(-(+rot));                                        /* v7.8: 8방위 글자 역회전 = +H (0° 정립) */
-    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="8.4" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v8.4 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
+    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="8.4.1" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v8.4.1 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
     s += '<defs>';
     s += '<radialGradient id="v76face" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e1eee4"/></radialGradient>';
     s += '<linearGradient id="v76bezel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67c0ad"/><stop offset="48%" stop-color="#1f7a6f"/><stop offset="100%" stop-color="#2a8f83"/></linearGradient>';
@@ -8015,7 +8007,7 @@ var V60 = (function(){
     var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
     var rot = V79.curRotText();                                        /* v7.9: 바깥 원판 회전 = -H (OFF면 0) */
     var crot = String(-(+rot));                                        /* v7.9: 8방위 글자 역회전 = +H (0° 정립) */
-    var s = '<svg class="v59-svg v74-svg v79-svg" id="v60svg" data-v="8.4" viewBox="0 0 320 320" role="img" aria-label="' + year + '년 신혼집 방위 나침반 (v8.4 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
+    var s = '<svg class="v59-svg v74-svg v79-svg" id="v60svg" data-v="8.4.1" viewBox="0 0 320 320" role="img" aria-label="' + year + '년 신혼집 방위 나침반 (v8.4.1 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
     s += '<defs>';
     s += '<radialGradient id="v79face" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e1eee4"/></radialGradient>';
     s += '<linearGradient id="v79bezel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67c0ad"/><stop offset="48%" stop-color="#1f7a6f"/><stop offset="100%" stop-color="#2a8f83"/></linearGradient>';
@@ -8193,6 +8185,8 @@ var V60 = (function(){
          · 📅 20~70세 전체 연도 보기 접기/펼치기 표 · 45세 이상 문맥 부기
    v8.4: 📈 「배우자·자녀 인연」 최상단 듀얼 라인 그래프(세는나이 18세~현재+10년 · 점수 숫자 0건 · 최고 상승 구간 배지 2개)
          + 6개 항목 21년(과거 10년~기준 연도~후 10년) 기운 흐름 곡선 — '기운 흐름 한눈에' 미니 곡선 + 각 종합 진단 카드 상세 곡선
+   v8.4.1: ↩️ '기운 흐름 한눈에' 6줄만 v8.3 가로 막대 게이지로 환원(제목 '기준 연도년' · 미니 곡선 제거)
+         · 인연 듀얼 라인 그래프(#v84inyeon)와 6개 항목 종합 진단 카드 내부 21년 상세 곡선은 그대로 유지
    · 배우자성(남 재성 · 여 관성) · 자녀성(여 식상 · 남 관성) 표면 노출 vs 지장간 암장
    · 배우자궁(일지) · 자녀궁(시주) 충·형·원진·공망 + 간여지동
    · 구조(상관견관 · 식상 태과 · 군겁쟁재 · 비겁·인성 태과 · 편인도식) · 조후 극단(조열·한습)
@@ -11787,16 +11781,12 @@ var MInyeon = (function(){
   function flowRowsHtml(){
     if (!S.chart) return "";
     var rows = MDesc.v56Flow(S.chart, S.selYear);
-    var data = MDesc.v84FlowAll(S.chart, S.selYear);   /* v8.4: 21년(과거 10~기준~후 10) 미니 곡선용 */
-    var bi = data.base - data.y0;
-    if (bi < 0 || bi >= data.years.length) bi = 0;
-    var h = '<div class="v56-h"><span class="v56-t">기운 흐름 한눈에</span><span class="v56-y">' + S.selYear + '년 · 최근 10년~앞으로 10년</span></div>';
+    var h = '<div class="v56-h"><span class="v56-t">기운 흐름 한눈에</span><span class="v56-y">' + S.selYear + '년</span></div>';
     rows.forEach(function(r){
       var m = V56_META[r.kind], g = r.grade, on = (S.v4 === r.kind);
-      var ser = data.years.map(function(x){ return x.totals[r.kind]; });
-      h += '<button type="button" class="v56-row' + (on ? " on" : "") + '" data-v4="' + r.kind + '" aria-expanded="' + (on ? "true" : "false") + '" aria-label="' + m[1] + ' ' + g.t + ' · 최근 10년~앞으로 10년 흐름 곡선">' +
+      h += '<button type="button" class="v56-row' + (on ? " on" : "") + '" data-v4="' + r.kind + '" aria-expanded="' + (on ? "true" : "false") + '" aria-label="' + m[1] + ' ' + g.t + '">' +
         '<span class="v56-lab"><span class="v56-ic" aria-hidden="true">' + m[0] + '</span><span class="v56-nm">' + m[1] + '</span></span>' +
-        '<span class="v56-gage" aria-hidden="true">' + MDesc.v84SparkSvg(r.kind, ser, bi) + '</span>' +
+        '<span class="v56-gage" aria-hidden="true"><span class="v52-gauge ' + g.cls + '"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><b style="left:' + g.pct + '%"></b></span></span>' +
         '<span class="v56-lv ' + g.cls + '">' + g.t + '</span>' +
       '</button>';
     });
