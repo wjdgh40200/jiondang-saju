@@ -763,6 +763,27 @@
   .codereply{margin:3px 0 0; font-size:13.5px; font-weight:700; color:var(--ink); word-break:keep-all; cursor:pointer}
   .codenote{margin:10px 0 0; font-size:11px; color:var(--ink-soft); line-height:1.6; word-break:keep-all}
   .codenote b{color:var(--ink-mid)}
+
+  /* ── v47 — 정밀 만세력 v8.0 요약 카드 · 만세력 바로가기 ── */
+  .v8card{border-color:var(--gold-2)}
+  .v8badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--tint);border:1px solid var(--gold-2);color:var(--gold);font-size:10.5px;font-weight:900;letter-spacing:-.2px;vertical-align:middle;white-space:nowrap}
+  .v8rows{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+  .v8r{display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:1.55;word-break:keep-all}
+  .v8r .k{flex:0 0 92px;color:var(--ink-soft);font-size:11.5px;font-weight:900}
+  .v8r .v{flex:1 1 auto;min-width:0;color:var(--ink);font-weight:700}
+  .v8sub{color:var(--ink-soft);font-size:11px;font-weight:700}
+  .v8reason{margin:9px 0 0;padding:8px 10px;border-radius:10px;background:var(--card-2);border:1px solid var(--line);font-size:12.5px;line-height:1.6;color:var(--ink-mid);word-break:keep-all}
+  .v8ss{margin-top:9px;border-top:1px dashed var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+  .v8ssr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--ink)}
+  .v8ssr .k{flex:0 0 52px;color:var(--ink-soft);font-size:11px;font-weight:900}
+  .v8ssr .v{display:inline-flex;align-items:baseline;gap:3px;margin-right:6px;font-weight:800;white-space:nowrap}
+  .v8ssr .v i{font-style:normal;font-size:10px;font-weight:900;color:var(--gold);border:1px solid var(--gold-2);border-radius:5px;padding:0 3px;line-height:1.5}
+  .v8links{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+  .v8link{display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;padding:6px 8px;border-radius:12px;border:1.4px solid var(--gold-2);background:var(--card-2);color:var(--ink);font-size:12px;font-weight:900;text-decoration:none;line-height:1.35;word-break:keep-all}
+  .v8link:active{background:var(--tint)}
+  .v8linknote{margin:6px 0 0;font-size:10.5px;color:var(--ink-soft);line-height:1.5;word-break:keep-all}
+  .usself{display:inline-block;margin-left:3px;font-size:10px;font-weight:800;color:var(--ink-soft)}
+  @media (max-width:420px){ .v8r{flex-direction:column;gap:1px} .v8r .k{flex:none} }
 </style>
 <style id="jd-dark-theme">
 /* pay.html 의 pay-dark-theme 과 같은 먹색·금색 다크 톤 (맨 뒤라 우선) */
@@ -1675,6 +1696,12 @@ body.jb-open{overflow:hidden}
   html.jb-print #jbModal .jb-rail{display:none !important}
 }
 
+
+/* v47 — 책장 원국: 정밀 엔진 v8.0 요약 · 만세력 바로가기 */
+.jb-v8ss{margin:8px 0 0;padding:8px 10px;border-radius:12px;border:1.3px solid #E0D5B9;background:#FFF9EA;background-image:linear-gradient(#FFF9EA,#FFF9EA);font-size:11.5px;font-weight:800;color:#2A2E35;line-height:1.65}
+.jb-v8ss b{display:inline-block;min-width:50px;color:#A07D1E;font-weight:900}
+.jb-v8links{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 0}
+.jb-v8links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:5px 6px;border-radius:12px;border:1.4px solid #E0C27A;background:#FFF9E8;background-image:linear-gradient(#FFF9E8,#FFF9E8);color:#1F355E;font-size:11.5px;font-weight:900;text-decoration:none;line-height:1.35;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -1901,6 +1928,7 @@ body.jb-open{overflow:hidden}
 <!-- v43 — 책장 넘기기 전자책 모달 (pay.html v42 와 같은 jb.js) -->
 <div id="jbModal" class="jbmodal" hidden></div>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" defer></script>
+<script src="jion-engine-v8.js"></script>
 <script>
 (function(){
 "use strict";
@@ -2511,37 +2539,20 @@ function pickGyeok(s){
   var outStems = realPillars(s).filter(function(p){ return p.key !== "일주"; })
                               .map(function(p){ return p.stem; });
 
+  /* v47 — 정밀 만세력 v8.0 기준: 월지 정기(지장간의 마지막 기운)가 일간에게 어떤 십성인지로 격을 잡는다
+     (비견=건록격 · 겁재=양인격 · 나머지 십성격 — manseryeok.html v8.0 v75Summary 와 같은 규칙) */
   var name = "", basis = "", basisStem = "", basisRole = "", kind = "";
+  var lastH = hidden[hidden.length - 1];
+  basisStem = lastH[0]; basisRole = lastH[1];
+  var god1 = godOf(dm, basisStem);
+  name = (god1 === "겁재") ? "양인격" : (GOD2GYEOK[god1] || "");
+  kind = (YANGIN[dm] === mb) ? "양인" : ((GEONROK[dm] === mb) ? "건록" : "본기");
   if(YANGIN[dm] === mb){
-    name = "양인격"; kind = "양인";
-    basis = "월지 " + mb + "가 일간 " + dm + "의 양인 자리라 양인격으로 잡습니다.";
-    for(var i=0;i<hidden.length;i++){ if(hidden[i][1] === "정기"){ basisStem = hidden[i][0]; break; } }
+    basis = "월지 " + mb + "가 일간 " + dm + "의 양인 자리(정기 " + basisStem + "·" + god1 + ")라 양인격으로 잡습니다.";
   } else if(GEONROK[dm] === mb){
-    name = "건록격"; kind = "건록";
-    basis = "월지 " + mb + "가 일간 " + dm + "의 건록 자리라 건록격으로 잡습니다.";
-    for(var i2=0;i2<hidden.length;i2++){ if(hidden[i2][1] === "정기"){ basisStem = hidden[i2][0]; break; } }
+    basis = "월지 " + mb + "가 일간 " + dm + "의 건록 자리(정기 " + basisStem + "·" + god1 + ")라 건록격으로 잡습니다.";
   } else {
-    for(var k=hidden.length-1;k>=0;k--){          /* 정기 → 중기 → 여기 */
-      if(outStems.indexOf(hidden[k][0]) >= 0){
-        basisStem = hidden[k][0]; basisRole = hidden[k][1];
-        break;
-      }
-    }
-    if(basisStem){
-      var god0 = godOf(dm, basisStem);
-      name = GOD2GYEOK[god0] || "";
-      kind = "투출";
-      basis = "월지 " + mb + "의 " + basisRole + " " + basisStem + iga(basisStem) +
-              " 년·월·시 천간에 투출해 " + name + "으로 격을 잡습니다.";
-    } else {
-      var last = hidden[hidden.length-1];
-      basisStem = last[0]; basisRole = "정기";
-      var god1 = godOf(dm, last[0]);
-      name = GOD2GYEOK[god1] || "";
-      kind = "본기";
-      basis = "월지 " + mb + "의 지장간 가운데 천간으로 드러난 글자가 없어, 본기 " + last[0] +
-              "(" + god1 + ")로 " + name + "을 잡습니다.";
-    }
+    basis = "월지 " + mb + "의 정기 " + basisStem + "(" + god1 + ")로 " + name + "을 잡습니다. (정밀 만세력 v8.0 기준)";
   }
   if(!name) return null;
 
@@ -2821,6 +2832,7 @@ function triads(s){
 }
 
 function yuanjuInteractions(s){
+  if(s && s._v8inter) return s._v8inter;   /* v47 — 정밀 만세력 v8.0 hch(지지)·천간 5합/4충 기준 합충형파해 */
   var ps = realPillars(s);
   var tris = triads(s);
   var triSets = tris.filter(function(t){ return t.desc.indexOf("삼합") >= 0; })
@@ -3068,6 +3080,7 @@ function seunItems(s, years){
       stem: st, branch: br, stem_el: STEM_EL[st] || "", branch_el: BRANCH_EL[br] || "",
       god_stem: gs, god_branch: gb, grade: g.key, stars: g.stars,
       grade_label: g.label, score: g.score, keywords: kw.slice(0, 4),
+      stage: stageOf(dm, br),   /* v47 — 세운 12운성 (정밀 만세력 v8.0 과 같은 규칙) */
       relations: rels.map(function(r){ return {pos: r.pos, kind: r.kind, desc: r.desc}; }),
       paras: paras
     });
@@ -3188,7 +3201,8 @@ function buildManse(s, today){
     seun: seun,
     years: years,
     wolun: wol,
-    wolun_now: {year: ty, idx: nowMonthIndex(today)}
+    wolun_now: {year: ty, idx: nowMonthIndex(today)},
+    v8: s._v8sum || null      /* v47 — 정밀 만세력 v8.0 요약(격국·용신·천을귀인·공망) */
   };
 }
 
@@ -4853,11 +4867,65 @@ function pillarsHtml(d, m){
       '<div class="tilebox"><div class="tile ' + brCls + '">' + esc(p.branch_hanja || "") + '</div><div class="tsub ' + brCls + '">' + esc(p.branch || "") + ' · ' + esc(p.branch_el || "") + '</div></div>' +
       '<div class="prow"><span class="lb">십신</span><b class="v">' + esc(p.god_branch || "–") + '</b></div>' +
       '<div class="jgg2"><div class="jh">지장간</div>' + (hid || '<div class="jr"><span>없음</span></div>') + '</div>' +
-      '<div class="prow"><span class="lb">12운성</span><b class="v">' + esc(p.stage || "–") + '</b></div>' +
+      '<div class="prow"><span class="lb">12운성</span><b class="v">' + esc(p.stage || "–") + (p.stage_self ? ' <small class="usself">자좌 ' + esc(p.stage_self) + '</small>' : '') + '</b></div>' +
       ((chips || rels) ? '<div class="pmisc">' + (chips ? '<div class="pchips">' + chips + '</div>' : "") + rels + '</div>' : "") +
     '</div>';
   }).join("");
   return '<div class="pillars p4">' + cols + '</div>';
+}
+
+/* ---------- v47 — 정밀 만세력 v8.0 요약 카드 · 만세력 바로가기 ---------- */
+function manseryeokLinksHtml(){
+  return '<div class="v8links">' +
+    '<a class="v8link" href="manseryeok.html" target="_blank" rel="noopener">🧭 이사 방위 · 결혼 길일 달력</a>' +
+    '<a class="v8link" href="manseryeok.html" target="_blank" rel="noopener">📜 전문가 만세력 v8.0 바로가기</a>' +
+  '</div>' +
+  '<p class="v8linknote">전문가 만세력(같은 사이트 · 새 창)에서 이사 방위 나침반 · 이사·결혼 길일 달력을 사주에 맞춰 볼 수 있습니다.</p>';
+}
+function v8SummaryHtml(d, m){
+  var v = (m || {}).v8;
+  if(!v) return "";
+  var rows = [];
+  rows.push(['격국', '<b>' + esc(v.gyeok || "") + '</b>' + (v.wlStem ? ' <span class="v8sub">월지 정기 ' + esc(v.wlStem) + ' · ' + esc(v.gyeokTg || "") + '</span>' : '')]);
+  rows.push(['용신 · 희신 · 기신', '<b>용신 ' + esc(v.yongTxt || "") + '</b>' + (v.huiTxt ? ' · 희신 ' + esc(v.huiTxt) : '') + (v.giTxt ? ' · 기신 ' + esc(v.giTxt) : '')]);
+  rows.push(['일간 강약 · 조후', esc(v.strength || "") + (v.jLabel ? ' · ' + esc(v.jLabel) : '') + (v.jNeed === 1 ? ' <span class="v8sub">火 보완</span>' : (v.jNeed === 4 ? ' <span class="v8sub">水 보완</span>' : ''))]);
+  rows.push(['천을귀인', (v.cheoneul && v.cheoneul.length) ? '<b>' + esc(v.cheoneulH.join("")) + '</b> <span class="v8sub">' + esc(v.cheoneul.join("·")) + '지</span>' : '원국에 없음']);
+  rows.push(['공망', '년 ' + esc(((v.gongmang || {}).year || []).join("")) + ' · 일 ' + esc(((v.gongmang || {}).day || []).join(""))]);
+  var ps = (d.pillars || []).filter(function(p){ return p && !p.empty && p.ss12; });
+  var ssHtml = "";
+  if(ps.length){
+    var labs = ["년신살", "일신살", "일간신살"];
+    ssHtml = '<div class="v8ss">' + labs.map(function(lab, i){
+      return '<div class="v8ssr"><span class="k">' + lab + '</span>' + ps.map(function(p){
+        return '<span class="v"><i>' + esc(String(p.key || "").replace("주", "")) + '</i>' + esc(p.ss12[i] || "–") + '</span>';
+      }).join("") + '</div>';
+    }).join("") + '</div>';
+  }
+  return '<div class="card v8card">' +
+    '<h2 class="sec">정밀 만세력 v8.0 요약 <span class="v8badge">정밀 엔진 v8.0 기준</span></h2>' +
+    '<div class="v8rows">' + rows.map(function(r){
+      return '<div class="v8r"><span class="k">' + r[0] + '</span><span class="v">' + r[1] + '</span></div>';
+    }).join("") + '</div>' +
+    (v.reason ? '<p class="v8reason">' + esc(v.reason) + '</p>' : '') +
+    ssHtml + manseryeokLinksHtml() +
+  '</div>';
+}
+function v8BookCard(d, m){
+  var v = (m || {}).v8;
+  if(!v) return "";
+  var ps = (d.pillars || []).filter(function(p){ return p && !p.empty && p.ss12; });
+  var ssHtml = ps.length ? '<div class="jb-v8ss">' + ["년신살", "일신살", "일간신살"].map(function(lab, i){
+    return '<div><b>' + lab + '</b> ' + ps.map(function(p){ return esc(String(p.key || "").replace("주", "")) + ' ' + esc(p.ss12[i] || "–"); }).join(" · ") + '</div>';
+  }).join("") + '</div>' : "";
+  return jbCard("격국 · 용신 요약", "정밀 엔진 v8.0 기준", jbKvRows([
+      ["격국", v.gyeok + (v.wlStem ? " — 월지 정기 " + v.wlStem : "")],
+      ["용신 · 희신", "용신 " + v.yongTxt + (v.huiTxt ? " · 희신 " + v.huiTxt : "") + (v.giTxt ? " · 기신 " + v.giTxt : "")],
+      ["강약 · 조후", v.shortReason || (v.strength + (v.jLabel ? " · " + v.jLabel : ""))],
+      ["천을귀인", (v.cheoneul && v.cheoneul.length) ? v.cheoneulH.join("") + " (" + v.cheoneul.join("·") + "지)" : "원국에 없음"],
+      ["공망", "년 " + ((v.gongmang || {}).year || []).join("") + " · 일 " + ((v.gongmang || {}).day || []).join("")]
+    ]) +
+    (v.reason ? '<p style="margin-top:8px">' + esc(v.reason) + '</p>' : "") + ssHtml +
+    '<div class="jb-v8links"><a href="manseryeok.html" target="_blank" rel="noopener">🧭 이사 방위 · 결혼 길일 달력</a><a href="manseryeok.html" target="_blank" rel="noopener">📜 전문가 만세력 v8.0</a></div>');
 }
 
 function gyeokHtml(m){
@@ -4978,7 +5046,7 @@ function chartHtml(d, m){
       "</div>" +
       '<p class="muted" style="margin-top:9px">기둥마다 위가 천간, 아래가 지지입니다. 지장간은 그 지지 속에 숨어 있는 천간으로, 여기·중기·정기 순이며 괄호 안이 십신입니다.</p>' +
     "</div>" +
-    gyeokHtml(m) + johuHtml(m) + gongmangHtml(m) +
+    v8SummaryHtml(d, m) + gyeokHtml(m) + johuHtml(m) + gongmangHtml(m) +
     '<div class="card"><h2 class="sec">오행의 분포 <span class="hint">일간 기준 육친</span></h2><div class="els">'+elRows+"</div>" +
       '<p class="muted" style="margin-top:10px">가장 많은 오행이 넘치고, 0인 오행이 비어 있는 자리입니다. ' +
       (total ? ("합계 "+total+"자. ") : "") + "용신은 그 빈 곳을 채우는 기운입니다.</p></div>" +
@@ -7111,6 +7179,8 @@ function apiRequest(method, path, body, attempt){
 }
 function attachDetail(d){
   var tp = todayParts();
+  /* v47 — 정밀 만세력 v8.0 엔진: 원국·대운·천을귀인·12신살·합충형파해·격국·용신을 v8.0 계산값으로 덮어쓴다 */
+  try{ if(typeof V8Engine !== "undefined") V8Engine.apply(d, tp); }catch(e){}
   d.manse = buildManse(d, tp);
   d.detail = buildDetail(d, tp);
   return d;
@@ -15559,7 +15629,15 @@ function jbPillarsHtml(d){
   });
   h += row("지지 십신", function(p){ if (!p || p.empty || !p.stem) return "—"; return esc(p.god_branch || "—"); });
   h += row("12운성", function(p){ if (!p || p.empty || !p.stem) return "—"; return esc(p.stage || "—"); });
-  h += '</table>';
+  h += row("운성(자좌)", function(p){ if (!p || p.empty || !p.stem) return "—"; return esc(p.stage_self || "—"); });
+  var jgBy = {};
+  ((d.manse || {}).jijanggan || []).forEach(function(x){ if (x) jgBy[x.key] = (x.hidden || []).map(function(h){ return h.stem; }).join("·"); });
+  h += row("지장간", function(p, k){ if (!p || p.empty || !p.stem) return "—"; return esc(jgBy[k] || "—"); });
+  h += row("년신살", function(p){ if (!p || p.empty || !p.ss12) return "—"; return esc(p.ss12[0] || "—"); });
+  h += row("일신살", function(p){ if (!p || p.empty || !p.ss12) return "—"; return esc(p.ss12[1] || "—"); });
+  h += row("일간신살", function(p){ if (!p || p.empty || !p.ss12) return "—"; return esc(p.ss12[2] || "—"); });
+  h += row("천을귀인", function(p){ if (!p || p.empty || !p.stem) return "—"; return p.cheoneul ? "○" : "–"; });
+  h += '</table>' + '<div class="jb-note" style="text-align:center;margin-top:5px">정밀 엔진 v8.0 기준 — 12운성 괄호(자좌)는 그 기둥 천간이 자기 지지를 본 값</div>';
   return h;
 }
 function jbKvRows(rows){
@@ -15706,7 +15784,7 @@ function jbPartHtml(d, p, n){
   if (w === "gyeok"){
     var g = m.gyeok;
     if (!g || !g.name) return "";
-    return jbCard("격국 — " + g.name + (g.hanja ? " (" + g.hanja + ")" : ""), g.key || "",
+    return jbCard("격국 — " + g.name + (g.hanja ? " (" + g.hanja + ")" : ""), (g.key || "") + " · 정밀 엔진 v8.0 기준",
       (g.basis ? '<p>' + esc(g.basis) + '</p>' : "") +
       (g.paras || []).filter(function(x){ return !!x; }).map(function(t){ return '<p style="margin-top:8px">' + esc(t) + '</p>'; }).join("") +
       (g.job ? '<p class="jb-note">격에 맞는 일 — ' + esc(g.job) + '</p>' : ""));
@@ -16229,6 +16307,7 @@ function jbBuildAllItem(book, d){
 
   /* 원국 1 — 명식과 원국 */
   var p1 = '<div class="jb-sec"><div class="jb-sec-h"><span class="jb-sec-no">1</span><span class="jb-sec-t">사주 명식 — ' + (jbPosWord(d) === "여섯 자리" ? "여섯 글자" : "여덟 글자") + '</span></div>' + jbPillarsHtml(d) + '</div>';
+  p1 += v8BookCard(d, m);
   p1 += jbCard("명식 요약", "KEY FACTS", jbKvRows([
     ["일간", dm.stem + "(" + (dm.hanja || "") + ") " + (dm.polarity || "") + (dm.element || "")],
     ["오행", jbElStr(d)],
@@ -16650,6 +16729,7 @@ function jbBuildDailyFortuneItem(book, dT, infoT, dM, infoM, saju){
   /* 5쪽 원국 1 — 만세력 8글자 오행 단색 타일 + 명식 요약 */
   if (saju){
     var p1 = '<div class="jb-sec"><div class="jb-sec-h"><span class="jb-sec-no">1</span><span class="jb-sec-t">사주 명식 — ' + (jbPosWord(saju) === "여섯 자리" ? "여섯 글자" : "여덟 글자") + '</span></div>' + jbPillarsHtml(saju) + '</div>';
+    p1 += v8BookCard(saju, mm);
     p1 += jbCard("명식 요약", "KEY FACTS", jbKvRows([
         ["일간", dmStem + "(" + dmH + ") " + (dm.polarity || "") + (dmEl ? "·" + dmEl : "")],
         ["오행", jbElStr(saju)],
@@ -17015,6 +17095,8 @@ function jbSaveHtmlFile(kind){
   });
 }
 try { window.JB_VIEWER_INIT = JB_VIEWER_INIT; } catch(e){}
+/* v47 — 자동 검수용 훅 (화면·계산 함수 그대로 노출, 비밀값 없음) */
+try { window.JDV47 = { parsePerson: parsePerson, normalizeInterpret: normalizeInterpret, attachDetail: attachDetail, buildManse: buildManse, pillarsHtml: pillarsHtml, v8SummaryHtml: v8SummaryHtml, v8BookCard: v8BookCard, renderSaju: renderSaju, jbOpenBook: jbOpenBook, jbBuildBook: jbBuildBook, state: state, setTab: setTab, todayParts: todayParts }; } catch(e){}
 
 /* ======================================================================
    v43 — 새 버전 자동 반영 (서비스 워커 + 페이지 캐시 확인 · pay.html v41.1 과 같음)
@@ -17023,7 +17105,7 @@ try { window.JB_VIEWER_INIT = JB_VIEWER_INIT; } catch(e){}
      활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
    · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
      무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
-var PAGE_CACHE = "jiondang-v46";
+var PAGE_CACHE = "jiondang-v47";
 function swReloadFor(target){
   try {
     if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
