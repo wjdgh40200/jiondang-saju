@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#E6DFD0">
 <title>만세력 · 지온사주</title>
-<meta name="manseryeok-version" content="v8.3">
+<meta name="manseryeok-version" content="v8.4">
 <style>
 :root{
   color-scheme: light only;
@@ -1795,6 +1795,91 @@ body.v4-solo #v81wrap,body.compat-solo #v81wrap,body.naming-solo #v81wrap{displa
   .v83-tl-dh{font-size:9.8px}
   .v83-tl-note,.v83-legend{font-size:9.2px}
   .v83-tlbtn{font-size:11.2px}
+}
+</style>
+<style id="v84css">
+/* ── v8.4: 인연 듀얼라인 그래프 · 6개 항목 21년 기운 흐름 곡선 (점수 숫자 0건) ── */
+.v84i-card{border:1.5px solid #ead6ae;border-radius:12px;background:#fff;padding:7px 8px 6px;margin:0 0 8px;box-shadow:0 2px 8px rgba(150,110,30,.06)}
+.v84i-head{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;margin:0 0 3px}
+.v84i-t{font-size:12.8px;font-weight:900;color:#6b4310;letter-spacing:-.01em;line-height:1.35;white-space:nowrap}
+.v84i-lg{margin-left:auto;display:inline-flex;align-items:center;gap:2px 7px;font-size:9.9px;font-weight:800;color:#6b4a2a;line-height:1.4;white-space:nowrap}
+.v84i-lg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:2px;vertical-align:-1px}
+.v84i-lg .sp i{background:#e0566e}
+.v84i-lg .cd i{background:#2f86d6}
+.v84i-sub{display:flex;align-items:center;flex-wrap:wrap;gap:3px 5px;margin:0 0 4px}
+.v84i-rg{font-size:9.8px;font-weight:800;color:#a0854d;line-height:1.4;white-space:nowrap}
+.v84i-jump{margin-left:auto;display:inline-flex;gap:4px}
+.v84i-jb{flex:0 0 auto;border:1px solid #d9b273;background:#fffaf0;color:#7a4a12;border-radius:999px;padding:1px 8px;font-family:inherit;font-size:10.2px;font-weight:900;line-height:1.55;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v84i-jb:active{background:#fbe8c3;transform:translateY(1px)}
+.v84i-plot{position:relative;border-radius:9px;overflow:hidden;border:1px solid #f0e2c4;background:#fffdf8}
+.v84i-bg{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:0;overflow:hidden}
+.v84i-bg .v84i-band{position:absolute;left:0;right:0}
+.v84i-bg .v84i-band.top{background:rgba(244,143,167,.15)}
+.v84i-bg .v84i-band.bot{background:rgba(238,222,196,.46)}
+.v84i-bg .bt{position:absolute;left:6px;font-size:8.8px;font-weight:900;color:#c25469;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.v84i-bg .bm{position:absolute;right:6px;font-size:8.6px;font-weight:900;color:#9aa3ad;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.v84i-bg .bb{position:absolute;left:6px;font-size:8.8px;font-weight:900;color:#a8834a;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.v84i-scroll{position:relative;z-index:1;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.v84i-scroll::-webkit-scrollbar{height:5px}
+.v84i-scroll::-webkit-scrollbar-thumb{background:#e0cfa8;border-radius:999px}
+.v84i-scroll,.v84f-scroll{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 8px,#000 calc(100% - 8px),transparent 100%)}
+.v84i-svg{display:block}
+.v84i-svg text{font-family:inherit}
+.v84i-note{margin:4px 1px 0;font-size:10px;font-weight:700;color:#8a6d1e;line-height:1.45;word-break:keep-all}
+/* 종합 진단 카드 내부 21년 상세 곡선 */
+.v84f-box{margin:0}
+.v84f-plot{position:relative;border-radius:9px;overflow:hidden;border:1px solid #e2dcc9;background:#fcfbf6}
+.v84f-bg{position:absolute;left:0;right:0;top:0;pointer-events:none;z-index:0;overflow:hidden}
+.v84f-bg .v84f-band{position:absolute;left:0;right:0}
+.v84f-bg .v84f-band.top{background:rgba(86,170,150,.14)}
+.v84f-bg .v84f-band.bot{background:rgba(232,150,80,.15)}
+.v84f-bg .v84f-bt{position:absolute;right:6px;font-size:8.4px;font-weight:900;color:#2f7d6b;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.v84f-bg .v84f-bm{position:absolute;right:6px;font-size:8.2px;font-weight:800;color:#9a9a92;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.v84f-bg .v84f-bb{position:absolute;right:6px;font-size:8.4px;font-weight:900;color:#b06a2a;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.v84f-scroll{position:relative;z-index:1;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.v84f-scroll::-webkit-scrollbar{height:5px}
+.v84f-scroll::-webkit-scrollbar-thumb{background:#d9d2bd;border-radius:999px}
+.v84f-svg{display:block}
+.v84f-svg text{font-family:inherit}
+.v84f-path{fill:none;stroke:#8a7a55}
+.v84f-area{fill:rgba(120,110,80,.08)}
+.v84f-dot{fill:#8a7a55}
+.v84f-yr{font-size:9.2px;font-weight:800;fill:#4a4f5a}
+.v84f-yr.now{fill:#c47a26;font-weight:900}
+.v84f-gz{font-size:8.6px;font-weight:800;fill:#7a7f88}
+.v84f-age{font-size:8px;font-weight:800;fill:#989ca4}
+.v84f-cap{margin:3px 1px 0;font-size:9.6px;font-weight:700;color:#8a8f98;line-height:1.4;word-break:keep-all}
+.v4-card.v4-w .v84f-path{stroke:#c9962a}
+.v4-card.v4-w .v84f-dot{fill:#c9962a}
+.v4-card.v4-w .v84f-area{fill:rgba(201,150,42,.13)}
+.v4-card.v4-h .v84f-path{stroke:#2a8f83}
+.v4-card.v4-h .v84f-dot{fill:#2a8f83}
+.v4-card.v4-h .v84f-area{fill:rgba(42,143,131,.12)}
+.v4-card.v5-career .v84f-path{stroke:#5a72b8}
+.v4-card.v5-career .v84f-dot{fill:#5a72b8}
+.v4-card.v5-career .v84f-area{fill:rgba(90,114,184,.12)}
+.v4-card.v5-love .v84f-path{stroke:#c9658e}
+.v4-card.v5-love .v84f-dot{fill:#c9658e}
+.v4-card.v5-love .v84f-area{fill:rgba(201,101,142,.12)}
+.v4-card.v5-samjae .v84f-path{stroke:#d98a28}
+.v4-card.v5-samjae .v84f-dot{fill:#d98a28}
+.v4-card.v5-samjae .v84f-area{fill:rgba(217,138,40,.13)}
+.v4-card.v5-contract .v84f-path{stroke:#5fa170}
+.v4-card.v5-contract .v84f-dot{fill:#5fa170}
+.v4-card.v5-contract .v84f-area{fill:rgba(95,161,112,.12)}
+/* 기운 흐름 한눈에 — 21년 미니 곡선 스파크라인 */
+.v56-gage .v84s-svg{display:block;width:100%;height:auto;max-height:46px;margin:0;overflow:visible}
+.v84s-wealth{color:#c9962a}
+.v84s-health{color:#2a8f83}
+.v84s-career{color:#5a72b8}
+.v84s-love{color:#c9658e}
+.v84s-samjae{color:#d98a28}
+.v84s-contract{color:#5fa170}
+@media (max-width:374px){
+  .v84i-t{font-size:12.2px}
+  .v84i-rg{font-size:9.3px}
+  .v84i-jb{font-size:9.6px;padding:1px 7px}
+  .v84i-note{font-size:9.5px}
 }
 </style>
 </head>
@@ -5986,7 +6071,7 @@ var MDesc = (function(){
       var cur = st.on ? Math.round(norm(-st.cur)) % 360 : 0;
       var h = '<div class="v74-cap">' + info.year + '년 ' + H[info.stem] + BH[info.branch] + ' 세운 · ' + cfg.basis + '</div>';
       h += '<div class="v74-badge' + (on ? '' : ' off') + '" id="' + P + 'badge" data-sev="' + curSev() + '">' + curBadgeText() + '</div>';
-      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="' + P + 'toggle" data-c' + P.slice(1) + 'toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver' + (P === "v79" ? ' v79-ver' : '') + '" title="만세력 v8.3">v8.3</span></div>';
+      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="' + P + 'toggle" data-c' + P.slice(1) + 'toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver' + (P === "v79" ? ' v79-ver' : '') + '" title="만세력 v8.4">v8.4</span></div>';
       h += '<div class="v74-msg" id="' + P + 'msg" hidden></div>';
       var qs = [["북 0°",0],["동북 45°",45],["동 90°",90],["동남 135°",135],["남 180°",180],["남서 225°",225],["서 270°",270],["북서 315°",315]];
       var hd = Math.round(norm(-st.cur) / 45) % 8 * 45;
@@ -6029,7 +6114,7 @@ var MDesc = (function(){
     var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
     var rot = V74.curRotText();                                        /* v7.8: 바깥 원판 회전 = -H (OFF면 0) */
     var crot = String(-(+rot));                                        /* v7.8: 8방위 글자 역회전 = +H (0° 정립) */
-    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="8.3" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v8.3 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
+    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="8.4" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v8.4 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
     s += '<defs>';
     s += '<radialGradient id="v76face" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e1eee4"/></radialGradient>';
     s += '<linearGradient id="v76bezel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67c0ad"/><stop offset="48%" stop-color="#1f7a6f"/><stop offset="100%" stop-color="#2a8f83"/></linearGradient>';
@@ -6911,7 +6996,139 @@ var MDesc = (function(){
     return V52_CHIP_NEG[e.k] || "주의 변수";
   }
   /* v5.2: 화면에는 숫자 점수 0건 — 기운 흐름 5단계 배지 + 좌→우 게이지 + 자연어 칩 + 접이식 핵심 근거 */
-  function v51ScoreHtml(sc){
+  /* ══════════ v8.4: 6개 항목 21년 기운 흐름 곡선 — 점수 숫자 0건 ══════════
+     · 각 항목의 기존 v51Score 엔진을 '기준 연도-10 ~ 기준 연도 ~ 기준 연도+10'(21년, 1900~2050 클램프) 루프로 호출.
+     · 화면에는 점수 숫자·Y축 눈금 없이 곡선 높낮이·배경 음영(상승·순조 / 보통 / 주의·조심)으로만 표현. */
+  var V84_KINDS = ["wealth", "health", "career", "love", "samjae", "contract"];
+  function v84Round2(v){ return Math.round(v * 100) / 100; }
+  /* 단조 3차(cubic Bezier) 보간 — 점 사이를 부드럽게 잇고 오버슈트 없음 */
+  function v84Curve(pts){
+    var n = pts.length;
+    if (!n) return "";
+    function f(v){ return (Math.round(v * 100) / 100).toString(); }
+    if (n === 1) return "M" + f(pts[0].x) + " " + f(pts[0].y);
+    var dx = [], dy = [], m = [], t = [], i;
+    for (i = 0; i < n - 1; i++){
+      dx[i] = pts[i + 1].x - pts[i].x;
+      dy[i] = pts[i + 1].y - pts[i].y;
+      m[i] = dx[i] === 0 ? 0 : dy[i] / dx[i];
+    }
+    t[0] = m[0]; t[n - 1] = m[n - 2];
+    for (i = 1; i < n - 1; i++){
+      if (m[i - 1] * m[i] <= 0) t[i] = 0;
+      else {
+        var w1 = 2 * dx[i] + dx[i - 1], w2 = dx[i] + 2 * dx[i - 1];
+        t[i] = (w1 + w2) / (w1 / m[i - 1] + w2 / m[i]);
+      }
+    }
+    var d = "M" + f(pts[0].x) + " " + f(pts[0].y);
+    for (i = 0; i < n - 1; i++){
+      var c1x = pts[i].x + dx[i] / 3, c1y = pts[i].y + t[i] * dx[i] / 3;
+      var c2x = pts[i + 1].x - dx[i] / 3, c2y = pts[i + 1].y - t[i + 1] * dx[i] / 3;
+      d += " C" + f(c1x) + " " + f(c1y) + " " + f(c2x) + " " + f(c2y) + " " + f(pts[i + 1].x) + " " + f(pts[i + 1].y);
+    }
+    return d;
+  }
+  /* v51Score 총점 → 곡선 높낮이 (표시 전용 내부 정규화: −32 ~ +20, 화면 노출 없음) */
+  function v84FlowY(total, top, bot){
+    var f = (total + 32) / 52;
+    if (f < 0) f = 0;
+    if (f > 1) f = 1;
+    return bot - f * (bot - top);
+  }
+  /* 21년 시리즈(6개 항목) — 기준 연도별 캐시 */
+  function v84FlowAll(ch, baseYear){
+    var base = (baseYear == null) ? ch.curYear : baseYear;
+    if (ch._v84flow && ch._v84flow.base === base) return ch._v84flow.data;
+    var y0 = Math.max(1900, base - 10), y1 = Math.min(2050, base + 10);
+    var years = [], y, i, k;
+    for (y = y0; y <= y1; y++) years.push({ year:y, age:y - ch.birthYear + 1, gz:"", totals:{}, grades:{} });
+    for (i = 0; i < years.length; i++){
+      var yy = years[i].year;
+      var F = v4Facts(ch, yy);
+      var sl = MR.seunAt(ch, yy);
+      years[i].gz = K[sl.stem] + BK[sl.branch];   /* X축 간지 한글 표기 (예: 정미) */
+      for (k = 0; k < V84_KINDS.length; k++){
+        var kind = V84_KINDS[k];
+        var sc = v51Score(ch, F, kind);
+        years[i].totals[kind] = sc.total;
+        years[i].grades[kind] = sc.grade.t;
+      }
+    }
+    var data = { base:base, y0:y0, y1:y1, years:years, curYear:ch.curYear };
+    ch._v84flow = { base:base, data:data };
+    return data;
+  }
+  /* '기운 흐름 한눈에' 21년 미니 곡선 스파크라인 (숫자 0건) */
+  function v84SparkSvg(kind, series, baseIdx){
+    var W = 260, H = 44, padL = 4, padR = 4, top = 4, bot = 40;
+    var n = series.length;
+    if (!n) return "";
+    if (baseIdx < 0 || baseIdx >= n) baseIdx = 0;
+    var step = n > 1 ? (W - padL - padR) / (n - 1) : 0;
+    var pts = [], i;
+    for (i = 0; i < n; i++) pts.push({ x:padL + i * step, y:v84FlowY(series[i], top, bot) });
+    var yTop = v84FlowY(5, top, bot), yBotBand = v84FlowY(-8, top, bot);
+    var path = v84Curve(pts), bx = v84Round2(padL + baseIdx * step);
+    var s = '<svg class="v84s-svg v84s-' + kind + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" focusable="false">';
+    s += '<rect x="0" y="' + v84Round2(yTop) + '" width="' + W + '" height="' + v84Round2(Math.max(1, yBotBand - yTop)) + '" fill="rgba(86,170,150,.13)"/>';
+    s += '<rect x="0" y="' + v84Round2(yBotBand) + '" width="' + W + '" height="' + v84Round2(bot - yBotBand) + '" fill="rgba(232,150,80,.14)"/>';
+    s += '<line x1="' + bx + '" y1="' + top + '" x2="' + bx + '" y2="' + bot + '" stroke="#c47a26" stroke-width="1" stroke-dasharray="2 2" opacity=".65"/>';
+    s += '<path d="' + path + '" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>';
+    for (i = 0; i < n; i++){
+      s += '<circle cx="' + v84Round2(pts[i].x) + '" cy="' + v84Round2(pts[i].y) + '" r="1.3" fill="currentColor" opacity="' + (i === baseIdx ? '1' : '.5') + '"/>';
+    }
+    s += '<circle cx="' + bx + '" cy="' + v84Round2(pts[baseIdx].y) + '" r="3" fill="currentColor" stroke="#fff" stroke-width="1.1"/>';
+    s += '</svg>';
+    return s;
+  }
+  /* 종합 진단 카드 내부 — 21년 상세 기운 흐름 곡선 (가로 스크롤 · 기준 연도 세로 가이드선) */
+  function v84FlowGraphHtml(ch, year, kind){
+    var data = v84FlowAll(ch, year);
+    var ys = data.years, n = ys.length;
+    if (!n) return "";
+    var step = 30, padL = 20, padR = 20, top = 12, bot = 120, H = 166;
+    var W = padL + (n - 1) * step + padR;
+    var baseIdx = data.base - data.y0;
+    if (baseIdx < 0 || baseIdx >= n) baseIdx = 0;
+    function X(i){ return padL + i * step; }
+    function Y(t){ return v84FlowY(t, top, bot); }
+    var pts = [], i;
+    for (i = 0; i < n; i++) pts.push({ x:X(i), y:Y(ys[i].totals[kind]) });
+    var path = v84Curve(pts);
+    var yTop = Y(5), yBotBand = Y(-8), baseX = X(baseIdx);
+    var nm = V5_KINDS[kind] ? V5_KINDS[kind].nm : kind;
+    var s = '<div class="v84f-box" data-v84flow="1">';
+    s += '<div class="v84f-plot">';
+    s += '<div class="v84f-bg" style="height:' + H + 'px" aria-hidden="true">' +
+         '<div class="v84f-band top" style="top:' + v84Round2(top) + 'px;height:' + v84Round2(Math.max(1, yTop - top)) + 'px"></div>' +
+         '<div class="v84f-band bot" style="top:' + v84Round2(yBotBand) + 'px;height:' + v84Round2(bot - yBotBand) + 'px"></div>' +
+         '<span class="v84f-bt" style="top:' + v84Round2(top + 2) + 'px">상승·순조</span>' +
+         '<span class="v84f-bm" style="top:' + v84Round2((yTop + yBotBand) / 2 - 4) + 'px">보통</span>' +
+         '<span class="v84f-bb" style="top:' + v84Round2(bot - 13) + 'px">주의·조심</span>' +
+         '</div>';
+    s += '<div class="v84f-scroll" style="height:' + (H + 6) + 'px">';
+    s += '<svg class="v84f-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + nm + ' 최근 10년~앞으로 10년 기운 흐름 곡선">';
+    s += '<line data-v84base="1" data-x="' + v84Round2(baseX) + '" x1="' + v84Round2(baseX) + '" y1="' + top + '" x2="' + v84Round2(baseX) + '" y2="' + bot + '" stroke="#c47a26" stroke-width="1.2" stroke-dasharray="3 3" opacity=".75"/>';
+    var area = path + " L" + v84Round2(X(n - 1)) + " " + bot + " L" + v84Round2(X(0)) + " " + bot + " Z";
+    s += '<path class="v84f-area" d="' + area + '"/>';
+    s += '<path class="v84f-path" d="' + path + '" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/>';
+    for (i = 0; i < n; i++){
+      s += '<circle class="v84f-dot' + (i === baseIdx ? ' now' : '') + '" cx="' + v84Round2(pts[i].x) + '" cy="' + v84Round2(pts[i].y) + '" r="' + (i === baseIdx ? 3.4 : 2) + '"/>';
+    }
+    for (i = 0; i < n; i++){
+      var rr = ys[i], cx = v84Round2(X(i)), isB = (i === baseIdx);
+      s += '<text class="v84f-yr' + (isB ? ' now' : '') + '" x="' + cx + '" y="136" text-anchor="middle">' + rr.year + '</text>';
+      s += '<text class="v84f-gz" x="' + cx + '" y="148" text-anchor="middle">' + rr.gz + '</text>';
+      s += '<text class="v84f-age" x="' + cx + '" y="160" text-anchor="middle">' + rr.age + '세</text>';
+    }
+    s += '</svg></div></div>';
+    s += '<div class="v84f-cap">과거 10년 ~ ' + data.base + '년 ~ 앞으로 10년 · 높낮이와 음영으로만 표시</div>';
+    s += '</div>';
+    return s;
+  }
+
+  function v51ScoreHtml(sc, ch, yr){
     var g = sc.grade;
     var chips = sc.entries.filter(function(e){ return e.pts; })
       .sort(function(a, b){ return Math.abs(b.pts) - Math.abs(a.pts); })
@@ -6929,7 +7146,7 @@ var MDesc = (function(){
         '<span class="v52-slab">🌡️ 기운 흐름 ·</span>' +
         '<span class="v52-badge ' + g.cls + '">' + g.t + '</span>' +
       '</div>' +
-      '<div class="v52-gauge ' + g.cls + '" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><b style="left:' + g.pct + '%"></b></div>' +
+      (ch ? v84FlowGraphHtml(ch, yr, sc.kind) : '') +
       '<div class="v51-crow">' + (chips || '<span class="v51-chip cz">특별한 변수 없음</span>') +
         '<button type="button" class="v51-tg" data-v51t="1" aria-expanded="false">▸ 핵심 근거 보기</button>' +
       '</div>' +
@@ -6968,7 +7185,7 @@ var MDesc = (function(){
     var h = '<div class="v4-card v5-card ' + mk.cls + '" id="v4card-' + kind + '">';
     h += '<div class="v4-head"><div class="v4-title">' + mk.ic + ' ' + mk.nm + ' 종합 진단 <span class="v4-sub">' + sub + '</span></div>';
     h += '<div class="v4-bds">' + V4_BADGES.map(function(b){ return '<span class="v4-bd">' + b + '</span>'; }).join("") + '</div></div>';
-    h += v51ScoreHtml(SC);
+    h += v51ScoreHtml(SC, ch, yr);
     h += '<div class="v4-total"><span class="v4-q">“</span>' + V.total + '<span class="v4-q">”</span></div>';
     h += v4YongBox(V.yong);
     h += '<div class="v4-body">';
@@ -7004,6 +7221,7 @@ var MDesc = (function(){
   };
 
   return { describe: describe, extrasOf: extrasOf, tgPrinciple: tgPrinciple, overviewHtml: overviewHtml, overviewOf: overviewOf, v56Flow: v56Flow, v51Score: v51Score, v51Grade: v51Grade, v4Facts: v4Facts,
+           v84Curve: v84Curve, v84FlowAll: v84FlowAll, v84SparkSvg: v84SparkSvg, v84FlowGraphHtml: v84FlowGraphHtml, v84FlowY: v84FlowY,
            v59DirInfo: v59DirInfo, v59SonDays: v59SonDays, v59Polar: v59Polar, v59ArcPath: v59ArcPath, v59N1: v59N1,
            v72Html: v72Html, v72Act: v72Act, v72Day: v72Day, v72Year: v72Year, v72Total: v72Total,
            V74: V74, V79: V79, v59CompassSvg: v59CompassSvg, v75Summary: v75Summary };
@@ -7797,7 +8015,7 @@ var V60 = (function(){
     var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
     var rot = V79.curRotText();                                        /* v7.9: 바깥 원판 회전 = -H (OFF면 0) */
     var crot = String(-(+rot));                                        /* v7.9: 8방위 글자 역회전 = +H (0° 정립) */
-    var s = '<svg class="v59-svg v74-svg v79-svg" id="v60svg" data-v="8.3" viewBox="0 0 320 320" role="img" aria-label="' + year + '년 신혼집 방위 나침반 (v8.3 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
+    var s = '<svg class="v59-svg v74-svg v79-svg" id="v60svg" data-v="8.4" viewBox="0 0 320 320" role="img" aria-label="' + year + '년 신혼집 방위 나침반 (v8.4 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
     s += '<defs>';
     s += '<radialGradient id="v79face" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e1eee4"/></radialGradient>';
     s += '<linearGradient id="v79bezel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67c0ad"/><stop offset="48%" stop-color="#1f7a6f"/><stop offset="100%" stop-color="#2a8f83"/></linearGradient>';
@@ -7973,6 +8191,8 @@ var V60 = (function(){
    v8.2: ✨ 「한눈에 보는 3가지 답」 — 패널 최상단 요약 카드(배우자 인연 유무 · 자녀 수 참고 범위 · 유력 시기 TOP 3)
    v8.3: 📅 「평생 인연 강했던 해 (전 구간)」 — 세는나이 20~70세 전 구간 타임라인(청년·중년 / 45세 이후) · 배우자 인연 유무 판정 보정
          · 📅 20~70세 전체 연도 보기 접기/펼치기 표 · 45세 이상 문맥 부기
+   v8.4: 📈 「배우자·자녀 인연」 최상단 듀얼 라인 그래프(세는나이 18세~현재+10년 · 점수 숫자 0건 · 최고 상승 구간 배지 2개)
+         + 6개 항목 21년(과거 10년~기준 연도~후 10년) 기운 흐름 곡선 — '기운 흐름 한눈에' 미니 곡선 + 각 종합 진단 카드 상세 곡선
    · 배우자성(남 재성 · 여 관성) · 자녀성(여 식상 · 남 관성) 표면 노출 vs 지장간 암장
    · 배우자궁(일지) · 자녀궁(시주) 충·형·원진·공망 + 간여지동
    · 구조(상관견관 · 식상 태과 · 군겁쟁재 · 비겁·인성 태과 · 편인도식) · 조후 극단(조열·한습)
@@ -7980,7 +8200,7 @@ var V60 = (function(){
    ══════════════════════════════════════════════════════════════════ */
 var MInyeon = (function(){
   "use strict";
-  var H = MR.STEM_H, BH = MR.BR_H;
+  var H = MR.STEM_H, BH = MR.BR_H, K = MR.STEM_K, BK = MR.BR_K;
   var GROUP = MR.GROUP_OF;
   var KEYNAME = { si:"시주", il:"일주", wol:"월주", nyeon:"년주" };
 
@@ -8720,15 +8940,143 @@ var MInyeon = (function(){
     return h;
   }
 
+  /* ══════════ v8.4: 💍 배우자·자녀 인연 듀얼 라인 그래프 (점수 숫자 0건) ══════════
+     · 기간: 사주 보는 사람 기준 세는나이 18세(출생연도+17) ~ 현재 연도+10년 (new Date() 기준 동적 · MR 1900~2050 클램프)
+     · 상단 연핑크 밴드 = 인연 강한 시기 (만남·결실 유리) / 가운데 점선 = 보통 흐름 / 하단 연베이지 = 안정·준비기
+     · 코랄 = 배우자운(이성·결혼 인연) · 블루 = 자식운(자녀 인연·변화), 매년 작은 도트만(숫자 없음)
+     · 최고 상승 구간 말풍선 배지 2개(겹치면 자동 상하 조정) + 현재 연도 세로 가이드선 + 청년기/현재·향후 점프 버튼 */
+  function inyeonGraphData(ch, an){
+    var nowY = new Date().getFullYear();
+    var y0 = Math.max(1900, ch.birthYear + 17);
+    var y1 = Math.min(2050, nowY + 10);
+    var out = { ok:(y0 <= y1), y0:y0, y1:y1, nowY:nowY, curY:ch.curYear, rows:[] };
+    if (!out.ok) return out;
+    for (var y = y0; y <= y1; y++){
+      var s = yearScore(ch, an, "sp", y), c = yearScore(ch, an, "cd", y);
+      var sl = MR.seunAt(ch, y);
+      out.rows.push({ year:y, age:y - ch.birthYear + 1, gz:K[sl.stem] + BK[sl.branch], sp:s.score, cd:c.score });
+    }
+    return out;
+  }
+  /* 최고 상승 구간 — 2년 창 합이 가장 큰 연속 구간(동점이면 빠른 해) */
+  function peakWindow2(rows, key){
+    var n = rows.length, best = null, i;
+    if (!n) return null;
+    if (n === 1) return { i0:0, i1:0, sum:rows[0][key] };
+    for (i = 0; i < n - 1; i++){
+      var s = rows[i][key] + rows[i + 1][key];
+      if (!best || s > best.sum) best = { i0:i, i1:i + 1, sum:s };
+    }
+    return best;
+  }
+  function inyeonGraphHtml(ch, an){
+    var d = inyeonGraphData(ch, an);
+    if (!d.ok) return "";
+    var rows = d.rows, n = rows.length, i;
+    function r2(v){ return Math.round(v * 100) / 100; }
+    var step = 27, padL = 16, padR = 16, top = 34, bot = 184, H = 228;
+    var W = padL + (n - 1) * step + padR;
+    function X(i){ return padL + i * step; }
+    function Y(sc){ var f = (sc + 2) / 12; if (f < 0) f = 0; if (f > 1) f = 1; return bot - f * (bot - top); }
+    var yTopBand = Y(6), yBotBand = Y(2), yMid = Y(4);
+    var spPts = [], cdPts = [];
+    for (i = 0; i < n; i++){
+      spPts.push({ x:X(i), y:Y(rows[i].sp) });
+      cdPts.push({ x:X(i), y:Y(rows[i].cd) });
+    }
+    var curIdx = -1;
+    for (i = 0; i < n; i++) if (rows[i].year === d.curY) curIdx = i;
+    var curX = curIdx >= 0 ? X(curIdx) : -1;
+    var spPk = peakWindow2(rows, "sp"), cdPk = peakWindow2(rows, "cd");
+    var s = '';
+    s += '<div class="v84i-card" id="v84inyeon">';
+    s += '<div class="v84i-head"><span class="v84i-t"><span aria-hidden="true">💍</span> 배우자·자녀 인연 흐름</span>' +
+         '<span class="v84i-lg"><span class="sp" title="배우자운 · 이성·결혼 인연"><i aria-hidden="true"></i>배우자운</span>' +
+         '<span class="cd" title="자식운 · 자녀 인연·변화"><i aria-hidden="true"></i>자식운</span></span></div>';
+    s += '<div class="v84i-sub"><span class="v84i-rg">세는나이 18세(' + d.y0 + ') ~ ' + (d.y1 - ch.birthYear + 1) + '세(' + d.y1 + ')</span>' +
+         '<span class="v84i-jump">' +
+         '<button type="button" class="v84i-jb" data-v84jump="youth" aria-label="청년기 구간으로 이동">청년기</button>' +
+         '<button type="button" class="v84i-jb" data-v84jump="now" aria-label="현재·향후 구간으로 이동">현재·향후</button>' +
+         '</span></div>';
+    s += '<div class="v84i-plot">';
+    s += '<div class="v84i-bg" style="height:' + H + 'px" aria-hidden="true">' +
+         '<div class="v84i-band top" style="top:' + r2(top) + 'px;height:' + r2(yTopBand - top) + 'px"></div>' +
+         '<div class="v84i-band bot" style="top:' + r2(yBotBand) + 'px;height:' + r2(bot - yBotBand) + 'px"></div>' +
+         '<span class="bt" style="top:' + r2(top + 3) + 'px">인연 강한 시기 (만남·결실 유리)</span>' +
+         '<span class="bm" style="top:' + r2(yMid - 11) + 'px">보통 흐름</span>' +
+         '<span class="bb" style="top:' + r2(bot - 16) + 'px">안정·준비기</span>' +
+         '</div>';
+    s += '<div class="v84i-scroll" style="height:' + (H + 6) + 'px">';
+    s += '<svg class="v84i-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="배우자·자녀 인연 흐름 곡선 그래프 (세는나이 18세 ' + d.y0 + '년부터 ' + d.y1 + '년까지 · 숫자 점수 없음)">';
+    s += '<line x1="0" y1="' + r2(yMid) + '" x2="' + W + '" y2="' + r2(yMid) + '" stroke="#c9c2b1" stroke-width="1" stroke-dasharray="4 3"/>';
+    if (curX >= 0){
+      s += '<line data-v84cur="1" data-x="' + r2(curX) + '" x1="' + r2(curX) + '" y1="' + top + '" x2="' + r2(curX) + '" y2="' + bot + '" stroke="#c47a26" stroke-width="1.2" stroke-dasharray="3 3" opacity=".55"/>';
+    }
+    s += '<path d="' + MDesc.v84Curve(spPts) + '" fill="none" stroke="#e0566e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+    s += '<path d="' + MDesc.v84Curve(cdPts) + '" fill="none" stroke="#2f86d6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
+    for (i = 0; i < n; i++){
+      var isC = (i === curIdx);
+      s += '<circle cx="' + r2(spPts[i].x) + '" cy="' + r2(spPts[i].y) + '" r="' + (isC ? 3.3 : 2.2) + '" fill="#e0566e"' + (isC ? ' stroke="#fff" stroke-width="1.4"' : '') + '/>';
+      s += '<circle cx="' + r2(cdPts[i].x) + '" cy="' + r2(cdPts[i].y) + '" r="' + (isC ? 3.3 : 2.2) + '" fill="#2f86d6"' + (isC ? ' stroke="#fff" stroke-width="1.4"' : '') + '/>';
+    }
+    /* 최고 상승 구간 말풍선 배지 2개 — 겹치면 자동으로 위/아래로 비켜 배치 */
+    var bw = 98, bh = 27, placed = [];
+    var badges = [];
+    if (spPk) badges.push({ key:"sp", col:"#e0566e", t1:"배우자 인연 상승", t2:"(" + rows[spPk.i0].year + "~" + rows[spPk.i1].year + ")", mid:(spPk.i0 + spPk.i1) / 2 });
+    if (cdPk) badges.push({ key:"cd", col:"#2f86d6", t1:"자식 인연 상승", t2:"(" + rows[cdPk.i0].year + "~" + rows[cdPk.i1].year + ")", mid:(cdPk.i0 + cdPk.i1) / 2 });
+    badges.forEach(function(b){
+      var cx = X(Math.round(b.mid));
+      if (cx - bw / 2 < 2) cx = bw / 2 + 2;
+      if (cx + bw / 2 > W - 2) cx = W - bw / 2 - 2;
+      var pi = Math.round(b.mid), ymin = 999, j;
+      for (j = Math.max(0, pi - 2); j <= Math.min(n - 1, pi + 2); j++){
+        var v = Y(rows[j][b.key]); if (v < ymin) ymin = v;
+      }
+      var y0b = ymin - 7 - bh;
+      if (y0b < 2) y0b = 2;
+      if (y0b > bot - bh - 2) y0b = bot - bh - 2;
+      var offs = [0, -(bh + 3), (bh + 3)], okY = y0b, q, ti;
+      for (ti = 0; ti < offs.length; ti++){
+        var ty = y0b + offs[ti];
+        if (ty < 2 || ty > bot - bh - 2) continue;
+        var hit = false;
+        for (q = 0; q < placed.length; q++){
+          var p = placed[q];
+          if (!(cx + bw / 2 + 2 < p.x || cx - bw / 2 - 2 > p.x + p.w) &&
+              !(ty + bh + 2 < p.y || ty - 2 > p.y + p.h)){ hit = true; break; }
+        }
+        if (!hit){ okY = ty; break; }
+      }
+      placed.push({ x:cx - bw / 2, y:okY, w:bw, h:bh });
+      s += '<g class="v84i-bdg" data-v84badge="' + b.key + '">' +
+           '<rect x="' + r2(cx - bw / 2) + '" y="' + r2(okY) + '" width="' + bw + '" height="' + bh + '" rx="7" fill="' + b.col + '" opacity=".96"/>' +
+           '<path d="M' + r2(cx - 5) + ' ' + r2(okY + bh) + ' L' + r2(cx) + ' ' + r2(okY + bh + 5) + ' L' + r2(cx + 5) + ' ' + r2(okY + bh) + ' Z" fill="' + b.col + '" opacity=".96"/>' +
+           '<text x="' + r2(cx) + '" y="' + r2(okY + 11) + '" text-anchor="middle" font-size="8.8" font-weight="900" fill="#fff">' + b.t1 + '</text>' +
+           '<text x="' + r2(cx) + '" y="' + r2(okY + 22) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#fff">' + b.t2 + '</text>' +
+           '</g>';
+    });
+    for (i = 0; i < n; i++){
+      var rr = rows[i], cx2 = r2(X(i)), isCur = (i === curIdx);
+      s += '<text x="' + cx2 + '" y="199" text-anchor="middle" font-size="9.4" font-weight="' + (isCur ? '900' : '800') + '" fill="' + (isCur ? '#c47a26' : '#4a3a22') + '">' + rr.year + '</text>';
+      s += '<text x="' + cx2 + '" y="211" text-anchor="middle" font-size="8.8" font-weight="800" fill="' + (isCur ? '#c47a26' : '#7a6a4c') + '">' + rr.gz + '</text>';
+      s += '<text x="' + cx2 + '" y="223" text-anchor="middle" font-size="8.4" font-weight="800" fill="' + (isCur ? '#c47a26' : '#9a8a6a') + '">' + rr.age + '세</text>';
+    }
+    s += '</svg></div></div>';
+    s += '<div class="v84i-note">※ 45세 이후는 부부 화합·자녀 경사·손주 흐름으로 함께 봅니다.</div>';
+    s += '</div>';
+    return s;
+  }
+
   /* 패널 안쪽(상단 요약 카드 + 두 카드 + 필수 하단 문구) — v8.2: 요약 카드를 패널 최상단에 */
   function panelInner(ch){
     var an = analyze(ch);
-    var h = summaryHtml(ch, an) + spouseCardHtml(ch, an) + childCardHtml(ch, an);
+    var h = inyeonGraphHtml(ch, an) + summaryHtml(ch, an) + spouseCardHtml(ch, an) + childCardHtml(ch, an);
     h += '<p class="v81-disc" id="v81disc">※ 원국 경향 참고용이며, 지장간·대운·세운·환경에 따라 달라집니다.</p>';
     return h;
   }
 
   return { analyze: analyze, panelInner: panelInner, summaryOf: summaryOf, summaryHtml: summaryHtml, timingTop3: timingTop3, chartTally: chartTally, starScan: starScan,
+           inyeonGraphData: inyeonGraphData, inyeonGraphHtml: inyeonGraphHtml, peakWindow2: peakWindow2,
            palaceScan: palaceScan, timingScan: timingScan, childUnsungScan: childUnsungScan, sinsalScan: sinsalScan, johuOf: johuOf,
            yearScore: yearScore, timelineOf: timelineOf, timelineHtml: timelineHtml, timingHint: timingHint, ageSpan: ageSpan };
 })();
@@ -11207,6 +11555,7 @@ var MInyeon = (function(){
     }
     applySoloClasses();
     if (S.chart) scrollResultTop();
+    if (S.inyeonOpen){ try { v84ScrollInyeon("now"); } catch(e){} }   /* v8.4: 인연 그래프 현재 연도 근처로 */
   }
   /* v8.3: 📅 20~70세 전체 연도 보기 접기/펼치기 */
   function toggleTimeline(){
@@ -11425,7 +11774,7 @@ var MInyeon = (function(){
     refreshFlowOverview();
     if (S.v4){
       var panel = $("v4panel");
-      if (panel) panel.innerHTML = MDesc.overviewHtml(S.chart, S.v4, S.selYear);
+      if (panel){ panel.innerHTML = MDesc.overviewHtml(S.chart, S.v4, S.selYear); v84CenterFlows(panel); }
     }
     if (S.v4 !== "contract" || !document.getElementById("v74svg")) MDesc.V74.stop();   /* v7.4: 원판이 없으면 센서 구독 정지 */
     refreshCompat();   /* v6.0: 기준 연도 전환 시 궁합·결혼 길일·신혼집 방위 실시간 재계산 */
@@ -11438,12 +11787,16 @@ var MInyeon = (function(){
   function flowRowsHtml(){
     if (!S.chart) return "";
     var rows = MDesc.v56Flow(S.chart, S.selYear);
-    var h = '<div class="v56-h"><span class="v56-t">기운 흐름 한눈에</span><span class="v56-y">' + S.selYear + '년</span></div>';
+    var data = MDesc.v84FlowAll(S.chart, S.selYear);   /* v8.4: 21년(과거 10~기준~후 10) 미니 곡선용 */
+    var bi = data.base - data.y0;
+    if (bi < 0 || bi >= data.years.length) bi = 0;
+    var h = '<div class="v56-h"><span class="v56-t">기운 흐름 한눈에</span><span class="v56-y">' + S.selYear + '년 · 최근 10년~앞으로 10년</span></div>';
     rows.forEach(function(r){
       var m = V56_META[r.kind], g = r.grade, on = (S.v4 === r.kind);
-      h += '<button type="button" class="v56-row' + (on ? " on" : "") + '" data-v4="' + r.kind + '" aria-expanded="' + (on ? "true" : "false") + '" aria-label="' + m[1] + ' ' + g.t + '">' +
+      var ser = data.years.map(function(x){ return x.totals[r.kind]; });
+      h += '<button type="button" class="v56-row' + (on ? " on" : "") + '" data-v4="' + r.kind + '" aria-expanded="' + (on ? "true" : "false") + '" aria-label="' + m[1] + ' ' + g.t + ' · 최근 10년~앞으로 10년 흐름 곡선">' +
         '<span class="v56-lab"><span class="v56-ic" aria-hidden="true">' + m[0] + '</span><span class="v56-nm">' + m[1] + '</span></span>' +
-        '<span class="v56-gage" aria-hidden="true"><span class="v52-gauge ' + g.cls + '"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><b style="left:' + g.pct + '%"></b></span></span>' +
+        '<span class="v56-gage" aria-hidden="true">' + MDesc.v84SparkSvg(r.kind, ser, bi) + '</span>' +
         '<span class="v56-lv ' + g.cls + '">' + g.t + '</span>' +
       '</button>';
     });
@@ -11456,6 +11809,37 @@ var MInyeon = (function(){
     var ov = $("v56ov");
     if (!ov || !S.chart) return;
     ov.innerHTML = flowRowsHtml();
+  }
+  /* ── v8.4: 곡선 그래프 스크롤 정렬 ── */
+  function v84CenterFlows(root){
+    var box = (root && root.querySelectorAll) ? root : document;
+    var list = box.querySelectorAll("[data-v84flow]");
+    for (var i = 0; i < list.length; i++){
+      var sc = list[i].querySelector(".v84f-scroll");
+      if (!sc || !sc.clientWidth) continue;
+      var mk = sc.querySelector("[data-v84base='1']");
+      if (!mk) continue;
+      var x = parseFloat(mk.getAttribute("data-x")) || 0;
+      var max = Math.max(0, sc.scrollWidth - sc.clientWidth);
+      var t = Math.round((x - sc.clientWidth / 2) / 30) * 30;   /* 연도 눈금에 맞춰 잘림 최소화 */
+      if (t < 0) t = 0;
+      if (t > max) t = max;
+      sc.scrollLeft = t;
+    }
+  }
+  function v84ScrollInyeon(mode){
+    var box = document.querySelector("#v81wrap .v84i-scroll");
+    if (!box || !box.clientWidth) return;
+    if (mode === "youth"){ box.scrollLeft = 0; return; }
+    var mk = box.querySelector("[data-v84cur='1']");
+    if (!mk){ box.scrollLeft = 0; return; }
+    var x = parseFloat(mk.getAttribute("data-x")) || 0;
+    /* 모바일: 현재 연도를 왼쪽에 붙여 현재+10년까지 한눈에 / PC 폭: 현재 연도를 32% 위치에 */
+    var target = (box.clientWidth >= 420) ? (x - Math.round(box.clientWidth * 0.32)) : (x - 16);
+    var max = box.scrollWidth - box.clientWidth;
+    if (target < 0) target = 0;
+    if (target > max) target = max;
+    box.scrollLeft = Math.round(target);
   }
   function renderV4Btns(){
     function btn(it){
@@ -11507,6 +11891,7 @@ var MInyeon = (function(){
     panel.innerHTML = MDesc.overviewHtml(S.chart, S.v4, S.selYear);
     if (S.v4 !== "contract") MDesc.V74.stop();   /* v7.4: 다른 진단으로 바꾸면 나침반 정지 */
     applySoloClasses();   /* v6.4: 진단이 열려 있으면 v4-solo ON(궁합 열림 중이면 compat-solo 우선, v4-solo 는 OFF) */
+    v84CenterFlows(panel);   /* v8.4: 21년 곡선의 기준 연도가 가운데 오도록 */
     if (!document.body.classList.contains("v4-solo")) return;   /* 궁합 단독 화면 중에는 스크롤을 건드리지 않음 */
     if (!wasSolo) scrollResultTop();          /* 진입: 요약 카드가 상단바 바로 아래로 → 6버튼·기운 흐름 한눈에·상세 첫머리가 한눈에 */
     else ensureV4PanelVisible();              /* 전환: v4-solo 유지, 내용만 교체 — 상세 카드가 안 보일 때만 최소한으로 정리 */
@@ -12028,6 +12413,9 @@ var MInyeon = (function(){
   /* ══════════ 결과 영역 이벤트 위임 ══════════ */
   function onResultClick(e){
     if (!S.chart) return;
+    /* v8.4: 인연 그래프 [청년기] / [현재·향후] 점프 */
+    var v84j = e.target.closest("[data-v84jump]");
+    if (v84j){ v84ScrollInyeon(v84j.getAttribute("data-v84jump")); return; }
     /* v7.4: 이사 방위 원판 — 실시간 나침반 토글 · 수동 방향 버튼 */
     if (e.target.closest("#v74toggle")){ MDesc.V74.toggle(); return; }
     var q74 = e.target.closest("#v74wrap [data-c74q]");
@@ -12175,7 +12563,7 @@ var MInyeon = (function(){
   }
 
   /* 테스트용 노출 (화면에는 영향 없음) */
-  window.__MRUI = { S:S, F:F, go:go, setCompatOpen:setCompatOpen, setNamingOpen:setNamingOpen, MInyeon:MInyeon, setInyeonOpen:setInyeonOpen, closeInyeon:closeInyeon, toggleTimeline:toggleTimeline, setNamingTab:setNamingTab, setNamingMode:setNamingMode, setNameTarget:setNameTarget, V74:MDesc.V74, V79:MDesc.V79, V68:V68, v68Calc:v68Calc, v68SoundInfo:v68SoundInfo, v68Suri:V68_SURI, v68H:V68_H, v68Sur:V68_SUR, v68LackOf:v68LackOf, v68ShopInner:v68ShopInner };
+  window.__MRUI = { S:S, F:F, go:go, setCompatOpen:setCompatOpen, setNamingOpen:setNamingOpen, MInyeon:MInyeon, setInyeonOpen:setInyeonOpen, closeInyeon:closeInyeon, toggleTimeline:toggleTimeline, v84CenterFlows:v84CenterFlows, v84ScrollInyeon:v84ScrollInyeon, setNamingTab:setNamingTab, setNamingMode:setNamingMode, setNameTarget:setNameTarget, V74:MDesc.V74, V79:MDesc.V79, V68:V68, v68Calc:v68Calc, v68SoundInfo:v68SoundInfo, v68Suri:V68_SURI, v68H:V68_H, v68Sur:V68_SUR, v68LackOf:v68LackOf, v68ShopInner:v68ShopInner };
 })();
 
 </script>
