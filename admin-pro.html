@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko" class="adm-lock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark only">
+<meta name="theme-color" content="#0a0f1f">
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="naver" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>지온만세력 PRO · 관리자 코드 발급기</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{background:#0a0f1f;color-scheme:dark only}
+body{
+  min-height:100vh;color:#e8ecf8;
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","NanumGothic",sans-serif;
+  font-size:14.5px;line-height:1.5;-webkit-text-size-adjust:100%;
+  background:
+    radial-gradient(900px 420px at 50% -140px, rgba(212,175,55,.14) 0%, rgba(212,175,55,0) 70%),
+    radial-gradient(700px 420px at 92% 110%, rgba(52,80,180,.20) 0%, rgba(0,0,0,0) 70%),
+    #0a0f1f;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.han{font-family:"Nanum Myeongjo","Noto Serif KR","Batang","AppleMyungjo",serif}
+
+html.adm-lock .adm-app{display:none}
+html:not(.adm-lock) .adm-lock-scr{display:none}
+
+/* ── 잠금 화면 ── */
+.adm-lock-scr{
+  position:fixed;inset:0;z-index:100;overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;
+  padding:max(18px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+}
+.lock-inner{width:100%;max-width:390px;margin:auto;padding:4px 0}
+.lock-card{
+  background:linear-gradient(180deg,#141b33 0%,#0c1124 100%);
+  border:1.5px solid rgba(212,175,55,.55);border-radius:22px;padding:26px 20px 20px;
+  box-shadow:0 18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);text-align:center;
+}
+.seal{
+  width:56px;height:56px;margin:0 auto 10px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#1d2748 0%,#131a33 100%);border:1.5px solid #D4AF37;color:#F3D992;
+  font-weight:900;font-size:20px;letter-spacing:-.02em;line-height:1;white-space:nowrap;
+  box-shadow:0 0 0 4px rgba(212,175,55,.10);
+}
+.lock-card h1{margin:0 0 6px;font-size:21px;font-weight:900;letter-spacing:.01em;color:#F6E2A6;line-height:1.3}
+.lock-card h1 span{color:#fff}
+.lock-sub{margin:0 auto 15px;font-size:13px;line-height:1.6;color:#c3cbe2;font-weight:500;word-break:keep-all}
+.ipt{
+  width:100%;height:52px;border-radius:13px;border:1.5px solid #3a4668;background:#070b18;color:#fff;
+  font-size:16px;font-weight:700;text-align:center;outline:none;padding:0 12px;-webkit-appearance:none;appearance:none;
+  letter-spacing:.02em;
+}
+.ipt::placeholder{color:#5d698a;font-weight:600;letter-spacing:0}
+.ipt:focus{border-color:#D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+.err{min-height:20px;margin:7px 2px 8px;font-size:12.5px;font-weight:800;color:#ff9a8f;line-height:1.5;word-break:keep-all}
+.lock-foot{margin:14px 0 0;font-size:11px;color:#6f7a96;line-height:1.6}
+
+/* ── 공통 버튼 ── */
+.btn{
+  width:100%;height:52px;border:0;border-radius:13px;font-size:16px;font-weight:900;letter-spacing:.01em;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn.gold{background:linear-gradient(180deg,#F1D37C 0%,#C99A24 100%);color:#241a02;box-shadow:0 6px 18px rgba(201,154,36,.30)}
+.btn.gold:active{transform:translateY(1px);filter:brightness(.97)}
+.btn.gold.ok{background:linear-gradient(180deg,#9fe3b0 0%,#2f9d54 100%);color:#062511;box-shadow:0 6px 18px rgba(47,157,84,.30)}
+
+/* ── 관리자 화면 ── */
+.adm-app{max-width:580px;margin:0 auto;padding:0 10px 36px}
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:0 -10px 10px;padding:9px 14px 8px;background:rgba(10,15,31,.94);
+  border-bottom:1px solid rgba(212,175,55,.30);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.tb-l{display:flex;align-items:center;gap:8px;min-width:0}
+.tb-seal{
+  flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#1d2748 0%,#131a33 100%);border:1.5px solid #D4AF37;color:#F3D992;
+  font-weight:900;font-size:13px;line-height:1;white-space:nowrap;
+}
+.tb-t{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.tb-t b{font-size:15px;font-weight:900;color:#F6E2A6;white-space:nowrap;letter-spacing:.01em}
+.tb-t small{font-size:10.5px;color:#8e9ab8;font-weight:600;white-space:nowrap}
+.tb-r{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.tb-chip{
+  display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;border:1px solid #3c4c95;
+  background:#1f2a5c;color:#F3D992;font-size:10.5px;font-weight:800;white-space:nowrap;line-height:1.4;
+}
+.tb-lock{
+  border:1.5px solid #3a4668;background:transparent;color:#c3cbe2;font-size:11.5px;font-weight:800;
+  padding:5px 10px;border-radius:999px;line-height:1.4;white-space:nowrap;
+}
+
+.card{
+  background:linear-gradient(180deg,#121a32 0%,#0e1528 100%);border:1.5px solid rgba(212,175,55,.30);
+  border-radius:16px;margin:11px 0;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.28);
+}
+.card-h{display:flex;align-items:baseline;gap:8px;padding:11px 14px 9px;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.card-h h2{margin:0;font-size:15.5px;font-weight:900;color:#F3D992;letter-spacing:.01em}
+.card-h .hint{font-size:11.5px;color:#8e9ab8;font-weight:600}
+.card-b{padding:12px 13px 14px}
+
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:12.5px;font-weight:700;color:#a9b3cc;margin-bottom:5px}
+.fld label small{font-weight:600;color:#7f8aa8;font-size:11px}
+.f-in{
+  width:100%;height:46px;border-radius:11px;border:1.5px solid #38446b;background:#080d1c;color:#fff;
+  padding:0 12px;font-size:14.5px;font-weight:600;outline:none;-webkit-appearance:none;appearance:none;
+}
+.f-in::placeholder{color:#5d698a;font-weight:500}
+.f-in:focus{border-color:#D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.plan-b{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-height:76px;padding:8px 3px;border-radius:12px;border:1.5px solid #38446b;background:#0b1124;color:#cbd4ea;
+  line-height:1.25;
+}
+.plan-b small{font-size:10px;font-weight:900;letter-spacing:.04em;color:#8e9ab8}
+.plan-b b{font-size:13.5px;font-weight:900}
+.plan-b i{font-style:normal;font-size:10.5px;font-weight:700;color:#8e9ab8}
+.plan-b.on{
+  background:linear-gradient(180deg,#F1D37C 0%,#C99A24 100%);border-color:#E5C05A;color:#241a02;
+  box-shadow:0 4px 14px rgba(201,154,36,.30);
+}
+.plan-b.on small,.plan-b.on i{color:#5a4408}
+.issue-btn{margin-top:2px}
+
+/* 발급 결과 */
+.card.issued{border-top:3.5px solid #D4AF37}
+.codebox{
+  background:#0b1124;border:1.5px dashed rgba(212,175,55,.55);border-radius:14px;padding:11px 10px 12px;text-align:center;
+}
+.clbl{font-size:10.5px;font-weight:800;color:#8e9ab8;letter-spacing:.08em}
+.code{
+  margin-top:3px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-size:clamp(15px,4.3vw,21px);font-weight:900;color:#F6E2A6;letter-spacing:.01em;line-height:1.3;
+  word-break:break-all;font-variant-numeric:tabular-nums;
+}
+.cmeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:9px}
+.cmeta span{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.cmeta i{font-style:normal;font-size:9.5px;font-weight:800;color:#7f8aa8;letter-spacing:.04em}
+.cmeta b{font-size:11.5px;font-weight:800;color:#e8ecf8;word-break:break-word;line-height:1.35;max-width:100%}
+
+.copyh{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:12px 1px 6px}
+.copyh b{font-size:13px;font-weight:900;color:#e8ecf8}
+.copyh em{font-style:normal;font-size:11px;color:#8e9ab8;font-weight:600}
+.msgbox{
+  margin:0;background:#080d1c;border:1px solid #2c3758;border-radius:12px;padding:10px 12px;
+  font-family:inherit;font-size:12.4px;line-height:1.62;color:#dfe6f7;font-weight:500;
+  white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;
+}
+.copy-btn{margin-top:10px;height:50px;font-size:15px}
+
+/* 이력 */
+.adm-empty{padding:12px 4px;font-size:12.5px;color:#8e9ab8;line-height:1.6;text-align:center;word-break:keep-all}
+.hrow{padding:10px 2px;border-bottom:1px solid rgba(255,255,255,.07);cursor:pointer;outline:none}
+.hrow:last-child{border-bottom:0}
+.hrow:focus-visible{box-shadow:0 0 0 2px rgba(212,175,55,.5);border-radius:8px}
+.hrow-top{display:flex;align-items:center;gap:6px;min-width:0}
+.hplan{
+  flex:0 0 auto;display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;
+  border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.10);color:#F3D992;
+  font-size:9.5px;font-weight:900;letter-spacing:.03em;line-height:1.5;white-space:nowrap;
+}
+.hmemo{flex:1 1 auto;min-width:0;font-size:12px;font-weight:700;color:#cbd4ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdel{
+  flex:0 0 auto;border:1px solid #6b3a3a;background:transparent;color:#ff9a8f;font-size:10.5px;font-weight:800;
+  padding:2px 8px;border-radius:999px;line-height:1.5;white-space:nowrap;
+}
+.hcode{
+  margin-top:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  font-size:12px;font-weight:800;color:#F6E2A6;letter-spacing:.01em;word-break:break-all;line-height:1.4;
+}
+.hmeta{margin-top:2px;font-size:10.5px;font-weight:600;color:#8e9ab8;line-height:1.4}
+
+.adm-foot{margin:14px 2px 0;font-size:10.5px;line-height:1.7;color:#6f7a96;text-align:center;word-break:keep-all}
+</style>
+</head>
+<body>
+
+<!-- ═══ 관리자 잠금 화면 ═══ -->
+<div class="adm-lock-scr" id="admLock" role="dialog" aria-modal="true" aria-labelledby="admLockTitle">
+  <div class="lock-inner">
+    <div class="lock-card">
+      <div class="seal han" aria-hidden="true">地溫</div>
+      <h1 id="admLockTitle">지온만세력 <span>PRO</span></h1>
+      <p class="lock-sub">관리자 코드 발급기 · 비밀번호를 입력해 주세요</p>
+      <input class="ipt" id="admPw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호" aria-label="관리자 비밀번호">
+      <div class="err" id="admLockErr" role="alert"></div>
+      <button type="button" class="btn gold" id="admUnlockBtn">잠금 해제</button>
+      <p class="lock-foot">jionsaju.kr/admin-pro.html · 검색 비노출</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 발급기 본문 ═══ -->
+<div class="adm-app" id="admApp">
+  <header class="topbar">
+    <div class="tb-l">
+      <span class="tb-seal han" aria-hidden="true">地溫</span>
+      <span class="tb-t"><b>지온만세력 PRO</b><small>관리자 코드 발급기</small></span>
+    </div>
+    <span class="tb-r">
+      <span class="tb-chip">관리자 전용</span>
+      <button type="button" class="tb-lock" id="admLockBtn">잠그기</button>
+    </span>
+  </header>
+
+  <main>
+    <!-- 발급 -->
+    <section class="card" aria-label="인증코드 발급">
+      <div class="card-h"><h2>인증코드 발급</h2><span class="hint">플랜 선택 → 발급 → 복사</span></div>
+      <div class="card-b">
+        <div class="fld">
+          <label id="admPlanLbl">요금제 <small>STANDARD · DELUXE · PREMIUM</small></label>
+          <div class="plan-grid" role="group" aria-labelledby="admPlanLbl">
+            <button type="button" class="plan-b" data-plan="1D" aria-label="STANDARD 1일 체험 (24시간)"><small>STANDARD</small><b>1일 체험</b><i>(24시간)</i></button>
+            <button type="button" class="plan-b on" data-plan="30D" aria-label="DELUXE 1개월 (30일)"><small>DELUXE</small><b>1개월</b><i>(30일)</i></button>
+            <button type="button" class="plan-b" data-plan="PRM" aria-label="PREMIUM 무제한"><small>PREMIUM</small><b>무제한</b><i>(평생)</i></button>
+          </div>
+        </div>
+        <div class="fld">
+          <label for="admMemo">구매자 메모 <small>선택 · 예) 크몽 닉네임 / 철학관명</small></label>
+          <input class="f-in" id="admMemo" type="text" maxlength="40" placeholder="예) 크몽 닉네임 / 철학관명" autocomplete="off">
+        </div>
+        <div class="fld">
+          <label for="admBrand">브랜드 상호명 <small>선택 · 입력하면 전달 링크에 ?brand= 적용</small></label>
+          <input class="f-in" id="admBrand" type="text" maxlength="12" placeholder="예) 명월당 (비우면 기본: 지온만세력)" autocomplete="off">
+        </div>
+        <button type="button" class="btn gold issue-btn" id="admIssueBtn">인증코드 발급하기</button>
+      </div>
+    </section>
+
+    <!-- 발급 결과 -->
+    <section class="card issued" id="admIssued" aria-label="발급 완료" hidden>
+      <div class="card-h"><h2>발급 완료</h2><span class="hint" id="admPlanName"></span></div>
+      <div class="card-b">
+        <div class="codebox">
+          <div class="clbl">인증코드</div>
+          <div class="code" id="admCode"></div>
+          <div class="cmeta">
+            <span><i>만료 (KST)</i><b id="admExpiry"></b></span>
+            <span><i>구매자</i><b id="admMemoOut"></b></span>
+            <span><i>브랜드</i><b id="admBrandOut"></b></span>
+          </div>
+        </div>
+        <div class="copyh"><b>크몽 전달용 문구</b><em>복사해서 그대로 보내면 됩니다</em></div>
+        <pre class="msgbox" id="admMsg"></pre>
+        <button type="button" class="btn gold copy-btn" id="admCopyBtn">복사하기 (크몽 전달용 문구)</button>
+      </div>
+    </section>
+
+    <!-- 이력 -->
+    <section class="card" aria-label="최근 발급 이력">
+      <div class="card-h"><h2>최근 발급 이력</h2><span class="hint" id="admHistCount">내역 없음</span></div>
+      <div class="card-b"><div id="admHist"></div></div>
+    </section>
+
+    <footer class="adm-foot">
+      지온만세력 PRO 관리자 · jionsaju.kr/admin-pro.html<br>
+      이 화면은 검색에 노출되지 않습니다 · 발급 이력은 이 브라우저에만 저장됩니다
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){"use strict";var P="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",G=atob("ZDlVQjYzZkljWkJpZFN2dlJjK0JOd3R2");function A(t){function e(X,q){return q>>>X|q<<32-X}var n=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],a=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],c=unescape(encodeURIComponent(String(t))),d=c.length,i=d+9+63>>6<<6,s=new Array(i),r;for(r=0;r<i;r++)s[r]=0;for(r=0;r<d;r++)s[r]=c.charCodeAt(r);s[d]=128;var b=d*8>>>0;s[i-4]=b>>>24&255,s[i-3]=b>>>16&255,s[i-2]=b>>>8&255,s[i-1]=b&255;var u=new Array(64),m,v,g,h,w,x,y,C,M,E,J,Y,_,j,K,V,Z;for(m=0;m<i;m+=64){for(r=0;r<16;r++)u[r]=s[m+r*4]<<24|s[m+r*4+1]<<16|s[m+r*4+2]<<8|s[m+r*4+3];for(r=16;r<64;r++)V=e(7,u[r-15])^e(18,u[r-15])^u[r-15]>>>3,Z=e(17,u[r-2])^e(19,u[r-2])^u[r-2]>>>10,u[r]=u[r-16]+V+u[r-7]+Z|0;for(v=a[0],g=a[1],h=a[2],w=a[3],x=a[4],y=a[5],C=a[6],M=a[7],r=0;r<64;r++)_=e(6,x)^e(11,x)^e(25,x),j=x&y^~x&C,E=M+_+j+n[r]+u[r]|0,Y=e(2,v)^e(13,v)^e(22,v),K=v&g^v&h^g&h,J=Y+K|0,M=C,C=y,y=x,x=w+E|0,w=h,h=g,g=v,v=E+J|0;a[0]=a[0]+v|0,a[1]=a[1]+g|0,a[2]=a[2]+h|0,a[3]=a[3]+w|0,a[4]=a[4]+x|0,a[5]=a[5]+y|0,a[6]=a[6]+C|0,a[7]=a[7]+M|0}var W="";for(r=0;r<8;r++)W+=("00000000"+(a[r]>>>0).toString(16)).slice(-8);return W}function Q(t){for(var e=A(t+"|"+G),n="",a=0;a<6;a++)n+=P.charAt(parseInt(e.substr(a*2,2),16)%32);return n}function l(t){return(t<10?"0":"")+t}function k(t){return new Date(t+324e5)}function z(){var t=k(Date.now());return t.getUTCFullYear()+"-"+l(t.getUTCMonth()+1)+"-"+l(t.getUTCDate())}function $(t){var e=+t.substr(0,4),n=+t.substr(4,2),a=+t.substr(6,2),c=+t.substr(8,2);if(n<1||n>12||a<1||a>31||c>23)return NaN;var d=Date.UTC(e,n-1,a,c,0,0),i=new Date(d);return i.getUTCFullYear()!==e||i.getUTCMonth()!==n-1||i.getUTCDate()!==a?NaN:d-324e5+36e5}function tt(t,e){if(t==="PRM")return{full:"무제한",date:"무제한",badge:"PRO · 무제한",hm:"무제한"};var n=$(e);if(isNaN(n))return null;var a=k(n),c=a.getUTCFullYear(),d=a.getUTCMonth()+1,i=a.getUTCDate(),s=a.getUTCHours(),r=c+"-"+l(d)+"-"+l(i),b=r+" "+l(s)+":00",u=r===z()?l(s)+":00":l(d)+"-"+l(i)+" "+l(s)+":00",m=t==="1D"?"1일 체험 · "+u+"까지":"PRO · "+r+"까지";return{full:b,date:r,badge:m,hm:u}}var et=atob("amlvbnByby1hZG1pbi12MXw="),at="e60442c36ef6b8e59edbb3241702cca6778ee2f096d00232b46a21f49621790e",U="jion_pro_admin_ok",S="jion_pro_issue_hist_v1",D={"1D":{tag:"STANDARD",name:"1일 체험 (24시간)",short:"1일 체험"},"30D":{tag:"DELUXE",name:"1개월 (30일)",short:"1개월 (30일)"},PRM:{tag:"PREMIUM",name:"무제한",short:"무제한"}},H="30D",p=null;function o(t){return document.getElementById(t)}function nt(t){try{var e=new Uint32Array(1);return crypto.getRandomValues(e),e[0]%t}catch(n){return Math.floor(Math.random()*t)}}function rt(t){var e;if(t==="PRM")e="9999123123";else{var n=t==="1D"?864e5:2592e6,a=k(Date.now()+n);e=""+a.getUTCFullYear()+l(a.getUTCMonth()+1)+l(a.getUTCDate())+l(a.getUTCHours())}for(var c="",d=0;d<4;d++)c+=P.charAt(nt(32));var i="JM-"+t+"-"+e+"-"+c,s=tt(t,e);return{code:i+"-"+Q(i),plan:t,exp:e,expFull:s.full,badge:s.badge}}function ot(t){return t=String(t==null?"":t).replace(/[\u0000-\u001f<>"'`\\]/g,"").replace(/\s+/g," ").trim(),t.length>12&&(t=t.slice(0,12)),t}function ct(t){var e="https://jionsaju.kr/manseryeok-pro.html";t.brand&&(e+="?brand="+encodeURIComponent(t.brand));var n=t.plan==="PRM"?"무제한":t.expFull+"까지";return`[지온만세력 PRO 이용 안내]
+접속 링크: `+e+`
+인증코드: `+t.code+`
+유효기간: `+n}function f(t){return String(t==null?"":t).replace(/[&<>"']/g,function(e){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[e]})}function dt(t){var e=k(t);return l(e.getUTCMonth()+1)+"-"+l(e.getUTCDate())+" "+l(e.getUTCHours())+":"+l(e.getUTCMinutes())}function I(){try{sessionStorage.setItem(U,"1")}catch(t){}document.documentElement.classList.remove("adm-lock"),o("admPw").value="",o("admLockErr").textContent="",T()}function st(){try{sessionStorage.removeItem(U)}catch(t){}document.documentElement.classList.add("adm-lock"),o("admLockErr").textContent="";try{o("admPw").focus()}catch(t){}}function R(){var t=o("admPw").value;if(!t){o("admLockErr").textContent="비밀번호를 입력해 주세요.";return}if(A(et+t)===at)I();else{o("admLockErr").textContent="비밀번호가 올바르지 않습니다.";try{o("admPw").select()}catch(e){}}}function it(){var t=(o("admMemo").value||"").trim().slice(0,40),e=ot(o("admBrand").value||""),n=rt(H),a=Date.now(),c={id:a+"-"+n.code,code:n.code,plan:n.plan,exp:n.exp,expFull:n.expFull,memo:t,brand:e,ts:a};c.msg=ct(c),p=c,N(c);var d=L();d.unshift(c),O(d),T();try{o("admIssued").scrollIntoView({behavior:"smooth",block:"start"})}catch(i){}}function N(t){o("admIssued").hidden=!1,o("admPlanName").textContent=D[t.plan].tag+" · "+D[t.plan].name,o("admCode").textContent=t.code,o("admExpiry").textContent=t.plan==="PRM"?"무제한":t.expFull,o("admMemoOut").textContent=t.memo||"—",o("admBrandOut").textContent=t.brand||"지온 (기본)",o("admMsg").textContent=t.msg;var e=o("admCopyBtn");e.textContent="복사하기 (크몽 전달용 문구)",e.classList.remove("ok")}function L(){try{var t=JSON.parse(localStorage.getItem(S)||"[]");return Array.isArray(t)?t:[]}catch(e){return[]}}function O(t){try{localStorage.setItem(S,JSON.stringify(t.slice(0,50)))}catch(e){}}function T(){var t=L();o("admHistCount").textContent=t.length?"최근 "+t.length+"건 · 최대 50건":"내역 없음";var e=o("admHist");if(!t.length){e.innerHTML='<div class="adm-empty">아직 발급한 코드가 없습니다. 위에서 [인증코드 발급하기]를 누르면 여기에 기록됩니다.</div>';return}for(var n="",a=0;a<t.length;a++){var c=t[a],d=D[c.plan]||{tag:c.plan,short:c.plan};n+='<div class="hrow" data-id="'+f(c.id)+'" tabindex="0" role="button" aria-label="발급 내역 다시 보기"><div class="hrow-top"><span class="hplan">'+f(d.tag)+'</span><span class="hmemo">'+f(c.memo||"메모 없음")+(c.brand?" · "+f(c.brand):"")+'</span><button type="button" class="hdel" data-del="'+f(c.id)+'">삭제</button></div><div class="hcode">'+f(c.code)+'</div><div class="hmeta">'+f(d.short)+" · 만료 "+(c.plan==="PRM"?"무제한":f(c.expFull))+" · "+f(dt(c.ts))+" 발급</div></div>"}e.innerHTML=n}function B(t){var e=document.createElement("textarea");e.value=t,e.setAttribute("readonly",""),e.style.position="fixed",e.style.left="-9999px",e.style.top="0",document.body.appendChild(e),e.focus(),e.select();try{document.execCommand("copy")}catch(n){}setTimeout(function(){try{e.remove()}catch(n){}},60)}function lt(){if(p){var t=p.msg,e=function(){var n=o("admCopyBtn");n.textContent="✓ 복사되었습니다 — 크몽 메시지에 붙여넣으세요",n.classList.add("ok"),setTimeout(function(){p&&(n.textContent="복사하기 (크몽 전달용 문구)",n.classList.remove("ok"))},1800)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t).then(e,function(){B(t),e()}):(B(t),e())}}function ut(){for(var t=document.querySelectorAll(".plan-b"),e=0;e<t.length;e++)(function(n){n.addEventListener("click",function(){for(var a=0;a<t.length;a++)t[a].classList.remove("on");n.classList.add("on"),H=n.getAttribute("data-plan")})})(t[e]);o("admIssueBtn").addEventListener("click",it),o("admCopyBtn").addEventListener("click",lt),o("admUnlockBtn").addEventListener("click",R),o("admPw").addEventListener("keydown",function(n){n.key==="Enter"&&(n.preventDefault(),R())}),o("admLockBtn").addEventListener("click",st),o("admHist").addEventListener("click",function(n){var a=n.target.closest?n.target.closest("[data-del]"):null;if(a){var c=a.getAttribute("data-del");O(L().filter(function(r){return r.id!==c})),T(),n.stopPropagation();return}var d=n.target.closest?n.target.closest(".hrow"):null;if(d){var i=d.getAttribute("data-id"),s=L().filter(function(r){return r.id===i})[0];if(s){p=s,N(s);try{o("admIssued").scrollIntoView({behavior:"smooth",block:"start"})}catch(r){}}}}),o("admHist").addEventListener("keydown",function(n){if(n.key==="Enter"){var a=n.target.closest?n.target.closest(".hrow"):null;a&&n.target===a&&a.click()}})}function F(){ut();var t=!1;try{t=sessionStorage.getItem(U)==="1"}catch(e){}if(t)I();else{T();try{o("admPw").focus()}catch(e){}}}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",F):F()})();
+
+</script>
+</body>
+</html>
