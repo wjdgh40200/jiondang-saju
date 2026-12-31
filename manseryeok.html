@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#E6DFD0">
 <title>만세력 · 지온사주</title>
-<meta name="manseryeok-version" content="v8.2">
+<meta name="manseryeok-version" content="v8.3">
 <style>
 :root{
   color-scheme: light only;
@@ -1736,6 +1736,65 @@ body.v4-solo #v81wrap,body.compat-solo #v81wrap,body.naming-solo #v81wrap{displa
   .v82-val{font-size:11px;padding:0 6px}
   .v82-chip{font-size:10.2px;padding:0 5px}
   .v82-desc{font-size:11px}
+}
+</style>
+<style id="v83css">
+/* ── v8.3: 20~70세 평생 인연 타임라인 — 상단 요약 카드 ③ 확장 · 전체 연도 표 · 지난 해 흐린 칩 ── */
+.v83-legend{margin:0 0 3px;font-size:9.6px;font-weight:700;color:#9a7a3c;line-height:1.45;word-break:keep-all}
+.v83-legend small{font-size:8.4px;font-weight:800;color:#a8946e;margin-left:1px}
+.v83-star{color:#c47a26;font-weight:900}
+.v82-chip.past{border-style:dashed;border-color:#e2d2b4;background:#fbf6ec;color:#9a8560}
+.v82-chip.past.top{border-color:#d9b273;background:#fbf0d8;color:#8a6430}
+.v82-chip.past b{color:#c49a55}
+.v82-chip small{font-size:8.4px;font-weight:800;color:#a8946e;margin-left:2px;line-height:1}
+.v82-chip.cur{border-color:#c47a26;background:#fff1cf;box-shadow:inset 0 0 0 1px rgba(196,122,38,.22)}
+.v83-grp{margin:5px 0 0;padding:4px 0 1px;border-top:1px dashed #e6cfa0}
+.v83-grp .v82-chip{font-size:10.3px;padding:0 5px}
+.v83-band{margin:3px 0 0}
+.v83-band-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:1px 4px;margin:0 0 2px;line-height:1.3}
+.v83-band-t{font-size:10.8px;font-weight:900;color:#7a5220;letter-spacing:-.01em;white-space:nowrap}
+.v83-band-a{font-size:9.4px;font-weight:800;color:#a0854d;white-space:nowrap}
+.v83-band-c{margin-left:auto;font-size:9.4px;font-weight:800;color:#9a6a25;white-space:nowrap}
+.v83-tlbtn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin:7px 0 0;padding:6px 8px;border-radius:9px;border:1.5px solid #d9b273;background:#fffaf0;color:#7a4a12;font-family:inherit;font-size:11.8px;font-weight:900;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v83-tlbtn.on{background:#fbe8c3;border-color:#c47a26}
+.v83-tlbtn:active{transform:translateY(1px)}
+.v83-tlar{font-size:9px;line-height:1}
+.v83-tl{margin:6px 0 0;border-top:1px dashed #e6cfa0;padding-top:5px}
+.v83-tl[hidden]{display:none !important}
+.v83-tl-note{margin:0 0 4px;font-size:9.6px;font-weight:700;color:#9a7a3c;line-height:1.45;word-break:keep-all}
+.v83-tl-note b{font-weight:900;color:#8a5a1f}
+.v83-tl-head,.v83-tl-row{display:grid;grid-template-columns:34px 58px 26px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:2px 4px}
+.v83-tl-head{padding:2px 4px;font-size:9.2px;font-weight:900;color:#a0854d;border-bottom:1px solid #e6cfa0}
+.v83-tl-head span:nth-child(4),.v83-tl-head span:nth-child(5){text-align:right}
+.v83-tl-dec{margin:5px 0 0}
+.v83-tl-dh{display:flex;align-items:baseline;gap:5px;padding:1px 4px;font-size:10.2px;font-weight:900;color:#7a5220;background:#fbf1dd;border-radius:6px;line-height:1.55}
+.v83-tl-dh span{font-weight:800;color:#8a6430}
+.v83-tl-dh small{font-size:8.8px;font-weight:800;color:#a0854d}
+.v83-tl-row{padding:2px 4px;border-radius:6px;font-size:10.4px;font-weight:800;color:#4a3a22;line-height:1.5}
+.v83-tl-row.alt{background:#fdfaf2}
+.v83-tl-row.now{background:linear-gradient(180deg,#fdeac2,#f8d894);box-shadow:inset 0 0 0 1px #c47a26;color:#5c3607}
+.v83-tl-row .c-age{color:#8a5a1f;white-space:nowrap}
+.v83-tl-row .c-yr{white-space:nowrap;font-weight:900}
+.v83-tl-row .c-gz{color:#3d3644;font-weight:900;white-space:nowrap}
+.v83-now{display:inline-block;margin-left:2px;padding:0 3px;border-radius:4px;background:#c47a26;color:#fff;font-size:8px;font-weight:900;line-height:1.5;vertical-align:1px}
+.v83-tl-row .c-s{text-align:right;white-space:nowrap;font-weight:900}
+.v83-tl-row .c-s.pos{color:#166534}
+.v83-tl-row .c-s.pos.sp{color:#8a3d12}
+.v83-tl-row .c-s.zero{color:#cfc3aa;font-weight:700}
+.v83-tl-row .c-s.neg{color:#b34a3a;font-weight:800}
+.v83-tl-row.now .c-age,.v83-tl-row.now .c-gz{color:#5c3607}
+.v83-tl-row.now .c-s.pos{color:#7a3308}
+.v83-empty{margin:3px 0;font-size:10.4px;font-weight:800;color:#9a7a3c;line-height:1.45;word-break:keep-all}
+.v83-thint{margin-top:4px;padding:4px 7px;border-radius:7px;background:#fff7e6;border:1px dashed #e0bd7a;font-size:10.8px;font-weight:800;color:#7a5220;line-height:1.45;word-break:keep-all}
+@media (max-width:374px){
+  .v83-grp .v82-chip{font-size:9.7px;padding:0 4px}
+  .v83-band-t{font-size:10.2px}
+  .v83-band-c{font-size:8.9px}
+  .v83-tl-head,.v83-tl-row{grid-template-columns:30px 54px 24px minmax(0,1fr) minmax(0,1fr);gap:2px 3px}
+  .v83-tl-row{font-size:10px;padding:2px 3px}
+  .v83-tl-dh{font-size:9.8px}
+  .v83-tl-note,.v83-legend{font-size:9.2px}
+  .v83-tlbtn{font-size:11.2px}
 }
 </style>
 </head>
@@ -5927,7 +5986,7 @@ var MDesc = (function(){
       var cur = st.on ? Math.round(norm(-st.cur)) % 360 : 0;
       var h = '<div class="v74-cap">' + info.year + '년 ' + H[info.stem] + BH[info.branch] + ' 세운 · ' + cfg.basis + '</div>';
       h += '<div class="v74-badge' + (on ? '' : ' off') + '" id="' + P + 'badge" data-sev="' + curSev() + '">' + curBadgeText() + '</div>';
-      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="' + P + 'toggle" data-c' + P.slice(1) + 'toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver' + (P === "v79" ? ' v79-ver' : '') + '" title="만세력 v8.2">v8.2</span></div>';
+      h += '<div class="v74-btns"><button type="button" class="v74-btn' + (on ? ' on' : '') + '" id="' + P + 'toggle" data-c' + P.slice(1) + 'toggle="1" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? '⏹ 정지' : '🧭 실시간 나침반 켜기') + '</button><span class="v74-ver' + (P === "v79" ? ' v79-ver' : '') + '" title="만세력 v8.3">v8.3</span></div>';
       h += '<div class="v74-msg" id="' + P + 'msg" hidden></div>';
       var qs = [["북 0°",0],["동북 45°",45],["동 90°",90],["동남 135°",135],["남 180°",180],["남서 225°",225],["서 270°",270],["북서 315°",315]];
       var hd = Math.round(norm(-st.cur) / 45) % 8 * 45;
@@ -5970,7 +6029,7 @@ var MDesc = (function(){
     var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
     var rot = V74.curRotText();                                        /* v7.8: 바깥 원판 회전 = -H (OFF면 0) */
     var crot = String(-(+rot));                                        /* v7.8: 8방위 글자 역회전 = +H (0° 정립) */
-    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="8.2" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v8.2 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
+    var s = '<svg class="v59-svg v74-svg" id="v74svg" data-v="8.3" viewBox="0 0 320 320" role="img" aria-label="' + info.year + '년 이사 방위 나침반 (v8.3 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
     s += '<defs>';
     s += '<radialGradient id="v76face" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e1eee4"/></radialGradient>';
     s += '<linearGradient id="v76bezel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67c0ad"/><stop offset="48%" stop-color="#1f7a6f"/><stop offset="100%" stop-color="#2a8f83"/></linearGradient>';
@@ -7738,7 +7797,7 @@ var V60 = (function(){
     var sub  = ["#8a939e", "#d6f0e9", "#5c3d08", "#ffe2da"];
     var rot = V79.curRotText();                                        /* v7.9: 바깥 원판 회전 = -H (OFF면 0) */
     var crot = String(-(+rot));                                        /* v7.9: 8방위 글자 역회전 = +H (0° 정립) */
-    var s = '<svg class="v59-svg v74-svg v79-svg" id="v60svg" data-v="8.2" viewBox="0 0 320 320" role="img" aria-label="' + year + '년 신혼집 방위 나침반 (v8.2 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
+    var s = '<svg class="v59-svg v74-svg v79-svg" id="v60svg" data-v="8.3" viewBox="0 0 320 320" role="img" aria-label="' + year + '년 신혼집 방위 나침반 (v8.3 정면 고정 화살표 · 원판 회전)" xmlns="http://www.w3.org/2000/svg">';
     s += '<defs>';
     s += '<radialGradient id="v79face" cx="50%" cy="38%" r="68%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#fffdf6"/><stop offset="100%" stop-color="#e1eee4"/></radialGradient>';
     s += '<linearGradient id="v79bezel" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67c0ad"/><stop offset="48%" stop-color="#1f7a6f"/><stop offset="100%" stop-color="#2a8f83"/></linearGradient>';
@@ -7912,6 +7971,8 @@ var V60 = (function(){
 /* ══════════════════════════════════════════════════════════════════
    v8.1: 💍 배우자·자녀 인연 — 원국 경향 정밀 분석 (외부 API 0 · MR 엔진 100% 연동)
    v8.2: ✨ 「한눈에 보는 3가지 답」 — 패널 최상단 요약 카드(배우자 인연 유무 · 자녀 수 참고 범위 · 유력 시기 TOP 3)
+   v8.3: 📅 「평생 인연 강했던 해 (전 구간)」 — 세는나이 20~70세 전 구간 타임라인(청년·중년 / 45세 이후) · 배우자 인연 유무 판정 보정
+         · 📅 20~70세 전체 연도 보기 접기/펼치기 표 · 45세 이상 문맥 부기
    · 배우자성(남 재성 · 여 관성) · 자녀성(여 식상 · 남 관성) 표면 노출 vs 지장간 암장
    · 배우자궁(일지) · 자녀궁(시주) 충·형·원진·공망 + 간여지동
    · 구조(상관견관 · 식상 태과 · 군겁쟁재 · 비겁·인성 태과 · 편인도식) · 조후 극단(조열·한습)
@@ -8135,10 +8196,13 @@ var MInyeon = (function(){
     if (str.gungeopJaengjae) spCaution.push("군겁쟁재");
     if (ss.overlap) spCaution.push("화개살 중첩");
     if (sp.nExposed === 0) spCaution.push(sp.nHidden > 0 ? "배우자성 지장간 암장만" : "배우자성 원국 미출현");
+    /* v8.3 판정 보정: 배우자성 표면 노출 ≥ 2자리 → 안정(있음·뚜렷함) / 1자리 & 감점 없음 → 안정 /
+       1자리 & 감점 있음 → 만혼·변동 참고 / 0자리(암장만·미출현) → 숨어 있음 · 보완 참고. 독립 성향(간여지동·비겁인성 태과·고란살)은 그대로 최우선 */
     var spBadge, spCls;
     if (indep.length){ spBadge = "독립 성향 강함"; spCls = "self"; }
-    else if (spCaution.length){ spBadge = "만혼·변동 참고"; spCls = "warn"; }
-    else { spBadge = "안정"; spCls = "ok"; }
+    else if (sp.nExposed >= 2 || (sp.nExposed === 1 && spCaution.length === 0)){ spBadge = "안정"; spCls = "ok"; }
+    else if (sp.nExposed === 1){ spBadge = "만혼·변동 참고"; spCls = "warn"; }
+    else { spBadge = "숨어 있음 · 보완 참고"; spCls = "info"; }
 
     /* 자녀 배지: 세심한 관리 참고 / 늦은 인연 참고 / 순조 */
     var cdMgmt = [];
@@ -8219,7 +8283,7 @@ var MInyeon = (function(){
     return out.join("·");
   }
 
-  function timingHtml(t, group){
+  function timingHtml(t, group, hint){
     var h = "";
     h += '<div class="v81-txt"><b>현재 대운</b> — ';
     if (!t.dd) h += '대운 전';
@@ -8238,7 +8302,15 @@ var MInyeon = (function(){
       '<div class="v81-txt">작은 글씨 = 그 해에 들어오는 ' + esc(group) + '</div>';
     }
     h += '</div>';
+    if (hint) h += '<div class="v81-txt v83-thint">' + esc(hint) + '</div>';
     return h;
+  }
+
+  /* v8.3: 45세 이상 구간 문맥 — 하단 상세 카드의 '인연 보완 시기'가 전 구간 타임라인과 어긋나지 않게 */
+  function timingHint(ch, kind){
+    if (!ch || ch.curAge < 45) return "";
+    if (kind === "sp") return "45세 이상 구간 — 이 시기의 배우자 인연은 새 만남보다 부부 화합·가정 경사 흐름으로 함께 읽습니다(참고).";
+    return "45세 이상 구간 — 이 시기의 자녀 인연은 출산보다 자녀 경사·손주 인연 흐름으로 함께 읽습니다(참고).";
   }
 
   function spouseCardHtml(ch, an){
@@ -8251,6 +8323,12 @@ var MInyeon = (function(){
             (an.spCaution.length ? "함께 참고: " + compactList(an.spCaution) : "배우자궁 충·형·원진·공망은 없습니다.");
     } else if (an.spCls === "warn"){
       key = compactList(an.spCaution) + " — 인연이 늦게 드러나거나 흐름이 바뀌기 쉬운 자리(참고).";
+    } else if (an.spCls === "info"){
+      key = an.sp.nHidden > 0
+        ? "배우자성이 지장간에만 암장(" + an.sp.nHidden + "자리) — 대운·세운에서 드러날 때 인연이 보완되는 흐름(참고)."
+        : "원국에 배우자성이 드러나지 않음 — 대운·세운 흐름에서 보완됩니다(참고).";
+    } else if (an.spCaution.length){
+      key = "배우자성 " + an.sp.nExposed + "자리 노출 — 인연이 또렷한 편. 함께 참고: " + compactList(an.spCaution) + ".";
     } else {
       key = "배우자성 " + an.sp.nExposed + "자리 노출 · 배우자궁과 구조가 무난 — 안정적인 인연 흐름.";
     }
@@ -8302,7 +8380,7 @@ var MInyeon = (function(){
 
     /* ⑤ 인연 보완 시기 */
     h += '<div class="v81-row"><div class="v81-row-l">인연 보완 시기<small>대운 · 세운</small></div><div class="v81-row-c">' +
-         timingHtml(an.spTiming, an.spGroup) + '</div></div>';
+         timingHtml(an.spTiming, an.spGroup, timingHint(ch, "sp")) + '</div></div>';
     h += '</div>';
     return h;
   }
@@ -8368,7 +8446,7 @@ var MInyeon = (function(){
 
     /* ④ 인연 보완 시기 */
     h += '<div class="v81-row"><div class="v81-row-l">인연 보완 시기<small>대운 · 세운</small></div><div class="v81-row-c">' +
-         timingHtml(an.cdTiming, an.cdGroup) + '</div></div>';
+         timingHtml(an.cdTiming, an.cdGroup, timingHint(ch, "cd")) + '</div></div>';
     h += '</div>';
     return h;
   }
@@ -8378,20 +8456,31 @@ var MInyeon = (function(){
      전통 명리 참고치 — 단정 문구 금지, 외부 API 0건. */
   var V82_DISC = "※ 전통 명리 기반 경향·참고 범위이며, 실제는 배우자 사주·환경·선택에 따라 달라집니다.";
 
-  /* ① 배우자 인연 유무 */
+  /* ① 배우자 인연 유무 — v8.3 판정 보정
+     · 표면 노출 ≥ 2자리 → 있음 · 뚜렷함 (감점 요인은 "다만 …" 부드러운 한 줄로)
+     · 표면 노출 1자리 & 감점 없음 → 있음 · 뚜렷함
+     · 표면 노출 1자리 & 감점 있음 → 있음 · 신중·만혼 참고
+     · 표면 노출 0자리 (암장만 / 미출현) → 숨어 있음 · 대운/세운 보완 */
   function spouseSummary(an){
-    if (an.sp.nExposed === 0){
+    var n = an.sp.nExposed;
+    if (n === 0){
       var d = an.sp.nHidden > 0
         ? "배우자성(" + (an.isF ? "관성" : "재성") + ")이 지장간에만 암장 — 대운·세운에서 드러날 때 인연이 보완됩니다."
         : "원국에 배우자성이 직접 드러나지 않음 — 대운·세운 흐름에서 보완됩니다.";
       return { cls:"hidden", label:"숨어 있음 · 대운/세운 보완", desc:d };
     }
-    if (an.spCls === "ok"){
-      return { cls:"clear", label:"있음 · 뚜렷함",
-        desc:"배우자성 " + an.sp.nExposed + "자리 노출 · 배우자궁과 구조가 무난 — 인연이 또렷하게 드러나는 편." };
+    var whyList = an.spCaution.concat(an.indep);
+    var why = compactList(whyList);
+    if (n >= 2){
+      var d2 = "배우자성 " + n + "자리 노출 — 인연이 또렷하게 드러나는 편.";
+      if (whyList.length) d2 += " 다만 " + why + " — 주관·독립 성향이 뚜렷해 균형 맞추기 참고.";
+      return { cls:"clear", label:"있음 · 뚜렷함", desc:d2 };
     }
-    var why = compactList(an.spCaution.concat(an.indep));
-    return { cls:"careful", label:"있음 · 만혼·신중형",
+    if (!whyList.length){
+      return { cls:"clear", label:"있음 · 뚜렷함",
+        desc:"배우자성 1자리 노출 · 배우자궁과 구조가 무난 — 인연이 또렷하게 드러나는 편." };
+    }
+    return { cls:"careful", label:"있음 · 신중·만혼 참고",
       desc:why + " — 인연이 늦게 드러나거나 신중하게 고르는 흐름(참고)." };
   }
 
@@ -8423,8 +8512,11 @@ var MInyeon = (function(){
     return { score:score, level:level, label:label, basis:pre + basis.join(" · ") };
   }
 
-  /* ③ 가장 유력한 시기 TOP 3 — 향후 10년 세운 점수화 (연도순 아님 · 점수순, 동점이면 빠른 해) */
-  function timingTop3(ch, an, kind){
+  /* ③ v8.3: 20~70세 평생 전 구간 인연 타임라인
+     점수식은 v8.2와 동일 — 천간 +3 / 지지 정기 +2 / 지장간만 +1 / 정성 +1 /
+     궁 합(천간합·육합·삼합) +2 / 궁 충·형 -1 / 대운 보완 +1.
+     각 해의 세운(MR.seunAt)과 그 해 기준 대운(MR.daeunIdxAtYear)을 사용, MR 범위(1900~2050) 안으로 클램프. */
+  function yearScore(ch, an, kind, y){
     var isSP = (kind === "sp");
     var group = isSP ? an.spGroup : an.cdGroup;
     var jeongTg = isSP ? (an.isF ? "정관" : "정재") : (an.isF ? "식신" : "정관");
@@ -8432,70 +8524,169 @@ var MInyeon = (function(){
     var palStem = isSP ? ch.dayStem : (an.timeKnown ? ch.pillars[0].stem : null);
     var palBranch = isSP ? ch.dayBranch : (an.timeKnown ? ch.pillars[0].branch : null);
     var allBr = ch.pillars.filter(function(p){ return !p.hollow; }).map(function(p){ return p.branch; });
-    var out = [];
-    for (var y = ch.curYear; y <= ch.curYear + 9; y++){
-      var sl = MR.seunAt(ch, y);
-      var sc = 0, why = [];
-      var stg = MR.tenGod(ds, sl.stem);
-      if (GROUP[stg] === group){ sc += 3; why.push("천간 " + H[sl.stem] + "(" + stg + ") +3"); }
-      var jg = MR.jeonggi(sl.branch);
-      var btg = MR.tenGod(ds, jg);
-      var jjHits = [];
-      MR.JJG[sl.branch].forEach(function(x){
-        if (x == null || x === jg) return;
-        var t = MR.tenGod(ds, x);
-        if (GROUP[t] === group && jjHits.indexOf(t) < 0) jjHits.push(t);
+    var sl = MR.seunAt(ch, y);
+    var sc = 0, why = [];
+    var stg = MR.tenGod(ds, sl.stem);
+    if (GROUP[stg] === group){ sc += 3; why.push("천간 " + H[sl.stem] + "(" + stg + ") +3"); }
+    var jg = MR.jeonggi(sl.branch);
+    var btg = MR.tenGod(ds, jg);
+    var jjHits = [];
+    MR.JJG[sl.branch].forEach(function(x){
+      if (x == null || x === jg) return;
+      var t = MR.tenGod(ds, x);
+      if (GROUP[t] === group && jjHits.indexOf(t) < 0) jjHits.push(t);
+    });
+    if (GROUP[btg] === group){ sc += 2; why.push("지지 " + BH[sl.branch] + "(" + btg + ") +2"); }
+    else if (jjHits.length){ sc += 1; why.push("지장간 " + jjHits.join("·") + " +1"); }
+    var hasJeong = (stg === jeongTg) || (btg === jeongTg) || jjHits.indexOf(jeongTg) >= 0;
+    if (hasJeong){ sc += 1; why.push("정성 " + jeongTg + " +1"); }
+    if (palBranch != null){
+      if (palStem != null && MR.stemHap(sl.stem, palStem)){ sc += 2; why.push("천간합 " + H[sl.stem] + H[palStem] + " +2"); }
+      var hapS = null, chungS = null;
+      MR.branchRels(sl.branch, palBranch, allBr.concat([sl.branch])).forEach(function(r){
+        if ((r.t === "육합" || r.t === "삼합") && !hapS) hapS = r.s;
+        if ((r.t === "충" || r.t === "형") && !chungS) chungS = r.s;
       });
-      if (GROUP[btg] === group){ sc += 2; why.push("지지 " + BH[sl.branch] + "(" + btg + ") +2"); }
-      else if (jjHits.length){ sc += 1; why.push("지장간 " + jjHits.join("·") + " +1"); }
-      var hasJeong = (stg === jeongTg) || (btg === jeongTg) || jjHits.indexOf(jeongTg) >= 0;
-      if (hasJeong){ sc += 1; why.push("정성 " + jeongTg + " +1"); }
-      if (palBranch != null){
-        if (palStem != null && MR.stemHap(sl.stem, palStem)){ sc += 2; why.push("천간합 " + H[sl.stem] + H[palStem] + " +2"); }
-        var hapS = null, chungS = null;
-        MR.branchRels(sl.branch, palBranch, allBr.concat([sl.branch])).forEach(function(r){
-          if ((r.t === "육합" || r.t === "삼합") && !hapS) hapS = r.s;
-          if ((r.t === "충" || r.t === "형") && !chungS) chungS = r.s;
-        });
-        if (hapS){ sc += 2; why.push(hapS + " +2"); }
-        if (chungS){ sc -= 1; why.push(chungS + " -1"); }
-      }
-      var di = MR.daeunIdxAtYear(ch, y);
-      if (di >= 0){
-        var dd = ch.daeun.list[di];
-        var ddJg = MR.jeonggi(dd.branch);
-        var ddHit = GROUP[MR.tenGod(ds, dd.stem)] === group || GROUP[MR.tenGod(ds, ddJg)] === group ||
-          MR.JJG[dd.branch].some(function(x){ return x != null && x !== ddJg && GROUP[MR.tenGod(ds, x)] === group; });
-        if (ddHit){ sc += 1; why.push("대운 " + H[dd.stem] + BH[dd.branch] + " +1"); }
-      }
-      out.push({ year:y, age:y - ch.birthYear + 1, gz:H[sl.stem] + BH[sl.branch], score:sc, why:why });
+      if (hapS){ sc += 2; why.push(hapS + " +2"); }
+      if (chungS){ sc -= 1; why.push(chungS + " -1"); }
     }
+    var di = MR.daeunIdxAtYear(ch, y);
+    if (di >= 0){
+      var dd = ch.daeun.list[di];
+      var ddJg = MR.jeonggi(dd.branch);
+      var ddHit = GROUP[MR.tenGod(ds, dd.stem)] === group || GROUP[MR.tenGod(ds, ddJg)] === group ||
+        MR.JJG[dd.branch].some(function(x){ return x != null && x !== ddJg && GROUP[MR.tenGod(ds, x)] === group; });
+      if (ddHit){ sc += 1; why.push("대운 " + H[dd.stem] + BH[dd.branch] + " +1"); }
+    }
+    return { year:y, age:y - ch.birthYear + 1, gz:H[sl.stem] + BH[sl.branch], score:sc, why:why };
+  }
+
+  /* 향후 10년(올해~+9) TOP 3 — v8.2 호환 (연도순 아님 · 점수순, 동점이면 빠른 해) */
+  function timingTop3(ch, an, kind){
+    var out = [];
+    for (var y = ch.curYear; y <= ch.curYear + 9; y++) out.push(yearScore(ch, an, kind, y));
     out.sort(function(a, b){ return b.score - a.score || a.year - b.year; });
     return out.slice(0, 3);
   }
 
-  function summaryOf(ch){
-    var an = analyze(ch);
-    return { spouse:spouseSummary(an), child:childSummary(ch, an),
-             spTop:timingTop3(ch, an, "sp"), cdTop:timingTop3(ch, an, "cd") };
+  /* 20~70세 = 세는나이 20세(출생연도+19) ~ 70세(출생연도+69) · MR 계산 범위 1900~2050 클램프 */
+  function ageSpan(ch){
+    var y0 = Math.max(1900, ch.birthYear + 19), y1 = Math.min(2050, ch.birthYear + 69);
+    return { y0:y0, y1:y1, ok:(y0 <= y1) };
+  }
+  function rangeTop3(arr, a0, a1){
+    var sub = arr.filter(function(x){ return x.age >= a0 && x.age <= a1 && x.score > 0; });
+    sub.sort(function(a, b){ return b.score - a.score || a.year - b.year; });
+    return sub.slice(0, 3);
+  }
+  function timelineOf(ch, an){
+    var rg = ageSpan(ch);
+    var spAll = [], cdAll = [];
+    if (rg.ok){
+      for (var y = rg.y0; y <= rg.y1; y++){
+        spAll.push(yearScore(ch, an, "sp", y));
+        cdAll.push(yearScore(ch, an, "cd", y));
+      }
+    }
+    var earlyN = 0, lateN = 0;
+    spAll.forEach(function(x){ if (x.age <= 44) earlyN++; else lateN++; });
+    var lastAge = rg.ok ? (rg.y1 - ch.birthYear + 1) : 0;
+    return {
+      ok:rg.ok, y0:rg.y0, y1:rg.y1, curYear:ch.curYear, curAge:ch.curAge, birthYear:ch.birthYear,
+      lastAge:lastAge, earlyN:earlyN, lateN:lateN, spAll:spAll, cdAll:cdAll,
+      spEarly:rangeTop3(spAll, 20, 44), spLate:rangeTop3(spAll, 45, 70),
+      cdEarly:rangeTop3(cdAll, 20, 44), cdLate:rangeTop3(cdAll, 45, 70)
+    };
   }
 
-  function topChipsHtml(top){
+  function summaryOf(ch){
+    var an = analyze(ch);
+    var tl = timelineOf(ch, an);
+    return { spouse:spouseSummary(an), child:childSummary(ch, an),
+             spTop:timingTop3(ch, an, "sp"), cdTop:timingTop3(ch, an, "cd"), tl:tl };
+  }
+
+  /* 연도 칩 — 형식 "1993년 (26세) · 癸酉" · ★ 최상위 · 지난 해는 흐린 톤 + "지난" 표시 */
+  function bandChipsHtml(list, curYear, nYears){
+    if (!list.length){
+      return '<div class="v83-empty">' +
+        (nYears ? '이 구간에는 뚜렷한 가산 해가 없습니다 — 대운·환경 흐름과 함께 보세요.' : '계산 범위(2050년) 밖이라 이 구간은 표시하지 않습니다.') +
+        '</div>';
+    }
     var h = '<div class="v82-chips">';
-    top.forEach(function(x, i){
+    list.forEach(function(x, i){
       var lead = (i === 0 && x.score > 0);
-      h += '<span class="v82-chip' + (lead ? ' top' : '') + '" title="' +
-           esc(x.why.length ? ("점수 " + x.score + " · " + x.why.join(" · ")) : "뚜렷한 가산 없음(참고)") + '">' +
-           x.year + '년 (' + x.age + '세) · ' + x.gz + (lead ? ' <b>★</b>' : '') + '</span>';
+      var past = x.year < curYear, now = x.year === curYear;
+      var cls = 'v82-chip' + (lead ? ' top' : '') + (past ? ' past' : '') + (now ? ' cur' : '');
+      var tip = (past ? '지난 해 · ' : '') + '점수 ' + x.score + ' · ' + x.why.join(' · ');
+      h += '<span class="' + cls + '" data-year="' + x.year + '" title="' + esc(tip) + '">' +
+           x.year + '년 (' + x.age + '세) · ' + x.gz + (past ? '<small>지난</small>' : '') + (lead ? ' <b>★</b>' : '') + '</span>';
     });
     return h + '</div>';
+  }
+
+  function bandHtml(title, rangeTxt, ctx, list, curYear, nYears){
+    return '<div class="v83-band"><div class="v83-band-h"><span class="v83-band-t">' + esc(title) + '</span>' +
+           '<span class="v83-band-a">' + esc(rangeTxt) + '</span>' +
+           '<span class="v83-band-c">' + esc(ctx) + '</span></div>' +
+           bandChipsHtml(list, curYear, nYears) + '</div>';
+  }
+
+  /* 📅 20~70세 전체 연도 표 — 10년 단위 묶음 · 현재 해(2026년) 행 하이라이트 */
+  function scoreCell(x, kind){
+    if (!x) return '<span class="c-s zero">–</span>';
+    var cls = x.score > 0 ? 'pos' : (x.score < 0 ? 'neg' : 'zero');
+    var txt = x.score === 0 ? '–' : (x.score > 0 ? '+' + x.score : String(x.score));
+    var tip = (kind === 'sp' ? '배우자성' : '자녀성') + ' 점수 ' + x.score + (x.why.length ? ' · ' + x.why.join(' · ') : ' · 가산 없음');
+    return '<span class="c-s ' + cls + ' ' + kind + '" title="' + esc(tip) + '">' + txt + '</span>';
+  }
+  function timelineHtml(ch, tl){
+    if (!tl || !tl.ok) return '<div class="v83-empty">20~70세 구간이 계산 범위(1900~2050년) 밖입니다.</div>';
+    var curY = tl.curYear;
+    var byY = {};
+    tl.spAll.forEach(function(x){ byY[x.year] = { sp:x }; });
+    tl.cdAll.forEach(function(x){ (byY[x.year] = byY[x.year] || {}).cd = x; });
+    var curIn = (curY >= tl.y0 && curY <= tl.y1);
+    var leadNote = curIn
+      ? '<b>현재 ' + tl.curAge + '세(' + curY + '년)</b> 줄은 노란색으로 표시했습니다.'
+      : '<b>현재 ' + tl.curAge + '세(' + curY + '년)</b>는 20~70세 구간 밖입니다 — 아래 표는 세는나이 20~70세 전체 연도입니다.';
+    var h = '<div class="v83-tl-note">' + leadNote + ' 💍 배우자성 · 👶 자녀성 점수 = 그 해 세운과 그 해 대운에서 들어오는 기운의 크기입니다(높을수록 강함 · 옅은 – 는 가산 없음).</div>';
+    h += '<div class="v83-tl-head"><span>나이</span><span>연도</span><span>간지</span><span>💍 배우자</span><span>👶 자녀</span></div>';
+    var decades = {}, order = [];
+    for (var y = tl.y0; y <= tl.y1; y++){
+      var age = y - ch.birthYear + 1;
+      var dk = Math.floor(age / 10) * 10;
+      if (!decades[dk]){ decades[dk] = []; order.push(dk); }
+      decades[dk].push(y);
+    }
+    order.forEach(function(dk){
+      var ys = decades[dk];
+      var a0 = ys[0] - ch.birthYear + 1, a1 = ys[ys.length - 1] - ch.birthYear + 1;
+      h += '<div class="v83-tl-dec" data-d="' + dk + '">';
+      h += '<div class="v83-tl-dh"><b>' + (a0 === a1 ? a0 + '세' : dk + '대') + '</b><span>' + (a0 === a1 ? String(ys[0]) : (ys[0] + '~' + ys[ys.length - 1])) + '</span>' +
+           (a0 === a1 ? '' : '<small>' + a0 + '~' + a1 + '세</small>') + '</div>';
+      ys.forEach(function(yy, i){
+        var e = byY[yy] || {};
+        var ag = yy - ch.birthYear + 1;
+        var now = (yy === curY);
+        var gz = (e.sp || e.cd) ? (e.sp || e.cd).gz : '';
+        h += '<div class="v83-tl-row' + (now ? ' now' : (i % 2 ? ' alt' : '')) + '" data-y="' + yy + '">' +
+             '<span class="c-age">' + ag + '세</span>' +
+             '<span class="c-yr">' + yy + (now ? '<span class="v83-now">현재</span>' : '') + '</span>' +
+             '<span class="c-gz">' + gz + '</span>' +
+             scoreCell(e.sp, 'sp') + scoreCell(e.cd, 'cd') + '</div>';
+      });
+      h += '</div>';
+    });
+    return h;
   }
 
   function summaryHtml(ch, an){
     var sp = spouseSummary(an);
     var cd = childSummary(ch, an);
-    var spTop = timingTop3(ch, an, "sp");
-    var cdTop = timingTop3(ch, an, "cd");
+    var tl = timelineOf(ch, an);
+    var cy = ch.curYear;
+    var lateRange = (tl.lateN > 0 && tl.lastAge < 70) ? ('45~70세 · ' + tl.y1 + '년(' + tl.lastAge + '세)까지') : '45~70세';
     var h = '<div class="v82-sum" id="v82sum">';
     h += '<div class="v82-sum-h"><span class="v82-sum-t"><span aria-hidden="true">🌟</span> 한눈에 보는 3가지 답</span><span class="v82-sum-b">원국 자동 요약</span></div>';
 
@@ -8507,10 +8698,21 @@ var MInyeon = (function(){
          '<span class="v82-val ' + cd.level + '" id="v82cdval">' + esc(cd.label + ' (참고)') + '</span></div>' +
          '<div class="v82-desc" id="v82cddesc">' + esc(cd.basis) + '</div></div>';
 
-    h += '<div class="v82-item" id="v82row3"><div class="v82-item-h"><span class="v82-num">3</span><span class="v82-lbl"><span aria-hidden="true">📅</span> 가장 유력한 시기 TOP 3</span>' +
-         '<span class="v82-note">점수순 · ★ 최상위</span></div>' +
-         '<div class="v82-sub">결혼·만남</div>' + topChipsHtml(spTop) +
-         '<div class="v82-sub">자녀 인연' + (an.timeKnown ? '' : '<small>시간 미입력 · 시지 반영 생략</small>') + '</div>' + topChipsHtml(cdTop) +
+    h += '<div class="v82-item" id="v82row3"><div class="v82-item-h"><span class="v82-num">3</span><span class="v82-lbl"><span aria-hidden="true">📅</span> 평생 인연 강했던 해 (전 구간)</span>' +
+         '<span class="v82-note">20~70세 · 점수순 · ★ 최상위</span></div>' +
+         '<div class="v83-legend"><span class="v83-star">★</span> 구간 최상위 · 흐린 칩 <small>지난</small> = 지난 해 · 진한 칩 = 올해·앞으로</div>' +
+         '<div class="v83-grp" id="v83grpsp">' +
+           '<div class="v82-sub"><span aria-hidden="true">💍</span> 배우자·결혼 인연</div>' +
+           bandHtml('청년·중년 적기', '(20~44세)', '결혼·만남 적기', tl.spEarly, cy, tl.earlyN) +
+           bandHtml('45세 이후 흐름', '(' + lateRange + ')', '부부 화합·가정 경사 참고', tl.spLate, cy, tl.lateN) +
+         '</div>' +
+         '<div class="v83-grp" id="v83grpcd">' +
+           '<div class="v82-sub"><span aria-hidden="true">👶</span> 자녀 인연' + (an.timeKnown ? '' : '<small>시간 미입력 · 시지 반영 생략</small>') + '</div>' +
+           bandHtml('청년·중년 적기', '(20~44세)', '출산·자녀 인연 적기', tl.cdEarly, cy, tl.earlyN) +
+           bandHtml('45세 이후 흐름', '(' + lateRange + ')', '자녀 경사·손주 인연 참고', tl.cdLate, cy, tl.lateN) +
+         '</div>' +
+         '<button type="button" class="v83-tlbtn" id="v83tlbtn" aria-expanded="false" aria-controls="v83tl"><span aria-hidden="true">📅</span> 20~70세 전체 연도 보기 <span class="v83-tlar" aria-hidden="true">▾</span></button>' +
+         '<div class="v83-tl" id="v83tl" hidden>' + timelineHtml(ch, tl) + '</div>' +
          '</div>';
 
     h += '<div class="v82-disc" id="v82disc">' + esc(V82_DISC) + '</div>';
@@ -8527,7 +8729,8 @@ var MInyeon = (function(){
   }
 
   return { analyze: analyze, panelInner: panelInner, summaryOf: summaryOf, summaryHtml: summaryHtml, timingTop3: timingTop3, chartTally: chartTally, starScan: starScan,
-           palaceScan: palaceScan, timingScan: timingScan, childUnsungScan: childUnsungScan, sinsalScan: sinsalScan, johuOf: johuOf };
+           palaceScan: palaceScan, timingScan: timingScan, childUnsungScan: childUnsungScan, sinsalScan: sinsalScan, johuOf: johuOf,
+           yearScore: yearScore, timelineOf: timelineOf, timelineHtml: timelineHtml, timingHint: timingHint, ageSpan: ageSpan };
 })();
 
 
@@ -11005,6 +11208,17 @@ var MInyeon = (function(){
     applySoloClasses();
     if (S.chart) scrollResultTop();
   }
+  /* v8.3: 📅 20~70세 전체 연도 보기 접기/펼치기 */
+  function toggleTimeline(){
+    var btn = $("v83tlbtn"), box = $("v83tl");
+    if (!btn || !box) return;
+    var open = box.hidden;
+    box.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.classList.toggle("on", open);
+    var ar = btn.querySelector(".v83-tlar");
+    if (ar) ar.textContent = open ? "▴" : "▾";
+  }
   function runCompat(){
     var err = $("cErr"); if (err) err.textContent = "";
     if (!S.chart || !$("cY")) return;
@@ -11825,6 +12039,8 @@ var MInyeon = (function(){
     /* v8.1: 💍 배우자·자녀 인연 버튼 · 패널 닫기 */
     if (e.target.closest("#v81btn")){ setInyeonOpen(!S.inyeonOpen); return; }
     if (e.target.closest("#v81close")){ setInyeonOpen(false); return; }
+    /* v8.3: 📅 20~70세 전체 연도 보기 접기/펼치기 */
+    if (e.target.closest("#v83tlbtn")){ toggleTimeline(); return; }
     /* v6.8: ✍️ 작명 버튼 · 작명 패널 내부 클릭 위임 */
     if (e.target.closest("#v68namebtn")){ setNamingOpen(!S.namingOpen); return; }
     if (namingClick(e)) return;
@@ -11959,7 +12175,7 @@ var MInyeon = (function(){
   }
 
   /* 테스트용 노출 (화면에는 영향 없음) */
-  window.__MRUI = { S:S, F:F, go:go, setCompatOpen:setCompatOpen, setNamingOpen:setNamingOpen, MInyeon:MInyeon, setInyeonOpen:setInyeonOpen, closeInyeon:closeInyeon, setNamingTab:setNamingTab, setNamingMode:setNamingMode, setNameTarget:setNameTarget, V74:MDesc.V74, V79:MDesc.V79, V68:V68, v68Calc:v68Calc, v68SoundInfo:v68SoundInfo, v68Suri:V68_SURI, v68H:V68_H, v68Sur:V68_SUR, v68LackOf:v68LackOf, v68ShopInner:v68ShopInner };
+  window.__MRUI = { S:S, F:F, go:go, setCompatOpen:setCompatOpen, setNamingOpen:setNamingOpen, MInyeon:MInyeon, setInyeonOpen:setInyeonOpen, closeInyeon:closeInyeon, toggleTimeline:toggleTimeline, setNamingTab:setNamingTab, setNamingMode:setNamingMode, setNameTarget:setNameTarget, V74:MDesc.V74, V79:MDesc.V79, V68:V68, v68Calc:v68Calc, v68SoundInfo:v68SoundInfo, v68Suri:V68_SURI, v68H:V68_H, v68Sur:V68_SUR, v68LackOf:v68LackOf, v68ShopInner:v68ShopInner };
 })();
 
 </script>
