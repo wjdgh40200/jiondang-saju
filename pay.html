@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="supported-color-schemes" content="light">
 <title>지온사주 사주 리포트 — 주제별 사주 풀이 · 궁합 · 오늘·내일의 운세 (무료)</title>
-<meta name="description" content="지온사주 사주 리포트 — 주제를 골라 보는 사주 풀이(1개 3,900원 · 최대 30,000원), 궁합 보기 3,900원, 오늘·내일의 운세 무료. 계좌이체, 카카오톡 1:1 상담으로 결제.">
+<meta name="description" content="지온사주 사주 리포트 — 주제를 골라 보는 사주 풀이(1개 3,900원 · 최대 30,000원), 궁합 보기 3,900원, 오늘·내일의 운세 무료. 계좌이체로 결제하고 입금 후 주문을 접수하면 휴대폰 문자로 6자리 확인 코드를 보내드립니다.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -833,26 +833,56 @@
   .paynote{margin:8px 0 0; font-size:11.5px; color:var(--ink-soft); line-height:1.6; word-break:keep-all}
   .paynote b{color:var(--ink-mid)}
 
-  /* ── v22: 이용 방법 3단계 / 6자리 확인 코드 (v30: 선택 버튼·카카오톡 라디오 칸 제거) ── */
+  /* ── v22: 이용 방법 3단계 / 6자리 확인 코드 (v30: 선택 버튼·라디오 칸 제거) ── */
   .payguide .pg-name{margin:2px 0 0; color:var(--ink-mid)}
   .payguide .pg-sub{margin:5px 0 0; font-size:11.5px; color:var(--ink-soft)}
   .payguide .pg-link{display:inline-block; margin-left:2px; padding:4px 10px; font-size:11.5px; text-decoration:none; color:var(--ink); background:var(--card-2); border:1px solid var(--line-2); border-radius:999px}
-  /* ── v23: 카카오톡 안내 박스 — 📋 주문 내역 복사 · 💬 지온사주 방 열기 버튼(항상 표시) ── */
-  .pay-kakao{margin-top:8px}
-  .pay-kakao .pg-note{margin:2px 0 0; font-size:11.5px; color:var(--ink-soft); line-height:1.55}
-  .pk-acts{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:9px 0 0}
-  .pk-btn{
-    appearance:none; cursor:pointer; text-decoration:none; font:inherit; font-weight:700;
-    display:flex; align-items:center; justify-content:center; gap:4px; text-align:center;
-    min-height:44px; padding:9px 6px; border-radius:10px; line-height:1.3;
-    font-size:12.5px; letter-spacing:-.01em; word-break:keep-all;
-    border:1px solid rgba(223,185,107,.55); background:var(--card-2); color:var(--ink);
+  /* ── v50: 주문 접수 — ① 입금자명 ② 코드 받으실 휴대폰 번호 두 칸 + 큰 접수 버튼(어르신도 쉽게) ── */
+  .payorder{margin-top:10px; padding:12px 13px 13px; border:1.5px solid var(--gold-2); background:var(--tint)}
+  .payorder .pg-title{font-size:15px; line-height:1.3; margin:0; display:flex; align-items:center; gap:5px}
+  .payorder .pg-note{margin:4px 0 0; font-size:12.5px; color:var(--ink-mid); line-height:1.55}
+  .payorder[hidden]{display:none}
+  .po-field{margin-top:12px}
+  .po-label{display:block; margin:0 0 6px; font-size:15px; font-weight:800; color:var(--ink); line-height:1.35; letter-spacing:-.01em}
+  .po-label .po-num{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; margin-right:5px; border-radius:50%; background:linear-gradient(180deg,#F0D28F,#CFA657); color:#231A08; font-size:13px; font-weight:800; vertical-align:1px}
+  .po-label small{display:block; margin-top:2px; font-size:12px; font-weight:500; color:var(--ink-soft); line-height:1.45}
+  .po-input{
+    display:block; width:100%; box-sizing:border-box; min-height:50px;
+    padding:12px 14px; font:inherit; font-size:16px; line-height:1.35; font-weight:600;
+    color:var(--ink); background:var(--card); border:1.5px solid var(--line-2); border-radius:11px;
+    -webkit-appearance:none; appearance:none; letter-spacing:0;
   }
-  .pk-btn:active{transform:translateY(1px)}
-  .pk-btn.copy{border-color:rgba(223,185,107,.72); background:rgba(223,185,107,.12)}
-  .pk-btn.copy.done{background:linear-gradient(180deg,#F0D28F,#CFA657); border-color:#CFA657; color:#231A08}
-  .pk-btn.room{background:#FEE500; border-color:#E3CC00; color:#3C1E1E}
-  .pk-btn.room:active{background:#F4DC00}
+  .po-input::placeholder{color:var(--ink-soft); opacity:.78; font-weight:500; font-size:14.5px}
+  .po-input:focus{outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(223,185,107,.26)}
+  .po-input.bad{border-color:#D9432F; box-shadow:0 0 0 3px rgba(217,67,47,.18)}
+  .po-err{display:none; margin:6px 0 0; font-size:13px; font-weight:700; color:#D9432F; line-height:1.4}
+  .po-err.on{display:block}
+  .po-hp{position:absolute !important; left:-9999px !important; top:0 !important; width:1px !important; height:1px !important; opacity:0 !important; pointer-events:none !important}
+  .po-submit{
+    display:flex; align-items:center; justify-content:center; width:100%; min-height:52px;
+    margin:14px 0 0; padding:13px 12px; border:0; border-radius:12px;
+    appearance:none; cursor:pointer; font:inherit; font-size:17px; font-weight:800; letter-spacing:-.01em;
+    color:#231A08; background:linear-gradient(180deg,#F0D28F,#CFA657);
+    box-shadow:0 8px 18px -10px rgba(207,166,87,.9);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .po-submit:active{transform:translateY(1px)}
+  .po-submit:disabled{opacity:.65; cursor:default}
+  .po-status{display:none; margin:8px 0 0; font-size:13px; font-weight:700; line-height:1.5; color:#D9432F; text-align:center}
+  .po-status.on{display:block}
+  /* 접수 완료 — 큰 체크 표시 + 접수 요약 */
+  .paydone{margin-top:10px; padding:16px 14px 14px; border-radius:14px; border:1.5px solid var(--gold-2); background:var(--tint); text-align:center}
+  .paydone[hidden]{display:none}
+  .pd-check{width:58px; height:58px; margin:0 auto 8px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:34px; font-weight:800; line-height:1; color:#231A08; background:linear-gradient(180deg,#F0D28F,#CFA657)}
+  .pd-title{margin:0; font-family:Hahmlet, serif; font-size:20px; font-weight:700; color:var(--ink); line-height:1.3}
+  .pd-sub{margin:6px 0 0; font-size:13.5px; line-height:1.6; color:var(--ink-mid); word-break:keep-all}
+  .pd-sum{margin:12px 0 0; padding:0; border:1px solid var(--line-2); border-radius:11px; background:var(--card); text-align:left; overflow:hidden}
+  .pd-sum div{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:8px 11px; border-top:1px solid var(--line)}
+  .pd-sum div:first-child{border-top:0}
+  .pd-sum dt{flex:0 0 auto; font-size:12px; color:var(--ink-soft)}
+  .pd-sum dd{margin:0; font-size:13.5px; font-weight:700; color:var(--ink); text-align:right; word-break:break-all}
+  .pd-hint{margin:10px 0 0; font-size:12.5px; color:var(--ink-soft); line-height:1.55; word-break:keep-all}
+  .pd-hint b{color:var(--ink-mid)}
   .payhowto{
     margin:8px 0 0; padding:10px 12px 11px; border-radius:12px;
     border:1.5px solid var(--line-2); background:var(--card);
@@ -2073,7 +2103,7 @@ body.jb-open{overflow:hidden}
           <div class="bizref-body">
             <span>제1조(목적) 이 약관은 지온사주(이하 "회사")가 제공하는 사주 풀이·궁합 보기·오늘·내일의 운세·일운 달력 등 디지털 콘텐츠 서비스의 이용 조건과 절차를 정합니다.</span>
             <span>제2조(콘텐츠의 성격) 모든 풀이는 만세력에 근거한 참고·오락용 콘텐츠이며, 의료·법률·투자 등 전문적인 판단을 대신하지 않습니다.</span>
-            <span>제3조(요금 및 결제) 사주 풀이는 주제 1개당 3,900원(최대 30,000원 · 8개 이상 30,000원), 전체 사주 종합은 30,000원, 궁합 보기·일운 달력은 각 3,900원이며 오늘·내일의 운세는 무료입니다. 결제는 계좌이체 또는 카카오톡 1:1 상담으로 진행합니다.</span>
+            <span>제3조(요금 및 결제) 사주 풀이는 주제 1개당 3,900원(최대 30,000원 · 8개 이상 30,000원), 전체 사주 종합은 30,000원, 궁합 보기·일운 달력은 각 3,900원이며 오늘·내일의 운세는 무료입니다. 결제는 계좌이체로 진행하며, 입금 후 주문 접수에서 입금자명·휴대폰 번호를 남기면 입금 확인 뒤 그 연락처로 6자리 확인 코드를 문자로 보내드립니다.</span>
             <span>제4조(1회 결제권) 1회 결제로 결과를 열람하며, 결과지 저장·복사(내보내기) 전까지 같은 조건으로 다시 볼 수 있습니다. 내보내기 후에는 결제권이 사용 완료됩니다.</span>
             <span>제5조(환불) 열람·생성 전 또는 시스템 오류 시 전액 환불하고, 열람·PDF 저장 후 단순 변심은 환불하지 않습니다. 문의 후 1~3영업일 내 처리합니다.</span>
             <span>제6조(저작권) 콘텐츠의 저작권은 회사에 있으며, 무단 복제·배포·재판매를 금합니다.</span>
@@ -2083,10 +2113,10 @@ body.jb-open{overflow:hidden}
         </details>
         <details class="bizref"><summary>개인정보처리방침</summary>
           <div class="bizref-body">
-            <span>1. 수집 항목 — 생년월일·태어난 시각·성별·이름(선택), 결제·문의 시 연락처</span>
+            <span>1. 수집 항목 — 생년월일·태어난 시각·성별·이름(선택), 결제·주문 접수 시 입금자명·휴대폰 번호</span>
             <span>2. 수집 목적 — 사주 풀이 결과 생성, 결제·환불·문의 응대</span>
             <span>3. 보유 기간 — 서비스 제공 및 관계 법령에 따른 기간까지 (계약·결제 기록 5년, 소비자 불만 기록 3년)</span>
-            <span>4. 제3자 제공·처리 위탁 — 풀이 계산을 위한 만세력 API(saju-api.pages.dev)에 생년월일·시각·성별이 전송되며, 카카오톡 1:1 상담 이용 시 카카오㈜가 오픈채팅 서비스를 제공합니다.</span>
+            <span>4. 제3자 제공·처리 위탁 — 풀이 계산을 위한 만세력 API(saju-api.pages.dev)에 생년월일·시각·성별이 전송되며, 주문 접수 시 적은 입금자명·휴대폰 번호와 주문 내용은 주문 확인을 위해 Google 스프레드시트에 저장됩니다.</span>
             <span>5. 기기 저장 — 입력값과 최근 결과가 브라우저 저장소(localStorage)에 남을 수 있으며, 직접 삭제할 수 있습니다.</span>
             <span>6. 이용자 권리 — 개인정보의 열람·정정·삭제를 요청할 수 있으며, 목적 달성 시 지체 없이 파기합니다.</span>
             <span>7. 개인정보관리책임자 — 이이경 · 010-3635-2488 · wjdgh40200@gmail.com</span>
@@ -2126,13 +2156,34 @@ body.jb-open{overflow:hidden}
       </div>
       <p class="pg-name">송금 시 입금자명에 본인 이름을 적어 주세요.</p>
     </div>
-    <div class="payguide pay-kakao" id="payKakao" aria-label="카카오톡 지온사주 1:1 안내">
-      <div class="pg-title">카카오톡 · 지온사주 1:1 안내</div>
-      <p class="pg-note">입금 후 주문 내역 복사 후 카카오 채팅방에<br>보내 주시면 코드 드려요.</p>
-      <div class="pk-acts">
-        <button type="button" class="pk-btn copy" id="payOrderCopy">📋 주문 내역 복사</button>
-        <a class="pk-btn room" id="payKakaoOpen" href="https://open.kakao.com/o/srB8i12i" target="_blank" rel="noopener">💬 지온사주 방 열기</a>
+    <div class="payguide payorder" id="payOrder" aria-label="주문 접수">
+      <div class="pg-title">📝 주문 접수</div>
+      <p class="pg-note">입금하신 뒤 아래 두 칸만 적고 <b>입금 완료 · 주문 접수하기</b>를 눌러 주세요.</p>
+      <div class="po-field">
+        <label class="po-label" for="payPayer"><span class="po-num" aria-hidden="true">1</span>입금자명<small>송금하신 분 이름을 그대로 적어 주세요</small></label>
+        <input id="payPayer" class="po-input" type="text" placeholder="예) 홍길동 (보내신 분 이름)" autocomplete="name" maxlength="40" aria-describedby="payPayerErr">
+        <p class="po-err" id="payPayerErr" role="alert"></p>
       </div>
+      <div class="po-field">
+        <label class="po-label" for="payContact"><span class="po-num" aria-hidden="true">2</span>코드 받으실 휴대폰 번호<small>입금 확인 후 이 번호(문자)로 6자리 확인 코드를 보내드려요</small></label>
+        <input id="payContact" class="po-input" type="tel" inputmode="tel" placeholder="예) 010-1234-5678" autocomplete="tel" maxlength="20" aria-describedby="payContactErr">
+        <p class="po-err" id="payContactErr" role="alert"></p>
+      </div>
+      <input type="text" id="payHp" class="po-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="button" class="po-submit" id="payOrderSubmit">입금 완료 · 주문 접수하기</button>
+      <p class="po-status" id="payOrderStatus" role="alert"></p>
+    </div>
+    <div class="paydone" id="payOrderDone" hidden aria-live="polite">
+      <div class="pd-check" aria-hidden="true">✓</div>
+      <p class="pd-title">주문이 접수됐어요!</p>
+      <p class="pd-sub">입금 확인 후 적어주신 휴대폰 번호로 6자리 확인 코드를 문자로 보내드립니다.</p>
+      <dl class="pd-sum">
+        <div><dt>입금자명</dt><dd id="pdPayer">–</dd></div>
+        <div><dt>연락처</dt><dd id="pdContact">–</dd></div>
+        <div><dt>상품</dt><dd id="pdItem">–</dd></div>
+        <div><dt>금액</dt><dd id="pdAmount">–</dd></div>
+      </dl>
+      <p class="pd-hint">문자로 받은 <b>6자리 확인 코드</b>를 맨 아래 <b>6자리 확인 코드 입력</b> 칸에 넣고 <b>리포트 열기</b>를 누르면 리포트가 열려요.</p>
     </div>
     <div class="payhowto" id="payHowto" aria-label="이용 방법 3단계 쉬운 설명">
       <div class="payhowto-head">
@@ -2142,8 +2193,8 @@ body.jb-open{overflow:hidden}
       </div>
       <ol>
         <li><span class="hn" aria-hidden="true">1</span><span><b>송금</b> — 위 <em>계좌이체</em> 안내에서 금액·계좌를 확인하고 송금해 주세요.</span></li>
-        <li><span class="hn" aria-hidden="true">2</span><span><b>카톡 전송</b> — 바로 아래 카카오톡 안내에서 <em>📋 주문 내역 복사</em> 후 <em>지온사주</em> 방에 붙여넣어 전송해 주세요.</span></li>
-        <li><span class="hn" aria-hidden="true">3</span><span><b>코드 입력</b> — 입금 확인 후 받은 <em>6자리 확인 코드</em>를 아래에 입력하면 리포트가 바로 열려요!</span></li>
+        <li><span class="hn" aria-hidden="true">2</span><span><b>주문 접수</b> — 위 <em>주문 접수</em>에서 입금자명·휴대폰 번호를 적고 <em>입금 완료 · 주문 접수하기</em>를 눌러 주세요.</span></li>
+        <li><span class="hn" aria-hidden="true">3</span><span><b>코드 입력</b> — 입금 확인 후 <em>문자로 받은 6자리 확인 코드</em>를 아래에 입력하면 리포트가 바로 열려요!</span></li>
       </ol>
     </div>
     <div class="paycode" id="payCodeBox">
@@ -2154,7 +2205,7 @@ body.jb-open{overflow:hidden}
       </div>
       <p class="msg" id="payCodeMsg" role="alert"></p>
     </div>
-    <p class="paynote">입금 확인 후 카톡으로 받은 <b>6자리 확인 코드</b>를 넣고 <b>리포트 열기</b>를 누르면 결제한 리포트가 바로 열립니다. <b>1회 결제권은 책장 파일 저장(.html)을 할 때 사용 완료</b>됩니다. 저장 전까지는 실수로 다시 눌러도 결제 없이 열립니다.</p>
+    <p class="paynote">입금 확인 후 <b>문자로 받은 6자리 확인 코드</b>를 넣고 <b>리포트 열기</b>를 누르면 결제한 리포트가 바로 열립니다. <b>1회 결제권은 책장 파일 저장(.html)을 할 때 사용 완료</b>됩니다. 저장 전까지는 실수로 다시 눌러도 결제 없이 열립니다.</p>
   </div>
 </div>
 
@@ -2196,11 +2247,13 @@ body.jb-open{overflow:hidden}
    · 궁합 보기 1회 3,900원 · 일운 달력 1달 3,900원 · 전체 사주 종합 1회 30,000원 · 오늘·내일의 운세는 무료
    · 결제는 [계좌이체] 한 가지입니다(v30) — 선택 버튼 없이 결제 창을 열면 바로 펼쳐진 단일 안내 박스입니다.
      - 계좌이체 안내 박스(#payBank · pay.html 마크업): [입금] 계좌이체 헤더 · 입금 금액 · 입금 계좌 · [계좌 복사].
-     - 그 바로 아래 카카오톡 안내 박스(항상 표시): [📋 주문 내역 복사] 와 [💬 지온사주 방 열기] 두 버튼.
-       방 열기 버튼은 주문 내용을 클립보드에 복사하고 open.kakao.com/o/srB8i12i 방을 새 창으로 엽니다.
+     - 그 바로 아래 주문 접수 박스(#payOrder): [1. 입금자명] · [2. 코드 받으실 휴대폰 번호] 두 칸 + [입금 완료 · 주문 접수하기] 버튼.
+       누르면 주문 내용(주문시각·상품·대상자·금액·입금자명·연락처)을 orderEndpoint(Google Apps Script 웹 앱)로 보내
+       구글 시트 '지온사주 주문 접수'에 한 줄 쌓고, 사장님 Gmail(wjdgh40200@gmail.com)로 '[지온사주 주문]' 알림 메일을 보냅니다.
+       접수되면 그 자리에 큰 체크 표시와 접수 요약(입금자명·연락처·상품·금액)이 보입니다.
    · bankAccount 에 적힌 계좌가 계좌이체 안내·계좌 복사에 쓰입니다.
-   · kakaoRoom 에 적힌 주소가 [💬 지온사주 방 열기] 링크에 쓰입니다.
-   · 하단 [6자리 확인 코드] 칸: 사장님이 입금 확인 후 카톡으로 보낸 코드를 넣으면 리포트가 열립니다.
+   · orderEndpoint 에 적힌 주소로 주문 접수 내용이 전송됩니다(v50 — 구글 시트 + Gmail 자동 접수).
+   · 하단 [6자리 확인 코드] 칸: 사장님이 입금 확인 후 문자로 보낸 코드를 넣으면 리포트가 열립니다.
      코드 = 결정적 6자리 해시(생년월일 YYYYMMDD + 항목키 + 금액 + 발급일 YYYYMMDD) — 오늘·어제 발급분 허용.
      index.html 의 [🔑 고객 확인 코드] 생성기와 같은 jdCode6() 함수를 씁니다(두 파일에서 같은 규칙 유지).
    ====================================================================== */
@@ -2222,7 +2275,7 @@ var PAY_CONFIG = {
   },
   oneTimeNote: "1회 결제에 1회 열람 — 책장 파일 저장(.html)을 하면 결제권이 사용 완료됩니다. 저장 전까지는 다시 눌러도 결제 없이 열립니다.",
   bankAccount: "카카오뱅크 3333-07-9923303 이이경",   /* 입금 계좌 — 은행 · 계좌번호 · 예금주 */
-  kakaoRoom: "https://open.kakao.com/o/srB8i12i",   /* 지온사주 1:1 오픈채팅 */
+  orderEndpoint: "https://script.google.com/macros/s/AKfycbyuIAq0gPeW-qrC-P5ZGJqGg8kw5l1UMHCU_7qnxrwDt1gsDvt3rgfjMJSigYCbqyGr/exec",   /* v50 주문 접수 서버(Google Apps Script 웹 앱) — 구글 시트 저장 + Gmail 알림 */
   /* ── 1회용 결제권 · 추후 서버 검증(PG paymentKey 1회 사용 처리) 연결 자리 ──
      · 지금은 이 화면의 메모리 상태(state.paid/paidKey/voucherUsed)만으로 판단합니다.
        결제를 마치면 그 결제(사람·범위)의 1회용 결제권(state.paid)이 생기고,
@@ -17058,34 +17111,135 @@ function copyPayAccount(){
     showToast(ok ? "계좌 정보를 복사했습니다" : "길게 눌러 복사해 주세요");
   });
 }
-var payOrderCopyTimer = null;
-function resetPayOrderCopy(){
-  if(payOrderCopyTimer && typeof clearTimeout === "function") clearTimeout(payOrderCopyTimer);
-  payOrderCopyTimer = null;
-  var b = byId("payOrderCopy");
-  if(b){ b.textContent = "📋 주문 내역 복사"; b.className = "pk-btn copy"; }
+/* ---------------- v50 — 주문 접수 (입금자명 · 휴대폰 번호 → 구글 시트 + Gmail 알림) ---------------- */
+var payOrderBusy = false;
+function setPayOrderErr(id, text){
+  var el = byId(id); if(!el) return;
+  el.textContent = text || "";
+  el.className = "po-err" + (text ? " on" : "");
 }
-function copyPayOrder(btn){
-  var text = payOrderText(state.pendingPay);
-  copyText(text).then(function(ok){
-    if(ok){
-      showToast("주문 내역이 복사됐어요!");
-      if(btn){
-        btn.textContent = "✓ 복사 완료!";
-        btn.className = "pk-btn copy done";
-        if(payOrderCopyTimer && typeof clearTimeout === "function") clearTimeout(payOrderCopyTimer);
-        payOrderCopyTimer = setTimeout(function(){
-          var b = byId("payOrderCopy");
-          if(b){ b.textContent = "📋 주문 내역 복사"; b.className = "pk-btn copy"; }
-          payOrderCopyTimer = null;
-        }, 1600);
-      }
-    } else {
-      openCopyBox(text);
-      showToast("주문 내용을 길게 눌러 복사한 뒤 방에 붙여넣어 주세요.");
-    }
+function validatePayOrderForm(){
+  var pEl = byId("payPayer"), cEl = byId("payContact");
+  var payer = pEl ? String(pEl.value || "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "") : "";
+  var contact = cEl ? String(cEl.value || "").replace(/^\s+|\s+$/g, "") : "";
+  var digits = contact.replace(/[^0-9]/g, "");
+  var okPayer = payer.length >= 2;
+  var okContact = (digits.length >= 9 && digits.length <= 11);
+  setPayOrderErr("payPayerErr", okPayer ? "" : (payer ? "입금자명을 2글자 이상 적어 주세요. (예: 홍길동)" : "입금자명을 적어 주세요. (예: 홍길동)"));
+  setPayOrderErr("payContactErr", okContact ? "" : (contact ? "휴대폰 번호를 정확히 적어 주세요. (예: 010-1234-5678)" : "코드 받으실 휴대폰 번호를 적어 주세요. (예: 010-1234-5678)"));
+  if(pEl) pEl.className = "po-input" + (okPayer ? "" : " bad");
+  if(cEl) cEl.className = "po-input" + (okContact ? "" : " bad");
+  return (okPayer && okContact) ? { payer: payer, contact: contact } : null;
+}
+function buildPayOrderPayload(pd, payer, contact){
+  var target = "", birth = "", gender = "";
+  if(pd.kind === "match"){
+    var a = pd.pa || {}, b = pd.pb || {};
+    var qa = a, qb = b;
+    try{ qa = resolvePerson(a); }catch(e){}
+    try{ qb = resolvePerson(b); }catch(e){}
+    target = (a.name || "첫 번째 사람") + " ♥ " + (b.name || "두 번째 사람");
+    birth = ymdDash(qa.year, qa.month, qa.day) + " " + hourWord(a.hour) + " ↔ " + ymdDash(qb.year, qb.month, qb.day) + " " + hourWord(b.hour);
+    gender = (GENDER_KR[a.gender] || "남") + " ↔ " + (GENDER_KR[b.gender] || "남");
+  } else {
+    var p = pd.person || {};
+    var q = p;
+    try{ q = resolvePerson(p); }catch(e){}
+    target = p.name || "이름 없음";
+    birth = ymdDash(q.year, q.month, q.day) + " " + hourWord(p.hour) + " · " + payCalWord(p, q);
+    gender = GENDER_KR[p.gender] || "남";
+  }
+  return {
+    payer: payer, contact: contact,
+    item: payItemLabel(pd),
+    amount: Number(pd.amount) || 0,
+    target: target, birth: birth, gender: gender,
+    code: payCodeFor(pd, kstYmd(0)),
+    key: pd.key || "",
+    detail: (pd.summaryText || payOrderText(pd)) + "\n· 입금자명: " + payer + "\n· 연락처: " + contact,
+    at: new Date().toISOString(),
+    page: "pay.html",
+    website: ""
+  };
+}
+function sendPayOrderRequest(payload){
+  var url = PAY_CONFIG.orderEndpoint;
+  if(!url) return Promise.resolve({ ok: false, message: "주문 접수 주소가 설정되지 않았어요." });
+  if(typeof fetch !== "function") return Promise.resolve({ ok: false, message: "이 브라우저에서는 주문 접수가 안 돼요. 010-3635-2488로 문자 주세요." });
+  return fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload),
+    redirect: "follow"
+  }).then(function(r){
+    return r.text();
+  }).then(function(t){
+    try{ return JSON.parse(t); }catch(e){ return { ok: false, message: "접수 응답을 읽지 못했어요. 잠시 후 다시 눌러 주세요." }; }
+  }).catch(function(){
+    return { ok: false, message: "인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 010-3635-2488로 문자 주세요." };
   });
 }
+function paintPayOrderBox(){
+  var pd = state.pendingPay;
+  var form = byId("payOrder"), done = byId("payOrderDone");
+  if(!pd){ if(form) form.hidden = false; if(done) done.hidden = true; return; }
+  var submitted = !!pd.order;
+  if(form) form.hidden = submitted;
+  if(done) done.hidden = !submitted;
+  if(submitted){
+    var o = pd.order || {};
+    var a = byId("pdPayer"), b = byId("pdContact"), c = byId("pdItem"), d = byId("pdAmount");
+    if(a) a.textContent = o.payer || "";
+    if(b) b.textContent = o.contact || "";
+    if(c) c.textContent = payItemLabel(pd);
+    if(d) d.textContent = won(Number(pd.amount) || 0);
+    return;
+  }
+  var pEl = byId("payPayer"), cEl = byId("payContact");
+  if(pEl && pEl.value !== (pd.payerDraft || "")) pEl.value = pd.payerDraft || "";
+  if(cEl && cEl.value !== (pd.contactDraft || "")) cEl.value = pd.contactDraft || "";
+  setPayOrderErr("payPayerErr", "");
+  setPayOrderErr("payContactErr", "");
+  if(pEl) pEl.className = "po-input";
+  if(cEl) cEl.className = "po-input";
+  var st = byId("payOrderStatus"); if(st){ st.textContent = ""; st.className = "po-status"; }
+  var btn = byId("payOrderSubmit"); if(btn){ btn.disabled = false; btn.textContent = "입금 완료 · 주문 접수하기"; }
+  payOrderBusy = false;
+}
+function submitPayOrder(){
+  var pd = state.pendingPay;
+  if(!pd || payOrderBusy) return;
+  var v = validatePayOrderForm();
+  if(!v){
+    var bad = byId("payPayer");
+    if(bad && bad.className.indexOf("bad") >= 0 && bad.focus){ try{ bad.focus(); }catch(e){} }
+    var st0 = byId("payOrderStatus"); if(st0){ st0.textContent = ""; st0.className = "po-status"; }
+    return;
+  }
+  var hp = byId("payHp"); var hpv = hp ? String(hp.value || "") : "";
+  payOrderBusy = true;
+  var btn = byId("payOrderSubmit");
+  if(btn){ btn.disabled = true; btn.textContent = "주문 접수 중…"; }
+  var st = byId("payOrderStatus"); if(st){ st.textContent = "잠시만요 — 주문을 보내고 있어요…"; st.className = "po-status"; }
+  var payload = buildPayOrderPayload(pd, v.payer, v.contact);
+  payload.website = hpv;
+  sendPayOrderRequest(payload).then(function(res){
+    payOrderBusy = false;
+    if(res && res.ok){
+      pd.payerDraft = v.payer; pd.contactDraft = v.contact;
+      pd.order = { payer: v.payer, contact: v.contact, at: Date.now() };
+      paintPayOrderBox();
+      saveDraft();
+      showToast("주문이 접수됐어요!");
+      try{ var done = byId("payOrderDone"); if(done && done.scrollIntoView) done.scrollIntoView({ block: "nearest" }); }catch(e){}
+      return;
+    }
+    if(btn){ btn.disabled = false; btn.textContent = "입금 완료 · 주문 접수하기"; }
+    var msg = (res && res.message) ? res.message : "주문을 접수하지 못했어요. 잠시 후 다시 눌러 주세요.";
+    if(st){ st.textContent = msg; st.className = "po-status on"; }
+  });
+}
+
 /* ---------------- v35 — 이어 하기 배너 · 저장 전 리포트 복원 ---------------- */
 function resumeOrderItemText(o){
   if(!o) return "";
@@ -17276,7 +17430,7 @@ function openPayModal(pd, opt){
   state.pendingOrder = pd;
   state.payModalOpen = true;
   paintPayBank(pd);
-  resetPayOrderCopy();
+  paintPayOrderBox();   /* v50 — 주문 접수 칸(또는 이미 접수했으면 접수 요약)으로 맞춘다 */
   var title = byId("payTitle"); if(title) title.textContent = pd.title || "결제";
   var subAmt = byId("paySubAmount"); if(subAmt) subAmt.textContent = won(pd.amount);
   var nm = byId("payName"), bt = byId("payBirth");
@@ -17348,11 +17502,11 @@ function submitPayCode(){
   var code = String((inp && inp.value) || "").replace(/[^0-9]/g, "");
   if(code.length !== 6){ payCodeError("6자리 확인 코드를 넣어 주세요."); return; }
   if(!payCodeMatches(pd, code)){
-    payCodeError("확인 코드가 맞지 않습니다. 카톡으로 안내받은 6자리 코드를 다시 확인해 주세요.");
+    payCodeError("확인 코드가 맞지 않습니다. 문자로 안내받은 6자리 코드를 다시 확인해 주세요.");
     return;
   }
   if(usedCodeBlocked(code, pd.key)){
-    payCodeError("이미 사용 완료된 확인 코드입니다 — 새 코드가 필요하시면 카카오톡 지온사주 방으로 문의해 주세요.");
+    payCodeError("이미 사용 완료된 확인 코드입니다 — 새 코드가 필요하시면 010-3635-2488로 문자 주세요.");
     return;
   }
   clearPayCodeError();
@@ -17400,15 +17554,21 @@ function bindPay(){
   /* 계좌이체 입금 안내 박스 — [계좌 복사] */
   var bc = byId("payBankCopy");
   if(bc) on(bc, "click", copyPayAccount);
-  /* 카카오톡 안내 박스 — 📋 주문 내역 복사 / 💬 지온사주 방 열기(주문 내용 자동 복사 + 새 창) */
-  var oc = byId("payOrderCopy");
-  if(oc) on(oc, "click", function(){ copyPayOrder(oc); });
-  var ko = byId("payKakaoOpen");
-  if(ko){
-    var kurl = PAY_CONFIG.kakaoRoom || "";
-    if(kurl && ko.setAttribute) ko.setAttribute("href", kurl);
-    on(ko, "click", function(){ copyPayOrder(null); });
-  }
+  /* v50 주문 접수 — [입금 완료 · 주문 접수하기] · 입력 중이면 빨간 안내를 지우고 입력값을 기억 */
+  var psb = byId("payOrderSubmit");
+  if(psb) on(psb, "click", submitPayOrder);
+  ["payPayer", "payContact"].forEach(function(id){
+    var el = byId(id); if(!el) return;
+    on(el, "input", function(ev){
+      var t = (ev && ev.target) ? ev.target : el;
+      if(t.className && t.className.indexOf("bad") >= 0) t.className = "po-input";
+      if(id === "payPayer"){ setPayOrderErr("payPayerErr", ""); if(state.pendingPay) state.pendingPay.payerDraft = t.value; }
+      else { setPayOrderErr("payContactErr", ""); if(state.pendingPay) state.pendingPay.contactDraft = t.value; }
+    });
+    on(el, "keydown", function(ev){
+      if(ev && (ev.key === "Enter" || ev.keyCode === 13)){ if(ev.preventDefault) ev.preventDefault(); submitPayOrder(); }
+    });
+  });
   var ci = byId("payCodeInput");
   if(ci){
     on(ci, "input", function(ev){
@@ -19309,7 +19469,7 @@ try { window.JDV47 = { parsePerson: parsePerson, normalizeInterpret: normalizeIn
      활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
    · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
      무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
-var PAGE_CACHE = "jiondang-v48";
+var PAGE_CACHE = "jiondang-v50";
 function swReloadFor(target){
   try {
     if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
