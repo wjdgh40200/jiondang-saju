@@ -4,7 +4,7 @@
      새 배포를 바로 가져온다. 실패할 때만 캐시에서 꺼내 준다.
    · 나머지 파일도 네트워크 우선(실패 시 캐시).
    · 새 버전은 install 에서 바로 skipWaiting(), activate 에서 구버전 캐시 전부 삭제 + clients.claim(). */
-var CACHE = 'jiondang-v52';
+var CACHE = 'jiondang-v53';
 var CORE = ['./', './index.html', './free.html', './jion-engine-v8.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-192.png?v=2', './icon-512.png?v=2'];
 
 function swIsHtml(req){

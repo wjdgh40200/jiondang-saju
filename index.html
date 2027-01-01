@@ -1890,7 +1890,7 @@ body.jb-open{overflow:hidden}
         <label class="fld"><span>항목</span>
           <select id="codeKind">
             <option value="topics">사주 풀이 (주제별)</option>
-            <option value="all">전체 사주 종합 · 30,000원</option>
+            <option value="all">전체 사주 종합 · 9,900원</option>
             <option value="match">궁합 보기 · 3,900원</option>
             <option value="cal">일운 달력 · 3,900원</option>
           </select></label>
@@ -1899,7 +1899,7 @@ body.jb-open{overflow:hidden}
       </div>
       <div id="codeTopics" class="codetopics" aria-label="사주 풀이 주제 선택"></div>
       <label class="fld codeamt"><span>금액 (원)</span>
-        <input id="codeAmount" type="text" inputmode="numeric" placeholder="3900" autocomplete="off"></label>
+        <input id="codeAmount" type="text" inputmode="numeric" placeholder="990" autocomplete="off"></label>
 
       <button class="primary" id="codeMake" type="button">6자리 코드 만들기</button>
       <p class="msg" id="codeMsg" role="alert"></p>
@@ -15124,10 +15124,10 @@ function codeNormBirth(s){
 function codeKindVal(){ var k = byId("codeKind"); return (k && k.value) || "topics"; }
 function codeAutoAmount(){
   var kind = codeKindVal();
-  if(kind === "all") return 30000;
+  if(kind === "all") return 9900;
   if(kind === "match" || kind === "cal") return 3900;
   var n = codeSelectedTopicKeys().length;
-  return Math.min(n * 3900, 30000);     /* v34: 주제 1개당 3,900원 · 8개 이상 30,000원 상한 */
+  return Math.min(n * 990, 9900);       /* v53: 주제 1개당 990원 · 10개 전체 9,900원 상한 */
 }
 /* 일운 달력 월 — 기본 이번 달(한국 시간). 월 선택 칸 옵션은 이번 달 앞뒤 12개월 */
 function codeCalYm(){
@@ -15312,7 +15312,7 @@ function makeCodeGen(){
   var code = jdCode6(birth, codeItemKeyVal(), amount, kstYmd(0));
   var what = "";
   if(kind === "cal") what = codeCalSummary();
-  else if(kind === "all") what = "전체 사주 종합 · 30,000원";
+  else if(kind === "all") what = "전체 사주 종합 · 9,900원";
   else if(kind === "match") what = "궁합 보기 · 3,900원";
   else what = "사주 풀이 · " + chosen.length + "개 주제 · " + String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
   var reply = "입금 확인됐습니다! 확인 코드: " + code + " (" + what + ")";
@@ -16620,8 +16620,8 @@ function jbDailyUpsellCard(){
   var isPay = (typeof PAY_CONFIG !== "undefined");
   var rows = isPay ? [
       ["📅 한 달 전체 흐름", "일운 달력 3,900원"],
-      ["💰 관심 주제 깊이 보기", "단건 3,900원"],
-      ["📜 평생 사주", "전체 사주 종합 30,000원"]
+      ["💰 관심 주제 깊이 보기", "단건 990원"],
+      ["📜 평생 사주", "전체 사주 종합 9,900원"]
     ] : [
       ["📅 한 달 전체 흐름", "일운 달력 탭"],
       ["💰 관심 주제 깊이 보기", "주제별 사주 풀이"],
@@ -17105,7 +17105,7 @@ try { window.JDV47 = { parsePerson: parsePerson, normalizeInterpret: normalizeIn
      활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
    · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
      무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
-var PAGE_CACHE = "jiondang-v49";
+var PAGE_CACHE = "jiondang-v53";
 function swReloadFor(target){
   try {
     if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
