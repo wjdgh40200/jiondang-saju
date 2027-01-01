@@ -1849,7 +1849,7 @@ body.jb-open{overflow:hidden}
         </div>
         <div class="person" id="form-cal"></div>
         <p class="msg" id="msg-cal"></p>
-        <p class="price-line" id="calPriceLine">1회 일운 달력 (2026년 12월) · 5,000원</p>
+        <p class="price-line" id="calPriceLine">1회 일운 달력 (2026년 12월) · 3,900원</p>
         <div style="margin-top:10px">
           <button class="primary" id="btn-cal" type="button">일운 달력 보기</button>
         </div>
@@ -1891,15 +1891,15 @@ body.jb-open{overflow:hidden}
           <select id="codeKind">
             <option value="topics">사주 풀이 (주제별)</option>
             <option value="all">전체 사주 종합 · 30,000원</option>
-            <option value="match">궁합 보기 · 5,000원</option>
-            <option value="cal">일운 달력 · 5,000원</option>
+            <option value="match">궁합 보기 · 3,900원</option>
+            <option value="cal">일운 달력 · 3,900원</option>
           </select></label>
         <label class="fld" id="codeCalWrap" hidden><span>일운 달력 — 월 선택</span>
           <select id="codeCalMonth" aria-label="일운 달력 월 선택"></select></label>
       </div>
       <div id="codeTopics" class="codetopics" aria-label="사주 풀이 주제 선택"></div>
       <label class="fld codeamt"><span>금액 (원)</span>
-        <input id="codeAmount" type="text" inputmode="numeric" placeholder="5000" autocomplete="off"></label>
+        <input id="codeAmount" type="text" inputmode="numeric" placeholder="3900" autocomplete="off"></label>
 
       <button class="primary" id="codeMake" type="button">6자리 코드 만들기</button>
       <p class="msg" id="codeMsg" role="alert"></p>
@@ -6015,7 +6015,7 @@ function paintCalMonthBar(){
   var ym = calViewYm || (calViewYm = kstCalYm());
   if (lab) lab.textContent = calMonthLabel(ym);
   var pl = byId("calPriceLine");
-  if (pl) pl.textContent = "1회 일운 달력 (" + calMonthLabel(ym) + ") · 5,000원";
+  if (pl) pl.textContent = "1회 일운 달력 (" + calMonthLabel(ym) + ") · 3,900원";
 }
 function calMsgForEmpty(){
   return "생년월일·성별·태어난 시각을 넣고 아래 버튼을 누르면 고른 달의 일운 달력(막대 그래프·달력·상세 풀이)을 봅니다.";
@@ -6527,7 +6527,7 @@ function lifeFlowCardHtml(d, embed){
 }
 
 /* 전체 사주 종합 — 끝에는 '이달의 일운 달력은 따로' 안내 카드만 둔다 (v34: 이달의 일운 달력 자동 포함 제거).
-   이달의 일운 달력(31일 + 12시진 바이오리듬)과 다음 달 흐름은 📅 일운 달력 탭에서 1달 5,000원으로 따로 연다. */
+   이달의 일운 달력(31일 + 12시진 바이오리듬)과 다음 달 흐름은 📅 일운 달력 탭에서 1달 3,900원으로 따로 연다. */
 function allExtrasHtml(d){
   return '<div id="allExtras" class="all-extras">' +
     '<div id="allCalCta" class="card all-cal-cta">' +
@@ -6537,8 +6537,8 @@ function allExtrasHtml(d){
       '<ul class="all-cal-list" aria-label="일운 달력 포함 구성">' +
         '<li>31일 막대 그래프</li><li>7열 달력</li><li>하루 상세 풀이</li><li>12시진 바이오리듬</li><li>토요일 오행 숫자 6개 + 이유</li>' +
       '</ul>' +
-      '<p class="all-cal-price">📅 일운 달력 · 1달 <b>5,000원</b> <span>(어제까지 무료 · 오늘부터 잠금)</span></p>' +
-      '<button type="button" class="primary alt all-cal-go" id="allCalGoBtn" data-go-cal>📅 일운 달력 탭에서 열기 · 5,000원</button>' +
+      '<p class="all-cal-price">📅 일운 달력 · 1달 <b>3,900원</b> <span>(어제까지 무료 · 오늘부터 잠금)</span></p>' +
+      '<button type="button" class="primary alt all-cal-go" id="allCalGoBtn" data-go-cal>📅 일운 달력 탭에서 열기 · 3,900원</button>' +
     '</div>' +
   '</div>';
 }
@@ -12318,7 +12318,7 @@ Flow.prototype.decorate = function(){
         var nbW = bw, nbPadX = 12, nbY = by + boxH + 14;
         var nbLead = "이달의 일운 달력(31일 + 12시진 바이오리듬)과 다음 달 흐름은 일운 달력 탭에서 따로 열어 보실 수 있습니다.";
         var nbComp = "포함 구성 — 31일 막대 그래프 · 7열 달력 · 하루 상세 풀이 · 12시진 바이오리듬 · 토요일 오행 숫자 6개 + 이유";
-        var nbFoot = "일운 달력 탭에서 1달 5,000원 · 어제까지 무료, 오늘부터 잠금";
+        var nbFoot = "일운 달력 탭에서 1달 3,900원 · 어제까지 무료, 오늘부터 잠금";
         var nbLeadL = wrapPlain(doc, nbLead, 8.9, nbW - nbPadX * 2, "R");
         var nbCompL = wrapPlain(doc, nbComp, 8.0, nbW - nbPadX * 2, "B");
         var nbH = 32 + nbLeadL.length * 13 + 2 + nbCompL.length * 11 + 4 + 11 + 8;
@@ -15125,7 +15125,7 @@ function codeKindVal(){ var k = byId("codeKind"); return (k && k.value) || "topi
 function codeAutoAmount(){
   var kind = codeKindVal();
   if(kind === "all") return 30000;
-  if(kind === "match" || kind === "cal") return 5000;
+  if(kind === "match" || kind === "cal") return 3900;
   var n = codeSelectedTopicKeys().length;
   return Math.min(n * 3900, 30000);     /* v34: 주제 1개당 3,900원 · 8개 이상 30,000원 상한 */
 }
@@ -15153,7 +15153,7 @@ function paintCodeCalMonths(){
 }
 function codeCalSummary(){
   var ym = codeCalYm();
-  return "일운 달력 · " + calMonthLabel(ym) + " · 5,000원";
+  return "일운 달력 · " + calMonthLabel(ym) + " · 3,900원";
 }
 function codeItemKeyVal(){
   var kind = codeKindVal();
@@ -15313,7 +15313,7 @@ function makeCodeGen(){
   var what = "";
   if(kind === "cal") what = codeCalSummary();
   else if(kind === "all") what = "전체 사주 종합 · 30,000원";
-  else if(kind === "match") what = "궁합 보기 · 5,000원";
+  else if(kind === "match") what = "궁합 보기 · 3,900원";
   else what = "사주 풀이 · " + chosen.length + "개 주제 · " + String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
   var reply = "입금 확인됐습니다! 확인 코드: " + code + " (" + what + ")";
   codeMsg("");
@@ -16619,7 +16619,7 @@ function jbDailyDayPage(dayWord, info, d, hours, hs){
 function jbDailyUpsellCard(){
   var isPay = (typeof PAY_CONFIG !== "undefined");
   var rows = isPay ? [
-      ["📅 한 달 전체 흐름", "일운 달력 5,000원"],
+      ["📅 한 달 전체 흐름", "일운 달력 3,900원"],
       ["💰 관심 주제 깊이 보기", "단건 3,900원"],
       ["📜 평생 사주", "전체 사주 종합 30,000원"]
     ] : [
@@ -17105,7 +17105,7 @@ try { window.JDV47 = { parsePerson: parsePerson, normalizeInterpret: normalizeIn
      활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
    · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
      무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
-var PAGE_CACHE = "jiondang-v47";
+var PAGE_CACHE = "jiondang-v49";
 function swReloadFor(target){
   try {
     if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
