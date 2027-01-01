@@ -1384,8 +1384,13 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
 .calcell.locked{opacity:.96}
 .cstars.clock{font-size:10px; line-height:1; left:4px; bottom:1px; opacity:.95}
 .cgp.todaymark{background:rgba(200,72,58,.3); color:#FFB3A6}
-.cal-freebar{margin:8px 2px 0; padding:7px 10px; border-radius:10px; border:1px solid rgba(223,185,107,.32); background:rgba(223,185,107,.08); font-size:11px; line-height:1.55; color:var(--ink-mid); word-break:keep-all}
-.cal-freebar b{color:#F0D493}
+.cal-freebar{margin:8px 0 6px; padding:9px 11px; border-radius:11px; font-size:11.5px; line-height:1.6; word-break:keep-all}
+.cal-freebar b{font-weight:800}
+/* v52 — 무료 안내: 지난달(에메랄드) / 이번 달·미래 달(앰버) — 0.5초 만에 구분되게 */
+.cal-freebar-free{background:#103932; border:1.5px solid #38c99a; color:#d7fff0; font-weight:700; box-shadow:0 0 0 1px rgba(56,201,154,.18), 0 6px 14px -10px rgba(56,201,154,.6)}
+.cal-freebar-free b{color:#8dffd8}
+.cal-freebar-pay{background:#3a2b0e; border:1.5px solid #e0a93c; color:#ffe7b3; font-weight:700; box-shadow:0 0 0 1px rgba(224,169,60,.16)}
+.cal-freebar-pay b{color:#ffd470}
 .cald-lock{text-align:center; padding:12px 4px 4px}
 .cald-lock-ico{font-size:26px; line-height:1.15}
 .cald-lock-t{display:block; margin:5px 0 0; font-family:Hahmlet, serif; font-weight:600; font-size:14px; color:var(--ink)}
@@ -2074,13 +2079,18 @@ body.jb-open{overflow:hidden}
           <span class="cal-mlabel" id="calMonthLabel">2026년 12월</span>
           <button type="button" class="cal-mnav" id="calNext" aria-label="다음 달">다음 달 ▶</button>
         </div>
+        <!-- v52 — 무료 안내: 달 선택 버튼 바로 아래 (지난달 에메랄드 · 이번 달/미래 달 앰버) -->
+        <div class="cal-freebar cal-freebar-free" id="calFreeHint" role="status" aria-live="polite"></div>
         <div class="person" id="form-cal"></div>
         <p class="msg" id="msg-cal"></p>
-        <p class="price-line" id="calPriceLine">1회 일운 달력 (2026년 12월) · 3,900원</p>
-        <div style="margin-top:10px">
-          <button class="primary" id="btn-cal" type="button">일운 달력 보기 · 3,900원 결제</button>
+        <!-- v52 — 지난달(무료)에서는 금액 줄·결제 버튼을 숨기고, 이번 달·미래 달에서만 보인다 -->
+        <div id="calPayBox" hidden>
+          <p class="price-line" id="calPriceLine">1회 일운 달력 (2026년 12월) · 3,900원</p>
+          <div style="margin-top:10px">
+            <button class="primary" id="btn-cal" type="button">일운 달력 보기 · 3,900원 결제</button>
+          </div>
         </div>
-        <p class="muted" style="margin-top:9px">생년월일·성별·태어난 시각은 다른 탭에 넣은 값을 그대로 이어받습니다. 다른 달은 ◀ 이전 달 · 다음 달 ▶ 으로 골라 1달씩 결제합니다.</p>
+        <p class="muted" style="margin-top:9px">생년월일·성별·태어난 시각은 다른 탭에 넣은 값을 그대로 이어받습니다. 지난달은 전부 무료로 열려 있고, 이번 달·다음 달은 ◀ 이전 달 · 다음 달 ▶ 으로 골라 1달씩 엽니다.</p>
       </div>
       <div id="out-cal"></div>
     </section>
@@ -5744,6 +5754,7 @@ function calShiftYm(s, delta){
   var idx = p.year * 12 + (p.month - 1) + delta;
   return calYm(Math.floor(idx / 12), (idx % 12 + 12) % 12 + 1);
 }
+function calDefaultYm(){ return calShiftYm(kstCalYm(), -1); }   /* v52 — 일운 달력 기본 선택 달 = 지난달(오늘 KST 기준) */
 function calDaysInMonth(y, m){ return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
 function calWeekdayOf(y, m, d){ return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
 function kstCalYm(){ var t = kstNow(); return calYm(t.year, t.month); }
@@ -6365,19 +6376,44 @@ function calLockFromOf(year, month){
   if (ym === cur) return t.day;    /* 이번 달은 오늘(당일)부터 잠금 */
   return 1;                        /* 다음 달 이후는 1일부터 전부 잠금 */
 }
-function calFreeHintHtml(cm, ym){
+/* v52 — 무료 안내 문구(달 선택 버튼 바로 아래 #calFreeHint) — 달 종류별 배경색 구분
+   · 지난달 이하: 에메랄드(free) — 전부 무료로 열려 있음
+   · 결제 확인으로 열린 달: 에메랄드(free) — 1일~말일 전부 열림
+   · 이번 달·미래 달(미결제): 앰버(pay) — 어제까지 무료 / 오늘부터·1일부터 결제 후 열림 */
+function calFreeHintParts(y, m, ym, unlocked){
   var t = kstNow(), cur = calYm(t.year, t.month);
-  var h;
-  if (ym === cur){
+  var cls, h;
+  if (ym < cur){
+    cls = "free";
+    h = '🔓 <b>지난달(' + y + '년 ' + m + '월)은 전부 무료</b>로 열려 있습니다 — 결제 없이 모든 날짜의 상세 풀이·12시진을 보실 수 있습니다.';
+  } else if (unlocked){
+    cls = "free";
+    h = '🔓 <b>결제 확인 완료</b> — ' + y + '년 ' + m + '월은 1일부터 말일까지 전부 열려 있습니다.';
+  } else if (ym === cur){
+    cls = "pay";
     h = (t.day > 1)
-      ? '🔓 <b>무료 맛보기</b> — 어제(' + cm.month + '월 ' + (t.day - 1) + '일)까지의 상세 풀이·12시진·토요일 오행 숫자 6개는 무료로 열려 있고, 오늘(' + cm.month + '월 ' + t.day + '일)부터는 🔒 잠겨 있습니다.'
-      : '🔓 <b>무료 맛보기</b> — 오늘(' + cm.month + '월 ' + t.day + '일)부터는 🔒 잠겨 있습니다. 결제 후 1일부터 말일까지 전부 열립니다.';
-  } else if (ym > cur){
-    h = '🔒 <b>' + cm.year + '년 ' + cm.month + '월</b>은 아직 잠겨 있습니다 — 결제 후 1일부터 말일까지 전부 열립니다.';
+      ? '🔓 <b>이번 달은 어제(' + m + '월 ' + (t.day - 1) + '일)까지 무료</b> — 오늘(' + m + '월 ' + t.day + '일)부터의 상세 풀이·12시진·토요일 오행 숫자는 결제 후 열립니다.'
+      : '🔓 <b>이번 달은 어제까지 무료</b> — 오늘(' + m + '월 ' + t.day + '일)부터의 상세 풀이·12시진·토요일 오행 숫자는 결제 후 열립니다.';
   } else {
-    h = '🔓 <b>지난달</b>(' + cm.year + '년 ' + cm.month + '월)은 전부 무료로 열려 있습니다.';
+    cls = "pay";
+    h = '🔒 <b>' + y + '년 ' + m + '월은 아직 잠겨 있습니다</b> — 결제 후 1일부터 말일까지 전부 열립니다.';
   }
-  return '<div class="cal-freebar">' + h + '</div>';
+  return {cls: cls, html: h};
+}
+function calFreeHintHtml(cm, ym, unlocked){
+  var p = calParseYm(ym) || {year: 0, month: 0};
+  var y = (cm && cm.year) || p.year, m = (cm && cm.month) || p.month;
+  var parts = calFreeHintParts(y, m, calYm(y, m), unlocked);
+  return '<div class="cal-freebar cal-freebar-' + parts.cls + '">' + parts.html + '</div>';
+}
+function paintCalFreeHint(ym, unlocked){
+  var el = byId("calFreeHint");
+  if (!el) return;
+  var p = calParseYm(ym) || calParseYm(kstCalYm());
+  var parts = calFreeHintParts(p.year, p.month, calYm(p.year, p.month), unlocked);
+  el.className = "cal-freebar cal-freebar-" + parts.cls;
+  el.innerHTML = parts.html;
+  el.hidden = false;
 }
 function calLockInnerHtml(cm, dnum){
   dnum = parseInt(dnum, 10) || 0;
@@ -6482,14 +6518,18 @@ function bindCalActions(host){
 /* ---------------- 일운 달력 탭 — 조회 ---------------- */
 function paintCalMonthBar(){
   var lab = byId("calMonthLabel");
-  var ym = calViewYm || (calViewYm = kstCalYm());
+  var ym = calViewYm || (calViewYm = calDefaultYm());
   if (lab) lab.textContent = calMonthLabel(ym);
   var pl = byId("calPriceLine");
   var btn = byId("btn-cal");
+  var box = byId("calPayBox");
   var ok = false;
   try{ var fh = byId("form-cal"); var pp = fh ? readPerson(fh) : null; ok = !!(pp && pp.year && !validBirthDate(pp) && calUnlockedYm(pp, ym)); }catch(e){ ok = false; }
+  var freePast = (ym < kstCalYm());   /* v52 — 지난달 이하는 전부 무료: 3,900원 금액 줄·결제 버튼을 숨긴다 */
+  if (box) box.hidden = freePast;
   if (pl) pl.textContent = ok ? ("결제 완료 — " + calMonthLabel(ym) + " 일운 달력 전체 열람") : ("1회 일운 달력 (" + calMonthLabel(ym) + ") · 3,900원");
   if (btn) btn.textContent = ok ? "일운 달력 다시 보기" : "일운 달력 보기 · 3,900원 결제";
+  paintCalFreeHint(ym, ok);
 }
 function calMsgForEmpty(){
   return "생년월일·성별·태어난 시각을 넣고 아래 버튼을 누르면 고른 달의 일운 달력(막대 그래프·달력·상세 풀이)을 봅니다.";
@@ -6518,9 +6558,12 @@ function calRenderResult(host, saju, year, month, p){
   var unlocked = calUnlockedYm(pp, ym);
   var lockFrom = unlocked ? 0 : calLockFromOf(year, month);
   var block = calBlockHtml(saju, cm, {lockFrom: lockFrom});
-  /* 결제(확인 코드) 전 — 무료 맛보기: 어제까지의 상세만 열리고 내보내기 줄(카톡·PDF·복사)은 내보이지 않는다 */
-  host.innerHTML = unlocked ? (calActsHtml() + block + calActsHtml())
-                            : (calFreeHintHtml(cm, ym) + block);
+  /* v52 — 책장 두 버튼(📖 책장 넘기기로 보기 · 💾 책장 파일 저장)은 결제(확인 코드)로 연 달과
+     무료로 열린 지난달(오늘보다 이전 달)에 표시한다.
+     무료 안내 문구는 달 선택 버튼 바로 아래(#calFreeHint)로 옮겼다.
+     유료 달(미결제)에서는 예전처럼 잠긴 날짜를 누르면 결제 유도(잠금 안내)만 뜬다. */
+  var freePast = (ym < kstCalYm());
+  host.innerHTML = (unlocked || freePast) ? (calActsHtml() + block + calActsHtml()) : block;
   bindCalActions(host);
   return cm;
 }
@@ -6532,9 +6575,10 @@ function loadCal(btn, noScroll){
   var p = host ? readPerson(host) : null;
   var bad = validPerson(p);
   if (bad){ showMsg("msg-cal", bad); return; }
-  var ym = calParseYm(calViewYm || kstCalYm());
+  var ym = calParseYm(calViewYm || calDefaultYm());
   rpCalFocusDay = 0;               /* 달·사람을 새로 불러오면 선택한 날 초기화(기본: 오늘) */
   showMsg("msg-cal", "");
+  paintCalMonthBar();              /* v52 — 달 선택 아래 무료 안내 · 무료 달 결제 버튼 숨김 갱신 */
   var out = byId("out-cal");
   if (!out) return;
   if (!getHTML("out-cal")) setHTML("out-cal", skeletonHtml());
@@ -6559,7 +6603,7 @@ function calAutoLoad(){
   if (!host || !out || state.tab !== "cal") return;
   var p = readPerson(host);
   if (validPerson(p)) return;
-  var ym = calParseYm(calViewYm || kstCalYm());
+  var ym = calParseYm(calViewYm || calDefaultYm());
   if (getHTML("out-cal") && out.getAttribute("data-cal-key") === calOutKey(p, ym)) return;
   loadCal(null, true);
 }
@@ -7689,6 +7733,7 @@ function draftBuild(){
     daily: draftSnapPerson(byId("form-daily"), true),
     cal: draftSnapPerson(byId("form-cal"), false),
     calYm: (calViewYm && /^\d{4}-\d{2}$/.test(calViewYm)) ? calViewYm : null,
+    calYmV: 52,                      /* v52 — 이 필드가 있는 초안의 달만 복원한다(예전 기본값 이번 달 무시) */
     payModalOpen: !!state.payModalOpen,
     pendingOrder: state.pendingOrder || null,
     payCode: state.payCodeDraft || "",
@@ -8377,7 +8422,7 @@ function startApp(){
   var ol = byId("out-cal"); if(ol) setHTML("out-cal", "");
   rpCalData = null; rpCalYear = 0; rpCalMonth = 0;
   calLastTouch = "";
-  calViewYm = kstCalYm();
+  calViewYm = calDefaultYm();      /* v52 — 기본 선택 달 = 지난달 */
   paintCalMonthBar();
 
   var lastTab = ssGet(SS_TAB);
@@ -8416,7 +8461,7 @@ function startApp(){
     if(savedDaily) applyPersonToForm(byId("form-daily"), savedDaily);
     var dCal = draftPersonValid(draft.cal);
     if(dCal){ applyPersonToForm(byId("form-cal"), dCal); calLastTouch = "cal"; }
-    if(draft.calYm && /^\d{4}-\d{2}$/.test(draft.calYm)) calViewYm = draft.calYm;
+    if(draft.calYm && /^\d{4}-\d{2}$/.test(draft.calYm) && draft.calYmV === 52) calViewYm = draft.calYm;   /* v52 — 예전 초안의 달(이번 달 기본값)은 무시하고 지난달로 시작 */
     paintCalMonthBar();
     if(Array.isArray(draft.topics)){
       state.topics = draft.topics.filter(function(k){ return !!topicMeta(k); });
@@ -8502,8 +8547,8 @@ function bindShell(){
   on(byId("btn-match"), "click", function(){ startMatchOrder(); });
   on(byId("btn-daily"), "click", function(){ loadDaily("today", this); });
   on(byId("btn-cal"), "click", function(){ startCalOrder(); });
-  on(byId("calPrev"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), -1); paintCalMonthBar(); showMsg("msg-cal", ""); calAutoLoad(); saveDraft(); });
-  on(byId("calNext"), "click", function(){ calViewYm = calShiftYm(calViewYm || kstCalYm(), 1); paintCalMonthBar(); showMsg("msg-cal", ""); calAutoLoad(); saveDraft(); });
+  on(byId("calPrev"), "click", function(){ calViewYm = calShiftYm(calViewYm || calDefaultYm(), -1); paintCalMonthBar(); showMsg("msg-cal", ""); calAutoLoad(); saveDraft(); });
+  on(byId("calNext"), "click", function(){ calViewYm = calShiftYm(calViewYm || calDefaultYm(), 1); paintCalMonthBar(); showMsg("msg-cal", ""); calAutoLoad(); saveDraft(); });
   /* 일운 달력 탭 — 생년월일시·성별·양력/음력을 바꾸면 무료 맛보기를 다시 그린다 */
   var fcalHost = byId("form-cal");
   if(fcalHost){
@@ -17342,7 +17387,7 @@ function resumeUnlockedReport(){
     if(state.tab !== "match") setTab("match");
     runMatch(byId("btn-match"));
   } else if(u.kind === "cal"){
-    calViewYm = u.ym || calViewYm || kstCalYm();
+    calViewYm = u.ym || calViewYm || calDefaultYm();
     calLastTouch = "cal";
     if(byId("form-cal") && u.person) applyPersonToForm(byId("form-cal"), u.person);
     if(state.tab !== "cal") setTab("cal");   /* setTab → calAutoLoad 가 결제된 달(calPaid)로 그린다 */
@@ -17380,7 +17425,7 @@ function resetToBlankFirstScreen(){
   var fl = byId("form-cal"); if(fl){ fl.innerHTML = personFormHtml(EMPTY_PERSON, {namePh: "이름 (선택)"}); bindPersonForm(fl); }
   setDailyActive(null);
   dailySyncKey = "";
-  calLastTouch = ""; calViewYm = kstCalYm(); paintCalMonthBar();
+  calLastTouch = ""; calViewYm = calDefaultYm(); paintCalMonthBar();
   state.sub = "chart";
   setTab("saju");
   state.sub = "chart"; ssSet(SS_SUB, "chart");
@@ -17407,6 +17452,15 @@ function markReportDownloaded(reportKind){
   var u = state.unlockedOrder;
   if(!u || u.downloaded) return;
   if(!unlockedKindMatchesReport(reportKind)) return;
+  /* v52 — 일운 달력: 무료로 열린 지난달 미리보기의 책장 저장은 결제한 달의 1회 결제권(usedCodeMark)을 건드리지 않는다.
+     결제(확인 코드)로 연 그 달을 저장할 때만 1회 사용 완료 처리한다. */
+  if (reportKind === "cal"){
+    var calNowYm = (rpCalYear && rpCalMonth) ? calYm(rpCalYear, rpCalMonth) : "";
+    if (!calNowYm || String(u.ym || "") !== calNowYm) return;
+    var pNow = null;
+    try{ pNow = readPerson(byId("form-cal")); }catch(e){}
+    if (!pNow || !calUnlockedYm(pNow, calNowYm)) return;
+  }
   u.downloaded = true;
   u.downloadedAt = Date.now();
   try { usedCodeMark(u.code || state.lastPaidCode || "", u); } catch(e){}   /* v45 — 1회용 코드 ‘사용 완료’ 도장(영구 보존) */
@@ -17670,8 +17724,9 @@ function startCalOrder(){
   var p = readPerson(host);
   var bad = validPerson(p);
   if(bad){ showMsg("msg-cal", bad); return; }
-  var ym = calViewYm || (calViewYm = kstCalYm());
+  var ym = calViewYm || (calViewYm = calDefaultYm());
   showMsg("msg-cal", "");
+  if(ym < kstCalYm()){ loadCal(byId("btn-cal")); return; }   /* v52 — 지난달은 항상 무료: 결제 없이 바로 보기 */
   var key = calPayKey(p, ym);
   if(state.paid && state.paidKey === key){ loadCal(byId("btn-cal")); return; }
   if(calUnlockedYm(p, ym)){ loadCal(byId("btn-cal")); return; }     /* 이미 확인 코드로 열린 달 — 결제 없이 다시 보기 */
@@ -19473,7 +19528,7 @@ try { window.JDV47 = { parsePerson: parsePerson, normalizeInterpret: normalizeIn
      활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
    · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
      무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
-var PAGE_CACHE = "jiondang-v51";
+var PAGE_CACHE = "jiondang-v52";
 function swReloadFor(target){
   try {
     if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
