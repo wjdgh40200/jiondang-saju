@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#E6DFD0">
 <title>만세력 · 지온사주</title>
-<meta name="manseryeok-version" content="v8.6.4">
+<meta name="manseryeok-version" content="v8.7">
 <style>
 :root{
   color-scheme: light only;
@@ -548,6 +548,11 @@ button.scell:active{background:#eef3ff}
 .v56-h{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:0 1px 3px}
 .v56-t{font-size:12.5px;font-weight:900;color:#0F766E;letter-spacing:-.02em;white-space:nowrap}
 .v56-y{font-size:11px;font-weight:800;color:#5b6b6b;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* v8.7: 선택 연도 기준 표시 + [올해(YYYY)로] 복귀 칩 */
+.v56-yr{display:inline-flex;align-items:center;gap:5px;align-self:center;min-width:0}
+.v56-y.sel{color:#9a4a10}
+.v56-back{flex:0 0 auto;border:1.2px solid #c78a12;background:#fff;color:#7a4d00;border-radius:999px;padding:2px 8px;font-family:inherit;font-size:10.2px;font-weight:900;line-height:1.35;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.v56-back:active{background:#fff1cf;transform:translateY(1px)}
 .v56-row{display:grid;grid-template-columns:84px minmax(0,1fr) 56px;align-items:center;column-gap:6px;width:100%;margin:0;padding:5px 2px;border:0;border-top:1px solid #ece6d8;border-radius:8px;background:transparent;font-family:inherit;color:#2a3448;cursor:pointer;-webkit-tap-highlight-color:transparent;text-align:left}
 .v56-row:first-of-type{border-top:0}
 .v56-row:active{background:#f1faf7}
@@ -12114,7 +12119,11 @@ var MInyeon = (function(){
   function flowRowsHtml(){
     if (!S.chart) return "";
     var rows = MDesc.v56Flow(S.chart, S.selYear);
-    var h = '<div class="v56-h"><span class="v56-t">기운 흐름 한눈에</span><span class="v56-y">' + S.selYear + '년</span></div>';
+    /* v8.7: 선택 연도 기준 표시(현재 연도가 아니면 '기준' + [올해(YYYY)로] 복귀 칩) */
+    var curY = (S.selYear === S.chart.curYear);
+    var yh = '<span class="v56-yr"><span class="v56-y' + (curY ? '' : ' sel') + '">' + S.selYear + '년' + (curY ? '' : ' 기준') + '</span>' +
+      (curY ? '' : '<button type="button" class="v56-back" data-v5back="1" aria-label="올해 ' + S.chart.curYear + '년으로 돌아가기">올해(' + S.chart.curYear + ')로</button>') + '</span>';
+    var h = '<div class="v56-h"><span class="v56-t">기운 흐름 한눈에</span>' + yh + '</div>';
     rows.forEach(function(r){
       var m = V56_META[r.kind], g = r.grade, on = (S.v4 === r.kind);
       h += '<button type="button" class="v56-row' + (on ? " on" : "") + '" data-v4="' + r.kind + '" aria-expanded="' + (on ? "true" : "false") + '" aria-label="' + m[1] + ' ' + g.t + '">' +
@@ -12817,11 +12826,17 @@ var MInyeon = (function(){
       if (card85y){ card85y.setAttribute("data-v85sel", v85hit.getAttribute("data-v85y")); v85Paint(); }
       return;
     }
-    /* v8.6: 6개 항목 21년 곡선 연도 클릭 요약 카드 */
+    /* v8.6: 6개 항목 21년 곡선 연도 클릭 요약 카드 → v8.7: 그 해를 기준 연도(S.selYear)로 삼아 진단 본문 전체·기운 흐름 막대 연동 */
     var v86hit = e.target.closest(".v86-hit");
     if (v86hit){
       var box86 = e.target.closest(".v84f-box[data-v84flow]");
-      if (box86){ box86.setAttribute("data-v86sel", v86hit.getAttribute("data-v86y")); v86Paint(); }
+      var pickY = parseInt(v86hit.getAttribute("data-v86y"), 10);
+      if (box86 && !isNaN(pickY)){
+        box86.setAttribute("data-v86sel", String(pickY));
+        /* v8.7: 선택 연도가 바뀌면 기준 연도 바·기운 흐름 한눈에·진단 카드 전체(헤더·한줄평·상세·곡선)를 그 해 기준으로 재계산 (스크롤 이동 없음) */
+        if (pickY !== S.selYear) selectYear(pickY);
+        else v86Paint();
+      }
       return;
     }
     /* v7.4: 이사 방위 원판 — 실시간 나침반 토글 · 수동 방향 버튼 */
