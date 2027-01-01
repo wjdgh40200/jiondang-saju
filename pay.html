@@ -17085,6 +17085,8 @@ function payCodeFor(pd, issueYmd){
 }
 function payCodeMatches(pd, code){
   var c = String(code || "").replace(/[^0-9]/g, "");
+  /* v51 — 확인 코드 앞자리 0 누락 보정: 1~6자리면 왼쪽에 0을 채워 6자리로 맞춘다(088452 → 88452 입력도 통과). */
+  if(c.length >= 1 && c.length <= 6) c = ("000000" + c).slice(-6);
   if(c.length !== 6) return false;
   if(c === payCodeFor(pd, kstYmd(0))) return true;
   if(c === payCodeFor(pd, kstYmd(-1))) return true;
@@ -17500,6 +17502,8 @@ function submitPayCode(){
   if(!pd) return;
   var inp = byId("payCodeInput");
   var code = String((inp && inp.value) || "").replace(/[^0-9]/g, "");
+  /* v51 — 1~5자리만 넣어도(앞자리 0을 빼고 넣어도) 6자리로 보정해 검사·사용완료 도장·저장 모두 보정된 6자리 코드로 처리한다. */
+  if(code.length >= 1 && code.length <= 5) code = ("000000" + code).slice(-6);
   if(code.length !== 6){ payCodeError("6자리 확인 코드를 넣어 주세요."); return; }
   if(!payCodeMatches(pd, code)){
     payCodeError("확인 코드가 맞지 않습니다. 문자로 안내받은 6자리 코드를 다시 확인해 주세요.");
@@ -19469,7 +19473,7 @@ try { window.JDV47 = { parsePerson: parsePerson, normalizeInterpret: normalizeIn
      활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
    · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
      무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
-var PAGE_CACHE = "jiondang-v50";
+var PAGE_CACHE = "jiondang-v51";
 function swReloadFor(target){
   try {
     if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
