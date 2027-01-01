@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#E6DFD0">
 <title>만세력 · 지온사주</title>
-<meta name="manseryeok-version" content="v8.6">
+<meta name="manseryeok-version" content="v8.6.1">
 <style>
 :root{
   color-scheme: light only;
@@ -9580,6 +9580,18 @@ var MInyeon = (function(){
     return [r.name||"", r.gender, r.cal, r.leap?1:0, r.y, r.m, r.d,
             r.unknown?1:(r.hh + ":" + (r.mi || 0)), r.regionKey || "none"].join("|");
   }
+  /* v8.6.1: 중복 판정 키 — 이름(공백 제외·소문자)이 있으면 이름+성별이 같은 사람은 1명으로,
+     이름이 없으면 기존처럼 달력·생년월일·시간·성별 등 전체가 같을 때만 같은 항목으로 본다. */
+  function recNameKey(r){
+    var n = String(r.name == null ? "" : r.name).replace(/\s+/g, "").toLowerCase();
+    return (n === "이름없음") ? "" : n;
+  }
+  function recDedupeKey(r){
+    var n = recNameKey(r);
+    if (n) return "N|" + n + "|" + (r.gender || "");
+    return "F|" + [r.gender, r.cal, r.leap?1:0, r.y, r.m, r.d,
+                    r.unknown?1:(r.hh + ":" + (r.mi || 0)), r.regionKey || "none"].join("|");
+  }
   /* 로드 시 중복 정리(dedupe) — 최신 순(앞쪽) 유지, 정리된 목록은 즉시 저장 */
   function loadRecent(){
     var raw;
@@ -9589,10 +9601,11 @@ var MInyeon = (function(){
     for (var i = 0; i < raw.length; i++){
       var r = raw[i];
       if (!r || typeof r !== "object"){ changed = true; continue; }
-      var k = recId(r);
+      var k = recDedupeKey(r);
       if (seen[k]){ changed = true; continue; }
       seen[k] = 1;
-      if (r.id !== k){ r.id = k; changed = true; }
+      var id = recId(r);
+      if (r.id !== id){ r.id = id; changed = true; }
       out.push(r);
     }
     if (out.length > 12){ out = out.slice(0, 12); changed = true; }
@@ -9612,7 +9625,8 @@ var MInyeon = (function(){
       dst: inp.dst, jasi: inp.jasi, ts: Date.now()
     };
     r.id = recId(r);
-    var list = loadRecent().filter(function(x){ return x.id !== r.id; });
+    var nk = recDedupeKey(r);
+    var list = loadRecent().filter(function(x){ return recDedupeKey(x) !== nk; });
     list.unshift(r);
     saveRecent(list);
     renderRecent();
