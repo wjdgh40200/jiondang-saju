@@ -682,6 +682,16 @@ body.lock{overflow:hidden}
 .rp .rp-unlocked-note b{font-family:'JionB',sans-serif}
 .rp .lk-hint{margin:9px 2px 0;font-family:'JionM',sans-serif;font-size:11px;line-height:1.5;letter-spacing:-.2px;color:#7A6A58;text-align:center;word-break:keep-all}
 .rp .lk-hint b{font-family:'JionB',sans-serif;color:#B83D24}
+/* 페이앱 즉시결제 (카드·간편결제) */
+.rp .lk-paytop{margin-top:12px}
+.rp .lk-paybtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:52px;margin:0;padding:14px 12px;border:0;border-radius:14px;appearance:none;cursor:pointer;font-family:'JionB',sans-serif;font-size:15.5px;line-height:1.25;letter-spacing:-.3px;color:#231A08;background:linear-gradient(180deg,#F0D28F,#CFA657);box-shadow:0 8px 18px -10px rgba(207,166,87,.95);-webkit-tap-highlight-color:transparent}
+.rp .lk-paybtn:active{transform:translateY(1px)}
+.rp .lk-paybtn:disabled{opacity:.65}
+.rp .lk-paynote{margin:6px 2px 0;font-family:'JionM',sans-serif;font-size:10.5px;line-height:1.5;letter-spacing:-.2px;color:#7A6A58;text-align:center;word-break:keep-all}
+.rp .lk-or{display:flex;align-items:center;gap:8px;margin:11px 0 0;font-family:'JionM',sans-serif;font-size:10.5px;color:#9C8A6E}
+.rp .lk-or::before,.rp .lk-or::after{content:"";flex:1;height:1px;background:rgba(120,95,60,.22)}
+.pw-field{margin-top:12px}
+.pw-note{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink-soft);word-break:keep-all}
 
 
 </style>
@@ -821,6 +831,32 @@ body.lock{overflow:hidden}
       </ol>
     </div>
     <p class="paynote">입금 확인 후 <b>문자로 받은 6자리 확인 코드</b>로 상세 풀이를 받아 보실 수 있습니다. 문의 <b>010-3635-2488</b></p>
+  </div>
+</div>
+
+<!-- 페이앱 즉시결제 — 휴대폰 번호 입력 모달 -->
+<div id="pwModal" class="paymodal" hidden role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="paybox" role="document">
+    <button class="payx" id="pwClose" type="button" aria-label="결제 창 닫기">×</button>
+    <div class="paytop">
+      <div class="pseal" aria-hidden="true">地溫</div>
+      <div>
+        <h3 id="pwTitle">💳 카드·간편결제</h3>
+        <p class="paysub">페이앱 결제창에서 <b id="pwAmount">2,900원</b>을 결제하면 바로 열려요</p>
+      </div>
+    </div>
+    <div class="paysum">
+      <div class="paywho"><b id="pwName">–</b><span id="pwBirth"></span></div>
+      <div class="payamt"><span id="pwItemLabel">운세 풀이</span><b>2,900원</b></div>
+    </div>
+    <div class="pw-field">
+      <label class="po-label" for="pwPhone">휴대폰 번호<small>결제 확인을 받으실 번호예요 (결제창에 미리 들어가요)</small></label>
+      <input id="pwPhone" class="po-input" type="tel" inputmode="tel" placeholder="예) 010-1234-5678" autocomplete="tel" maxlength="20" aria-describedby="pwPhoneErr">
+      <p class="po-err" id="pwPhoneErr" role="alert"></p>
+    </div>
+    <button type="button" class="po-submit" id="pwSubmit">결제창 열기</button>
+    <p class="po-status" id="pwStatus" role="alert"></p>
+    <p class="pw-note">· 버튼을 누르면 페이앱 결제창으로 이동합니다. 카드·카카오페이·네이버페이·토스페이 등으로 2,900원을 결제해 주세요.<br>· 결제가 확인되면 이 화면으로 돌아와 리포트가 자동으로 열립니다.<br>· 결제에 문제가 있으면 계좌이체 주문이나 010-3635-2488로 연락 주세요.</p>
   </div>
 </div>
 
@@ -2282,13 +2318,18 @@ function lockPanelHtml(it){
   return '<div class="rp-lockpanel" id="rpLockPanel">'
     + '<span class="lk-ic" aria-hidden="true">🔒</span>'
     + '<h3 class="lk-t">상세 리포트는 <b>' + PRICE_TEXT + '</b> 결제 후 열려요</h3>'
-    + '<p class="lk-s">위 기본 표와 한 줄 요약까지는 무료예요. 입금 확인 후 문자로 받으신 <b>6자리 확인 코드</b>를 넣으면 아래 리포트가 바로 열립니다.</p>'
+    + '<p class="lk-s">위 기본 표와 한 줄 요약까지는 무료예요. 아래 버튼으로 결제하면 <b>바로</b> 열리고, 입금 확인 후 문자로 받으신 <b>6자리 확인 코드</b>로도 열 수 있어요.</p>'
     + '<ul class="lk-list"><li>' + esc(LOCK_BULLETS[it.id] || '상세 리포트 전체') + '</li><li>맞춤 방법 3가지 · 꼭 피할 실수 2가지</li></ul>'
+    + '<div class="lk-paytop">'
+    + '<button type="button" class="lk-paybtn" id="rpPayappBtn">💳 카드·간편결제로 ' + PRICE_TEXT + ' 즉시 열기</button>'
+    + '<p class="lk-paynote">휴대폰 번호만 넣으면 페이앱 결제창으로 넘어가요 · 결제 확인 즉시 자동으로 열립니다</p>'
+    + '</div>'
+    + '<div class="lk-or">또는 6자리 확인 코드로 열기</div>'
     + '<div class="lk-code"><label for="rpCode">6자리 확인 코드</label><small>문자로 받은 숫자 6자리를 넣어 주세요</small>'
     + '<div class="lk-row"><input id="rpCode" class="lk-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="000000" aria-label="6자리 확인 코드">'
     + '<button type="button" class="lk-btn" id="rpUnlockBtn">열기</button></div>'
     + '<p class="lk-err" id="rpCodeErr" role="alert"></p></div>'
-    + '<p class="lk-hint">아직 결제 전이라면 아래 <b>' + PRICE_TEXT + ' 결제하고 주문하기</b> 버튼을 눌러 주세요.</p>'
+    + '<p class="lk-hint">계좌이체로 주문하시려면 아래 <b>' + PRICE_TEXT + ' 결제하고 주문하기</b> 버튼을 눌러 주세요.</p>'
     + '</div>';
 }
 function renderResult(){
@@ -2376,6 +2417,7 @@ function closeSheet(){
   dim.classList.remove('show'); sheet.classList.remove('open');
   dim.setAttribute('aria-hidden', 'true'); sheet.setAttribute('aria-hidden', 'true');
   if (!payModal.hidden) closePayModal();
+  if (typeof pwModal !== 'undefined' && pwModal && !pwModal.hidden) closePwModal();
   if (!document.body.classList.contains('modal-open')) document.body.classList.remove('lock');
 }
 function onCta(){
@@ -2692,6 +2734,176 @@ function submitPayOrder(){
 }
 
 /* ======================================================================
+   페이앱 자동 결제 (Worker jion-payapp) — 즉시 열기 · 복귀 자동 잠금 해제
+   ====================================================================== */
+var PAYAPP_BASE = 'https://jion-payapp.padi97.workers.dev';
+var PAY_PENDING_KEY = 'jionShopPayPendingV1';
+var pwModal = byId('pwModal'), pwPhone = byId('pwPhone'), pwSubmit = byId('pwSubmit'), pwStatus = byId('pwStatus'), pwClose = byId('pwClose');
+var pw = { bus: false, pd: null };
+
+function pwSetErr(msg){ var el = byId('pwPhoneErr'); if (!el) return; el.textContent = msg || ''; el.className = 'po-err' + (msg ? ' on' : ''); }
+function pwSetStatus(msg){ pwStatus.textContent = msg || ''; pwStatus.className = 'po-status' + (msg ? ' on' : ''); }
+function payReadyData(){
+  var it = CARDS[state.idx], data = state.data;
+  if (!it || it.free || !data) return null;
+  var meta = META[it.id]; if (!meta) return null;
+  var pd = { item: it.id, itemLabel: meta.label, name: (data.a && data.a.p && data.a.p.name) || '', birth8: shopYmdOf(data.a), meta: {} };
+  if (it.id === 'cal' && data.calYm) pd.meta = { calYm: { year: data.calYm.year, month: data.calYm.month } };
+  return pd;
+}
+function openPwModal(){
+  var pd = payReadyData(); if (!pd) return;
+  pw.pd = pd; pw.bus = false;
+  byId('pwName').textContent = pd.name || '이름 없음';
+  byId('pwBirth').textContent = birthLabel(state.data.a.p, state.data.a.sol);
+  byId('pwItemLabel').textContent = pd.itemLabel;
+  pwPhone.value = ''; pwPhone.className = 'po-input';
+  pwSetErr(''); pwSetStatus('');
+  pwSubmit.disabled = false; pwSubmit.textContent = '결제창 열기';
+  pwModal.hidden = false;
+  document.body.classList.add('modal-open');
+  var box = pwModal.querySelector('.paybox'); if (box) box.scrollTop = 0;
+  try { pwPhone.focus(); } catch (e){}
+}
+function closePwModal(){
+  pwModal.hidden = true;
+  document.body.classList.remove('modal-open');
+  if (!sheet.classList.contains('open')) document.body.classList.remove('lock');
+}
+function savePendingPay(obj){ try { window.localStorage.setItem(PAY_PENDING_KEY, JSON.stringify(obj)); } catch (e){} }
+function readPendingPay(){
+  try {
+    var v = JSON.parse(window.localStorage.getItem(PAY_PENDING_KEY) || 'null');
+    if (v && v.order_id && (Date.now() - (v.at || 0)) < 86400000) return v;
+  } catch (e){}
+  return null;
+}
+function clearPendingPay(){ try { window.localStorage.removeItem(PAY_PENDING_KEY); } catch (e){} }
+function postLiteForm(action, params){
+  /* PayApp 공식 프런트 결제창(lite.payapp.kr/pay) — lite JS 와 같은 POST 폼 */
+  var f = document.createElement('form');
+  f.method = 'post'; f.action = action; f.acceptCharset = 'UTF-8'; f.style.display = 'none';
+  try { f.target = '_self'; } catch (e){}
+  Object.keys(params || {}).forEach(function(k){
+    var i = document.createElement('input');
+    i.type = 'hidden'; i.name = k; i.value = params[k] == null ? '' : String(params[k]);
+    f.appendChild(i);
+  });
+  document.body.appendChild(f);
+  f.submit();
+}
+function submitPwaPay(){
+  var pd = pw.pd; if (!pd || pw.bus) return;
+  var digits = String(pwPhone.value || '').replace(/[^0-9]/g, '');
+  if (!/^01[016789][0-9]{7,8}$/.test(digits)){
+    pwPhone.className = 'po-input bad';
+    pwSetErr(digits ? '휴대폰 번호를 정확히 적어 주세요. (예: 010-1234-5678)' : '휴대폰 번호를 적어 주세요. (예: 010-1234-5678)');
+    try { pwPhone.focus(); } catch (e){}
+    return;
+  }
+  pwPhone.className = 'po-input'; pwSetErr('');
+  pw.bus = true; pwSubmit.disabled = true; pwSubmit.textContent = '결제창을 여는 중…';
+  pwSetStatus('잠시만요 — 결제창을 준비하고 있어요…');
+  var draft = JSON.parse(JSON.stringify(state.draft || {}));
+  var payload = { item: pd.item, itemLabel: pd.itemLabel, birth8: pd.birth8, phone: digits, name: pd.name, meta: pd.meta };
+  fetch(PAYAPP_BASE + '/api/pay/request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+    .then(function(r){ return r.text().then(function(t){ var j = null; try { j = JSON.parse(t); } catch (e){} return { status: r.status, j: j }; }); })
+    .then(function(res){
+      var j = res.j;
+      if (!j || !j.ok){ throw new Error((j && j.message) ? j.message : '결제를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.'); }
+      savePendingPay({ order_id: j.order_id, item: pd.item, itemLabel: pd.itemLabel, draft: draft, at: Date.now() });
+      if (j.mode === 'api' && j.payurl){ window.location.href = j.payurl; return; }
+      if (j.mode === 'lite' && j.lite && j.lite.action && j.lite.params){ postLiteForm(j.lite.action, j.lite.params); return; }
+      throw new Error('결제 페이지 주소를 받지 못했어요. 잠시 후 다시 시도해 주세요.');
+    })
+    .catch(function(err){
+      pw.bus = false; pwSubmit.disabled = false; pwSubmit.textContent = '결제창 열기';
+      pwSetStatus((err && err.message) ? err.message : '결제를 시작하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    });
+}
+function unlockKeyFromStatus(st){
+  if (!st || !st.item) return null;
+  if (st.item === 'cal'){
+    if (!st.calYm || !st.calYm.year || !st.calYm.month) return null;
+    return 'shop:cal:' + st.calYm.year + '-' + pad2(st.calYm.month);
+  }
+  return META[st.item] ? META[st.item].key : null;
+}
+function applyPaidUnlock(pend, st){
+  var uKey = unlockKeyFromStatus(st);
+  if (uKey && st.birth8) unlockSave(String(st.birth8) + '|' + uKey);
+  var idx = -1;
+  for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === st.item){ idx = i; break; }
+  if (idx < 0){ showToast('결제가 확인됐어요.'); return; }
+  if (pend && pend.draft && pend.draft.a){
+    try {
+      state.draft = pend.draft;
+      openSheet(idx);
+      onCta();
+      if (state.data){
+        state.unlocked = true;
+        unlockSave(shopYmdOf(state.data.a) + '|' + resultKeyOf(CARDS[state.idx], state.data));
+        renderResult();
+        showToast('결제가 확인됐어요! 전체 리포트가 열렸어요');
+        return;
+      }
+    } catch (e){}
+  }
+  showToast('결제가 확인됐어요! "' + CARDS[idx].t + '" 카드를 눌러 정보를 넣으면 바로 열려요');
+}
+function stripPayOrderParam(){
+  try {
+    if (window.history && history.replaceState && /[?&]pay_order=/.test(window.location.search)){
+      history.replaceState(null, '', window.location.pathname + window.location.hash);
+    }
+  } catch (e){}
+}
+function checkPayStatus(orderId){
+  return fetch(PAYAPP_BASE + '/api/pay/status?order_id=' + encodeURIComponent(orderId), { cache: 'no-store' })
+    .then(function(r){ return r.json(); });
+}
+function handlePayReturn(){
+  var qid = '';
+  try { qid = (new URLSearchParams(window.location.search)).get('pay_order') || ''; } catch (e){}
+  var pend = readPendingPay();
+  var orderId = qid || ((pend && pend.order_id) ? pend.order_id : '');
+  if (!orderId) return;
+  if (!pend || pend.order_id !== orderId){
+    if (!qid) return;
+    pend = { order_id: orderId, item: null, draft: null, at: Date.now() };
+  }
+  var tries = 0;
+  function poll(){
+    checkPayStatus(orderId).then(function(st){
+      if (st && st.status === 'paid'){
+        clearPendingPay();
+        applyPaidUnlock(pend, st);
+        stripPayOrderParam();
+        return;
+      }
+      if (st && st.status === 'canceled'){
+        clearPendingPay();
+        showToast('결제가 취소됐어요. 다시 시도해 주세요.');
+        stripPayOrderParam();
+        return;
+      }
+      if (st && st.status === 'not_found'){ clearPendingPay(); stripPayOrderParam(); return; }
+      if (tries < 5){
+        tries++;
+        if (tries === 1) showToast('결제 확인 중이에요… 잠시만 기다려 주세요');
+        setTimeout(poll, 2500);
+      } else {
+        showToast('아직 결제 확인 중이에요. 잠시 뒤 새로고침해 주세요');
+      }
+    }).catch(function(){
+      if (tries < 3){ tries++; setTimeout(poll, 3000); }
+    });
+  }
+  if (qid) showToast('결제 결과를 확인하고 있어요…');
+  poll();
+}
+
+/* ======================================================================
    이벤트 연결
    ====================================================================== */
 gridEl.addEventListener('click', function(e){
@@ -2714,8 +2926,15 @@ payModal.addEventListener('click', function(e){ if (e.target === payModal) close
 byId('payBankCopy').addEventListener('click', copyAccount);
 resultBox.addEventListener('click', function(e){
   var b = e.target.closest ? e.target.closest('#rpUnlockBtn') : null;
-  if (b) tryUnlock();
+  if (b){ tryUnlock(); return; }
+  var pb = e.target.closest ? e.target.closest('#rpPayappBtn') : null;
+  if (pb){ openPwModal(); }
 });
+pwClose.addEventListener('click', closePwModal);
+pwModal.addEventListener('click', function(e){ if (e.target === pwModal) closePwModal(); });
+pwSubmit.addEventListener('click', submitPwaPay);
+pwPhone.addEventListener('input', function(){ pwPhone.className = 'po-input'; pwSetErr(''); });
+pwPhone.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); submitPwaPay(); } });
 resultBox.addEventListener('keydown', function(e){
   if (e.key === 'Enter' && e.target && e.target.id === 'rpCode'){ e.preventDefault(); tryUnlock(); }
 });
@@ -2730,7 +2949,8 @@ payPayer.addEventListener('input', function(){ payPayer.className = 'po-input'; 
 payContact.addEventListener('input', function(){ payContact.className = 'po-input'; setPayErr('payContactErr', ''); });
 document.addEventListener('keydown', function(e){
   if (e.key === 'Escape'){
-    if (!payModal.hidden) closePayModal();
+    if (!pwModal.hidden) closePwModal();
+    else if (!payModal.hidden) closePayModal();
     else if (sheet.classList.contains('open')) closeSheet();
   }
 });
@@ -2739,7 +2959,13 @@ document.addEventListener('keydown', function(e){
    확인용 공개 (검증 스크립트용 — 화면에는 영향 없음)
    ====================================================================== */
 window.__JION_SHOP__ = { PRICE: PRICE, CARDS: CARDS, META: META, jdCode6: jdCode6, kstYmd: kstYmd, buildOrder: buildOrder,
-  getMeta: function(){ return state.rep ? state.rep.meta : null; }, isUnlockedNow: function(){ return !!state.unlocked; } };
+  getMeta: function(){ return state.rep ? state.rep.meta : null; }, isUnlockedNow: function(){ return !!state.unlocked; },
+  payReturn: handlePayReturn };
+
+/* 결제창에서 돌아오면(?pay_order=...) 자동으로 결제 확인 → 잠금 해제 */
+try { setTimeout(handlePayReturn, 0); } catch (e){}
+try { window.addEventListener('pageshow', function(ev){ if (ev && ev.persisted){ clearPendingPayIfPaidShown(); } }); } catch (e){}
+function clearPendingPayIfPaidShown(){ handlePayReturn(); }
 })();
 </script>
 </body>
