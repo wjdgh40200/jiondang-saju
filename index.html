@@ -1858,7 +1858,7 @@ html.jion-locked, html.jion-locked body{overflow:hidden !important; height:100%;
     <div class="topscope-rows">
       <div class="topscope-row">
         <button type="button" class="scope-chip" data-scope="money" aria-pressed="false">💰 재물·사업운</button>
-        <button type="button" class="scope-chip" data-scope="love" aria-pressed="false">💕 연애·결혼·궁합</button>
+        <button type="button" class="scope-chip" data-scope="love" aria-pressed="false">💕 연애·결혼</button>
         <button type="button" class="scope-chip" data-scope="work" aria-pressed="false">💼 직업·이직·시험</button>
       </div>
       <div class="topscope-row">
@@ -7444,7 +7444,7 @@ var state = {
    · '전체' 를 누르면 상단 주제 전부 해제 */
 var TOPIC_LIST = [
   {key:"money",  emoji:"💰", label:"재물·사업운"},
-  {key:"love",   emoji:"💕", label:"연애·결혼·궁합"},
+  {key:"love",   emoji:"💕", label:"연애·결혼"},
   {key:"work",   emoji:"💼", label:"직업·이직·시험"},
   {key:"year",   emoji:"📅", label:"올해·내년 운세"},
   {key:"home",   emoji:"🏠", label:"이사·문서·계약"},
@@ -17315,7 +17315,7 @@ try { window.JDV47 = { parsePerson: parsePerson, normalizeInterpret: normalizeIn
      활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
    · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
      무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
-var PAGE_CACHE = "jiondang-v54";
+var PAGE_CACHE = "jiondang-v56";
 function swReloadFor(target){
   try {
     if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
