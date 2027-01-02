@@ -1541,7 +1541,9 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
      (index.html 의 주제 버튼(.topscope) 위에 얹는 유료 페이지 전용 꾸밈)
      ===================================================================== */
   .payscope{
-    margin:0 0 12px; padding:12px 12px 11px;
+    /* v55 — 주제 버튼 10개를 index.html 과 같은 3-3-4 줄로 놓기 위해 카드 좌우 여백을 8px 로 줄이고
+       (안쪽 6px) 3째 줄 4개 칩이 390px 화면에서 한 줄에 들어가게 했다. */
+    margin:0 -8px 12px; padding:12px 6px 11px;
     background:var(--card); border:1px solid var(--line); border-radius:var(--r);
     box-shadow:var(--shadow);
   }
@@ -1550,9 +1552,12 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
   .payscope .topscope-hint{font-size:11px; color:var(--ink-soft)}
   .payscope .topscope-hint::before{content:none}
   .payscope .topscope-rows{gap:6px}
-  .payscope .scope-chip{padding:8px 4px; font-size:11.4px}
+  /* v55 — 주제 버튼은 index.html 의 .scope-chip 과 같은 글자·모양. 3째 줄 4개가 390px 한 줄에 들도록
+     칸 사이 3px · 좌우 여백 3px 로만 살짝 조였다(글자 크기 11px 그대로). */
+  .payscope .topscope-row{gap:3px}
+  .payscope .scope-chip{padding:7px 3px}
 
-  /* 금액 줄 — 왼쪽에 10번째 주제 버튼(💕 연애·결혼), 오른쪽에 선택 N개 · N원 */
+  /* 금액 줄 — 선택 N개 · N원 요약만 오른쪽 정렬 (v55: 💕 연애·결혼·궁합 버튼은 위 1행으로 올라갔다) */
   .scope-total{
     display:flex; align-items:center; justify-content:space-between; gap:8px;
     margin:10px 0 0; padding:9px 0 0; border-top:1px dashed var(--line-2);
@@ -1563,8 +1568,6 @@ button.primary[disabled]{color:#C6CBD9; background-color:#333948; background-ima
   .scope-total b{color:var(--gold); font-weight:800; font-size:14.5px}
   .scope-total.cap b{color:#FFB3A4}
   .scope-total .capnote{font-size:11px; font-weight:700; color:#FFB3A4}
-  /* 위 3×3 주제 버튼과 같은 모양·크기 — 한 칸 너비((100% - 4px*2) / 3) */
-  .scope-total .scope-chip{flex:0 0 calc((100% - 8px) / 3); padding:8px 4px; font-size:11.4px}
   .scope-total #scopeSummary{flex:1 1 auto; min-width:0; text-align:right}
 
   .allcard{margin-top:12px}
@@ -1996,22 +1999,22 @@ body.jb-open{overflow:hidden}
         <div class="topscope-rows">
           <div class="topscope-row">
             <button type="button" class="scope-chip" data-scope="money" aria-pressed="false">💰 재물·사업운</button>
+            <button type="button" class="scope-chip" data-scope="love" aria-pressed="false">💕 연애·결혼·궁합</button>
             <button type="button" class="scope-chip" data-scope="work" aria-pressed="false">💼 직업·이직·시험</button>
+          </div>
+          <div class="topscope-row">
             <button type="button" class="scope-chip" data-scope="year" aria-pressed="false">📅 올해·내년 운세</button>
-          </div>
-          <div class="topscope-row">
+            <button type="button" class="scope-chip" data-scope="home" aria-pressed="false">🏠 이사·문서·계약</button>
             <button type="button" class="scope-chip" data-scope="health" aria-pressed="false">🩺 건강·사고수</button>
-            <button type="button" class="scope-chip" data-scope="home" aria-pressed="false">🏠 이사·계약·문서</button>
-            <button type="button" class="scope-chip" data-scope="family" aria-pressed="false">👨‍👩‍👧‍👦 자녀·가족운</button>
           </div>
           <div class="topscope-row">
+            <button type="button" class="scope-chip" data-scope="family" aria-pressed="false">👨‍👩‍👧‍👦 자녀·가족운</button>
             <button type="button" class="scope-chip" data-scope="life" aria-pressed="false">⏳ 초년·중년·말년</button>
             <button type="button" class="scope-chip" data-scope="people" aria-pressed="false">🤝 대인·귀인운</button>
             <button type="button" class="scope-chip" data-scope="samjae" aria-pressed="false">⚡ 삼재·주의할 시기</button>
           </div>
         </div>
         <div class="scope-total" id="scopeTotal">
-          <button type="button" class="scope-chip scope-chip-love" data-scope="love" aria-pressed="false">💕 연애·결혼</button>
           <span id="scopeSummary" aria-live="polite">선택 0개 · <b>0원</b></span>
         </div>
       </div>
@@ -8002,23 +8005,27 @@ var state = {
 
 /* ===== 주제별 조회 범위 (유료 사이트 pay.html) =====
    · TOPIC_LIST: 주제 버튼 10개 (화면의 data-scope 와 짝)
-     — 위 3×3 9개 + '선택 N개 · N원' 금액 줄 바로 왼쪽에 💕 연애·결혼 1개
-     — 궁합 보기 탭이 따로 있어 사주 풀이의 연애·결혼 주제는 배우자운·가정운(일지 배우자궁)·
+     — v55: index.html 상단 주제 버튼과 같은 3줄 배치·순서·라벨
+       1행 money · love · work / 2행 year · home · health / 3행 family · life · people · samjae
+     — 7번째 자리는 index.html 이 nature(✨ 성격·개운법)이지만 pay.html 은 life(⏳ 초년·중년·말년)를 유지한다:
+       pay.html 의 책장(JB_TOPICS · JB_TOPIC_ORDER · COMIC_TOPIC_PAGES)과 확인 코드(jdCode6 의 항목키
+       topics:life)가 life 로 맞춰져 있고, index.html 의 코드 생성기(PAY_TOPICS)도 life 를 쓴다.
+     — 궁합 보기 탭이 따로 있어 사주 풀이의 연애·결혼·궁합 주제는 배우자운·가정운(일지 배우자궁)·
        대인관계와 애정 중심으로 풀고, 궁합 탭은 궁합 보기(3,900원)로 따로 둔다
    · state.topics: 지금 고른 주제 키 목록 — 1개당 990원, 10개 전체 9,900원 상한
      (Math.min(선택개수 * 990, 9900))
    · '전체 사주 종합'은 상단 주제와 별개인 하단 버튼(9,900원) */
 var TOPIC_LIST = [
   {key:"money",  emoji:"💰", label:"재물·사업운"},
+  {key:"love",   emoji:"💕", label:"연애·결혼·궁합"},
   {key:"work",   emoji:"💼", label:"직업·이직·시험"},
   {key:"year",   emoji:"📅", label:"올해·내년 운세"},
+  {key:"home",   emoji:"🏠", label:"이사·문서·계약"},
   {key:"health", emoji:"🩺", label:"건강·사고수"},
-  {key:"home",   emoji:"🏠", label:"이사·계약·문서"},
   {key:"family", emoji:"👨‍👩‍👧‍👦", label:"자녀·가족운"},
   {key:"life",   emoji:"⏳", label:"초년·중년·말년"},
   {key:"people", emoji:"🤝", label:"대인·귀인운"},
-  {key:"samjae", emoji:"⚡", label:"삼재·주의할 시기"},
-  {key:"love",   emoji:"💕", label:"연애·결혼"}
+  {key:"samjae", emoji:"⚡", label:"삼재·주의할 시기"}
 ];
 function topicMeta(key){
   for(var i=0;i<TOPIC_LIST.length;i++) if(TOPIC_LIST[i].key === key) return TOPIC_LIST[i];
@@ -19528,7 +19535,7 @@ try { window.JDV47 = { parsePerson: parsePerson, normalizeInterpret: normalizeIn
      활성화되면 이 화면을 한 번만 새로고침한다(v35 localStorage 초안은 그대로 복원된다).
    · sw.js 의 CACHE 이름이 이 페이지(PAGE_CACHE)와 다르면 새로고침하고, 이미 한 번 시도했으면
      무한 새로고침을 막기 위해 다시 돌지 않는다. ====================================================================== */
-var PAGE_CACHE = "jiondang-v53";
+var PAGE_CACHE = "jiondang-v55";
 function swReloadFor(target){
   try {
     if (sessionStorage.getItem("jion_reloaded_for") === target) return false;
