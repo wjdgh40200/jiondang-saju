@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="ja-locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1941,8 +1941,220 @@ body.v4-solo #v81wrap,body.compat-solo #v81wrap,body.naming-solo #v81wrap{displa
   .v86-txt{font-size:11px}
 }
 </style>
+<style id="jionAdminLockCss">
+/* v8.8 — 관리자 6자리 잠금 (PBKDF2 · Web Crypto) */
+html.ja-locked, html.ja-locked body{overflow:hidden !important; height:100%;}
+#jaLock{
+  position:fixed; inset:0; z-index:999999;
+  display:flex; align-items:center; justify-content:center;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
+  background-color:#E6DFD0;
+  background-image:
+    radial-gradient(1100px 460px at 50% -160px, #f8f3e8 0%, rgba(243,237,225,0) 70%),
+    radial-gradient(90% 60% at 100% 100%, rgba(200,170,110,.26), transparent 58%),
+    repeating-linear-gradient(0deg, rgba(120,95,55,.035) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgba(120,95,55,.024) 0 1px, transparent 1px 7px),
+    #E6DFD0;
+}
+#jaLock .ja-lock-in{width:100%; max-width:360px; margin:auto; display:flex; flex-direction:column; align-items:center}
+#jaLock .ja-lock-card{
+  width:100%; box-sizing:border-box; text-align:center; position:relative;
+  padding:26px 20px 20px; border-radius:20px;
+  background:linear-gradient(180deg,#fffdf8 0%,#fbf7ee 100%);
+  border:1.5px solid #C6BBA5;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 26px 50px -30px rgba(60,40,10,.75), 0 0 0 4px rgba(184,134,11,.07);
+}
+#jaLock .ja-lock-card::before{
+  content:""; position:absolute; inset:8px; border-radius:13px;
+  border:1px solid rgba(184,134,11,.22); pointer-events:none;
+}
+#jaLock .ja-lock-seal{
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  width:48px; height:48px; border-radius:13px;
+  background:linear-gradient(180deg,#EA580C 0%,#C2410C 100%); color:#fff;
+  font-family:"Nanum Myeongjo","Noto Serif KR","Batang",serif; font-size:13px; font-weight:900; letter-spacing:.04em;
+  border:1.5px solid #FED7AA; box-shadow:0 3px 8px rgba(154,52,18,.28);
+}
+#jaLock .ja-lock-badge{
+  display:inline-block; margin:12px 0 0; padding:4px 11px; border-radius:999px;
+  font-size:10px; font-weight:800; letter-spacing:.16em;
+  color:#8A6512; background:#FBF3D9; border:1px solid #E4CE8E;
+}
+#jaLock .ja-lock-title{
+  margin:10px 0 4px; font-family:"Nanum Myeongjo","Noto Serif KR","Batang",serif;
+  font-size:20px; font-weight:800; letter-spacing:-.01em; line-height:1.35; color:#1b2333; word-break:keep-all;
+}
+#jaLock .ja-lock-sub{margin:0 0 16px; color:#5A6377; font-size:12.5px; letter-spacing:.01em; line-height:1.5}
+#jaLock .ja-pin{
+  display:block; width:100%; box-sizing:border-box; appearance:none; -webkit-appearance:none;
+  text-align:center; font-family:"Nanum Myeongjo","Noto Serif KR","Batang",serif;
+  font-size:30px; font-weight:800; letter-spacing:.42em; text-indent:.42em; line-height:1.2;
+  color:#12202b; background:#F4FBF9;
+  border:1.5px solid #0D9488; border-radius:14px;
+  padding:12px 8px; caret-color:#0F766E;
+}
+#jaLock .ja-pin::placeholder{color:#A9C9C4; letter-spacing:.36em; text-indent:.36em}
+#jaLock .ja-pin:focus{outline:2px solid #0F766E; outline-offset:2px; background:#F0FDFA}
+#jaLock .ja-pin:disabled{opacity:.55}
+#jaLock .ja-pin-btn{
+  display:block; width:100%; margin:12px 0 0; padding:14px 12px;
+  appearance:none; border:0; border-radius:13px; cursor:pointer;
+  background:linear-gradient(180deg,#0D9488 0%,#0F766E 100%); color:#fff;
+  font:inherit; font-weight:800; font-size:16px; letter-spacing:.04em;
+  text-shadow:0 1px 1px rgba(7,68,62,.35); box-shadow:0 4px 14px rgba(13,148,136,.30);
+}
+#jaLock .ja-pin-btn:active{transform:translateY(1px)}
+#jaLock .ja-pin-btn:disabled{opacity:.45; cursor:default}
+#jaLock .ja-pin-msg{
+  display:none; margin:11px 0 0; padding:0; font-size:13px; font-weight:800;
+  color:#c0392b; line-height:1.45; letter-spacing:-.01em;
+}
+#jaLock .ja-pin-msg.on{display:block}
+#jaLock .ja-guest{
+  margin-top:18px; padding-top:14px; border-top:1px dashed #D9D0BB;
+  display:grid; gap:8px;
+}
+#jaLock .ja-guest-h{font-size:10.5px; font-weight:800; letter-spacing:.14em; color:#8B8676}
+#jaLock .ja-guest-btn{
+  display:flex; align-items:center; justify-content:center; min-height:44px;
+  padding:10px 12px; border-radius:12px; text-decoration:none; font-size:13.5px; font-weight:800;
+  color:#fff; background:linear-gradient(180deg,#0D9488 0%,#0F766E 100%);
+  border:1px solid #0F766E; box-shadow:0 4px 12px -8px rgba(15,118,110,.6);
+  letter-spacing:-.01em; word-break:keep-all;
+}
+#jaLock .ja-guest-btn.alt{color:#0F766E; background:linear-gradient(180deg,#F0FDFA,#E6F7F4); border:1px solid #5EEAD4}
+#jaLock .ja-guest-btn:active{transform:translateY(1px); filter:brightness(.97)}
+#jaLock .ja-guest-note{margin:2px 0 0; font-size:11px; color:#7b8497; line-height:1.5; word-break:keep-all}
+#jaLock .ja-lock-foot{margin:16px 0 0; text-align:center; color:#8B8676; font-size:10.5px; letter-spacing:.22em}
+#jaLock .ja-lock-card.ja-shake{animation:jaShk .38s ease-in-out}
+@keyframes jaShk{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}50%{transform:translateX(7px)}80%{transform:translateX(-3px)}}
+@media (prefers-reduced-motion: reduce){#jaLock .ja-lock-card.ja-shake{animation:none}}
+@media (max-width: 350px){
+  #jaLock .ja-lock-title{font-size:18px}
+  #jaLock .ja-pin{font-size:26px}
+}
+</style>
 </head>
 <body>
+<!-- ① 관리자 6자리 잠금 화면 (v8.8 · PBKDF2/Web Crypto) -->
+<div id="jaLock" role="dialog" aria-modal="true" aria-labelledby="jaLockTitle">
+  <div class="ja-lock-in">
+    <div class="ja-lock-card" id="jaLockCard">
+      <div class="ja-lock-seal" aria-hidden="true">地溫</div>
+      <div class="ja-lock-badge">ADMIN · 관리자 전용</div>
+      <h1 class="ja-lock-title" id="jaLockTitle">🔒 지온만세력 관리자 전용</h1>
+      <p class="ja-lock-sub">6자리 관리자 비밀번호를 입력해 주세요.</p>
+      <input id="jaPin" class="ja-pin" type="password" inputmode="numeric" pattern="[0-9]*"
+             maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-label="관리자 비밀번호 6자리" placeholder="••••••">
+      <button id="jaPinBtn" class="ja-pin-btn" type="button">잠금 해제</button>
+      <p class="ja-pin-msg" id="jaPinMsg" role="alert" aria-live="polite"></p>
+      <div class="ja-guest">
+        <div class="ja-guest-h">손님용 서비스</div>
+        <a class="ja-guest-btn" href="pay.html">사주 리포트 이용하기 →</a>
+        <a class="ja-guest-btn alt" href="pro.html">유료 만세력 이용하기 →</a>
+        <p class="ja-guest-note">손님용 서비스는 위 버튼으로 바로 이용하실 수 있어요.</p>
+      </div>
+    </div>
+    <p class="ja-lock-foot">地 溫 · MANSERYEOK</p>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var LS_UNLOCK = "jionAdminManseryeokUnlocked_v2";
+  var LS_TRY = "jionAdminManseryeokTry_v2";
+  var WAIT_MS = 30000, MAX_FAILS = 5;
+  var AUTH = { algo: "SHA-256", iterations: 200000, salt: "7a8c5921880a80810ecb629379684b61", hash: "ddaf78f56fd44bb75d99098e89814e21fbb28ad85a2280afefc22fcc109b1368" };
+  function $(id){ return document.getElementById(id); }
+  function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ window.localStorage.setItem(k, v); }catch(e){} }
+  function cryptoOk(){ return !!(window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined"); }
+  function hex(bytes){ var s=""; for(var i=0;i<bytes.length;i++) s += ("0"+bytes[i].toString(16)).slice(-2); return s; }
+  function hexBytes(h){ var o=new Uint8Array(h.length/2); for(var i=0;i<o.length;i++) o[i]=parseInt(h.substr(i*2,2),16); return o; }
+  function pbkdf2(pin){
+    return window.crypto.subtle.importKey("raw", new TextEncoder().encode(pin), "PBKDF2", false, ["deriveBits"]).then(function(k){
+      return window.crypto.subtle.deriveBits({name:"PBKDF2", salt:hexBytes(AUTH.salt), iterations:AUTH.iterations, hash:AUTH.algo}, k, 256);
+    });
+  }
+  function verify(pin){
+    if(!cryptoOk()) return Promise.reject(new Error("NO_CRYPTO"));
+    return pbkdf2(pin).then(function(bits){
+      var got = hex(new Uint8Array(bits)), want = AUTH.hash;
+      var diff = (got.length === want.length) ? 0 : 1;
+      var n = Math.min(got.length, want.length);
+      for(var i=0;i<n;i++) diff |= got.charCodeAt(i) ^ want.charCodeAt(i);
+      return diff === 0;
+    });
+  }
+  var lockEl = $("jaLock"), input = $("jaPin"), btn = $("jaPinBtn"), msg = $("jaPinMsg"), card = $("jaLockCard");
+  function showMsg(text){ if(!msg) return; msg.textContent = text || ""; msg.className = "ja-pin-msg" + (text ? " on" : ""); }
+  function shake(){ if(!card) return; card.className = "ja-lock-card ja-shake"; setTimeout(function(){ card.className = "ja-lock-card"; }, 420); }
+  function setDisabled(dis){ try{ if(input) input.disabled = !!dis; if(btn) btn.disabled = !!dis; }catch(e){} }
+  function tryLoad(){ try{ var o = JSON.parse(lsGet(LS_TRY) || "{}") || {}; return {fails: parseInt(o.fails,10)||0, until: parseInt(o.until,10)||0}; }catch(e){ return {fails:0, until:0}; } }
+  function trySave(o){ lsSet(LS_TRY, JSON.stringify(o)); }
+  var timer = null, busy = false;
+  function startWait(until){
+    setDisabled(true); showMsg("잠시 후 다시 시도해 주세요.");
+    if(timer) clearTimeout(timer);
+    var tick = function(){
+      if(until - Date.now() > 0){ timer = setTimeout(tick, 250); return; }
+      timer = null; trySave({fails:0, until:0}); setDisabled(false); showMsg("");
+      try{ if(input) input.focus(); }catch(e){}
+    };
+    timer = setTimeout(tick, 250);
+  }
+  function unlock(){
+    if(timer){ clearTimeout(timer); timer = null; }
+    if(lockEl && lockEl.parentNode) lockEl.parentNode.removeChild(lockEl);
+    try{ document.documentElement.classList.remove("ja-locked"); }catch(e){}
+  }
+  function noteFail(){
+    try{ if(input) input.value = ""; }catch(e){}
+    var t = tryLoad();
+    if(t.until && t.until <= Date.now()) t = {fails:0, until:0};
+    t.fails = (t.fails||0) + 1;
+    if(t.fails >= MAX_FAILS){
+      t.fails = 0; t.until = Date.now() + WAIT_MS;
+      trySave(t); startWait(t.until); return;
+    }
+    trySave(t); showMsg("비밀번호가 올바르지 않습니다."); shake();
+  }
+  function submit(){
+    if(busy || !input) return;
+    var t = tryLoad();
+    if(t.until && t.until > Date.now()){ startWait(t.until); return; }
+    var val = String(input.value || "").replace(/[^0-9]/g, "");
+    if(val.length < 6){ showMsg("6자리 관리자 비밀번호를 입력해 주세요."); shake(); return; }
+    if(!cryptoOk()){ showMsg("이 브라우저에서는 잠금 해제를 지원하지 않습니다. HTTPS 주소로 열어 주세요."); return; }
+    busy = true; setDisabled(true); showMsg("");
+    verify(val).then(function(ok){
+      busy = false;
+      if(!ok){ setDisabled(false); noteFail(); return; }
+      lsSet(LS_UNLOCK, AUTH.hash);
+      trySave({fails:0, until:0});
+      try{ input.value = ""; }catch(e){}
+      unlock();
+    }).catch(function(){
+      busy = false; setDisabled(false);
+      showMsg("이 브라우저에서는 잠금 해제를 지원하지 않습니다. HTTPS 주소로 열어 주세요.");
+    });
+  }
+  /* 이미 새 6자리 비밀번호로 해제한 기기면 바로 통과 */
+  if(lsGet(LS_UNLOCK) === AUTH.hash){ unlock(); return; }
+  if(btn) btn.addEventListener("click", submit);
+  if(input){
+    input.addEventListener("keydown", function(e){ if(e && (e.key === "Enter" || e.keyCode === 13)){ try{ e.preventDefault(); }catch(_e){} submit(); } });
+    input.addEventListener("input", function(){ var v = String(input.value || "").replace(/[^0-9]/g, "").substring(0, 6); if(input.value !== v) input.value = v; });
+  }
+  var initT = tryLoad();
+  if(!cryptoOk()){ showMsg("이 브라우저에서는 잠금 해제를 지원하지 않습니다. HTTPS 주소로 열어 주세요."); }
+  else if(initT.until && initT.until > Date.now()){ startWait(initT.until); }
+  else { try{ if(input) input.focus(); }catch(e){} }
+})();
+</script>
+
 <div class="app">
   <header class="topbar">
     <div class="brand"><span class="brand-mark han" role="img" aria-label="地溫">地溫</span><span class="brand-name">만세력</span></div>
